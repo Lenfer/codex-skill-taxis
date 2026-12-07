@@ -1,0 +1,4 @@
+interface:
+  display_name: "Таксис · Структура проекта"
+  short_description: "Порядок документации, дизайна и исследований"
+  default_prompt: "Примени $project-structure к структуре проекта."

@@ -1,0 +1,15 @@
+.bin/
+/_outputs/
+/_reports/
+/_research/
+/_work/
+/src/**/_dist/
+/src/**/_tmp/
+node_modules/
+__pycache__/
+.venv/
+.env
+.env.*
+!.env.example
+!.env.*.example
+.DS_Store
