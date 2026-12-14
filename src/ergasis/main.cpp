@@ -3,6 +3,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickWindow>
@@ -20,6 +21,12 @@ int main(int argc, char **argv)
     app.setOrganizationName("Taxis");
     app.setApplicationName("Ergasis");
     app.setApplicationDisplayName("Эргазис");
+#ifndef Q_OS_MACOS
+    app.setWindowIcon(QIcon(QStringLiteral(":/ergasis/app-icon.png")));
+#endif
+#ifdef Q_OS_LINUX
+    app.setDesktopFileName(QStringLiteral("ergasis"));
+#endif
 
     auto args = app.arguments();
     const bool startupTest = args.size() == 3 && args[1] == "--smoke-startup";

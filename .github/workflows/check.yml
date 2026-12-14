@@ -80,6 +80,17 @@ jobs:
           path: ergasis-${{ matrix.platform }}.tar.gz
           if-no-files-found: error
 
+      - name: Check the Windows shell and window icons
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./src/ergasis/tests/check_windows_icon.ps1 -Executable ./package/bin/ergasis.exe -Evidence ./windows-icon-check
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os == 'Windows'
+        with:
+          name: ergasis-windows-x64-icon-check
+          path: windows-icon-check/
+          if-no-files-found: ignore
+
   ergasis-linux:
     runs-on: ubuntu-24.04
     container: debian:trixie-slim

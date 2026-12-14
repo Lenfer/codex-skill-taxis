@@ -337,7 +337,7 @@ ApplicationWindow {
             anchors.fill: parent; anchors.leftMargin: 15; anchors.rightMargin: 12; spacing: 10
             ToolButton {
                 id: brand
-                icon.source: "qrc:/ergasis/ergazis-logo.png"
+                icon.source: "qrc:/ergasis/app-icon.png"
                 icon.width: 38; icon.height: 38
                 icon.color: "transparent"
                 text: "Эргазис"; display: AbstractButton.TextBesideIcon

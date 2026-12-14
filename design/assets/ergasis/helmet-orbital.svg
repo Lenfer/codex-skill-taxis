@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="ergasis-orbital-title">
+  <title id="ergasis-orbital-title">Эргазис · Орбитальный армет</title>
+  <rect x="5" y="5" width="246" height="246" rx="55" fill="#15242C"/>
+  <g id="hinges">
+    <path fill="#53D2BB" d="M46 98h4v55h-4l-10-11v-33Zm164 0h-4v55h4l10-11v-33Z"/>
+    <path fill="#08171E" d="M56 97h144v44l-72 44-72-44Z"/>
+  </g>
+  <g id="shell">
+    <path fill="#F5EBD5" d="M56 97Q58 41 117 31L128 48l11-17q59 10 61 66l-72 13Z"/>
+    <path fill="#A5BDB6" d="M139 31q59 10 61 66l-22 4q-1-47-39-70Z"/>
+    <path fill="#15242C" d="M106 30h44l-5 68-17 12-17-12Z"/>
+    <path fill="#53D2BB" d="M114 30l6-5h16l6 5-5 62-9 6-9-6Z"/>
+  </g>
+  <g id="visor">
+    <path fill="#53D2BB" d="M75 135q61-1 115-26l-7 23-55 17Z"/>
+    <path fill="#FFBB69" d="M88 109q2 10 12 12-10 2-12 12-2-10-12-12 10-2 12-12Z"/>
+  </g>
+  <g id="bevor">
+    <path fill="#F5EBD5" d="M56 141l72 22 72-22-8 39-64 51-64-51Z"/>
+    <path fill="#A5BDB6" d="M128 163l72-22-8 39-64 51Z"/>
+    <path fill="#15242C" d="M75 158l8 3 3 19-8-6Zm15 5 8 3 4 27-9-7Zm15 5 8 3 5 34-9-7Z"/>
+  </g>
+</svg>

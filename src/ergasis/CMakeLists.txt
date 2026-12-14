@@ -28,9 +28,16 @@ if(MSVC)
 endif()
 
 set(ergasis_desktop_sources card.cpp card.hpp workspace.cpp workspace.hpp project.cpp ergasis.qrc)
+set(ergasis_icon_source "${CMAKE_CURRENT_SOURCE_DIR}/../../design/assets/ergasis/helmet-orbital.png")
 qt_add_executable(ergasis MACOSX_BUNDLE WIN32 main.cpp ${ergasis_desktop_sources})
-if(APPLE)
-    set(ergasis_icon_source "${CMAKE_CURRENT_SOURCE_DIR}/../../design/ergasis-0.4/ergazis-logo.png")
+if(WIN32)
+    enable_language(RC)
+    set(ergasis_windows_icon "${CMAKE_CURRENT_SOURCE_DIR}/../../design/assets/ergasis/ergasis.ico")
+    configure_file(ergasis.rc.in ergasis.rc @ONLY)
+    set_source_files_properties("${CMAKE_CURRENT_BINARY_DIR}/ergasis.rc" PROPERTIES
+        OBJECT_DEPENDS "${ergasis_windows_icon}")
+    target_sources(ergasis PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/ergasis.rc")
+elseif(APPLE)
     set(ergasis_icon_script "${CMAKE_CURRENT_SOURCE_DIR}/make-macos-icon.sh")
     set(ergasis_icon "${CMAKE_CURRENT_BINARY_DIR}/ergasis.icns")
     add_custom_command(
@@ -97,7 +104,7 @@ if(APPLE AND ERGASIS_DEPLOY_QT)
 endif()
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     install(FILES ergasis.desktop DESTINATION share/applications)
-    install(FILES "../../design/ergasis-0.4/ergazis-logo.png"
+    install(FILES "${ergasis_icon_source}"
         DESTINATION share/pixmaps RENAME ergasis.png)
     if(NOT ERGASIS_DEPLOY_QT)
         set(CPACK_GENERATOR DEB)

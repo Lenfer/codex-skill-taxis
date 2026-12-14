@@ -1,6 +1,6 @@
 <RCC>
     <qresource prefix="/ergasis">
-        <file alias="ergazis-logo.png">../../design/ergasis-0.4/ergazis-logo.png</file>
+        <file alias="app-icon.png">../../design/assets/ergasis/helmet-orbital.png</file>
         <file alias="open-task-tab.svg">../../design/assets/ergasis/open-task-tab.svg</file>
         <file alias="close-tab.svg">../../design/assets/ergasis/close-tab.svg</file>
     </qresource>
