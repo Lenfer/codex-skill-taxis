@@ -15,3 +15,98 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 src/deploy/check.py
+
+  ergasis:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-14
+            platform: macos-arm64
+            executable_suffix: ""
+            desktop_tests: 'ON'
+          - runner: windows-2022
+            platform: windows-x64
+            executable_suffix: .exe
+            desktop_tests: 'OFF'
+            cmake_args: '-A x64'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+      - name: Build desktop and CLI
+        run: |
+          cmake -S src/ergasis -B build ${{ matrix.cmake_args }} -DCMAKE_BUILD_TYPE=Release -DERGASIS_FETCH_YAML_CPP=ON -DERGASIS_BUILD_DESKTOP_TESTS=${{ matrix.desktop_tests }} -DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE="${{ github.workspace }}/build/bin"
+          cmake --build build --config Release --parallel
+      - name: Check the repository and run CLI integration tests
+        shell: bash
+        run: |
+          if [ -f ergasis.yaml ]; then ./build/bin/ergasis-cli${{ matrix.executable_suffix }} --project . check; fi
+          python src/ergasis/test_cli.py "./build/bin/ergasis-cli${{ matrix.executable_suffix }}"
+      - name: Run the native desktop regression
+        if: matrix.desktop_tests == 'ON'
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python3 src/ergasis/tests/test_desktop.py ./build/bin/ergasis-smoke
+      - name: Prepare desktop distribution
+        run: cmake --install build --config Release --prefix package
+      - name: Verify the packaged CLI
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          ./package/bin/ergasis-cli${{ matrix.executable_suffix }} --help
+          if [ -f ergasis.yaml ]; then ./package/bin/ergasis-cli${{ matrix.executable_suffix }} --project . check; fi
+      - name: Open a legacy board in the packaged Windows application
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $python = (Get-Command python).Source
+          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot"
+          Remove-Item Env:QT_PLUGIN_PATH, Env:QML_IMPORT_PATH, Env:QML2_IMPORT_PATH -ErrorAction SilentlyContinue
+          & ./package/bin/ergasis-cli.exe --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $python src/ergasis/tests/test_desktop.py ./package/bin/ergasis.exe --startup
+      - name: Archive the distribution with permissions
+        working-directory: package
+        run: cmake -E tar czf ../ergasis-${{ matrix.platform }}.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ergasis-${{ matrix.platform }}
+          path: ergasis-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
+
+  ergasis-linux:
+    runs-on: ubuntu-24.04
+    container: debian:trixie-slim
+    env:
+      LANG: C.UTF-8
+    steps:
+      - name: Install the Debian desktop toolchain
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build git python3 ca-certificates file qt6-base-dev \
+            qt6-declarative-dev qt6-declarative-dev-tools qt6-svg-plugins qml6-module-qtqml qml6-module-qtqml-models \
+            qml6-module-qtqml-workerscript qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtquick-controls \
+            qml6-module-qtquick-layouts qml6-module-qtquick-templates qml6-module-qtquick-dialogs qml6-module-qtquick-shapes \
+            qml6-module-qt-labs-folderlistmodel
+      - uses: actions/checkout@v4
+      - name: Build, test, and package Linux x64
+        run: |
+          cmake -S src/ergasis -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DERGASIS_FETCH_YAML_CPP=ON \
+            -DERGASIS_BUILD_DESKTOP_TESTS=ON -DERGASIS_DEPLOY_QT=OFF
+          cmake --build build --parallel
+          if [ -f ergasis.yaml ]; then ./build/ergasis-cli --project . check; fi
+          python3 src/ergasis/test_cli.py ./build/ergasis-cli
+          QT_QPA_PLATFORM=offscreen python3 src/ergasis/tests/test_desktop.py ./build/ergasis-smoke
+          cpack --config build/CPackConfig.cmake -G DEB -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ergasis-linux-x64
+          path: package/*.deb
+          if-no-files-found: error

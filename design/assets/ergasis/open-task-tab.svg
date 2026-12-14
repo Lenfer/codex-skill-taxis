@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title">
+  <title id="title">Открыть задачу в отдельной вкладке</title>
+  <g fill="none" stroke="#B4BED1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 5.5h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2zM4 10h16M12 12.5v4.5m-2.25-2.25h4.5"/>
+  </g>
+</svg>

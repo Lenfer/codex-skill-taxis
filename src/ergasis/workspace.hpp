@@ -1,0 +1,54 @@
+#pragma once
+
+#include "project.hpp"
+
+#include <QFileSystemWatcher>
+#include <QHash>
+#include <QObject>
+#include <QTimer>
+#include <QVariantList>
+#include <memory>
+
+class Workspace final : public QObject {
+    Q_OBJECT
+    Q_PROPERTY(QVariantList projects READ projects NOTIFY changed)
+    Q_PROPERTY(QVariantList tasks READ tasks NOTIFY changed)
+    Q_PROPERTY(QString current READ current NOTIFY changed)
+    Q_PROPERTY(QString message READ message NOTIFY changed)
+    Q_PROPERTY(bool reducedMotion READ reducedMotion CONSTANT)
+
+public:
+    explicit Workspace(bool rememberProjects = true);
+    QVariantList projects() const { return directories; }
+    QVariantList tasks() const;
+    QString current() const;
+    QString message() const { return feedback; }
+    bool reducedMotion() const { return qEnvironmentVariableIsSet("ERGASIS_REDUCED_MOTION"); }
+
+    Q_INVOKABLE bool openProject(const QUrl &folder);
+    Q_INVOKABLE void disconnectProject(const QUrl &folder);
+    Q_INVOKABLE QObject *openCard(const QString &id);
+    Q_INVOKABLE void closeCard(QObject *card);
+    Q_INVOKABLE QVariantList taskChanges(const QString &id) const;
+    Q_INVOKABLE void markChangesRead(const QString &id, const QStringList &eventIds);
+    Q_INVOKABLE void refresh();
+
+signals:
+    void changed();
+
+private:
+    std::shared_ptr<Project> project;
+    QVariantList directories;
+    QString feedback;
+    QHash<QString, QHash<QString, QVariantList>> changes;
+    QHash<QString, QVariantMap> baselines;
+    QFileSystemWatcher watcher;
+    QTimer refreshTimer;
+    bool remember;
+
+    void watch();
+    void storeProjects();
+    void captureChanges(const Project &fresh);
+    void storeChanges(const QString &path) const;
+    QVariantMap projectItem(const QString &path, const QString &name, const QString &logo = {}) const;
+};

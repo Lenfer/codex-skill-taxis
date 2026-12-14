@@ -1,0 +1,68 @@
+#pragma once
+
+#include <QByteArray>
+#include <QDate>
+#include <QDir>
+#include <QList>
+#include <QMap>
+#include <QStringList>
+#include <yaml-cpp/yaml.h>
+
+QString statusLabel(const QString &status);
+QString value(const YAML::Node &node);
+QStringList values(const YAML::Node &node);
+
+struct Task {
+    QString id;
+    QString caption;
+    QString description;
+    QString status;
+    QString relativePath;
+    QDate due;
+    QStringList tags;
+    QByteArray revision;
+    YAML::Node data;
+
+    bool blocked() const;
+};
+
+struct TaskDeletion {
+    QString caption;
+    QString commit;
+    QStringList files;
+    QString token;
+    QString blockingTask;
+    QString error;
+};
+
+struct Project {
+    QDir root;
+    QString name;
+    QString logo;
+    QList<Task> tasks;
+
+    static Project load(const QString &directory);
+    const Task *find(const QString &id) const;
+    QString visibleStatus(const Task &task) const;
+    QStringList blockingReasons(const Task &task) const;
+    QString localFile(const QString &relativePath) const;
+    Task save(const Task &before, YAML::Node updated) const;
+    Task createTask(const QString &caption, const QString &description, const QString &actor) const;
+    Task changeStatus(const Task &before, const QString &target, const QString &branch, const QString &actor) const;
+    Task setBlockedReason(const Task &before, const QString &reason, const QString &actor) const;
+    Task requestReview(const Task &before, const QString &summary, const QStringList &paths, const QString &actor) const;
+    Task decideReview(const Task &before, const QString &round, bool accept, const QString &note,
+                      const QString &actor = QStringLiteral("Владелец")) const;
+    void syncIndex(const QMap<QString, QString> &missing) const;
+    void editRelation(const QString &id, const QByteArray &revision, const QString &operation, const QString &other,
+                      const QString &actor = QStringLiteral("Владелец")) const;
+    TaskDeletion planDeletion(const QString &id, const QByteArray &revision) const;
+    void deleteTask(const QString &id, const QByteArray &revision, const QString &confirmation) const;
+    QString checkReview(const YAML::Node &review, const QString &requestedFile = {}) const;
+
+private:
+    static Project loadUnlocked(const QString &directory);
+    Task saveUnlocked(const Task &before, YAML::Node updated) const;
+};
+
+void recordEvent(YAML::Node &task, const QString &action, const QString &detail = {}, const QString &actor = QStringLiteral("Владелец"));
