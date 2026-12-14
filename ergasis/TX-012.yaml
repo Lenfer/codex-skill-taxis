@@ -1,0 +1,59 @@
+id: TX-012
+caption: Собрать оболочку 0.4 и двухколоночное ревью
+description: Начальный перенос серии 10. Шапка, знак, панели доски и карточки. Слева
+  итог и файлы, справа проверка и решение, ниже история раундов.
+tags:
+- Эргазис
+- '0.4'
+links:
+  parent: TX-005
+git:
+  branch: dev
+meta:
+  history:
+  - actor: Codex
+    action: created
+    at: '2026-12-14T17:40:29Z'
+  - actor: Codex
+    action: started
+    at: '2026-12-14T17:40:29Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-14T17:40:29Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-14T18:26:22Z'
+    detail: Техническая перепроверка актуальной версии файлов.
+  - actor: Codex
+    action: review_accepted
+    at: '2026-12-14T18:26:22Z'
+    detail: Техническая приёмка. Нативный прогон подтвердил панель и ширину доски
+      228 и 412 px при окнах 1024 и 1360 px. Остальные состояния серии 10 остаются
+      в TX-005. Сборка с проверкой предупреждений Clang, статический анализ C++ и
+      нативный прогон Qt Quick прошли.
+reviews:
+- round: 1
+  state: superseded
+  summary: Сборка и нативная геометрия подтверждены при 1024 и 1360 px. Доска занимает
+    228 и 412 px соответственно. Перенос всех состояний серии 10 и клавиатурная проверка
+    остаются в TX-005.
+  files:
+    src/ergasis/Main.qml: a83f59385655fc1e07b30d701f7a13db511dd545e560194b3fae10a8a2a7b71c
+    src/ergasis/Card.qml: 6e6b26b8a4965457efe51b74fe64dd27d8c6b989848d15044c671bfe806b844a
+    src/ergasis/ergasis.qrc: 209f79af4d941a167b7d5843fbff7da1bc8337c7419ed2148b77200f6d354153
+- round: 2
+  summary: Сборка и нативная геометрия подтверждены при 1024 и 1360 px. Доска занимает
+    228 и 412 px соответственно. Перенос всех состояний серии 10 и клавиатурная проверка
+    остаются в TX-005.
+  files:
+    src/ergasis/Main.qml: 5c909f4912c36d2cc9d72b2bc606f6f03b3e18af9433ba89358fd2f9dd4a31e8
+    src/ergasis/Card.qml: 915f945039ae1de58c080ff207f6412e14f3b0ab18a6cf1765c48631c84ac3ef
+    src/ergasis/ergasis.qrc: 209f79af4d941a167b7d5843fbff7da1bc8337c7419ed2148b77200f6d354153
+  state: accepted
+  decision_by: Codex
+  decision_at: '2026-12-14T18:26:22Z'
+  note: Техническая приёмка. Нативный прогон подтвердил панель и ширину доски 228
+    и 412 px при окнах 1024 и 1360 px. Остальные состояния серии 10 остаются в TX-005.
+    Сборка с проверкой предупреждений Clang, статический анализ C++ и нативный прогон
+    Qt Quick прошли.
+status: completed

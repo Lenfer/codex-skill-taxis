@@ -1,0 +1,78 @@
+id: TX-004
+caption: Проверять файлы результата и защищать решения по раунду
+status: completed
+description: Проверять рабочие файлы по SHA-256 перед открытием и принятием. Сохранять
+  замечание при смене раунда. Проверить возврат при блокировке, пропавшем или изменившемся
+  файле и legacy commit-only. С3–С5.
+tags:
+- Эргазис
+- '0.4'
+links:
+  parent: TX-002
+meta:
+  history:
+  - actor: Codex
+    action: created
+    at: '2026-12-14T16:36:30Z'
+  - actor: Codex
+    action: started
+    at: '2026-12-14T16:36:30Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-14T16:43:55Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-14T17:40:29Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-14T18:26:22Z'
+    detail: Техническая перепроверка актуальной версии файлов.
+  - actor: Codex
+    action: review_accepted
+    at: '2026-12-14T18:26:22Z'
+    detail: Техническая приёмка. Проверены два файла манифеста, отказ при изменении
+      второго файла при открытии первого, подмена и пропажа файла, смена раунда с
+      сохранением замечания и возврат при блокировке. Сборка с проверкой предупреждений
+      Clang, статический анализ C++ и нативный прогон Qt Quick прошли.
+reviews:
+- round: 1
+  state: superseded
+  summary: Qt Quick проверяет манифест до открытия файла и до принятия. Раунд без
+    файлов можно вернуть. При смене версии решение отклоняется, черновик остаётся,
+    актуальный раунд можно перечитать. Нативный прогон проверил старый YAML, исчезнувший
+    и изменённый файл, смену раунда с теми же файлами, возврат при блокировке и сохранение
+    истории. Визуальный перенос серии 10 ведётся отдельно в TX-005.
+  files:
+    src/ergasis/project.cpp: 20892056b1874c825d4f1644e47a9bb3568aa864f9996535e39540ea0de68644
+    src/ergasis/project.hpp: 8c15222fc185c0950b735046798404b8bfcd6d74c4f3dddb3a1ea47148ece6ea
+    src/ergasis/card.cpp: 3fd89db6b471344ef3ba9e4a12954a6f52ce9e6d979731a1c9b5d225cff2285b
+    src/ergasis/card.hpp: 1a99889284c8fdf55dc3ad5dc9c043b4b2e440ad5c853d98de70ef26f70f2bbb
+    src/ergasis/Card.qml: 9c0eb9d816c7fe12162a52eef3b09af7b132a538b0472f5edd09cce18f7d9c7b
+- round: 2
+  state: superseded
+  summary: Повторная проверка действующей версии. Нативный прогон подтвердил контроль
+    файла, отказ по сменившемуся раунду, сохранение замечания и возврат заблокированного
+    результата в двухколоночной панели.
+  files:
+    src/ergasis/project.cpp: 20892056b1874c825d4f1644e47a9bb3568aa864f9996535e39540ea0de68644
+    src/ergasis/project.hpp: 8c15222fc185c0950b735046798404b8bfcd6d74c4f3dddb3a1ea47148ece6ea
+    src/ergasis/card.cpp: da16477b3582871c59c726a0188a12be30aeee91e9ea6f5f85e1cfcaf14fdfdd
+    src/ergasis/card.hpp: 49f7d1b5cdca50a408b52f6f85001d82bd1f5814bfe06c7c5a524807bb828e43
+    src/ergasis/Card.qml: 6e6b26b8a4965457efe51b74fe64dd27d8c6b989848d15044c671bfe806b844a
+- round: 3
+  summary: Повторная проверка действующей версии. Нативный прогон подтвердил контроль
+    файла, отказ по сменившемуся раунду, сохранение замечания и возврат заблокированного
+    результата в двухколоночной панели.
+  files:
+    src/ergasis/project.cpp: af1c28411dad4ec061d52ea326810edb2a9f280570f01a92a308e01f303ab06e
+    src/ergasis/project.hpp: e4721c23ad0277b6816104a918d276d8f6bccbcbe1a310ea57cd3f5c92200cbe
+    src/ergasis/card.cpp: 1ffc1ed377635eb8e41065205c71701aa9de9d42feb6a4a44e64a09e956feb1f
+    src/ergasis/card.hpp: 668b148c3eefb378e3ebddf5a733a712ebe3dd4d6e0802a9105e65da73a56090
+    src/ergasis/Card.qml: 915f945039ae1de58c080ff207f6412e14f3b0ab18a6cf1765c48631c84ac3ef
+  state: accepted
+  decision_by: Codex
+  decision_at: '2026-12-14T18:26:22Z'
+  note: Техническая приёмка. Проверены два файла манифеста, отказ при изменении второго
+    файла при открытии первого, подмена и пропажа файла, смена раунда с сохранением
+    замечания и возврат при блокировке. Сборка с проверкой предупреждений Clang, статический
+    анализ C++ и нативный прогон Qt Quick прошли.

@@ -277,18 +277,18 @@ void Workspace::captureChanges(const Project &fresh)
                 {"label", label}, {"detail", detail}, {"before", before}});
         };
         if (old.isEmpty()) {
-            add("Создана задача", task.caption);
+            add("Task created", task.caption);
             continue;
         }
         const auto field = [&](const QString &label, const QString &before, const QString &after) {
             if (before != after)
                 add(label, after, before);
         };
-        field("Изменён заголовок", old.value("caption").toString(), task.caption);
-        field("Изменено описание", old.value("description").toString(), task.description);
-        field("Изменён статус", statusLabel(old.value("status").toString()), statusLabel(task.status));
-        field("Изменён срок", old.value("due").toString(), task.due.toString(Qt::ISODate));
-        field("Изменены теги", old.value("tags").toStringList().join(", "), task.tags.join(", "));
+        field("Title changed", old.value("caption").toString(), task.caption);
+        field("Description changed", old.value("description").toString(), task.description);
+        field("Status changed", statusLabel(old.value("status").toString()), statusLabel(task.status));
+        field("Due date changed", old.value("due").toString(), task.due.toString(Qt::ISODate));
+        field("Tags changed", old.value("tags").toStringList().join(", "), task.tags.join(", "));
         const auto additions = [&](const QString &key, const YAML::Node &entries, auto report) {
             QHash<QString, int> remaining;
             for (const auto &hash : old.value(key).toStringList())
@@ -304,19 +304,19 @@ void Workspace::captureChanges(const Project &fresh)
         };
         additions("comments", task.data["comments"], [&](const YAML::Node &comment) {
             if (comment.IsMap())
-                add("Новый или изменённый комментарий", value(comment["body"]));
+                add("Comment added or edited", value(comment["body"]));
         });
         additions("attachments", task.data["attachments"], [&](const YAML::Node &file) {
-            add("Добавлено вложение", value(file));
+            add("Attachment added", value(file));
         });
         const auto rounds = task.data["reviews"];
         if (entryCount(rounds) && old.value("review") != next.value("review")) {
             const auto last = rounds[rounds.size() - 1];
             if (last.IsMap())
-                add("Изменён раунд " + value(last["round"]), value(last["summary"]));
+                add("Review round updated: " + value(last["round"]), value(last["summary"]));
         }
         if (events.size() == count)
-            add("Обновлена карточка");
+            add("Task updated");
     }
     for (auto it = previous.begin(); it != previous.end();) {
         if (present.contains(it.key())) {

@@ -129,16 +129,16 @@ Item {
                 Layout.fillWidth: true
                 Caption {
                     text: shell.waitingChanges.length
-                        ? "Новые изменения · " + shell.waitingChanges.length
-                        : "Просмотренные изменения · " + shell.disclosedChanges.length
+                        ? "New changes · " + shell.waitingChanges.length
+                        : "Seen changes · " + shell.disclosedChanges.length
                     font.bold: true
                     Layout.fillWidth: true
                 }
                 Action {
                     objectName: shell.section === 4 ? "showReviewChanges" : "showChanges"
                     text: shell.changesExpanded
-                        ? shell.waitingChanges.length ? "Показать новые" : "Скрыть"
-                        : "Показать"
+                        ? shell.waitingChanges.length ? "Show new changes" : "Hide"
+                        : "Show"
                     onClicked: {
                         if (shell.changesExpanded && shell.waitingChanges.length === 0) {
                             shell.changesExpanded = false
@@ -161,14 +161,14 @@ Item {
                     Caption { text: modelData.label; font.bold: true; Layout.fillWidth: true }
                     Caption {
                         visible: !!modelData.before
-                        text: "Было · " + modelData.before
+                        text: "Before · " + modelData.before
                         textFormat: Text.PlainText
                         color: shell.muted
                         Layout.fillWidth: true
                     }
                     Caption {
                         visible: !!modelData.detail
-                        text: modelData.before ? "Стало · " + modelData.detail : modelData.detail
+                        text: modelData.before ? "After · " + modelData.detail : modelData.detail
                         textFormat: Text.PlainText
                         Layout.fillWidth: true
                     }
@@ -202,7 +202,7 @@ Item {
                 visible: editorFrame.toolbar && !editorFrame.readOnly
                 Repeater {
                     model: {
-                        const formats = [["B","bold"],["I","italic"],["U","underline"],["S","strike"],["Список","list"],["Таблица","table"]]
+                        const formats = [["B","bold"],["I","italic"],["U","underline"],["S","strike"],["List","list"],["Table","table"]]
                         if (editorFrame.checklists)
                             formats.push(["☑", "checklist"])
                         return formats
@@ -222,22 +222,22 @@ Item {
                 Action {
                     id: imageButton
                     quiet: true
-                    text: "Картинка"
+                    text: "Image"
                     focusPolicy: Qt.NoFocus
                     onClicked: imageTools.open()
                     Menu {
                         id: imageTools
                         MenuItem {
-                            text: "Вставить файл…"
+                            text: "Insert file…"
                             onTriggered: {
                                 shell.activeEditor = edit
                                 picker.open()
                             }
                         }
-                        MenuItem { text: "Ширина 120 px"; onTriggered: shell.controller.transformImage(edit.textDocument, edit.cursorPosition, 120, 0) }
-                        MenuItem { text: "Ширина 240 px"; onTriggered: shell.controller.transformImage(edit.textDocument, edit.cursorPosition, 240, 0) }
-                        MenuItem { text: "Переместить левее"; onTriggered: shell.controller.transformImage(edit.textDocument, edit.cursorPosition, 0, -1) }
-                        MenuItem { text: "Переместить правее"; onTriggered: shell.controller.transformImage(edit.textDocument, edit.cursorPosition, 0, 1) }
+                        MenuItem { text: "Width 120 px"; onTriggered: shell.controller.transformImage(edit.textDocument, edit.cursorPosition, 120, 0) }
+                        MenuItem { text: "Width 240 px"; onTriggered: shell.controller.transformImage(edit.textDocument, edit.cursorPosition, 240, 0) }
+                        MenuItem { text: "Move left"; onTriggered: shell.controller.transformImage(edit.textDocument, edit.cursorPosition, 0, -1) }
+                        MenuItem { text: "Move right"; onTriggered: shell.controller.transformImage(edit.textDocument, edit.cursorPosition, 0, 1) }
                     }
                 }
             }
@@ -296,8 +296,10 @@ Item {
 
     FileDialog {
         id: picker
-        title: "Вставить изображение"
-        nameFilters: ["Изображения (*.png *.jpg *.jpeg *.webp)"]
+        title: "Insert image"
+        acceptLabel: "Insert"
+        rejectLabel: "Cancel"
+        nameFilters: ["Images (*.png *.jpg *.jpeg *.webp)"]
         onAccepted: if (shell.activeEditor)
             shell.controller.addImage(shell.activeEditor.textDocument, shell.activeEditor.cursorPosition, selectedFile)
     }
@@ -305,7 +307,7 @@ Item {
     Dialog {
         id: metadataDialog
         anchors.centerIn: parent
-        title: "Теги и приоритет"
+        title: "Tags and priority"
         width: Math.min(parent.width - 30, 420)
         modal: true
         standardButtons: Dialog.Cancel
@@ -314,12 +316,12 @@ Item {
             levelInput.text = shell.item.level
         }
         contentItem: ColumnLayout {
-            Caption { text: "Теги через запятую" }
+            Caption { text: "Comma-separated tags" }
             TextField { id: tagsInput; Layout.fillWidth: true }
-            Caption { text: "Приоритет" }
+            Caption { text: "Priority" }
             TextField { id: levelInput; Layout.fillWidth: true }
             Action {
-                text: "Сохранить"
+                text: "Save"
                 primary: true
                 onClicked: if (shell.controller.editMetadata(tagsInput.text, levelInput.text)) metadataDialog.close()
             }
@@ -329,7 +331,7 @@ Item {
     Dialog {
         id: blockerDialog
         anchors.centerIn: parent
-        title: "Причина блокировки"
+        title: "Blocker"
         width: Math.min(parent.width - 30, 420)
         modal: true
         standardButtons: Dialog.Cancel
@@ -338,10 +340,10 @@ Item {
             TextField {
                 id: blockerInput
                 Layout.fillWidth: true
-                placeholderText: "Что мешает продолжить работу?"
+                placeholderText: "What's blocking this task?"
             }
             Action {
-                text: "Сохранить"
+                text: "Save"
                 primary: true
                 enabled: blockerInput.text.trim() !== ""
                 onClicked: if (shell.controller.setBlockedReason(blockerInput.text)) blockerDialog.close()
@@ -351,7 +353,9 @@ Item {
 
     FileDialog {
         id: attachmentPicker
-        title: "Добавить вложение"
+        title: "Add attachment"
+        acceptLabel: "Add"
+        rejectLabel: "Cancel"
         onAccepted: shell.controller.attachFile(selectedFile)
     }
 
@@ -364,7 +368,7 @@ Item {
         width: shell.width - 48
         modal: true
         dim: false
-        title: plan.token ? "Удалить " + shell.item.id + "?" : shell.item.id + " пока нельзя удалить"
+        title: plan.token ? "Delete " + shell.item.id + "?" : shell.item.id + " cannot be deleted yet"
         header: Caption {
             text: deletionDialog.title
             font.bold: true
@@ -383,7 +387,7 @@ Item {
             }
             Caption {
                 visible: !!deletionDialog.plan.token
-                text: "Восстановление проверено по Git · " + (deletionDialog.plan.commit || "").slice(0, 12)
+                text: "Git backup verified · " + (deletionDialog.plan.commit || "").slice(0, 12)
                 color: shell.mint
                 Layout.fillWidth: true
             }
@@ -410,13 +414,13 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 Action {
-                    text: deletionDialog.plan.token ? "Отмена" : "Вернуться к карточке"
+                    text: deletionDialog.plan.token ? "Cancel" : "Back to task"
                     onClicked: deletionDialog.close()
                 }
                 Item { Layout.fillWidth: true }
                 Action {
                     visible: !!deletionDialog.plan.blockingTask
-                    text: "Открыть " + (deletionDialog.plan.blockingTask || "")
+                    text: "Open " + (deletionDialog.plan.blockingTask || "")
                     onClicked: {
                         deletionDialog.close()
                         shell.taskRequested(deletionDialog.plan.blockingTask)
@@ -425,7 +429,7 @@ Item {
                 Action {
                     objectName: "confirmDeleteTask"
                     visible: !!deletionDialog.plan.token
-                    text: "Удалить " + shell.item.id
+                    text: "Delete " + shell.item.id
                     primary: true
                     onClicked: {
                         const token = deletionDialog.plan.token
@@ -449,7 +453,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.leftMargin: 13; Layout.rightMargin: 13
                     Layout.preferredHeight: 53
-                    Action { quiet: true; text: shell.full ? "Свернуть" : "⛶"; Accessible.name: "Развернуть карточку"; onClicked: shell.full = !shell.full }
+                    Action { quiet: true; text: shell.full ? "Collapse" : "⛶"; Accessible.name: "Expand task"; onClicked: shell.full = !shell.full }
                     ToolButton {
                         id: pinButton
                         visible: !shell.pinned
@@ -459,7 +463,7 @@ Item {
                         }
                         icon.source: "qrc:/ergasis/open-task-tab.svg"
                         icon.color: shell.muted
-                        Accessible.name: "Открыть карточку во вкладке"
+                        Accessible.name: "Open task in a new tab"
                         ToolTip.visible: hovered
                         ToolTip.text: Accessible.name
                         onClicked: shell.pinRequested()
@@ -474,7 +478,7 @@ Item {
                     Caption { text: shell.controller.message; color: shell.muted; elide: Text.ElideRight; Layout.maximumWidth: 250; wrapMode: Text.NoWrap }
                     Action {
                         objectName: "saveCard"
-                        text: "Сохранить"
+                        text: "Save"
                         enabled: shell.cardDirty && !shell.item.missing
                         onClicked: {
                             if (shell.controller.save(description.input.textDocument, titleField.text, shell.due))
@@ -484,13 +488,13 @@ Item {
                     Action {
                         objectName: "taskActions"
                         text: "⋯"; quiet: true
-                        Accessible.name: "Действия с задачей"
+                        Accessible.name: "Task actions"
                         onClicked: taskActions.open()
                         Menu {
                             id: taskActions
                             MenuItem {
                                 objectName: "requestDeleteTask"
-                                text: "Удалить задачу"
+                                text: "Delete task"
                                 enabled: !shell.dirty && !shell.item.missing
                                 onTriggered: {
                                     deletionDialog.plan = shell.controller.prepareDeletion()
@@ -499,7 +503,7 @@ Item {
                             }
                         }
                     }
-                    Action { quiet: true; text: "×"; Accessible.name: "Закрыть карточку"; onClicked: shell.closeRequested() }
+                    Action { quiet: true; text: "×"; Accessible.name: "Close task"; onClicked: shell.closeRequested() }
                 }
                 Line {}
                 Flickable {
@@ -531,7 +535,7 @@ Item {
                             Layout.fillWidth: true
                             visible: !!shell.item.captionConflict.field
                             Caption {
-                                text: (shell.item.captionConflict.label || "") + " · конфликт правок"
+                                text: (shell.item.captionConflict.label || "") + " · edit conflict"
                                 font.bold: true
                                 font.pixelSize: 16
                             }
@@ -540,9 +544,9 @@ Item {
                                 columns: width >= 570 ? 2 : 1
                                 Repeater {
                                     model: [
-                                        {label:"Текущее значение", value:shell.item.captionConflict.saved, button:"Оставить значение с диска", choice:"disk"},
-                                        {label:"Ваш черновик", value:shell.item.captionConflict.field === "caption" ? titleField.text : shell.item.captionConflict.draft,
-                                         button:"Оставить мой вариант", choice:"draft"}
+                                        {label:"Current value", value:shell.item.captionConflict.saved, button:"Keep saved version", choice:"disk"},
+                                        {label:"Your draft", value:shell.item.captionConflict.field === "caption" ? titleField.text : shell.item.captionConflict.draft,
+                                         button:"Keep my draft", choice:"draft"}
                                     ]
                                     delegate: ColumnLayout {
                                         required property var modelData
@@ -570,7 +574,7 @@ Item {
                         GridLayout {
                             visible: shell.section !== 4
                             columns: 2; rowSpacing: 6; columnSpacing: 12
-                            Caption { text: "◉  Статус"; color: shell.muted; Layout.preferredWidth: 122 }
+                            Caption { text: "◉  Status"; color: shell.muted; Layout.preferredWidth: 122 }
                             Action {
                                 text: shell.item.status
                                 quiet: true
@@ -579,31 +583,32 @@ Item {
                                 Menu {
                                     id: statusActions
                                     readonly property bool planning: shell.item.savedStatus === "backlog" || shell.item.savedStatus === "planned"
-                                    MenuItem { text: "Запланировать"; enabled: shell.item.savedStatus === "backlog"; onTriggered: shell.controller.changeStatus("planned") }
-                                    MenuItem { text: "Вернуть в бэклог"; enabled: shell.item.savedStatus === "planned"; onTriggered: shell.controller.changeStatus("backlog") }
+                                    MenuItem { text: "Plan task"; enabled: shell.item.savedStatus === "backlog"; onTriggered: shell.controller.changeStatus("planned") }
+                                    MenuItem { text: "Move to backlog"; enabled: shell.item.savedStatus === "planned"; onTriggered: shell.controller.changeStatus("backlog") }
                                     MenuItem {
-                                        text: "Начать работу"
+                                        text: "Start work"
                                         enabled: statusActions.planning && shell.item.blockingReasons.length === 0
                                         onTriggered: shell.controller.changeStatus("in_progress")
                                     }
                                     MenuItem {
-                                        text: "Завершить свою работу"
+                                        text: "Complete my work"
                                         enabled: shell.item.savedStatus === "in_progress" && shell.item.blockingReasons.length === 0
                                         onTriggered: shell.controller.changeStatus("completed")
                                     }
-                                    MenuItem { text: "Указать блокировку…"; onTriggered: blockerDialog.open() }
+                                    MenuItem { text: "Add blocker…"; onTriggered: blockerDialog.open() }
                                     MenuItem {
-                                        text: "Снять ручную блокировку"
+                                        text: "Clear manual blocker"
                                         enabled: !!shell.item.blockedReason || shell.item.savedStatus === "blocked"
                                         onTriggered: shell.controller.setBlockedReason("")
                                     }
                                 }
                             }
-                            Caption { text: "▦  Срок"; color: shell.muted }
+                            Caption { text: "▦  Due date"; color: shell.muted }
                             Action {
                                 id: dateButton
+                                objectName: "dueDateButton"
                                 quiet: true
-                                text: shell.due ? Qt.locale("ru_RU").toString(new Date(shell.due + "T12:00:00"), "d MMMM yyyy") : "Выбрать дату"
+                                text: shell.due ? Qt.locale("en_GB").toString(new Date(shell.due + "T12:00:00"), "d MMMM yyyy") : "Choose date"
                                 onClicked: {
                                     const current = shell.due ? new Date(shell.due + "T12:00:00") : new Date()
                                     dateGrid.year = current.getFullYear()
@@ -612,19 +617,40 @@ Item {
                                 }
                                 Popup {
                                     id: datePopup
+                                    objectName: "datePopup"
+                                    focus: true
                                     y: dateButton.height + 4; padding: 10
                                     background: Rectangle { color: shell.surface; border.color: shell.edge; radius: 8 }
                                     contentItem: ColumnLayout {
                                         RowLayout {
                                             Action { quiet: true; text: "‹"; onClicked: if (dateGrid.month === 0) { dateGrid.year--; dateGrid.month = 11 } else dateGrid.month-- }
-                                            Caption { text: Qt.locale("ru_RU").standaloneMonthName(dateGrid.month) + " " + dateGrid.year; Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter }
+                                            Caption { objectName: "calendarMonth"; text: Qt.locale("en_GB").standaloneMonthName(dateGrid.month) + " " + dateGrid.year; Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter }
                                             Action { quiet: true; text: "›"; onClicked: if (dateGrid.month === 11) { dateGrid.year++; dateGrid.month = 0 } else dateGrid.month++ }
                                         }
-                                        DayOfWeekRow { locale: Qt.locale("ru_RU"); Layout.fillWidth: true }
+                                        DayOfWeekRow {
+                                            locale: Qt.locale("en_GB")
+                                            Layout.fillWidth: true
+                                            delegate: Text {
+                                                required property string shortName
+                                                text: shortName
+                                                color: shell.muted
+                                                font.bold: true
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
+                                        }
                                         MonthGrid {
                                             id: dateGrid
                                             Layout.preferredWidth: 274; Layout.preferredHeight: 204
-                                            locale: Qt.locale("ru_RU")
+                                            locale: Qt.locale("en_GB")
+                                            delegate: Text {
+                                                required property var model
+                                                text: model.day
+                                                color: shell.mainText
+                                                opacity: model.month === dateGrid.month ? 1 : 0
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
                                             onClicked: date => {
                                                 shell.due = Qt.formatDate(date, "yyyy-MM-dd")
                                                 datePopup.close()
@@ -632,16 +658,16 @@ Item {
                                         }
                                         RowLayout {
                                             Action {
-                                                text: "Сегодня"; quiet: true
+                                                text: "Today"; quiet: true
                                                 onClicked: { shell.due = Qt.formatDate(new Date(), "yyyy-MM-dd"); datePopup.close() }
                                             }
                                             Item { Layout.fillWidth: true }
-                                            Action { text: "Без срока"; quiet: true; onClicked: { shell.due = ""; datePopup.close() } }
+                                            Action { text: "No due date"; quiet: true; onClicked: { shell.due = ""; datePopup.close() } }
                                         }
                                     }
                                 }
                             }
-                            Caption { text: "◇  Теги"; color: shell.muted }
+                            Caption { text: "◇  Tags"; color: shell.muted }
                             RowLayout {
                                 Repeater {
                                     model: shell.item.tags
@@ -654,7 +680,7 @@ Item {
                                     }
                                 }
                                 Action {
-                                    text: shell.item.level ? "Изменить · " + shell.item.level : "Изменить"
+                                    text: shell.item.level ? "Edit · " + shell.item.level : "Edit"
                                     quiet: true
                                     enabled: !shell.dirty && !shell.item.missing
                                     onClicked: metadataDialog.open()
@@ -666,7 +692,7 @@ Item {
                             Layout.fillWidth: true
                             visible: shell.section !== 4
                             spacing: 7
-                            Caption { text: "▤  Описание"; color: shell.muted }
+                            Caption { text: "▤  Description"; color: shell.muted }
                             Editor {
                                 id: description
                                 checklists: true
@@ -677,8 +703,8 @@ Item {
                             }
                             RowLayout {
                                 Layout.fillWidth: true
-                                Caption { text: "♧  Вложения"; font.bold: true; Layout.fillWidth: true }
-                                Action { quiet: true; text: "+"; Accessible.name: "Добавить вложение"; onClicked: attachmentPicker.open() }
+                                Caption { text: "♧  Attachments"; font.bold: true; Layout.fillWidth: true }
+                                Action { quiet: true; text: "+"; Accessible.name: "Add attachment"; onClicked: attachmentPicker.open() }
                             }
                             Flow {
                                 Layout.fillWidth: true
@@ -713,7 +739,7 @@ Item {
                             spacing: 2
                             RowLayout {
                                 Repeater {
-                                    model: ["Комментарии", "Подзадачи", "Зависимости", "Activity", shell.pending ? "Ревью " + shell.currentRound.number : "Ревью"]
+                                    model: ["Comments", "Subtasks", "Dependencies", "Activity", shell.pending ? "Review " + shell.currentRound.number : "Review"]
                                     delegate: Item {
                                         id: sectionTab
                                         required property int index
@@ -770,7 +796,7 @@ Item {
                                             width: 26; height: 26; radius: 13
                                             Layout.alignment: Qt.AlignTop
                                             color: messageBox.modelData.ai ? "#2b4b45" : "#303e59"
-                                            Caption { anchors.centerIn: parent; text: messageBox.modelData.ai ? "ИИ" : "В"; font.pixelSize: 10; font.bold: true }
+                                            Caption { anchors.centerIn: parent; text: messageBox.modelData.ai ? "AI" : "O"; font.pixelSize: 10; font.bold: true }
                                         }
                                         ColumnLayout {
                                             Layout.fillWidth: true
@@ -781,7 +807,7 @@ Item {
                                                 Item { Layout.fillWidth: true }
                                                 Action {
                                                     quiet: true
-                                                    text: "Ответить"
+                                                    text: "Reply"
                                                     enabled: !shell.cardDirty && composer.input.length === 0
                                                     onClicked: {
                                                         shell.commentReference = messageBox.modelData.reference
@@ -792,7 +818,7 @@ Item {
                                                 Action {
                                                     quiet: true
                                                     visible: !messageBox.modelData.ai
-                                                    text: "Изменить"
+                                                    text: "Edit"
                                                     enabled: !shell.cardDirty && composer.input.length === 0
                                                     onClicked: {
                                                         if (!shell.controller.loadComment(composer.input.textDocument, messageBox.modelData.reference))
@@ -807,7 +833,7 @@ Item {
                                                 visible: !!messageBox.modelData.replyTo
                                                 text: {
                                                     const original = shell.item.comments.find(comment => comment.id === messageBox.modelData.replyTo)
-                                                    return original ? "Ответ · " + original.actor : "Ответ на комментарий"
+                                                    return original ? "Reply to · " + original.actor : "Reply to a comment"
                                                 }
                                                 color: shell.muted
                                             }
@@ -824,8 +850,8 @@ Item {
                             Editor {
                                 id: composer
                                 input.objectName: "commentEditor"
-                                placeholder: shell.commentReference ? "Написать ответ…" : "Написать комментарий…"
-                                submitText: shell.editingComment ? "Сохранить" : "Отправить"
+                                placeholder: shell.commentReference ? "Write a reply…" : "Write a comment…"
+                                submitText: shell.editingComment ? "Save" : "Post"
                                 onSubmit: {
                                     if (!shell.cardDirty && shell.controller.post(input.textDocument, shell.commentReference, shell.editingComment)) {
                                         shell.commentReference = ""
@@ -835,7 +861,7 @@ Item {
                             }
                             Action {
                                 visible: shell.commentReference !== ""
-                                text: "Отменить"
+                                text: "Cancel"
                                 onClicked: {
                                     composer.input.clear()
                                     shell.commentReference = ""
@@ -859,12 +885,12 @@ Item {
                                 rowSpacing: 16
                                 Repeater {
                                     model: shell.section === 1 ? [
-                                        {name:"Подзадачи", rows:shell.item.subtasks, add:"add_child", remove:"remove_child", label:"Добавить подзадачу"}
+                                        {name:"Subtasks", rows:shell.item.subtasks, add:"add_child", remove:"remove_child", label:"Add subtask"}
                                     ] : [
-                                        {name:"Родитель", rows:shell.item.parents, add:"parent", remove:"parent", label:"Изменить родителя"},
-                                        {name:"Зависит от", rows:shell.item.depends, add:"add_dependency", remove:"remove_dependency", label:"Добавить зависимость"},
-                                        {name:"Подзадачи", rows:shell.item.subtasks, add:"add_child", remove:"remove_child", label:"Добавить подзадачу"},
-                                        {name:"Блокирует", rows:shell.item.blocked, add:"add_block", remove:"remove_block", label:"Добавить задачу"}
+                                        {name:"Parent task", rows:shell.item.parents, add:"parent", remove:"parent", label:"Change parent"},
+                                        {name:"Depends on", rows:shell.item.depends, add:"add_dependency", remove:"remove_dependency", label:"Add dependency"},
+                                        {name:"Subtasks", rows:shell.item.subtasks, add:"add_child", remove:"remove_child", label:"Add subtask"},
+                                        {name:"Blocks", rows:shell.item.blocked, add:"add_block", remove:"remove_block", label:"Add task"}
                                     ]
                                     ColumnLayout {
                                         id: relationGroup
@@ -875,7 +901,7 @@ Item {
                                         property bool selecting: false
                                         Caption {
                                             text: modelData.name + (shell.section === 1 && modelData.rows.length
-                                                ? "   " + modelData.rows.filter(row => row.state === "Завершено").length
+                                                ? "   " + modelData.rows.filter(row => row.stateId === "completed").length
                                                     + "/" + modelData.rows.length : "")
                                             font.bold: true
                                         }
@@ -894,10 +920,10 @@ Item {
                                                 }
                                                 Chip { text: modelData.state || ""; visible: !!modelData.state }
                                                 Action {
-                                                    text: "Убрать"
+                                                    text: "Remove"
                                                     quiet: true
                                                     enabled: !shell.dirty
-                                                    Accessible.name: "Убрать связь с " + modelData.id
+                                                    Accessible.name: "Remove link to " + modelData.id
                                                     onClicked: shell.controller.editRelation(relationGroup.modelData.remove,
                                                         relationGroup.modelData.remove === "parent" ? "" : modelData.id)
                                                 }
@@ -921,18 +947,18 @@ Item {
                                                 model: shell.item.relationChoices
                                                 textRole: "label"
                                                 valueRole: "id"
-                                                Accessible.name: "Связанная задача"
+                                                Accessible.name: "Linked task"
                                             }
                                             Action {
                                                 objectName: relationGroup.modelData.add + "Save"
-                                                text: "Сохранить"
+                                                text: "Save"
                                                 enabled: !shell.dirty && relationTarget.currentIndex >= 0
                                                 onClicked: {
                                                     if (shell.controller.editRelation(relationGroup.modelData.add, relationTarget.currentValue))
                                                         relationGroup.selecting = false
                                                 }
                                             }
-                                            Action { text: "Отмена"; onClicked: relationGroup.selecting = false }
+                                            Action { text: "Cancel"; onClicked: relationGroup.selecting = false }
                                         }
                                     }
                                 }
@@ -968,13 +994,13 @@ Item {
                                     visible: shell.pending
                                     spacing: 8
                                     Caption {
-                                        text: shell.currentRound ? "Раунд " + shell.currentRound.number : ""
+                                        text: shell.currentRound ? "Round " + shell.currentRound.number : ""
                                         font.pixelSize: 17
                                         font.bold: true
                                         Layout.fillWidth: true
                                     }
                                     ChangeFeed {}
-                                    Caption { text: "Итог исполнителя"; color: shell.muted }
+                                    Caption { text: "Work summary"; color: shell.muted }
                                     Caption {
                                         text: shell.currentRound ? shell.currentRound.summary : ""
                                         textFormat: Text.PlainText
@@ -995,14 +1021,14 @@ Item {
                                                 verticalAlignment: Text.AlignVCenter
                                             }
                                             enabled: !shell.reviewStale
-                                            Accessible.name: "Открыть " + modelData.name
+                                            Accessible.name: "Open " + modelData.name
                                             ToolTip.visible: hovered || activeFocus
                                             ToolTip.text: modelData.path
                                             onClicked: shell.controller.openReviewFile(shell.currentRound.number, modelData.path)
                                         }
                                     }
                                     Action {
-                                        text: "Все комментарии (" + shell.item.comments.length + ")"
+                                        text: "All comments (" + shell.item.comments.length + ")"
                                         quiet: true
                                         onClicked: shell.section = 0
                                     }
@@ -1014,14 +1040,14 @@ Item {
                                     Layout.alignment: Qt.AlignTop
                                     spacing: 8
                                     Caption {
-                                        text: shell.pending ? "Решение по раунду " + shell.currentRound.number : "Сохранённый черновик"
+                                        text: shell.pending ? "Decision for round " + shell.currentRound.number : "Saved draft"
                                         font.pixelSize: 16
                                         font.bold: true
                                         Layout.fillWidth: true
                                     }
                                     Caption {
                                         visible: shell.pending
-                                        text: shell.currentRound ? "Текущая версия · " + shell.currentRound.version : ""
+                                        text: shell.currentRound ? "Current version · " + shell.currentRound.version : ""
                                         color: shell.muted
                                         Layout.fillWidth: true
                                     }
@@ -1038,20 +1064,20 @@ Item {
                                             anchors.right: parent.right
                                             anchors.top: parent.top
                                             anchors.margins: 10
-                                            text: shell.reviewStale ? "Раунд изменился. Ваше замечание сохранено."
-                                                : shell.item.invalidVersion || "Файлы проверены"
+                                            text: shell.reviewStale ? "This round changed. Your note has been saved."
+                                                : shell.item.invalidVersion || "Files verified"
                                             color: shell.item.invalidVersion || shell.reviewStale ? "#eab658" : shell.mint
                                             textFormat: Text.PlainText
                                             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                                         }
                                     }
-                                    Caption { text: "Замечание"; font.bold: true }
+                                    Caption { text: "Review note"; font.bold: true }
                                     TextArea {
                                         id: note
                                         objectName: "reviewNote"
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 74
-                                        placeholderText: "Что нужно доработать?"
+                                        placeholderText: "What needs to change?"
                                         placeholderTextColor: shell.muted
                                         color: shell.mainText
                                         wrapMode: TextEdit.Wrap
@@ -1063,12 +1089,12 @@ Item {
                                         }
                                         background: Rectangle { radius: 6; color: "#101010"; border.color: shell.edge }
                                     }
-                                    Caption { visible: shell.pending; text: "Обязательно для возврата"; color: shell.muted }
+                                    Caption { visible: shell.pending; text: "Required to request changes"; color: shell.muted }
                                     Action {
                                         objectName: "reloadReview"
                                         Layout.fillWidth: true
                                         visible: shell.reviewStale
-                                        text: "Перечитать задачу"
+                                        text: "Reload task"
                                         enabled: !shell.cardDirty && composer.input.length === 0
                                         onClicked: {
                                             if (shell.controller.reloadReview() && shell.currentRound && note.text.trim() !== "")
@@ -1079,7 +1105,7 @@ Item {
                                         objectName: "approveReview"
                                         Layout.fillWidth: true
                                         visible: shell.pending
-                                        text: shell.currentRound ? "Принять раунд " + shell.currentRound.number : "Принять"
+                                        text: shell.currentRound ? "Approve round " + shell.currentRound.number : "Approve"
                                         primary: true
                                         enabled: shell.pending && !shell.reviewStale && !shell.item.invalidVersion && !shell.cardDirty && composer.input.length === 0
                                         onClicked: { if (shell.controller.decide(shell.noteRound || shell.currentRound.number, true, note.text)) note.clear() }
@@ -1088,14 +1114,14 @@ Item {
                                         objectName: "returnReview"
                                         Layout.fillWidth: true
                                         visible: shell.pending
-                                        text: "Вернуть на доработку"
+                                        text: "Request changes"
                                         enabled: shell.pending && !shell.reviewStale && !shell.cardDirty && composer.input.length === 0 && note.text.trim() !== ""
                                         onClicked: { if (shell.controller.decide(shell.noteRound || shell.currentRound.number, false, note.text)) note.clear() }
                                     }
                                 }
                             }
                             Line {}
-                            Caption { text: "Прошлые раунды"; font.bold: true; font.pixelSize: 15 }
+                            Caption { text: "Previous rounds"; font.bold: true; font.pixelSize: 15 }
                             Repeater {
                                 model: shell.pending ? shell.item.rounds.slice(1) : shell.item.rounds
                                 delegate: RowLayout {
@@ -1104,7 +1130,7 @@ Item {
                                     Caption { text: "●"; color: modelData.state === "accepted" ? shell.mint : "#e0be88"; Layout.alignment: Qt.AlignTop }
                                     ColumnLayout {
                                         Layout.fillWidth: true; spacing: 4
-                                        Caption { text: "Раунд " + modelData.number + (modelData.time ? " · " + modelData.time : ""); font.bold: true }
+                                        Caption { text: "Round " + modelData.number + (modelData.time ? " · " + modelData.time : ""); font.bold: true }
                                         Caption {
                                             text: [modelData.version, modelData.author].filter(value => value !== "").join(" · ")
                                             visible: text !== ""

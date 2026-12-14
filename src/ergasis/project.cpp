@@ -48,7 +48,7 @@ QByteArray serialize(const YAML::Node &node)
     emitter.SetIndent(2);
     emitter << node;
     if (!emitter.good())
-        fail("Ошибка записи YAML.");
+        fail("Could not write YAML.");
     return QByteArray(emitter.c_str()) + '\n';
 }
 
@@ -70,13 +70,13 @@ QString transactionPath(const QDir &root)
 {
     const auto canonical = QFileInfo(root.absolutePath()).canonicalFilePath();
     if (canonical.isEmpty())
-        fail("Папка проекта недоступна — " + root.absolutePath());
+        fail("Project folder unavailable: " + root.absolutePath());
     const auto statePath = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
     if (statePath.isEmpty())
-        fail("Не удалось определить папку журнала Эргазиса.");
+        fail("Could not locate the Ergasis transaction log folder.");
     QDir state(statePath);
     if (!state.mkpath("transactions"))
-        fail("Не удалось открыть журнал Эргазиса — " + state.absolutePath());
+        fail("Could not open the Ergasis transaction log: " + state.absolutePath());
     return state.filePath("transactions/" + QString::fromLatin1(digest(canonical.toUtf8())) + ".json");
 }
 
@@ -84,7 +84,7 @@ QString targetPath(const QDir &root, const QString &relative)
 {
     if (relative != QDir::cleanPath(relative) ||
         (relative != "ergasis.yaml" && !relative.startsWith("ergasis/")))
-        fail("Недопустимый путь в журнале — " + relative);
+        fail("Invalid path in the transaction log: " + relative);
     const auto path = root.filePath(relative);
     const QFileInfo target(path);
     const auto canonicalRoot = QFileInfo(root.absolutePath()).canonicalFilePath();
@@ -92,7 +92,7 @@ QString targetPath(const QDir &root, const QString &relative)
     const auto expectedParent = relative == "ergasis.yaml" ? canonicalRoot
         : canonicalRoot + '/' + QFileInfo(relative).path();
     if (target.isSymLink() || parent != expectedParent)
-        fail("Путь операции изменился — " + path);
+        fail("The transaction path changed: " + path);
     return path;
 }
 
@@ -111,7 +111,7 @@ bool needsChange(const QDir &root, const Change &change, bool recovery)
         if (recovery && !change.after && !change.guard)
             return false;
     }
-    fail("Файл разошёлся с журналом операции — " + path);
+    fail("File contents differ from the transaction log: " + path);
 }
 
 void completeTransaction(const QDir &root, const QString &journal, const QList<Change> &changes)
@@ -125,10 +125,10 @@ void completeTransaction(const QDir &root, const QString &journal, const QList<C
         if (change.after)
             writeAtomically(file, *change.after);
         else if (!QFile::remove(file))
-            fail("Не удалось удалить — " + file);
+            fail("Could not delete: " + file);
     }
     if (!QFile::remove(journal))
-        fail("Не удалось закрыть журнал — " + journal);
+        fail("Could not close the transaction log: " + journal);
 }
 
 void recover(const QDir &root, const QString &journal)
@@ -137,7 +137,7 @@ void recover(const QDir &root, const QString &journal)
         return;
     const auto document = QJsonDocument::fromJson(read(journal));
     if (!document.isArray() || document.array().isEmpty())
-        fail("Повреждён журнал проекта — " + journal);
+        fail("Corrupt project transaction log: " + journal);
     QList<Change> changes;
     for (const auto &item : document.array()) {
         const auto entry = item.toObject();
@@ -148,7 +148,7 @@ void recover(const QDir &root, const QString &journal)
         const bool creation = before.isEmpty() && after.isString() && !entry.value("guard").toBool();
         if (path.isEmpty() || (!creation && !sha.match(QString::fromLatin1(before)).hasMatch())
             || (!after.isNull() && !after.isString()))
-            fail("Повреждена запись журнала — " + journal);
+            fail("Corrupt transaction log entry: " + journal);
         changes.append({path, before, after.isNull() ? std::nullopt
             : std::optional{QByteArray::fromBase64(after.toString().toLatin1())},
             entry.value("guard").toBool()});
@@ -176,7 +176,7 @@ void takeLock(QLockFile &lock)
 {
     lock.setStaleLockTime(0);
     if (!lock.tryLock(250))
-        fail("Данные проекта заняты другой операцией. Повторите попытку.");
+        fail("Another operation is using this project. Try again.");
 }
 
 Task taskFrom(const QString &path, const QByteArray &bytes)
@@ -186,7 +186,7 @@ Task taskFrom(const QString &path, const QByteArray &bytes)
     const auto caption = value(data["caption"]);
     const auto status = value(data["status"]);
     if (id.isEmpty() || caption.trimmed().isEmpty() || status.isEmpty())
-        fail(path + " — нужны поля id, caption и status");
+        fail(path + " requires id, caption, and status");
     return {id, caption, value(data["description"]), status, path,
             QDate::fromString(value(data["due_date"]), Qt::ISODate),
             values(data["tags"]), digest(bytes), data};
@@ -237,19 +237,19 @@ Project Project::loadUnlocked(const QString &directory)
     const auto project = index["project"];
     const auto tasks = index["tasks"];
     if (!project.IsMap() || !tasks.IsMap())
-        fail(indexPath + " — нужны project и tasks");
+        fail(indexPath + " requires project and tasks");
     result.name = value(project["name"]);
     result.logo = value(project["logo"]);
     if (result.name.isEmpty())
-        fail(indexPath + " — у проекта нет имени");
+        fail(indexPath + " has no project name");
     for (const auto &entry : tasks) {
         const auto id = value(entry.first);
         const auto path = value(entry.second);
         if (!QDir::cleanPath(path).startsWith("ergasis/"))
-            fail(indexPath + " — карточка должна лежать в ergasis/");
+            fail(indexPath + " must point to a task file in ergasis/");
         const auto task = taskFrom(path, read(result.localFile(path)));
         if (id != task.id || result.find(id))
-            fail(indexPath + " — неверный или повторный ID " + id);
+            fail(indexPath + " has an invalid or duplicate ID: " + id);
         result.tasks.append(task);
     }
     return result;
@@ -265,9 +265,9 @@ const Task *Project::find(const QString &id) const
 
 QString statusLabel(const QString &status)
 {
-    static const QMap<QString, QString> labels{{"backlog","Бэклог"}, {"planned","Запланировано"},
-        {"in_progress","В работе"}, {"blocked","Заблокировано"}, {"in_review","На ревью"},
-        {"completed","Завершено"}};
+    static const QMap<QString, QString> labels{{"backlog","Backlog"}, {"planned","Planned"},
+        {"in_progress","In Progress"}, {"blocked","Blocked"}, {"in_review","In Review"},
+        {"completed","Completed"}};
     return labels.value(status, status);
 }
 
@@ -287,7 +287,7 @@ QStringList Project::blockingReasons(const Task &task) const
         dependencies = values(links["depends_on"]);
     }
     if (task.status == "blocked" && reasons.isEmpty())
-        reasons.append("Устаревшая ручная блокировка");
+        reasons.append("Legacy manual blocker");
     for (const auto &candidate : tasks) {
         const auto refs = candidate.data["links"];
         if (refs.IsDefined() && refs.IsMap() && values(refs["blocks"]).contains(task.id))
@@ -297,9 +297,9 @@ QStringList Project::blockingReasons(const Task &task) const
     for (const auto &id : dependencies) {
         const auto *dependency = find(id);
         if (!dependency)
-            reasons.append("Зависимость " + id + " отсутствует");
+            reasons.append("Dependency " + id + " is missing");
         else if (dependency->status != "completed")
-            reasons.append("Ожидает " + id + " · " + dependency->caption);
+            reasons.append("Waiting for " + id + " · " + dependency->caption);
     }
     return reasons;
 }
@@ -309,10 +309,10 @@ QString Project::localFile(const QString &relativePath) const
     const QString home = QFileInfo(root.absolutePath()).canonicalFilePath();
     const auto clean = QDir::cleanPath(relativePath);
     if (relativePath.isEmpty() || QDir::isAbsolutePath(clean) || clean == ".." || clean.startsWith("../"))
-        fail("Путь выходит за пределы проекта — " + relativePath);
+        fail("Path is outside the project: " + relativePath);
     const QFileInfo target(root.filePath(clean));
     if (home.isEmpty() || !target.canonicalFilePath().startsWith(home + '/'))
-        fail("Файл недоступен в проекте — " + relativePath);
+        fail("File unavailable in the project: " + relativePath);
     return target.canonicalFilePath();
 }
 
@@ -330,9 +330,9 @@ Task Project::saveUnlocked(const Task &before, YAML::Node updated) const
     const auto path = localFile(before.relativePath);
     QLockFile lock(path + ".lock");
     if (!lock.tryLock())
-        fail("Карточка занята другим процессом.");
+        fail("Another process is using this task.");
     if (digest(read(path)) != before.revision)
-        fail("Карточка изменилась на диске. Скопируйте свой ввод перед повторным открытием.");
+        fail("This task changed on disk. Copy your edits before reopening it.");
     const auto bytes = serialize(updated);
     const auto after = taskFrom(before.relativePath, bytes);
     writeAtomically(path, bytes);
@@ -345,7 +345,7 @@ const Task &existingTask(const Project &project, const QString &id)
 {
     const auto *task = project.find(id);
     if (!task)
-        fail("В этом проекте нет задачи " + id);
+        fail("Task not found in this project: " + id);
     return *task;
 }
 
@@ -353,7 +353,7 @@ const Task &confirmedTask(const Project &project, const QString &id, const QByte
 {
     const auto &task = existingTask(project, id);
     if (task.revision != revision)
-        fail("Карточка изменилась на диске. Перечитайте её и повторите операцию.");
+        fail("This task changed on disk. Reload it and try again.");
     return task;
 }
 
@@ -363,7 +363,7 @@ YAML::Node relationFields(const Task &task)
     if (!links.IsDefined() || links.IsNull())
         return YAML::Node(YAML::NodeType::Map);
     if (!links.IsMap())
-        fail("Повреждены связи задачи " + task.id);
+        fail("Invalid links for task " + task.id);
     return links;
 }
 
@@ -416,7 +416,7 @@ bool replaceId(YAML::Node links, const char *field, const QString &id, bool add)
 {
     const auto current = static_cast<const YAML::Node &>(links)[field];
     if (current.IsDefined() && !current.IsNull() && !current.IsSequence())
-        fail("Неверный список связей — " + QString::fromUtf8(field));
+        fail("Invalid link list: " + QString::fromUtf8(field));
     const auto original = values(current);
     if (add && original.count(id) == 1)
         return false;
@@ -498,31 +498,31 @@ QString unfinishedChild(const Project &project, const Task &task)
 
 QString deletionBlocker(const QString &child)
 {
-    return "Незавершённая подзадача " + child + " — сначала снимите связь или назначьте другого родителя.";
+    return "Unfinished subtask " + child + ". Remove the link or assign another parent first.";
 }
 
 Deletion prepareDeletion(const Project &project, const Task &task)
 {
     const auto commit = QString::fromLatin1(git(project, {"rev-parse", "--verify", "HEAD^{commit}"},
-        "Нет сохранённой версии Git. Удаление недоступно.").trimmed());
+        "Deletion requires a version saved in Git.").trimmed());
     const auto verifyBackup = [&](const QString &path, const QByteArray &expected) {
         const auto mode = git(project, {"--literal-pathspecs", "ls-tree", commit, "--", path},
-                              "Не удалось проверить сохранённый файл — " + path);
+                              "Could not verify the saved file: " + path);
         if (!mode.startsWith("100644 blob ") && !mode.startsWith("100755 blob "))
-            fail("В сохранённой версии Git отсутствует обычный файл — " + path);
-        const auto saved = git(project, {"show", commit + ':' + path}, "Нет копии в Git — " + path);
+            fail("The saved Git revision has no regular file at: " + path);
+        const auto saved = git(project, {"show", commit + ':' + path}, "No copy in Git: " + path);
         if (digest(saved) != expected)
-            fail("Сохранённая версия Git устарела — " + path);
+            fail("The saved Git version is out of date: " + path);
     };
 
     const auto index = read(targetPath(project.root, "ergasis.yaml"));
     auto updatedIndex = YAML::Load(index.toStdString());
     const auto backedIndex = YAML::Load(git(project, {"show", commit + ":ergasis.yaml"},
-                                            "В Git отсутствует индекс Эргазиса.").toStdString());
+                                            "The Ergasis index is missing from Git.").toStdString());
     const auto backedTasks = backedIndex["tasks"];
     if (!backedTasks.IsDefined() || !backedTasks.IsMap()
         || value(backedTasks[task.id.toStdString()]) != task.relativePath)
-        fail("В сохранённом индексе Git отсутствует запись " + task.id);
+        fail("The Git version of the index has no entry for " + task.id);
 
     verifyBackup(task.relativePath, task.revision);
     Deletion result{{task.caption, commit, {task.relativePath}, {}, {}, {}}, {}};
@@ -588,7 +588,7 @@ Deletion prepareDeletion(const Project &project, const Task &task)
 Task Project::createTask(const QString &caption, const QString &description, const QString &actor) const
 {
     if (caption.trimmed().isEmpty() || description.trimmed().isEmpty())
-        fail("У новой задачи нужны заголовок и постановка.");
+        fail("A new task needs a title and description.");
     const auto journal = transactionPath(root);
     QLockFile lock(journal + ".lock");
     takeLock(lock);
@@ -601,7 +601,7 @@ Task Project::createTask(const QString &caption, const QString &description, con
     bool validNumber = false;
     auto number = value(index["next_number"]).toLongLong(&validNumber);
     if (!allowedPrefix.match(prefix).hasMatch() || !validNumber || number < 1)
-        fail("В индексе нужны допустимые project.prefix и next_number.");
+        fail("The index requires valid project.prefix and next_number values.");
     int padding = 1;
     const QRegularExpression ids('^' + QRegularExpression::escape(prefix) + "-([0-9]+)$");
     for (const auto &task : fresh.tasks) {
@@ -609,16 +609,16 @@ Task Project::createTask(const QString &caption, const QString &description, con
         if (suffix.isEmpty())
             continue;
         if (suffix.toLongLong() >= number)
-            fail("next_number меньше уже выданного номера. Сначала восстановите индекс.");
+            fail("next_number is lower than an assigned task number. Repair the index first.");
         if (suffix.startsWith('0'))
             padding = qMax(padding, static_cast<int>(suffix.size()));
     }
     if (!root.exists("ergasis") && !root.mkpath("ergasis"))
-        fail("Не удалось создать каталог карточек.");
+        fail("Could not create the tasks folder.");
     const auto id = prefix + '-' + QString::number(number).rightJustified(padding, '0');
     const auto path = "ergasis/" + id + ".yaml";
     if (number >= std::numeric_limits<qlonglong>::max() || QFileInfo::exists(root.filePath(path)))
-        fail("Номер задачи занят или исчерпан — " + id);
+        fail("Task number is in use or out of range: " + id);
     YAML::Node card;
     card["id"] = id.toStdString();
     card["caption"] = caption.trimmed().toStdString();
@@ -648,21 +648,21 @@ void Project::syncIndex(const QMap<QString, QString> &missing) const
     bool valid = false;
     auto next = value(index["next_number"]).toLongLong(&valid);
     if (prefix.isEmpty() || !valid || next < 1)
-        fail("Неверный счётчик next_number либо префикс проекта.");
+        fail("Invalid next_number counter or project prefix.");
     const auto previouslyAllocated = next;
     QSet<qlonglong> restoredNumbers;
     QList<Change> operations;
     for (auto it = missing.cbegin(); it != missing.cend(); ++it) {
         const auto path = it.value();
         if (!path.startsWith("ergasis/") || !path.endsWith(".yaml") || fresh.find(it.key()))
-            fail("Спорная запись индекса — " + it.key());
+            fail("Conflicting index entry: " + it.key());
         const auto bytes = read(targetPath(root, path));
         const auto card = taskFrom(path, bytes);
         bool numberValid = false;
         const auto number = ids.match(card.id).captured(1).toLongLong(&numberValid);
         if (card.id != it.key() || !numberValid || number < previouslyAllocated
             || number == std::numeric_limits<qlonglong>::max() || restoredNumbers.contains(number))
-            fail("Запись требует решения владельца, возможно номер уже выдавался — " + card.id);
+            fail("The owner must resolve this entry. Its task number may already be in use: " + card.id);
         restoredNumbers.insert(number);
         index["tasks"][card.id.toStdString()] = path.toStdString();
         next = qMax(next, number + 1);
@@ -689,10 +689,10 @@ Task Project::changeStatus(const Task &before, const QString &target, const QStr
         // Preserve the manual and dependency overlays.
     } else if (target == "in_progress" && planning) {
         if (!fresh.blockingReasons(task).isEmpty() || branch.trimmed().isEmpty())
-            fail("Начало работы требует рабочей ветки и снятия блокировок.");
-        const auto active = QString::fromUtf8(git(fresh, {"branch", "--show-current"}, "В папке нет рабочей ветки Git.")).trimmed();
+            fail("Starting work requires a working branch and no blockers.");
+        const auto active = QString::fromUtf8(git(fresh, {"branch", "--show-current"}, "This folder has no working Git branch.")).trimmed();
         if (active != branch)
-            git(fresh, {"show-ref", "--verify", "--quiet", "refs/heads/" + branch}, "Ветка проекта отсутствует — " + branch);
+            git(fresh, {"show-ref", "--verify", "--quiet", "refs/heads/" + branch}, "Project branch not found: " + branch);
         data["git"]["branch"] = branch.toStdString();
     } else if (target == "completed" && actor == "Владелец" && task.status == "in_progress") {
         const auto assignment = static_cast<const YAML::Node &>(task.data)["assignment"];
@@ -703,9 +703,9 @@ Task Project::changeStatus(const Task &before, const QString &target, const QStr
             ? value(history[0]["actor"]) : QString();
         const bool ownWork = executor == actor || (executor.isEmpty() && (creator.isEmpty() || creator == actor));
         if (!ownWork || !fresh.blockingReasons(task).isEmpty())
-            fail("Завершать без ревью можно свою работу без блокировок.");
+            fail("You can complete only your own unblocked work without a review.");
     } else {
-        fail("Переход недоступен для сохранённого статуса " + statusLabel(task.status));
+        fail("Status change unavailable from " + statusLabel(task.status));
     }
     data["status"] = target.toStdString();
     recordEvent(data, "status_changed", statusLabel(target), actor);
@@ -721,7 +721,7 @@ Task Project::setBlockedReason(const Task &before, const QString &reason, const 
     const auto fresh = loadUnlocked(root.absolutePath());
     const auto &task = confirmedTask(fresh, before.id, before.revision);
     if (task.status == "completed")
-        fail("Завершённая задача не блокируется.");
+        fail("Completed tasks cannot be blocked.");
     auto data = YAML::Clone(task.data);
     auto fields = YAML::Clone(relationFields(task));
     const auto text = reason.trimmed();
@@ -746,9 +746,9 @@ Task Project::requestReview(const Task &before, const QString &summary, const QS
     const auto fresh = loadUnlocked(root.absolutePath());
     const auto &task = confirmedTask(fresh, before.id, before.revision);
     if ((task.status != "in_progress" && task.status != "in_review") || !fresh.blockingReasons(task).isEmpty())
-        fail("Для ревью нужна задача в работе без блокировок.");
+        fail("Only an unblocked task in progress can be sent for review.");
     if (summary.trimmed().isEmpty() || paths.isEmpty())
-        fail("Для ревью нужны краткий итог и файлы результата.");
+        fail("A review requires a summary and result files.");
     auto data = YAML::Clone(task.data);
     auto reviews = data["reviews"];
     qlonglong number = 0;
@@ -759,7 +759,7 @@ Task Project::requestReview(const Task &before, const QString &summary, const QS
                 old["state"] = "superseded";
         }
     if (number == std::numeric_limits<qlonglong>::max())
-        fail("Номер раунда исчерпан.");
+        fail("No more review round numbers are available.");
     YAML::Node review;
     review["round"] = number + 1;
     review["state"] = "pending";
@@ -768,11 +768,11 @@ Task Project::requestReview(const Task &before, const QString &summary, const QS
     review["requested_at"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate).toStdString();
     for (const auto &relative : paths) {
         if (QDir::cleanPath(relative) != relative)
-            fail("Укажите относительный путь файла — " + relative);
+            fail("Use a relative file path: " + relative);
         QFile file(fresh.localFile(relative));
         QCryptographicHash hash(QCryptographicHash::Sha256);
         if (!QFileInfo(file.fileName()).isFile() || !file.open(QIODevice::ReadOnly) || !hash.addData(&file))
-            fail("Не удалось прочитать файл результата — " + relative);
+            fail("Could not read the result file: " + relative);
         review["files"][relative.toStdString()] = hash.result().toHex().toStdString();
     }
     reviews.push_back(review);
@@ -784,7 +784,7 @@ Task Project::requestReview(const Task &before, const QString &summary, const QS
 Task Project::decideReview(const Task &before, const QString &round, bool accept, const QString &note, const QString &actor) const
 {
     if (actor != "Владелец")
-        fail("Решение по результату принимает владелец.");
+        fail("Only the owner can decide the review.");
     const auto journal = transactionPath(root);
     QLockFile lock(journal + ".lock");
     takeLock(lock);
@@ -794,16 +794,16 @@ Task Project::decideReview(const Task &before, const QString &round, bool accept
     auto data = YAML::Clone(task.data);
     auto reviews = data["reviews"];
     if (task.status != "in_review" || !reviews.IsSequence() || reviews.size() == 0)
-        fail("Нет открытого раунда.");
+        fail("There is no open review round.");
     auto latest = reviews[reviews.size() - 1];
     if (round.isEmpty() || value(latest["round"]) != round || value(latest["state"]) != "pending")
-        fail("Раунд изменился. Перечитайте задачу перед решением.");
+        fail("This round changed. Reload the task before deciding.");
     if (accept) {
         if (!fresh.blockingReasons(task).isEmpty())
-            fail("Задача заблокирована. Возврат в работу доступен.");
+            fail("This task is blocked. You can still request changes.");
         fresh.checkReview(latest);
     } else if (note.trimmed().isEmpty()) {
-        fail("Добавьте замечание перед возвратом в работу.");
+        fail("Add a review note before requesting changes.");
     }
     latest["state"] = accept ? "accepted" : "changes_requested";
     latest["decision_by"] = actor.toStdString();
@@ -842,15 +842,15 @@ void Project::editRelation(const QString &id, const QByteArray &revision, const 
         const auto parent = operation == "add_child" ? id : operation == "remove_child" ? QString() : other;
         const auto parents = parentClaims(fresh, child);
         if (parents.size() > 1 && operation != "parent")
-            fail("У задачи " + child.id + " противоречивые родители: " + parents.join(", "));
+            fail("Task " + child.id + " has conflicting parents: " + parents.join(", "));
         if (operation == "add_child" && !parents.isEmpty() && !parents.contains(id))
-            fail("У задачи " + child.id + " уже есть родитель. Смените его в карточке подзадачи.");
+            fail("Task " + child.id + " already has a parent. Change it from the subtask.");
         if (operation == "remove_child" && !parents.contains(id))
-            fail("Родительская связь уже изменилась.");
+            fail("The parent link already changed.");
         if (!parent.isEmpty()) {
             const auto chain = tracePath(fresh, parent, child.id, parentClaims);
             if (!chain.isEmpty())
-                fail("Родительская связь замкнёт цикл: " + (QStringList{child.id} + chain).join(" → "));
+                fail("This parent link would create a cycle: " + (QStringList{child.id} + chain).join(" → "));
         }
         for (const auto &old : parents)
             if (const auto *oldParent = fresh.find(old)) {
@@ -878,13 +878,13 @@ void Project::editRelation(const QString &id, const QByteArray &revision, const 
             if (add) {
                 const auto chain = tracePath(fresh, dependency.id, dependent.id, outgoingDependencies);
                 if (!chain.isEmpty())
-                    fail("Зависимость замкнёт цикл: " + (QStringList{dependent.id} + chain).join(" → "));
+                    fail("This dependency would create a cycle: " + (QStringList{dependent.id} + chain).join(" → "));
             }
             replaceId(linksFor(dependent), "depends_on", dependency.id, add);
             replaceId(linksFor(dependency), "blocks", dependent.id, add);
         }
     } else {
-        fail("Неизвестная операция со связью.");
+        fail("Unknown link operation.");
     }
     transact(root, journal, relationChanges(fresh, modified, "relations_changed", id + " · " + other, actor));
 }
@@ -921,7 +921,7 @@ void Project::deleteTask(const QString &id, const QByteArray &revision, const QS
         fail(deletionBlocker(child));
     const auto operation = prepareDeletion(fresh, task);
     if (confirmation.isEmpty() || operation.preview.token != confirmation)
-        fail("Условия удаления изменились. Проверьте данные и подтвердите ещё раз.");
+        fail("The deletion plan changed. Review it and confirm again.");
     transact(root, journal, operation.changes);
 }
 
@@ -929,7 +929,7 @@ QString Project::checkReview(const YAML::Node &review, const QString &requestedF
 {
     const auto files = review["files"];
     if (!files.IsDefined() || !files.IsMap() || !files.size())
-        fail("Для приёмки нужен новый раунд с рабочими файлами результата.");
+        fail("Approval requires a new round with result files from the working tree.");
 
     static const QRegularExpression sha("^[0-9a-fA-F]{64}$");
     QString requestedPath;
@@ -937,19 +937,19 @@ QString Project::checkReview(const YAML::Node &review, const QString &requestedF
         const auto relative = value(entry.first);
         const auto expected = value(entry.second);
         if (!sha.match(expected).hasMatch())
-            fail("Неверный SHA-256 файла результата — " + relative);
+            fail("Invalid SHA-256 for result file: " + relative);
         const auto path = localFile(relative);
         QFile file(path);
         QCryptographicHash hash(QCryptographicHash::Sha256);
         if (!file.open(QIODevice::ReadOnly) || !hash.addData(&file))
-            fail("Не удалось прочитать файл результата — " + relative);
+            fail("Could not read the result file: " + relative);
         if (hash.result().toHex() != expected.toLower().toUtf8())
-            fail("Результат изменился с отправки на ревью — " + relative);
+            fail("Result changed after review was requested: " + relative);
         if (relative == requestedFile)
             requestedPath = path;
     }
     if (!requestedFile.isEmpty() && requestedPath.isEmpty())
-        fail("Файл не входит в этот раунд ревью — " + requestedFile);
+        fail("File is not part of this review round: " + requestedFile);
     return requestedPath;
 }
 

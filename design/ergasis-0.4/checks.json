@@ -1,0 +1,126 @@
+[
+  {
+    "case": 1,
+    "width": 1360,
+    "brokenLinks": 0,
+    "pdfGap": 41,
+    "titleHeight": 55
+  },
+  {
+    "case": 1,
+    "width": 1024,
+    "brokenLinks": 0,
+    "pdfGap": 74,
+    "titleHeight": 55
+  },
+  {
+    "case": 4,
+    "width": 1360,
+    "brokenLinks": 0,
+    "oldGap": -3,
+    "newGap": 32
+  },
+  {
+    "case": 4,
+    "width": 1024,
+    "brokenLinks": 0,
+    "oldGap": -3,
+    "newGap": 32
+  },
+  {
+    "case": 10,
+    "width": 1360,
+    "brokenLinks": 0,
+    "oldGap": -4,
+    "newGap": 32
+  },
+  {
+    "case": 10,
+    "width": 1024,
+    "brokenLinks": 0,
+    "oldGap": -4,
+    "newGap": 32
+  },
+  {
+    "case": 6,
+    "width": 1360,
+    "brokenLinks": 0,
+    "footerGap": 63
+  },
+  {
+    "case": 6,
+    "width": 1024,
+    "brokenLinks": 0,
+    "footerGap": 44
+  },
+  {
+    "case": 7,
+    "width": 1360,
+    "brokenLinks": 0
+  },
+  {
+    "case": 7,
+    "width": 1024,
+    "brokenLinks": 0
+  },
+  {
+    "case": 8,
+    "width": 1360,
+    "brokenLinks": 0
+  },
+  {
+    "case": 8,
+    "width": 1024,
+    "brokenLinks": 0
+  },
+  {
+    "case": 11,
+    "width": 1360,
+    "brokenLinks": 0
+  },
+  {
+    "case": 11,
+    "width": 1024,
+    "brokenLinks": 0
+  },
+  {
+    "case": 2,
+    "width": 1360,
+    "brokenLinks": 0
+  },
+  {
+    "case": 2,
+    "width": 1024,
+    "brokenLinks": 0
+  },
+  {
+    "case": 3,
+    "width": 1360,
+    "brokenLinks": 0
+  },
+  {
+    "case": 3,
+    "width": 1024,
+    "brokenLinks": 0
+  },
+  {
+    "case": 5,
+    "width": 1360,
+    "brokenLinks": 0
+  },
+  {
+    "case": 5,
+    "width": 1024,
+    "brokenLinks": 0
+  },
+  {
+    "case": 9,
+    "width": 1360,
+    "brokenLinks": 0
+  },
+  {
+    "case": 9,
+    "width": 1024,
+    "brokenLinks": 0
+  }
+]

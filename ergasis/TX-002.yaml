@@ -1,0 +1,37 @@
+id: TX-002
+caption: Реализовать Эргазис по бизнес-ТЗ 0.2 и дизайну 0.4
+status: completed
+description: 'Собрать Qt Quick клиент и инструмент ИИ. Пройти С1–С10, проверить совместимость
+  с прежним YAML, собрать релиз для целевых платформ. Источники: docs/designs/ergasis-business.md,
+  design/ergasis-0.4/README.md.'
+tags:
+- Эргазис
+- '0.4'
+links:
+  children:
+  - TX-003
+  - TX-004
+  - TX-005
+  - TX-006
+  - TX-007
+  - TX-008
+  - TX-009
+meta:
+  history:
+  - actor: Codex
+    action: created
+    at: '2026-12-14T16:36:30Z'
+  - actor: Codex
+    action: started
+    at: '2026-12-14T16:36:30Z'
+  - actor: Codex
+    action: updated
+    at: '2026-12-14T19:13:42Z'
+    detail: Доска, CLI и редактор завершены. Пакеты macOS arm64 и Debian 13 x64 проверены.
+      Прогон Windows остаётся в TX-009.
+  - actor: Codex
+    action: tested
+    at: '2026-12-14T21:23:00Z'
+    detail: Все дочерние задачи закрыты. Проверены старый YAML, вложения, ревью,
+      английский интерфейс и обновление доски после внешней записи без F5.
+      Результаты платформенных сборок находятся в TX-009 и TX-015.

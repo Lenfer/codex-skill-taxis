@@ -11,7 +11,7 @@ ApplicationWindow {
     minimumWidth: 810
     minimumHeight: 550
     visible: true
-    title: "Эргазис"
+    title: "Ergasis"
     color: "#101010"
     property color panel: "#191919"
     property color surface: "#1e1e1e"
@@ -37,9 +37,9 @@ ApplicationWindow {
     readonly property int boardPaneWidth: width >= 1200 ? 412 : 228
     property string boardLaneId: "backlog"
     readonly property var lanes: [
-        {id:"backlog",name:"Бэклог"}, {id:"planned",name:"Запланировано"},
-        {id:"in_progress",name:"В работе"}, {id:"blocked",name:"Заблокировано"},
-        {id:"in_review",name:"На ревью"}
+        {id:"backlog",name:"Backlog"}, {id:"planned",name:"Planned"},
+        {id:"in_progress",name:"In Progress"}, {id:"blocked",name:"Blocked"},
+        {id:"in_review",name:"In Review"}
     ]
     onDrawerIdChanged: {
         const selected = workspace.tasks.find(task => task.id === drawerId)
@@ -79,7 +79,7 @@ ApplicationWindow {
         const days = Array.from(groups.keys()).sort((a, b) => a === "" ? 1 : b === "" ? -1 : a.localeCompare(b))
         const result = []
         for (const day of days) {
-            result.push({group: true, label: day ? window.dateLabel(day) : "Без срока"})
+            result.push({group: true, label: day ? window.dateLabel(day) : "No due date"})
             for (const row of groups.get(day))
                 result.push({group: false, task: row})
         }
@@ -87,7 +87,7 @@ ApplicationWindow {
     }
 
     function dateLabel(date) {
-        return date ? Qt.locale("ru_RU").toString(new Date(date + "T12:00:00"), "d MMMM yyyy") : "—"
+        return date ? Qt.locale("en_GB").toString(new Date(date + "T12:00:00"), "d MMMM yyyy") : "—"
     }
     function indexOf(id) {
         for (let i = 0; i < cards.count; ++i)
@@ -140,7 +140,7 @@ ApplicationWindow {
                 drawerId = id
         }
         if (!inTab && previous && previous.dirty)
-            confirmDiscard("Открыть другую карточку", open)
+            confirmDiscard("Open another task", open)
         else
             open()
     }
@@ -172,7 +172,7 @@ ApplicationWindow {
         const index = indexOf(id)
         const view = index < 0 ? null : cardViews.itemAt(index)
         if (view && view.dirty)
-            confirmDiscard("Закрыть карточку", () => removeCard(id))
+            confirmDiscard("Close task", () => removeCard(id))
         else
             removeCard(id)
     }
@@ -190,14 +190,14 @@ ApplicationWindow {
             }
         }
         if (hasDrafts())
-            confirmDiscard("Сменить проект", open)
+            confirmDiscard("Switch project", open)
         else
             open()
     }
     onClosing: event => {
         if (!quitConfirmed && hasDrafts()) {
             event.accepted = false
-            confirmDiscard("Закрыть Эргазис", () => { quitConfirmed = true; window.close() })
+            confirmDiscard("Quit Ergasis", () => { quitConfirmed = true; window.close() })
         }
     }
 
@@ -209,18 +209,25 @@ ApplicationWindow {
         id: creationGuide
         anchors.centerIn: parent
         modal: true
-        title: "Новая задача"
+        title: "New task"
         standardButtons: Dialog.Ok
         contentItem: Label {
             padding: 12
-            text: "Попросите ИИ в чате проекта создать задачу. Она появится в бэклоге."
+            text: "Ask AI in the project chat to create a task. It will appear in the backlog."
             wrapMode: Text.WordWrap
         }
         width: Math.min(390, window.width - 48)
         background: Rectangle { color: window.panel; border.color: window.edge; radius: 8 }
     }
     ListModel { id: cards }
-    FolderDialog { id: projectPicker; title: "Открыть папку проекта"; onAccepted: window.openProject(selectedFolder) }
+    FolderDialog {
+        id: projectPicker
+        objectName: "projectPicker"
+        title: "Open project folder"
+        acceptLabel: "Open"
+        rejectLabel: "Cancel"
+        onAccepted: window.openProject(selectedFolder)
+    }
     Dialog {
         id: confirm
         anchors.centerIn: parent
@@ -228,8 +235,8 @@ ApplicationWindow {
         title: window.confirmTitle
         footer: RowLayout {
             Item { Layout.fillWidth: true }
-            Button { text: "Отмена"; onClicked: confirm.reject() }
-            Button { text: "Закрыть без сохранения"; onClicked: confirm.accept() }
+            Button { text: "Cancel"; onClicked: confirm.reject() }
+            Button { text: "Discard changes"; onClicked: confirm.accept() }
         }
         onAccepted: {
             if (window.afterConfirm)
@@ -237,7 +244,7 @@ ApplicationWindow {
             window.afterConfirm = null
         }
         onRejected: window.afterConfirm = null
-        contentItem: Label { text: "Закрыть без сохранения изменений?"; color: window.textColor; padding: 12 }
+        contentItem: Label { text: "Discard unsaved changes?"; color: window.textColor; padding: 12 }
         background: Rectangle { color: window.panel; radius: 8; border.color: window.edge }
     }
 
@@ -272,10 +279,10 @@ ApplicationWindow {
     component NewTask: Button {
         id: newTask
         property bool primary: false
-        text: primary ? "+  Создать первую задачу" : "+  Новая задача"
+        text: primary ? "+  Create first task" : "+  New task"
         implicitWidth: label.implicitWidth + 24
         implicitHeight: 36
-        Accessible.name: "Как создать задачу через ИИ в чате проекта"
+        Accessible.name: "How to create a task with AI in the project chat"
         onClicked: creationGuide.open()
         contentItem: Label {
             id: label
@@ -340,7 +347,7 @@ ApplicationWindow {
                 icon.source: "qrc:/ergasis/app-icon.png"
                 icon.width: 38; icon.height: 38
                 icon.color: "transparent"
-                text: "Эргазис"; display: AbstractButton.TextBesideIcon
+                text: "Ergasis"; display: AbstractButton.TextBesideIcon
                 font.bold: true
                 background: Rectangle {
                     radius: 6
@@ -352,8 +359,8 @@ ApplicationWindow {
             Action {
                 id: projectButton
                 objectName: "projectMenuButton"
-                text: (workspace.projects.find(project => project.selected)?.name || "Проекты") + "  ▾"
-                Accessible.name: "Подключённые проекты"
+                text: (workspace.projects.find(project => project.selected)?.name || "Projects") + "  ▾"
+                Accessible.name: "Connected projects"
                 onClicked: if (projectMenu.opened) projectMenu.close(); else projectMenu.open()
                 Popup {
                     id: projectMenu
@@ -363,7 +370,7 @@ ApplicationWindow {
                     background: Rectangle { color: window.panel; border.color: window.edge; radius: 8 }
                     contentItem: ColumnLayout {
                         spacing: 8
-                        Label { text: "Проекты"; font.bold: true; font.pixelSize: 17 }
+                        Label { text: "Projects"; font.bold: true; font.pixelSize: 17 }
                         ListView {
                             id: projectFolders
                             Layout.fillWidth: true
@@ -409,22 +416,22 @@ ApplicationWindow {
                                     }
                                     Action {
                                         visible: !modelData.selected
-                                        text: "Отключить"
+                                        text: "Disconnect"
                                         onClicked: workspace.disconnectProject(modelData.path)
                                     }
                                 }
                             }
                         }
                         Action {
-                            text: "Подключить папку…"
+                            text: "Connect folder…"
                             onClicked: projectPicker.open()
                         }
                     }
                 }
             }
             Action {
-                text: "Доска проекта"
-                Accessible.name: "Вернуться к доске проекта"
+                text: "Project board"
+                Accessible.name: "Back to project board"
                 onClicked: window.selectView(0)
             }
             ListView {
@@ -461,7 +468,7 @@ ApplicationWindow {
                                 radius: 5
                                 color: closeTab.hovered || closeTab.activeFocus ? "#354055" : "transparent"
                             }
-                            Accessible.name: "Закрыть вкладку " + tab.taskId
+                            Accessible.name: "Close tab " + tab.taskId
                             onClicked: window.closeCard(tab.taskId)
                         }
                     }
@@ -471,8 +478,8 @@ ApplicationWindow {
                 id: search
                 objectName: "search"
                 Layout.preferredWidth: Math.min(314, window.width * 0.3)
-                placeholderText: "Поиск по проекту"
-                Accessible.name: "Поиск по проекту, включая завершённые задачи"
+                placeholderText: "Search project"
+                Accessible.name: "Search project, including completed tasks"
                 leftPadding: 34
                 rightPadding: 45
                 implicitHeight: 36
@@ -540,8 +547,8 @@ ApplicationWindow {
                     }
                 }
             }
-            Action { text: "+ Добавить проект"; Layout.fillWidth: true; onClicked: projectPicker.open() }
-            Label { text: "Завершено  " + window.finished + "/" + workspace.tasks.length; color: window.muted; leftPadding: 7 }
+            Action { text: "+ Add project"; Layout.fillWidth: true; onClicked: projectPicker.open() }
+            Label { text: "Completed  " + window.finished + "/" + workspace.tasks.length; color: window.muted; leftPadding: 7 }
         }
     }
 
@@ -557,7 +564,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 visible: !window.boardSplit
                 Repeater {
-                    model: ["Доска", "Таблица", "Таймлайн"]
+                    model: ["Board", "Table", "Timeline"]
                     Action {
                         required property int index
                         required property string modelData
@@ -590,8 +597,8 @@ ApplicationWindow {
             spacing: 10
             RowLayout {
                 Layout.fillWidth: true
-                Label { text: window.searching ? "Поиск" : "Доска"; font.pixelSize: 20; font.bold: true }
-                Label { text: window.searching ? "Найдено: " + window.visibleTasks.length : window.activeCount + " активных"; color: window.muted; font.pixelSize: 11 }
+                Label { text: window.searching ? "Search" : "Board"; font.pixelSize: 20; font.bold: true }
+                Label { text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"; color: window.muted; font.pixelSize: 11 }
                 Item { Layout.fillWidth: true }
                 Repeater {
                     model: window.boardSplit && !window.searching ? [-1, 1] : []
@@ -601,7 +608,7 @@ ApplicationWindow {
                         background: Rectangle { radius: 4; color: laneArrow.hovered ? window.surface : "transparent"; border.color: laneArrow.activeFocus ? window.mint : "transparent" }
                         objectName: modelData < 0 ? "previousBoardLane" : "nextBoardLane"
                         text: modelData < 0 ? "‹" : "›"
-                        Accessible.name: modelData < 0 ? "Предыдущая колонка" : "Следующая колонка"
+                        Accessible.name: modelData < 0 ? "Previous column" : "Next column"
                         Layout.preferredWidth: 24
                         enabled: modelData < 0 ? window.firstSplitLane > 0
                                                : window.firstSplitLane + window.splitLaneCount < window.splitLanes.length
@@ -648,7 +655,7 @@ ApplicationWindow {
                         Label { text: hit.modelData.caption; Layout.fillWidth: true; wrapMode: Text.WrapAtWordBoundaryOrAnywhere }
                     }
                 }
-                Label { anchors.centerIn: parent; visible: !matches.count; text: "Задачи не найдены"; color: window.muted }
+                Label { anchors.centerIn: parent; visible: !matches.count; text: "No tasks found"; color: window.muted }
             }
             Item {
                 Layout.fillWidth: true; Layout.fillHeight: true
@@ -658,15 +665,15 @@ ApplicationWindow {
                     Label {
                         Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap; font.bold: true; font.pixelSize: 19
-                        text: !workspace.current ? "Подключите проект" : window.finished ? "Все задачи завершены" : "В проекте пока нет задач"
+                        text: !workspace.current ? "Connect a project" : window.finished ? "All tasks completed" : "No tasks in this project yet"
                     }
                     Label {
                         visible: !!workspace.current; Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap; color: window.muted
-                        text: window.finished ? "Завершённые задачи доступны в поиске." : "Первая задача появится в бэклоге проекта."
+                        text: window.finished ? "You can find completed tasks using Search." : "The first task will appear in the project backlog."
                     }
-                    NewTask { objectName: "firstTaskGuide"; visible: !!workspace.current; primary: true; Layout.alignment: Qt.AlignHCenter; text: window.finished ? "+  Новая задача" : "+  Создать первую задачу" }
-                    Action { visible: !workspace.current; Layout.alignment: Qt.AlignHCenter; text: "Подключить папку…"; onClicked: projectPicker.open() }
+                    NewTask { objectName: "firstTaskGuide"; visible: !!workspace.current; primary: true; Layout.alignment: Qt.AlignHCenter; text: window.finished ? "+  New task" : "+  Create first task" }
+                    Action { visible: !workspace.current; Layout.alignment: Qt.AlignHCenter; text: "Connect folder…"; onClicked: projectPicker.open() }
                 }
             }
             Flickable {
@@ -752,7 +759,7 @@ ApplicationWindow {
                                         Label {
                                             Layout.fillWidth: true; visible: text.length > 0; color: window.muted; font.pixelSize: 11
                                             text: [tile.modelData.due ? window.dateLabel(tile.modelData.due) : "",
-                                                   ({normal:"Обычный", high:"Высокий", low:"Низкий"})[tile.modelData.level] || tile.modelData.level].filter(Boolean).join(" · ")
+                                                   ({normal:"Normal", high:"High", low:"Low"})[tile.modelData.level] || tile.modelData.level].filter(Boolean).join(" · ")
                                             elide: Text.ElideRight
                                         }
                                         Label {
@@ -761,13 +768,13 @@ ApplicationWindow {
                                         }
                                         Label {
                                             Layout.fillWidth: true; color: window.muted; font.pixelSize: 11
-                                            text: "Файлы " + tile.modelData.attachments + "   Комм. " + tile.modelData.comments
+                                            text: "Files " + tile.modelData.attachments + "   Comments " + tile.modelData.comments
                                         }
                                         RowLayout {
                                             visible: tile.modelData.unread || window.drawerId === tile.modelData.id
                                             Unread { unread: tile.modelData.unread }
                                             Label {
-                                                text: tile.modelData.unread ? (tile.modelData.changeCount ? "Новых событий: " + tile.modelData.changeCount : "Есть изменения") : "✓  Всё просмотрено"
+                                                text: tile.modelData.unread ? (tile.modelData.changeCount ? "New events: " + tile.modelData.changeCount : "Unseen changes") : "✓  Up to date"
                                                 color: window.mint; font.pixelSize: 11
                                             }
                                         }
@@ -794,9 +801,9 @@ ApplicationWindow {
             RowLayout {
                 Layout.fillWidth: true; Layout.preferredHeight: 32; spacing: 12
                 Label { text: "ID"; Layout.preferredWidth: 78; leftPadding: 10; color: window.muted }
-                Label { text: "Задача"; Layout.fillWidth: true; color: window.muted }
-                Label { text: "Статус"; Layout.preferredWidth: 125; color: window.muted }
-                Label { text: "Срок"; Layout.preferredWidth: 163; color: window.muted }
+                Label { text: "Task"; Layout.fillWidth: true; color: window.muted }
+                Label { text: "Status"; Layout.preferredWidth: 125; color: window.muted }
+                Label { text: "Due date"; Layout.preferredWidth: 163; color: window.muted }
             }
             ListView {
                 Layout.fillWidth: true; Layout.fillHeight: true

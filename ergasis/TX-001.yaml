@@ -1,0 +1,133 @@
+id: TX-001
+caption: Собрать первый рабочий просмотрщик Эргазиса
+status: completed
+description: |
+  Открывать задачи проекта из `ergasis.yaml`, читать карточку и результат,
+  редактировать описание, оставлять комментарии и принимать ревью.
+
+  Задачи заводит ИИ. В интерфейсе нужен зелёный индикатор новых изменений
+  в правом верхнем углу карточки. После просмотра отметка гаснет.
+tags:
+- Просмотрщик
+- Qt
+level: normal
+git:
+  branch: dev
+meta:
+  history:
+  - actor: Codex
+    action: created
+    at: '2026-12-08T12:09:56Z'
+  - actor: Codex
+    action: started
+    at: '2026-12-08T12:09:56Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-08T12:21:17Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-08T12:39:06Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-08T12:51:14Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-08T13:19:41Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-14T18:26:22Z'
+    detail: Техническая перепроверка актуальной версии файлов.
+  - actor: Codex
+    action: review_accepted
+    at: '2026-12-14T18:26:22Z'
+    detail: Техническая приёмка. Проверены старые YAML и вложения, доска, таблица,
+      таймлайн, переключение вкладок, поиск, сохранение черновика и решение по ревью.
+      Сборка с проверкой предупреждений Clang, статический анализ C++ и нативный прогон
+      Qt Quick прошли.
+reviews:
+- round: 1
+  state: superseded
+  summary: |
+    Первая сборка для macOS arm64. Проверьте доску, открытие карточки
+    и область решения ревью. Просмотрщик подтягивает изменения из YAML.
+    Есть правки заголовка, срока и описания, комментарии и вложения.
+    Сборка лежит в src/ergasis/_dist/Эргазис.app.
+  files:
+    src/ergasis/CMakeLists.txt: d60e572890915dc7e810800af93235ea466729f94a13ac2b6fe00b828fa43a8d
+    src/ergasis/main.cpp: 3821482946c7da0d27a381b184f40156a32eb6388fcc80b0d09ea07ba1e1e25f
+    src/ergasis/project.cpp: da75970550b6bf947eae77b3c06b55c490a540a7bc3a36122699c53e07c838ba
+    src/ergasis/project.hpp: ea814ff31ab06ace1ce050439ff24df0e53d189bc1f3f8403e9853038c69efdb
+- round: 2
+  state: superseded
+  summary: |
+    Доработка нативного просмотрщика после первого открытия.
+    В приложении выбран «Триглиф». Доска и поиск собраны в одной компоновке.
+    Карточка справа получила широкую панель. Для задачи на ревью сразу
+    видны файлы результата и действия «Вернуть в работу» и «Принять».
+    На копии данных проверены правки карточки, комментарий и приёмка ревью.
+  files:
+    src/ergasis/CMakeLists.txt: f6490c9819f96b74372e138d2c1d6363fed20de163518628f0c0ffc898491361
+    src/ergasis/ergasis.qrc: 49725ccdcd7a946450b28a6a5e8af7c6d4de3776e94f5a061ecc1ed634019762
+    src/ergasis/main.cpp: afd8430238aed85322b8a9745fd51650ba975e9d0b38c88d1a38ec3af8bda5d9
+    src/ergasis/project.cpp: da75970550b6bf947eae77b3c06b55c490a540a7bc3a36122699c53e07c838ba
+    src/ergasis/project.hpp: ea814ff31ab06ace1ce050439ff24df0e53d189bc1f3f8403e9853038c69efdb
+    design/assets/ergasis/greek-triglyph.svg: fe9dac7b41a8ba558294a44d25de658519a4a4f5fca0963eedde2b7980e5f957
+- round: 3
+  state: superseded
+  summary: |
+    Вкладки отдельных карточек и календарь срока. Карточка и ревью
+    сверены с Penpot. В ревью выделены текущая версия, прошлые раунды
+    и состояние изменившегося результата. Проверено на macOS arm64.
+  files:
+    src/ergasis/CMakeLists.txt: f6490c9819f96b74372e138d2c1d6363fed20de163518628f0c0ffc898491361
+    src/ergasis/ergasis.qrc: fd2f77f990ed59396c74315d23bd3220e719fb58ebf082fc0187a85630c6075f
+    src/ergasis/main.cpp: 258f735119f7e6561ae7493f35d123ffb74d772d52ad4d770f746bcbd9dedbba
+    src/ergasis/project.cpp: da75970550b6bf947eae77b3c06b55c490a540a7bc3a36122699c53e07c838ba
+    src/ergasis/project.hpp: ea814ff31ab06ace1ce050439ff24df0e53d189bc1f3f8403e9853038c69efdb
+    design/assets/ergasis/open-task-tab.svg: 6bfba3196edf2294df342fa7ebc248ee851b19f93b234f7675e682b0910ba16d
+    design/assets/ergasis/close-tab.svg: b16814c33792ff489a7785ce7e23d50771fc3b4c761311882ce491e3de5e02d6
+    design/assets/ergasis/greek-triglyph.svg: fe9dac7b41a8ba558294a44d25de658519a4a4f5fca0963eedde2b7980e5f957
+- round: 4
+  state: superseded
+  summary: |
+    Рабочий просмотрщик перенесён на Qt Quick. Доска, таблица, таймлайн,
+    отдельные вкладки и карточки с ревью читают прежний индекс и YAML.
+    На копии проверены старая карточка, PNG в описании, обычное вложение,
+    сохранение черновика при конфликте и приёмка версии результата.
+  files:
+    src/ergasis/CMakeLists.txt: 53786e91b43459f8fd155d5f1161cfbc94f495778f87bc59b530f4238ec7246e
+    src/ergasis/Card.qml: 3ab20b88df0b57593a310329452208601e12885f5e6378b483786d88466b5849
+    src/ergasis/Main.qml: f431b08d953bc595e3ea017757b1413d770c6d054376c4d81f3d54d5b5c68dc2
+    src/ergasis/card.cpp: a54f7a647cccf53c1ae04bcdabb4a58847b248b88446c612ad83eb2a6695f823
+    src/ergasis/card.hpp: 773f5c5ab11b320f70c427d2a316b57a11810ccdab13ef464b064dc1be2adc1e
+    src/ergasis/ergasis.qrc: fd2f77f990ed59396c74315d23bd3220e719fb58ebf082fc0187a85630c6075f
+    src/ergasis/main.cpp: 63c80fb20cd4b36d6a11ae67f65ce5d942f82528fd8cb4815695992a828f9021
+    src/ergasis/project.cpp: 01b631b2fc9ff054e2463180f039818099f1fca822c01e6b7e997f5533490382
+    src/ergasis/project.hpp: 7333a0a7adf0b1cc3d4c5b8e022392e41ff36c9408af1045b1fdcf2a22f869fd
+    src/ergasis/workspace.cpp: 22aadcf64fb3c26d125150cabb1373432e3533b6c161d53622414d48c82e4857
+    src/ergasis/workspace.hpp: 425f5e6eda36670450ec7464b096fd7b5099ff54adae448803892e367db87935
+- round: 5
+  summary: |
+    Рабочий просмотрщик перенесён на Qt Quick. Доска, таблица, таймлайн,
+    отдельные вкладки и карточки с ревью читают прежний индекс и YAML.
+    На копии проверены старая карточка, PNG в описании, обычное вложение,
+    сохранение черновика при конфликте и приёмка версии результата.
+  files:
+    src/ergasis/CMakeLists.txt: 53786e91b43459f8fd155d5f1161cfbc94f495778f87bc59b530f4238ec7246e
+    src/ergasis/Card.qml: 915f945039ae1de58c080ff207f6412e14f3b0ab18a6cf1765c48631c84ac3ef
+    src/ergasis/Main.qml: 5c909f4912c36d2cc9d72b2bc606f6f03b3e18af9433ba89358fd2f9dd4a31e8
+    src/ergasis/card.cpp: 1ffc1ed377635eb8e41065205c71701aa9de9d42feb6a4a44e64a09e956feb1f
+    src/ergasis/card.hpp: 668b148c3eefb378e3ebddf5a733a712ebe3dd4d6e0802a9105e65da73a56090
+    src/ergasis/ergasis.qrc: 209f79af4d941a167b7d5843fbff7da1bc8337c7419ed2148b77200f6d354153
+    src/ergasis/main.cpp: 646730f619dd1bc619225d9fd516db0cdce8dc0a01b5cb32a21f5f997c1d4bed
+    src/ergasis/project.cpp: af1c28411dad4ec061d52ea326810edb2a9f280570f01a92a308e01f303ab06e
+    src/ergasis/project.hpp: e4721c23ad0277b6816104a918d276d8f6bccbcbe1a310ea57cd3f5c92200cbe
+    src/ergasis/workspace.cpp: a68dbca01ebea45b3713ca13ded3c1ead9c7231671842cd7ed7231c6001ad800
+    src/ergasis/workspace.hpp: 99e621860d7d271be0c74476d603059dc75c2c49ea52d8f27882865282b70c4b
+  state: accepted
+  decision_by: Codex
+  decision_at: '2026-12-14T18:26:22Z'
+  note: Техническая приёмка. Проверены старые YAML и вложения, доска, таблица, таймлайн,
+    переключение вкладок, поиск, сохранение черновика и решение по ревью. Сборка с
+    проверкой предупреждений Clang, статический анализ C++ и нативный прогон Qt Quick
+    прошли.

@@ -1,0 +1,34 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Эргазис · 0.3 → 0.4</title>
+<style>
+*{box-sizing:border-box}body{background:#101010;color:#eee;font:15px/1.45 system-ui;margin:2.2vw}header,nav,section{display:flex;align-items:center;gap:7px;flex-wrap:wrap}h1{font-size:25px;margin:0 auto 0 0}small{letter-spacing:.13em;color:#7dd9d0}button{border:1px solid #404040;background:#1b1b1b;border-radius:8px;color:#ddd;font:inherit;padding:7px 11px;cursor:pointer}button[aria-pressed=true]{background:#7dd9d0;color:#111;border-color:#7dd9d0}nav{margin:18px 0}section{border-top:1px solid #333;padding:12px 0}section p{flex:1;min-width:260px;margin:0}article{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0;min-width:0}figcaption{margin:5px 0 10px;color:#eee}figure:last-child figcaption{color:#7dd9d0}div{position:relative;overflow:hidden;outline:1px solid #333}img{display:block;position:absolute;top:0;left:0}i{position:absolute;border:2px solid #ffb34c;box-shadow:0 0 0 1px #111;border-radius:5px}figure:last-child i{border-color:#7dd9d0}.clean i{display:none}.large article{display:block}.large figure{overflow:auto;margin-bottom:25px}.large div{width:var(--w)}footer{color:#aaa;margin-top:18px}a{color:#7dd9d0}
+</style><small>ЭРГАЗИС　/　СВ-24　/　СЕРИЯ 10</small>
+<header><h1>Проверка на реальных размерах</h1><button id=w>1360 × 850</button><button id=s>1024 × 850</button><button id=mark aria-pressed=true>Подсветка</button><button id=zoom aria-pressed=false>1 : 1</button></header><nav></nav><section></section><article></article>
+<footer>← → переключают сценарии. Клик по кадру открывает исходную пару размеров. <a href="README.md">Методика</a> · <a href="checks.json">Замеры</a></footer>
+<script>
+const rows=[
+[1,'Длинный текст','Заголовок и замечание обрывались. Статус перекрывал имя PDF.','Заголовок переносится. В имени PDF сохранены начало, версия и расширение.',[[436,100,900,68],[932,416,404,76],[436,491,469,53]]],
+[4,'Три блокировки','Последняя причина пересекала подпись поля на 3 px.','У каждой причины своя строка. До подписи остаётся 32 px.',[[932,300,404,150]]],
+[6,'50 задач','Третья карточка закрывала создание задачи.','Под прокручиваемой колонкой осталось отдельное место для кнопки.',[[213,580,196,250]]],
+[7,'Пустая доска','На доске остались только счётчики.','Понятно, как создать первую задачу и куда она попадёт.',[[470,318,420,220]]],
+[8,'Без файлов','Система просила вернуть файл, которого никогда не было.','Итог, обсуждение и возврат доступны. Для приёмки нужен новый раунд.',[[436,310,469,282],[932,304,404,65]]],
+[10,'Шесть событий','Шестая строка заходила на итог на 4 px.','Лента выросла, у правки описания появилась ссылка на сравнение.',[[436,239,469,205]]],
+[2,'PDF изменён','Контроль запрета приёмки.','Виден файл и требование нового раунда.',[[932,304,404,65],[932,530,404,117]]],
+[3,'Новый раунд','Контроль устаревшего решения.','Текст виден в макете. Сохранение при обновлении требует проверки в коде.',[[932,304,404,305]]],
+[5,'Комментарий','После чтения пришёл один комментарий.','Обе отметки показывают одно новое событие.',[[436,239,469,54],[213,368,184,40]]],
+[9,'PDF пропал','Ожидалось восстановление файла.','Указана необходимость нового раунда.',[[932,304,404,65]]],
+[11,'Обычный экран','Принятый экран с четырьмя событиями.','Та же панель решения, создание закреплено внизу.',[[213,580,184,250]]]]
+let j=0,n=false
+function show(idx){
+j=(idx+rows.length)%rows.length;let [id,t,a,b,rects]=rows[j],width=n?1024:1360
+w.setAttribute('aria-pressed',!n);s.setAttribute('aria-pressed',n);document.body.style.setProperty('--w',width+'px')
+Array.from(document.querySelector('nav').children).forEach((el,k)=>el.setAttribute('aria-pressed',k===j))
+document.querySelector('section').innerHTML='<p>'+a+'</p><p>'+b+'</p>'
+document.querySelector('article').innerHTML=[0,1].map(k=>{
+let single=!k&&id===11,src=k?id+'.png':single?'control/'+(n?4:2)+'.png':'before/'+id+'.png'
+return '<figure><figcaption>'+(k?'СТАЛО　/　0.4':'БЫЛО　/　0.3')+'</figcaption><a href="'+src+'"><div style="aspect-ratio:'+width+'/850"><img alt="'+t+'" src="'+src+'" style="width:'+(single?100:241600/width)+'%;left:'+(!single&&n?-139200/width:0)+'%">'+rects.map(([x,y,u,v])=>{if(n){if(id===7)x-=168;else if(x<412){x-=192;if(id===5)y+=19}else if(x>910){x-=228;u-=108}else{x-=184;u-=u===900?152:66}}return '<i style="left:'+100*x/width+'%;top:'+y/8.5+'%;width:'+100*u/width+'%;height:'+v/8.5+'%"></i>'}).join('')+'</div></a></figure>'
+}).join('')}
+rows.forEach(([id,t],k)=>{let el=document.createElement('button');el.textContent=t;el.onclick=()=>show(k);document.querySelector('nav').append(el)})
+w.onclick=()=>{n=false;show(j)};s.onclick=()=>{n=true;show(j)}
+for(let [el,c] of [[mark,'clean'],[zoom,'large']])el.onclick=()=>{document.body.classList.toggle(c);el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true')}
+onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(j+(e.key==='ArrowRight'?1:-1))}}
+show(0)</script></html>

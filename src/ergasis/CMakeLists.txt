@@ -51,7 +51,7 @@ elseif(APPLE)
     set_target_properties(ergasis PROPERTIES
         MACOSX_BUNDLE_ICON_FILE ergasis.icns
         MACOSX_BUNDLE_GUI_IDENTIFIER local.taxis.ergasis
-        MACOSX_BUNDLE_BUNDLE_NAME Эргазис
+        MACOSX_BUNDLE_BUNDLE_NAME Ergasis
         INSTALL_RPATH "@executable_path/../Frameworks"
     )
 endif()

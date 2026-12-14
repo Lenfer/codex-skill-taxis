@@ -115,7 +115,7 @@ void exerciseMaintenance(QQuickWindow *window, const QDir &shots)
     check(values(loaded.find("QA-002")->data["links"]["depends_on"]) == QStringList{"QA-001"}
           && values(loaded.find("QA-001")->data["links"]["blocks"]) == QStringList{"QA-002"}, "dependency was not mirrored");
     controller = card->property("controller").value<CardController *>();
-    check(!controller->editRelation("add_block", "QA-001") && controller->message().contains("цикл"),
+    check(!controller->editRelation("add_block", "QA-001") && controller->message().contains("cycle"),
           "inverse dependency cycle was accepted");
     check(controller->editRelation("parent", "QA-003"), "legacy parent could not be moved");
     loaded = Project::load(root.absolutePath());
@@ -223,8 +223,16 @@ int main(int argc, char **argv)
         check(!engine.rootObjects().isEmpty(), "can't load production QML");
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().front());
         check(window, "no production window");
+        check(window->title() == "Ergasis", "window title is not English");
         auto *scene = window->contentItem();
         QTest::qWait(400);
+        check(needItem(scene, "boardButton")->property("text").toString() == "Board"
+              && needItem(scene, "tableButton")->property("text").toString() == "Table"
+              && needItem(scene, "timelineButton")->property("text").toString() == "Timeline",
+              "view switcher is not English");
+        const auto *projectPicker = window->findChild<QObject *>("projectPicker");
+        check(projectPicker && projectPicker->property("title").toString() == "Open project folder"
+              && projectPicker->property("rejectLabel").toString() == "Cancel", "folder picker is not English");
         check(item(scene, "boardTask-TX-001") && item(scene, "boardTask-OS-005"), "old tasks not rendered in board");
         check(window->grabWindow().save(shots.filePath("board.png")), "board capture");
         act(window, "showTask", "TX-001");
@@ -266,6 +274,19 @@ int main(int argc, char **argv)
         auto *controller = reviewCard->property("controller").value<CardController *>();
         check(controller, "missing card controller");
         auto card = controller->card();
+        const auto firstComment = card["comments"].toList().first().toMap();
+        check(card["status"].toString() == "In Review" && firstComment["actor"].toString() == "Owner"
+              && firstComment["body"].toString().startsWith("Нужно объяснить"),
+              "task status or actor label was not translated, or comment content changed");
+        auto *dueDateButton = needItem(reviewCard, "dueDateButton");
+        check(dueDateButton->property("text").toString() == "18 December 2026", "due date is not English");
+        press(dueDateButton);
+        check(needItem(scene, "calendarMonth")->property("text").toString() == "December 2026", "calendar month is not English");
+        check(window->grabWindow().save(shots.filePath("calendar.png")), "calendar capture");
+        QTest::keyClick(window, Qt::Key_Escape);
+        QTest::qWait(130);
+        const auto *datePopup = reviewCard->findChild<QObject *>("datePopup");
+        check(datePopup && !datePopup->property("visible").toBool(), "Escape did not close the calendar");
         auto attachments = card["attachments"].toList();
         check(attachments.size() == 2, "legacy attachment paths missing");
         const auto imagePath = attachments[0].toMap()["path"].toString();
@@ -297,8 +318,14 @@ int main(int argc, char **argv)
         editedExternally["caption"] = "Новый заголовок с диска";
         external.save(*editingTask, editedExternally);
         const auto remote = contents(legacyFile);
-        workspace.refresh();
-        QTest::qWait(130);
+        check(QTest::qWaitFor([&] {
+            for (const auto &entry : workspace.tasks()) {
+                const auto task = entry.toMap();
+                if (task.value("id") == "OS-005")
+                    return task.value("caption") == "Новый заголовок с диска" && task.value("unread").toBool();
+            }
+            return false;
+        }, 3000), "external write did not update the board and unread marker automatically");
         check(needItem(reviewCard, "caption")->property("text").toString() == "Черновик намеренно сохранён", "watcher lost draft");
         press(needItem(reviewCard, "saveCard"));
         check(contents(legacyFile) == remote, "stale draft overwrote external YAML");
@@ -354,7 +381,8 @@ int main(int argc, char **argv)
         check(QMetaObject::invokeMethod(reviewCard, "showReview"), "review tab failed");
         QTest::qWait(130);
         auto *approve = needItem(reviewCard, "approveReview");
-        check(approve->isEnabled(), "valid legacy review wasn't enabled");
+        check(approve->isEnabled() && approve->property("text").toString() == "Approve round 2",
+              "valid legacy review is disabled or not English");
         check(window->grabWindow().save(shots.filePath("review.png")), "review capture");
         replace(resultUrl.toLocalFile(), resultBytes + "\nизменено");
         workspace.refresh();
@@ -430,7 +458,7 @@ int main(int argc, char **argv)
         try {
             fresh.checkReview(commitOnly);
         } catch (const std::exception &error) {
-            rejectedCommit = QString::fromUtf8(error.what()).contains("рабочими файлами");
+            rejectedCommit = QString::fromUtf8(error.what()).contains("working tree");
         }
         check(rejectedCommit, "accepted commit-only manifest");
         needItem(reviewCard, "reviewNote")->setProperty("text", "Проверено после переноса");

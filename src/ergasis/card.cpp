@@ -34,9 +34,18 @@ size_t items(const YAML::Node &node)
     return node.IsDefined() && node.IsSequence() ? node.size() : 0;
 }
 
+QString actorLabel(const QString &actor)
+{
+    if (actor == "Владелец")
+        return "Owner";
+    if (actor == "ИИ")
+        return "AI";
+    return actor;
+}
+
 QTextDocument &document(QQuickTextDocument *editor)
 {
-    require(editor && editor->textDocument(), "Редактор ещё не открыт.");
+    require(editor && editor->textDocument(), "The editor isn't open yet.");
     return *editor->textDocument();
 }
 
@@ -58,7 +67,7 @@ size_t commentIndex(const YAML::Node &notes, const QString &reference)
     bool ok = false;
     const auto index = reference.section(':', 0, 0).toULongLong(&ok);
     require(ok && index < items(notes) && commentReference(notes[index], index) == reference,
-            "Комментарий изменился. Перечитайте его перед сохранением.");
+            "This comment changed. Reload it before saving.");
     return index;
 }
 
@@ -221,7 +230,7 @@ bool CardController::refresh()
     const auto *latest = project->find(task.id);
     if (!latest) {
         missing = true;
-        feedback = "Задача удалена из индекса проекта.";
+        feedback = "This task was removed from the project index.";
         emit changed();
         return false;
     }
@@ -229,7 +238,7 @@ bool CardController::refresh()
     if (latest->revision != task.revision) {
         if (editing) {
             staleReview = task.status == "in_review";
-            feedback = "Задача изменилась на диске. Ваш черновик сохранён во вкладке.";
+            feedback = "This task changed on disk. Your draft is still in the tab.";
             verifyVersion();
             return false;
         }
@@ -246,7 +255,7 @@ bool CardController::refresh()
 
 void CardController::commit(YAML::Node data, const Task &before)
 {
-    require(!missing, "Задача удалена из индекса проекта.");
+    require(!missing, "This task was removed from the project index.");
     adopt(project->save(before, std::move(data)));
 }
 
@@ -272,8 +281,8 @@ QUrl CardController::attachmentUrl(const QString &path) const
 
 QVariantMap CardController::card() const
 {
-    const QMap<QString, QString> decisions{{"pending", "Ожидает решения"}, {"accepted", "Принято"},
-        {"changes_requested", "Возвращено"}, {"superseded", "Заменён"}};
+    const QMap<QString, QString> decisions{{"pending", "Pending"}, {"accepted", "Approved"},
+        {"changes_requested", "Changes requested"}, {"superseded", "Superseded"}};
     QVariantList rounds, attachments, comments, history;
     const auto reviews = task.data["reviews"];
     for (auto i = items(reviews); i > 0; --i) {
@@ -302,7 +311,7 @@ QVariantMap CardController::card() const
         const auto stamp = QDateTime::fromString(value(round["decision_at"]), Qt::ISODate);
         rounds.append(QVariantMap{{"number", value(round["round"])}, {"state", state},
             {"decision", decisions.value(state, state)}, {"summary", value(round["summary"])},
-            {"note", value(round["note"])}, {"files", resultFiles}, {"author", value(round["decision_by"])},
+            {"note", value(round["note"])}, {"files", resultFiles}, {"author", actorLabel(value(round["decision_by"]))},
             {"time", stamp.isValid() ? stamp.toLocalTime().toString("dd.MM · HH:mm") : QString()},
             {"version", version}});
     }
@@ -312,8 +321,8 @@ QVariantMap CardController::card() const
         const QFileInfo named(relative);
         const bool image = QStringList{"png", "jpg", "jpeg", "webp", "gif", "bmp", "svg"}.contains(named.suffix().toLower());
         attachments.append(QVariantMap{{"path", relative}, {"label", named.fileName()},
-            {"meta", url.isEmpty() ? "Файл недоступен" : named.suffix().toUpper() + " · "
-                + QString::number(qMax(qint64(1), file.size() / 1024)) + " КБ"},
+            {"meta", url.isEmpty() ? "File unavailable" : named.suffix().toUpper() + " · "
+                + QString::number(qMax(qint64(1), file.size() / 1024)) + " KB"},
             {"preview", image ? url : QUrl()}});
     }
     const auto notes = task.data["comments"];
@@ -325,37 +334,41 @@ QVariantMap CardController::card() const
             const auto actor = value(note["actor"]);
             const auto body = value(note["body"]);
             const auto at = QDateTime::fromString(value(note["at"]), Qt::ISODate).toLocalTime();
-            comments.append(QVariantMap{{"actor", actor}, {"body", body}, {"html", commentHtml(body)},
+            comments.append(QVariantMap{{"actor", actorLabel(actor)}, {"body", body}, {"html", commentHtml(body)},
                 {"time", at.toString("dd.MM · HH:mm")}, {"ai", actor != "Владелец"},
                 {"reference", commentReference(note, index)}, {"id", value(note["id"])}, {"replyTo", value(note["reply_to"])}});
         }
     const auto meta = task.data["meta"];
     const auto entries = meta.IsDefined() && meta.IsMap() ? meta["history"] : YAML::Node();
     if (entries.IsDefined() && entries.IsSequence()) {
-        const QMap<QString, QString> eventNames{{"created","Задача создана"}, {"updated","Карточка изменена"},
-            {"review_requested","Отправлена на ревью"}, {"review_accepted","Результат принят"},
-            {"review_returned","Возвращена в работу"}, {"commented","Добавлен комментарий"},
-            {"relations_changed","Связи изменены"}, {"relation_removed","Связь с удалённой задачей снята"}};
+        const QMap<QString, QString> eventNames{{"created","Task created"}, {"updated","Task updated"},
+            {"review_requested","Review requested"}, {"review_accepted","Review approved"},
+            {"review_returned","Changes requested"}, {"commented","Comment posted"},
+            {"comment_edited","Comment edited"}, {"attached","Attachment added"},
+            {"status_changed","Status changed"}, {"blocking_changed","Blockers updated"},
+            {"relations_changed","Links updated"}, {"relation_removed","Link to deleted task removed"}};
         for (auto i = entries.size(); i > 0; --i) {
             const auto entry = entries[i - 1];
             const auto at = QDateTime::fromString(value(entry["at"]), Qt::ISODate).toLocalTime();
             const auto action = value(entry["action"]);
             history.append(QVariantMap{{"event", eventNames.value(action, action)}, {"time", at.toString("dd.MM · HH:mm")},
-                {"actor", value(entry["actor"])}});
+                {"actor", actorLabel(value(entry["actor"]))}});
         }
     }
     const auto getRelations = [&](const QStringList &ids) {
         QVariantList relations;
         for (const auto &id : ids) {
-            if (const auto *related = project->find(id))
+            if (const auto *related = project->find(id)) {
+                const auto state = project->visibleStatus(*related);
                 relations.append(QVariantMap{{"id", id}, {"caption", related->caption},
-                    {"state", statusLabel(project->visibleStatus(*related))},
+                    {"state", statusLabel(state)}, {"stateId", state},
                     {"executor", value(related->data["assignment"] && related->data["assignment"].IsMap()
                         ? related->data["assignment"]["executor"] : YAML::Node())},
                     {"result", value(related->data["assignment"] && related->data["assignment"].IsMap()
                         ? related->data["assignment"]["result"] : YAML::Node())}});
-            else
-                relations.append(QVariantMap{{"id", id}, {"caption", "Задача отсутствует"}, {"missing", true}});
+            } else {
+                relations.append(QVariantMap{{"id", id}, {"caption", "Task missing"}, {"missing", true}});
+            }
         }
         return relations;
     };
@@ -391,7 +404,7 @@ QVariantMap CardController::card() const
     for (const auto &candidate : project->tasks)
         if (candidate.id != task.id)
             relationChoices.append(QVariantMap{{"id", candidate.id}, {"label", candidate.id + " · " + candidate.caption}});
-    const auto date = QLocale(QLocale::Russian).toString(task.due, "d MMMM yyyy");
+    const auto date = QLocale(QLocale::English, QLocale::UnitedKingdom).toString(task.due, "d MMMM yyyy");
     return {{"id", task.id}, {"project", project->name}, {"caption", task.caption},
         {"status", statusLabel(project->visibleStatus(task))}, {"statusId", project->visibleStatus(task)},
         {"savedStatus", task.status}, {"staleReview", staleReview}, {"captionConflict", captionConflict},
@@ -411,7 +424,7 @@ bool CardController::editRelation(const QString &operation, const QString &other
         *project = Project::load(projectPath());
         refresh();
         emit committed();
-    }, "Связи сохранены");
+    }, "Links saved");
 }
 
 QVariantMap CardController::prepareDeletion()
@@ -471,7 +484,7 @@ bool CardController::paste(QQuickTextDocument *editor, int position)
 {
     return perform([&] {
         const auto *mime = QGuiApplication::clipboard()->mimeData();
-        require(mime, "Буфер обмена пуст.");
+        require(mime, "The clipboard is empty.");
         if (mime->hasImage()) {
             insertImage(editor, position, qvariant_cast<QImage>(mime->imageData()));
             return;
@@ -482,7 +495,7 @@ bool CardController::paste(QQuickTextDocument *editor, int position)
             return;
         }
         const auto plain = mime->text();
-        require(!plain.isEmpty(), "В буфере нет текста или изображения.");
+        require(!plain.isEmpty(), "The clipboard has no text or image.");
         if (!plain.contains('\t')) {
             cursor.insertText(plain);
             return;
@@ -503,12 +516,12 @@ bool CardController::paste(QQuickTextDocument *editor, int position)
 
 void CardController::insertImage(QQuickTextDocument *editor, int position, const QImage &image)
 {
-    require(!image.isNull(), "Не удалось прочитать изображение.");
+    require(!image.isNull(), "Could not read the image.");
     const auto relative = attachmentPath("image.png");
     auto &doc = document(editor);
     QSaveFile file(project->root.filePath(relative));
     require(file.open(QIODevice::WriteOnly) && image.save(&file, "PNG") && file.commit(),
-            "Не удалось записать изображение.");
+            "Could not save the image.");
     staged.append(relative);
     doc.addResource(QTextDocument::ImageResource, QUrl(relative), image);
     QTextImageFormat format;
@@ -521,7 +534,7 @@ QString CardController::attachmentPath(const QString &filename) const
 {
     project->localFile("ergasis");
     const auto directory = "ergasis/" + QFileInfo(task.relativePath).completeBaseName();
-    require(project->root.mkpath(directory), "Не удалось создать папку вложений.");
+    require(project->root.mkpath(directory), "Could not create the attachments folder.");
     project->localFile(directory);
     return directory + '/' + QUuid::createUuid().toString(QUuid::WithoutBraces).left(8) + '-' + QFileInfo(filename).fileName();
 }
@@ -529,9 +542,9 @@ QString CardController::attachmentPath(const QString &filename) const
 bool CardController::attachFile(const QUrl &url)
 {
     return perform([&] {
-        require(url.isLocalFile(), "Выберите локальный файл.");
+        require(url.isLocalFile(), "Select a local file.");
         const QFileInfo selected(url.toLocalFile());
-        require(selected.isFile(), "Выберите файл.");
+        require(selected.isFile(), "Select a file.");
         const auto inside = project->root.relativeFilePath(selected.canonicalFilePath());
         if (!QDir::isAbsolutePath(inside) && !inside.startsWith("../")) {
             project->localFile(inside);
@@ -544,15 +557,15 @@ bool CardController::attachFile(const QUrl &url)
             return;
         }
         QFile input(selected.absoluteFilePath());
-        require(input.open(QIODevice::ReadOnly), "Не удалось открыть вложение.");
+        require(input.open(QIODevice::ReadOnly), "Could not open the attachment.");
         const auto relative = attachmentPath(url.toLocalFile());
         QSaveFile target(project->root.filePath(relative));
-        require(target.open(QIODevice::WriteOnly), "Не удалось создать вложение.");
+        require(target.open(QIODevice::WriteOnly), "Could not create the attachment.");
         while (!input.atEnd()) {
             const auto chunk = input.read(65536);
-            require(!chunk.isEmpty() && target.write(chunk) == chunk.size(), "Не удалось скопировать вложение.");
+            require(!chunk.isEmpty() && target.write(chunk) == chunk.size(), "Could not copy the attachment.");
         }
-        require(target.commit(), "Не удалось записать вложение.");
+        require(target.commit(), "Could not save the attachment.");
         try {
             auto data = YAML::Clone(task.data);
             data["attachments"].push_back(relative.toStdString());
@@ -562,13 +575,13 @@ bool CardController::attachFile(const QUrl &url)
             QFile::remove(project->root.filePath(relative));
             throw;
         }
-    }, "Вложение добавлено");
+    }, "Attachment added");
 }
 
 bool CardController::addImage(QQuickTextDocument *editor, int position, const QUrl &url)
 {
     return perform([&] {
-        require(url.isLocalFile(), "Выберите локальный файл.");
+        require(url.isLocalFile(), "Select a local file.");
         insertImage(editor, position, QImage(url.toLocalFile()));
     });
 }
@@ -597,7 +610,7 @@ bool CardController::format(QQuickTextDocument *editor, int start, int end, cons
                 cursor.insertTable(2, 2);
             return;
         }
-        require(cursor.hasSelection(), "Выделите текст для форматирования.");
+        require(cursor.hasSelection(), "Select text to format.");
         const auto current = cursor.charFormat();
         QTextCharFormat fmt;
         if (style == "bold")
@@ -625,16 +638,16 @@ bool CardController::transformImage(QQuickTextDocument *editor, int position, in
             cursor.movePosition(QTextCursor::PreviousCharacter, QTextCursor::KeepAnchor);
             format = cursor.charFormat();
         }
-        require(cursor.hasSelection() && format.isImageFormat(), "Установите курсор рядом с изображением.");
+        require(cursor.hasSelection() && format.isImageFormat(), "Place the cursor next to the image.");
         auto image = format.toImageFormat();
         if (direction == 0) {
-            require(width >= 24 && width <= 4096, "Ширина изображения должна быть от 24 до 4096 px.");
+            require(width >= 24 && width <= 4096, "Image width must be between 24 and 4096 px.");
             image.setWidth(width);
             image.clearProperty(QTextFormat::ImageHeight);
             cursor.setCharFormat(image);
         } else {
             const auto offset = direction < 0 ? cursor.selectionStart() - 1 : cursor.selectionEnd();
-            require(offset >= 0 && offset < doc.characterCount() - 1, "Изображение уже у края текста.");
+            require(offset >= 0 && offset < doc.characterCount() - 1, "The image is already at the edge of the text.");
             cursor.beginEditBlock();
             const auto start = cursor.selectionStart();
             cursor.removeSelectedText();
@@ -663,12 +676,12 @@ bool CardController::save(QQuickTextDocument *editor, const QString &caption, co
 {
     return perform([&] {
         const auto title = caption.trimmed();
-        require(!title.isEmpty(), "Введите заголовок задачи.");
-        require(due.isEmpty() || QDate::fromString(due, Qt::ISODate).isValid(), "Формат даты — ГГГГ-ММ-ДД.");
+        require(!title.isEmpty(), "Enter a task title.");
+        require(due.isEmpty() || QDate::fromString(due, Qt::ISODate).isValid(), "Use the YYYY-MM-DD date format.");
         auto &doc = document(editor);
         const auto fresh = Project::load(projectPath());
         const auto *latest = fresh.find(task.id);
-        require(latest && latest->relativePath == task.relativePath, "Задача недоступна по прежнему пути.");
+        require(latest && latest->relativePath == task.relativePath, "The task is no longer available at its previous path.");
         const bool editedTitle = title != task.caption;
         const auto previousDue = task.due.toString(Qt::ISODate);
         const auto latestDue = latest->due.toString(Qt::ISODate);
@@ -685,13 +698,13 @@ bool CardController::save(QQuickTextDocument *editor, const QString &caption, co
             if ((explicitChoice && comparedValue != saved) || (conflicting && (!fieldChoices.contains(key) || choice.first != saved))) {
                 fieldChoices.remove(key);
                 captionConflict = {{"field", key}, {"label", label}, {"saved", saved}, {"draft", draft}};
-                require(false, "Значение изменилось на диске. Сверьте его с черновиком.");
+                require(false, "The saved value changed. Compare it with your draft.");
             }
             return edited && (!conflicting || choice.second != "disk");
         };
-        const bool writeTitle = applyField("caption", "Заголовок", task.caption, latest->caption, title, editedTitle);
-        const bool writeDue = applyField("due", "Срок", previousDue, latestDue, due, editedDue);
-        const bool writeDescription = applyField("description", "Описание", task.description, latest->description, markdown, editedDescription);
+        const bool writeTitle = applyField("caption", "Title", task.caption, latest->caption, title, editedTitle);
+        const bool writeDue = applyField("due", "Due date", previousDue, latestDue, due, editedDue);
+        const bool writeDescription = applyField("description", "Description", task.description, latest->description, markdown, editedDescription);
         auto data = YAML::Clone(latest->data);
         if (writeTitle)
             data["caption"] = title.toStdString();
@@ -713,7 +726,7 @@ bool CardController::save(QQuickTextDocument *editor, const QString &caption, co
         forgetSavedImages();
         verifyVersion();
         emit reloadRequested();
-    }, "Карточка сохранена");
+    }, "Task saved");
 }
 
 bool CardController::loadComment(QQuickTextDocument *editor, const QString &reference)
@@ -721,7 +734,7 @@ bool CardController::loadComment(QQuickTextDocument *editor, const QString &refe
     return perform([&] {
         const auto notes = task.data["comments"];
         const auto note = notes[commentIndex(notes, reference)];
-        require(value(note["actor"]) == "Владелец", "Можно редактировать свои комментарии.");
+        require(value(note["actor"]) == "Владелец", "You can edit only your own comments.");
         auto &doc = document(editor);
         doc.setBaseUrl(QUrl::fromLocalFile(project->root.absolutePath() + '/'));
         readMarkdown(doc, value(note["body"]));
@@ -733,10 +746,10 @@ bool CardController::post(QQuickTextDocument *editor, const QString &reference, 
     return perform([&] {
         auto &doc = document(editor);
         const auto markdown = editorMarkdown(doc);
-        require(!markdown.trimmed().isEmpty(), "Введите комментарий.");
+        require(!markdown.trimmed().isEmpty(), "Enter a comment.");
         const auto fresh = Project::load(projectPath());
         const auto *latest = fresh.find(task.id);
-        require(latest && latest->relativePath == task.relativePath, "Задача недоступна по прежнему пути.");
+        require(latest && latest->relativePath == task.relativePath, "The task is no longer available at its previous path.");
         auto data = YAML::Clone(latest->data);
         auto notes = data["comments"];
         YAML::Node entry;
@@ -744,7 +757,7 @@ bool CardController::post(QQuickTextDocument *editor, const QString &reference, 
         if (!reference.isEmpty()) {
             auto original = notes[commentIndex(notes, reference)];
             if (edit)
-                require(value(original["actor"]) == "Владелец", "Можно редактировать свои комментарии.");
+                require(value(original["actor"]) == "Владелец", "You can edit only your own comments.");
             if (value(original["id"]).isEmpty())
                 original["id"] = QUuid::createUuid().toString(QUuid::WithoutBraces).toStdString();
             if (edit)
@@ -768,7 +781,7 @@ bool CardController::post(QQuickTextDocument *editor, const QString &reference, 
         forgetSavedImages();
         doc.clear();
         emit reloadRequested();
-    }, edit ? "Комментарий сохранён" : "Комментарий добавлен");
+    }, edit ? "Comment saved" : "Comment posted");
 }
 
 bool CardController::editMetadata(const QString &tags, const QString &level)
@@ -791,7 +804,7 @@ bool CardController::editMetadata(const QString &tags, const QString &level)
             data["level"] = level.trimmed().toStdString();
         recordEvent(data, "updated");
         commit(data, task);
-    }, "Теги и приоритет сохранены");
+    }, "Tags and priority saved");
 }
 
 bool CardController::changeStatus(const QString &target)
@@ -807,7 +820,7 @@ bool CardController::changeStatus(const QString &target)
         }
         adopt(project->changeStatus(task, target, branch, "Владелец"));
         verifyVersion();
-    }, "Статус сохранён");
+    }, "Status saved");
 }
 
 bool CardController::setBlockedReason(const QString &reason)
@@ -815,7 +828,7 @@ bool CardController::setBlockedReason(const QString &reason)
     return perform([&] {
         adopt(project->setBlockedReason(task, reason, "Владелец"));
         verifyVersion();
-    }, "Причины блокировки обновлены");
+    }, "Blockers updated");
 }
 
 void CardController::verifyVersion()
@@ -836,23 +849,23 @@ void CardController::verifyVersion()
 
 YAML::Node CardController::pendingReview(const Task &candidate, const QString &expectedRound) const
 {
-    require(candidate.status == "in_review", "Этот раунд уже закрыт.");
+    require(candidate.status == "in_review", "This review round is already closed.");
     const auto rounds = candidate.data["reviews"];
-    require(items(rounds) > 0, "Нет раунда ревью.");
+    require(items(rounds) > 0, "No review round exists.");
     const auto round = rounds[rounds.size() - 1];
-    require(value(round["state"]) == "pending", "Этот раунд уже закрыт.");
+    require(value(round["state"]) == "pending", "This review round is already closed.");
     require(!expectedRound.isEmpty() && value(round["round"]) == expectedRound,
-            "Раунд изменился. Перечитайте задачу перед решением.");
+            "This round changed. Reload the task before deciding.");
     return round;
 }
 
 void CardController::requireCurrentReview(const Project &fresh)
 {
     const auto *latest = fresh.find(task.id);
-    require(latest && latest->relativePath == task.relativePath, "Задача недоступна по прежнему пути.");
+    require(latest && latest->relativePath == task.relativePath, "The task is no longer available at its previous path.");
     if (latest->revision != task.revision) {
         staleReview = true;
-        require(false, "Карточка изменилась. Обновите раунд перед решением. Замечание сохранено в поле.");
+        require(false, "This task changed. Reload it before deciding. Your note is still in the field.");
     }
 }
 
@@ -861,22 +874,22 @@ bool CardController::reloadReview()
     return perform([&] {
         const auto fresh = Project::load(projectPath());
         const auto *latest = fresh.find(task.id);
-        require(latest, "Задача удалена из индекса проекта.");
+        require(latest, "This task was removed from the project index.");
         task = *latest;
         staleReview = false;
         verifyVersion();
         emit reloadRequested();
-    }, "Карточка обновлена. Проверьте актуальный раунд и своё замечание.");
+    }, "Task reloaded. Check the current round and your note.");
 }
 
 bool CardController::decide(const QString &expectedRound, bool accept, const QString &note)
 {
     const bool ok = perform([&] {
-        require(accept || !note.trimmed().isEmpty(), "Добавьте замечание перед возвратом в работу.");
+        require(accept || !note.trimmed().isEmpty(), "Add a review note before requesting changes.");
         const auto fresh = Project::load(projectPath());
         requireCurrentReview(fresh);
         adopt(project->decideReview(task, expectedRound, accept, note));
-    }, accept ? "Раунд принят" : "Задача возвращена в работу");
+    }, accept ? "Round approved" : "Changes requested");
     verifyVersion();
     return ok;
 }
@@ -884,17 +897,17 @@ bool CardController::decide(const QString &expectedRound, bool accept, const QSt
 void CardController::openReviewFile(const QString &expectedRound, const QString &path)
 {
     perform([&] {
-        require(!path.isEmpty(), "Укажите файл результата.");
+        require(!path.isEmpty(), "Select a result file.");
         const auto fresh = Project::load(projectPath());
         requireCurrentReview(fresh);
         const auto verified = fresh.checkReview(pendingReview(task, expectedRound), path);
-        require(QDesktopServices::openUrl(QUrl::fromLocalFile(verified)), "Не удалось открыть файл результата.");
+        require(QDesktopServices::openUrl(QUrl::fromLocalFile(verified)), "Could not open the result file.");
     });
 }
 
 void CardController::openFile(const QString &path)
 {
     perform([&] {
-        require(QDesktopServices::openUrl(QUrl::fromLocalFile(project->localFile(path))), "Не удалось открыть файл.");
+        require(QDesktopServices::openUrl(QUrl::fromLocalFile(project->localFile(path))), "Could not open the file.");
     });
 }

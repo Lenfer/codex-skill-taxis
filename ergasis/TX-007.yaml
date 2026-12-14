@@ -1,0 +1,91 @@
+id: TX-007
+caption: Подключить проекты и команды ИИ к общим YAML-данным
+status: completed
+description: Проверить изоляцию и поиск по описаниям. Реализовать сводку, выборочное
+  чтение, создание, валидацию, синхронизацию, pre-commit и задания на подзадачи. С1,
+  С2, С8, С10. Поиск по описанию добавлен и проверен на старых карточках в Qt Quick.
+tags:
+- Эргазис
+- '0.4'
+links:
+  parent: TX-002
+  blocks:
+  - TX-009
+  children:
+  - TX-010
+meta:
+  history:
+  - actor: Codex
+    action: created
+    at: '2026-12-14T16:36:30Z'
+  - actor: Codex
+    action: started
+    at: '2026-12-14T16:43:55Z'
+  - actor: Codex
+    action: review_accepted
+    at: '2026-12-14T19:01:05Z'
+    detail: Проверены все 11 команд, изоляция семи проектов с 10–50 задачами и одинаковыми
+      ID, восстановление связей, проверка подготовленного снимка, назначение исполнителя
+      и результат подзадачи, повторная подача ревью и отклонение устаревшей версии.
+  - actor: Codex
+    action: review_accepted
+    at: '2026-12-14T19:07:09Z'
+    detail: На CLI из готового пакета macOS пройден полный сценарий С10. Три подзадачи
+      назначены разным исполнителям, результаты проверены отдельными раундами. В родителе
+      сохранён сводный итог.
+  - actor: Codex
+    action: review_accepted
+    at: '2026-12-14T19:13:42Z'
+    detail: Дополнительные прогоны на macOS и Linux x64 подтвердили три части работы
+      С10 и отказ в приёмке при появлении новой зависимости в актуальном раунде С4.
+reviews:
+- round: 1
+  state: accepted
+  summary: CLI для чата, команды поиска, чтения, создания, правок, обсуждения, смены
+    статуса, ревью, проверки и синхронизации. Хук читает подготовленный снимок Git.
+    Команды записи используют общий журнал и блокировку с клиентом Qt Quick.
+  files:
+    src/ergasis/cli.cpp: d63e6ac392157bc5deba17e865eaf52195de95cb2f01eaae0e089acc1a685f6e
+    src/ergasis/cli_check.hpp: 1bcfb94bf795e5f45d4d62ada8f9cd1cc8b6736eb6f35b6d8ee8b55d7348387f
+    src/ergasis/hooks/pre-commit: b1b533d9bb78c6d50dd499878275caea7f512087722746bd7be2b81ef16dfa4b
+    src/ergasis/project.cpp: 80b1cd3c7499994b43135c56a6e676f9fcc57460ae89db5f05b1a817360fbb79
+    src/ergasis/project.hpp: 7efe79b4d4ddcf9eac785a25bfb87c27dfbcc8f71cd2b4df01a9f34f6727d8c0
+    src/ergasis/test_cli.py: a68acec07dbaaf0b450ff14c1b658fbeb9e9855058f72cbcd751cceb8bfeb38f
+  decision_by: Codex
+  decision_at: '2026-12-14T19:01:05Z'
+  note: Проверены все 11 команд, изоляция семи проектов с 10–50 задачами и одинаковыми
+    ID, восстановление связей, проверка подготовленного снимка, назначение исполнителя
+    и результат подзадачи, повторная подача ревью и отклонение устаревшей версии.
+- round: 2
+  state: accepted
+  summary: CLI для чата, команды поиска, чтения, создания, правок, обсуждения, смены
+    статуса, ревью, проверки и синхронизации. Хук читает подготовленный снимок Git.
+    Команды записи используют общий журнал и блокировку с клиентом Qt Quick.
+  files:
+    src/ergasis/cli.cpp: d63e6ac392157bc5deba17e865eaf52195de95cb2f01eaae0e089acc1a685f6e
+    src/ergasis/cli_check.hpp: 1bcfb94bf795e5f45d4d62ada8f9cd1cc8b6736eb6f35b6d8ee8b55d7348387f
+    src/ergasis/hooks/pre-commit: b1b533d9bb78c6d50dd499878275caea7f512087722746bd7be2b81ef16dfa4b
+    src/ergasis/project.cpp: 80b1cd3c7499994b43135c56a6e676f9fcc57460ae89db5f05b1a817360fbb79
+    src/ergasis/project.hpp: 7efe79b4d4ddcf9eac785a25bfb87c27dfbcc8f71cd2b4df01a9f34f6727d8c0
+    src/ergasis/test_cli.py: 7350dd2b5f0edf81481bf5943ab78228e48ec72148c20a767c0ed86992ce8d02
+  decision_by: Codex
+  decision_at: '2026-12-14T19:07:09Z'
+  note: На CLI из готового пакета macOS пройден полный сценарий С10. Три подзадачи
+    назначены разным исполнителям, результаты проверены отдельными раундами. В родителе
+    сохранён сводный итог.
+- round: 3
+  state: accepted
+  summary: CLI для чата, команды поиска, чтения, создания, правок, обсуждения, смены
+    статуса, ревью, проверки и синхронизации. Хук читает подготовленный снимок Git.
+    Команды записи используют общий журнал и блокировку с клиентом Qt Quick.
+  files:
+    src/ergasis/cli.cpp: d63e6ac392157bc5deba17e865eaf52195de95cb2f01eaae0e089acc1a685f6e
+    src/ergasis/cli_check.hpp: 1bcfb94bf795e5f45d4d62ada8f9cd1cc8b6736eb6f35b6d8ee8b55d7348387f
+    src/ergasis/hooks/pre-commit: b1b533d9bb78c6d50dd499878275caea7f512087722746bd7be2b81ef16dfa4b
+    src/ergasis/project.cpp: 80b1cd3c7499994b43135c56a6e676f9fcc57460ae89db5f05b1a817360fbb79
+    src/ergasis/project.hpp: 7efe79b4d4ddcf9eac785a25bfb87c27dfbcc8f71cd2b4df01a9f34f6727d8c0
+    src/ergasis/test_cli.py: cce147f879ec03c1891c75df5272a87feb43a687e7b2cb1d262eefd3f5078d75
+  decision_by: Codex
+  decision_at: '2026-12-14T19:13:42Z'
+  note: Дополнительные прогоны на macOS и Linux x64 подтвердили три части работы С10
+    и отказ в приёмке при появлении новой зависимости в актуальном раунде С4.

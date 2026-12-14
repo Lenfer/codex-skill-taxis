@@ -90,7 +90,9 @@ reviews:
     shutil.copyfile(repository / "design/assets/taxis-symbol.svg", assets / "taxis-symbol.svg")
     env = dict(os.environ, QT_QUICK_BACKEND="software")
     if startup:
-        args = ["--smoke-startup", str(sample)]
+        other = sample.with_name("second project")
+        shutil.copytree(sample, other)
+        args = ["--smoke-startup", str(sample), str(other)]
     else:
         captures.mkdir(parents=True, exist_ok=True)
         args = [str(sample), str(captures)]

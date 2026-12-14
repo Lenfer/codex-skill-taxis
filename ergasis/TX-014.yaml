@@ -1,0 +1,50 @@
+id: TX-014
+caption: Редактировать зеркальные связи из карточки
+description: Б05 и С2, дизайн 11.6. Проверить смену родителя, зависимости, зеркальную
+  запись, совместимость с subtasks и запрет циклов.
+status: completed
+tags:
+- Эргазис
+- '0.4'
+links:
+  parent: TX-008
+git:
+  branch: dev
+meta:
+  history:
+  - actor: Codex
+    action: created
+    at: '2026-12-14T18:12:12Z'
+  - actor: Codex
+    action: started
+    at: '2026-12-14T18:12:12Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-14T18:16:49Z'
+  - actor: Codex
+    action: review_accepted
+    at: '2026-12-14T18:26:22Z'
+    detail: Техническая приёмка. Проверены выбор связанной задачи в интерфейсе, зеркальная
+      зависимость, отклонение цикла, смена родителя со старым subtasks и снятие обратной
+      ссылки. Сборка с проверкой предупреждений Clang, статический анализ C++ и нативный
+      прогон Qt Quick прошли.
+reviews:
+- round: 1
+  state: accepted
+  summary: Родитель, подзадачи и зависимости редактируются из карточки. Стенд Qt Quick
+    подтвердил запись обеих сторон зависимости, отклонение цикла и смену родителя
+    с удалением старой записи subtasks. Удаление карточки снимает обратные ссылки,
+    а изменение связей записывается в историю. Операция использует общий журнал и
+    повторную проверку версии.
+  files:
+    src/ergasis/project.cpp: af1c28411dad4ec061d52ea326810edb2a9f280570f01a92a308e01f303ab06e
+    src/ergasis/project.hpp: e4721c23ad0277b6816104a918d276d8f6bccbcbe1a310ea57cd3f5c92200cbe
+    src/ergasis/card.cpp: 1ffc1ed377635eb8e41065205c71701aa9de9d42feb6a4a44e64a09e956feb1f
+    src/ergasis/card.hpp: 668b148c3eefb378e3ebddf5a733a712ebe3dd4d6e0802a9105e65da73a56090
+    src/ergasis/Card.qml: 915f945039ae1de58c080ff207f6412e14f3b0ab18a6cf1765c48631c84ac3ef
+  decision_by: Codex
+  decision_at: '2026-12-14T18:26:22Z'
+  note: Техническая приёмка. Проверены выбор связанной задачи в интерфейсе, зеркальная
+    зависимость, отклонение цикла, смена родителя со старым subtasks и снятие обратной
+    ссылки. Сборка с проверкой предупреждений Clang, статический анализ C++ и нативный
+    прогон Qt Quick прошли.

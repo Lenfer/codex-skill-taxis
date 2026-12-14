@@ -1,0 +1,22 @@
+schema_version: 1
+project:
+  name: Таксис
+  prefix: TX
+  logo: design/assets/taxis-symbol.svg
+next_number: 16
+tasks:
+  TX-001: ergasis/TX-001.yaml
+  TX-002: ergasis/TX-002.yaml
+  TX-003: ergasis/TX-003.yaml
+  TX-004: ergasis/TX-004.yaml
+  TX-005: ergasis/TX-005.yaml
+  TX-006: ergasis/TX-006.yaml
+  TX-007: ergasis/TX-007.yaml
+  TX-008: ergasis/TX-008.yaml
+  TX-009: ergasis/TX-009.yaml
+  TX-010: ergasis/TX-010.yaml
+  TX-011: ergasis/TX-011.yaml
+  TX-012: ergasis/TX-012.yaml
+  TX-013: ergasis/TX-013.yaml
+  TX-014: ergasis/TX-014.yaml
+  TX-015: ergasis/TX-015.yaml

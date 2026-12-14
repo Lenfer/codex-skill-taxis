@@ -4,6 +4,7 @@
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QIcon>
+#include <QLocale>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickWindow>
@@ -17,10 +18,12 @@ int main(int argc, char **argv)
 {
     if (!qEnvironmentVariableIsSet("QT_QUICK_BACKEND") && !qEnvironmentVariableIsSet("QSG_RHI_BACKEND"))
         qputenv("QT_QUICK_BACKEND", "software");
+    QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedKingdom));
+    QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
     QGuiApplication app(argc, argv);
     app.setOrganizationName("Taxis");
     app.setApplicationName("Ergasis");
-    app.setApplicationDisplayName("Эргазис");
+    app.setApplicationDisplayName("Ergasis");
 #ifndef Q_OS_MACOS
     app.setWindowIcon(QIcon(QStringLiteral(":/ergasis/app-icon.png")));
 #endif
@@ -29,7 +32,7 @@ int main(int argc, char **argv)
 #endif
 
     auto args = app.arguments();
-    const bool startupTest = args.size() == 3 && args[1] == "--smoke-startup";
+    const bool startupTest = args.size() >= 3 && args[1] == "--smoke-startup";
     std::optional<QTemporaryDir> isolatedSettings;
     if (startupTest) {
         isolatedSettings.emplace(QDir::temp().filePath("ergasis-startup-XXXXXX"));
@@ -40,9 +43,12 @@ int main(int argc, char **argv)
         args.removeAt(1);
     }
     Workspace workspace;
-    const auto root = args.size() > 1 ? args[1] : QDir::currentPath();
-    if (args.size() > 1 || (workspace.current().isEmpty() && QFileInfo::exists(QDir(root).filePath("ergasis.yaml"))))
-        workspace.openProject(QUrl::fromLocalFile(QFileInfo(root).absoluteFilePath()));
+    bool openedRequestedProjects = true;
+    const auto roots = args.sliced(1);
+    for (const auto &root : roots)
+        openedRequestedProjects &= workspace.openProject(QUrl::fromLocalFile(QFileInfo(root).absoluteFilePath()));
+    if (roots.isEmpty() && workspace.current().isEmpty() && QFileInfo::exists("ergasis.yaml"))
+        workspace.openProject(QUrl::fromLocalFile(QDir::currentPath()));
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("workspace", &workspace);
@@ -52,7 +58,8 @@ int main(int argc, char **argv)
     if (startupTest) {
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
         QTimer::singleShot(0, &app, [&] {
-            const bool ready = window && window->isVisible() && !workspace.tasks().isEmpty();
+            const bool ready = openedRequestedProjects && window && window->isVisible()
+                && !workspace.tasks().isEmpty() && workspace.projects().size() == roots.size();
             if (ready)
                 qInfo("PASS packaged Ergasis window and legacy board opened");
             else

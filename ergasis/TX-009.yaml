@@ -1,0 +1,78 @@
+id: TX-009
+caption: Проверить новую сборку на задачах Таксиса
+status: completed
+description: |-
+  Пройти С1–С10, открыть старые карточки и вложения, сравнить нативный рендер с Design 0.4, замерить память и подготовить сборки для macOS, Linux и Windows.
+
+  Сборка и нативные регрессии на macOS arm64 и Debian 13 x64 прошли. Самостоятельный пакет macOS запущен, физический след в покое 51 МБ, RSS 129,2 МиБ. Пакет .deb установлен в чистом Debian, CLI и интерфейс запускаются. RSS в тесте Debian без дисплея 97,6 МиБ.
+
+  Архив macOS: src/ergasis/_dist/ergasis-macos-arm64.tar.gz
+  SHA-256: 0a2f6787abfbedc63060d1b72a793e305cbb46d778f949cb5f7535891f60f179
+  Пакет Debian: src/ergasis/_dist/_linux-x64/ergasis_0.4.0_amd64.deb
+  SHA-256: 4e41b3b496b431024ef8224b820935d6c52767f6a1a275461baab7597ed36207
+
+  Код, ассеты, тесты и CI опубликованы одним коммитом 69bb223ad0e1de69496ac3eecfadc35d3095aa1e в ветке codex/feature/ergasis-release.
+  Черновой PR в dev: https://github.com/Lenfer/codex-skill-taxis/pull/1
+  Windows x64 завершился с ошибкой упаковки: https://github.com/Lenfer/codex-skill-taxis/actions/runs/49374510730/job/151956008720
+  MSVC x64 собрал приложение и CLI. Прошли интеграционные тесты CLI, включая старые YAML, ревью и проверку staged-файлов. На `cmake --install` Qt 6.8.3 отклонил относительный путь `package/bin/qt.conf`. Проверка упакованного окна и загрузка Windows-архива пропущены.
+
+  Linux x64 прошёл CI, включая сборку, нативные регрессии и публикацию .deb: https://github.com/Lenfer/codex-skill-taxis/actions/runs/49374510730/artifacts/16802055722
+  Задание macOS было отменено до запуска шагов: https://github.com/Lenfer/codex-skill-taxis/actions/runs/49374510730/job/151956009430
+  В том же PR отправлен отдельно разрешённый коммит f8046a7b0d85bc6be63154c8884a93b8912a9c40 с абсолютным префиксом установки пакета и переходом на macos-15 arm64. Установка macOS с абсолютным префиксом, запуск CLI из пакета и открытие старой доски из пакета локально прошли.
+  Повторный прогон Windows x64 прошёл: https://github.com/Lenfer/codex-skill-taxis/actions/runs/49375636194/job/151960065682
+  Проверены нативная сборка MSVC x64, регрессии CLI, установка Qt, CLI из пакета и открытие старой доски в упакованном приложении. На шаге запуска из PATH и путей импорта удалён Qt SDK.
+  Артефакт ergasis-windows-x64 содержит ergasis-windows-x64.tar.gz: https://github.com/Lenfer/codex-skill-taxis/actions/runs/49375636194/artifacts/16802580986
+  SHA-256 архива GitHub Actions: 5babc184441f795d4c2299cbc2578d950b0a412e144fabaf51460d207db34928
+  Повторный прогон Linux x64 также прошёл: https://github.com/Lenfer/codex-skill-taxis/actions/runs/49375636194/artifacts/16802116888
+tags:
+- Эргазис
+- '0.4'
+links:
+  parent: TX-002
+  depends_on:
+  - TX-005
+  - TX-006
+  - TX-007
+  - TX-008
+meta:
+  history:
+  - actor: Codex
+    action: created
+    at: '2026-12-14T16:36:30Z'
+  - actor: Codex
+    action: started
+    at: '2026-12-14T19:01:30Z'
+    detail: Собран и запущен самостоятельный пакет macOS arm64. CLI проверил рабочий
+      проект. Память в покое составила 51 МБ физического следа и 129,2 МиБ RSS. Проверка
+      Linux x64 выполняется в локальном Docker.
+  - actor: Codex
+    action: tested
+    at: '2026-12-14T19:13:42Z'
+    detail: Сборка и нативные регрессии на macOS arm64 и Debian 13 x64 прошли. Самостоятельный
+      пакет macOS запущен, физический след в покое 51 МБ, RSS 129,2 МиБ. Пакет .deb
+      установлен в чистом Debian, CLI и интерфейс запускаются. RSS в тесте Debian
+      без дисплея 97,6 МиБ.
+  - actor: Codex
+    action: updated
+    at: '2026-12-14T19:36:20Z'
+    detail: Один коммит опубликован, открыт черновой PR №1 в dev. Перед отправкой
+      прошли локальные тесты CLI и Qt Quick, включая запуск со старой доской.
+      Дожидаемся результата Windows x64.
+  - actor: Codex
+    action: tested
+    at: '2026-12-14T19:39:55Z'
+    detail: Windows x64 завершил сборку и тесты CLI. Упаковка остановилась при записи
+      qt.conf из-за относительного префикса установки. Абсолютный путь исправлен локально.
+      Linux x64 прошёл. Задание macOS было отменено до запуска шагов.
+  - actor: Codex
+    action: updated
+    at: '2026-12-14T19:41:42Z'
+    detail: Дополнительный разрешённый коммит с правкой workflow отправлен в PR №1.
+      Команда установки и запуск пакета со старой доской проверены на macOS.
+      GitHub Actions запустил повторную проверку Windows x64.
+  - actor: Codex
+    action: tested
+    at: '2026-12-14T19:44:40Z'
+    detail: Повторный Windows x64 завершился успешно. Пройдены сборка MSVC x64,
+      регрессии CLI, упаковка и запуск программы со старой доской из пакета.
+      GitHub Actions сохранил артефакт 16802580986. Linux x64 также прошёл повторный CI.

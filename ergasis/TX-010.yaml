@@ -1,0 +1,61 @@
+id: TX-010
+caption: Подключать и переключать папки из шапки
+description: Сценарии 11.1 и 11.2. Подключение папки, выделение выбранного проекта,
+  ошибка с путём и отключение папки из приложения.
+tags:
+- Эргазис
+- '0.4'
+links:
+  parent: TX-007
+git:
+  branch: dev
+meta:
+  history:
+  - actor: Codex
+    action: created
+    at: '2026-12-14T17:40:29Z'
+  - actor: Codex
+    action: started
+    at: '2026-12-14T17:40:29Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-14T17:40:29Z'
+  - actor: Codex
+    action: review_requested
+    at: '2026-12-14T18:26:22Z'
+    detail: Техническая перепроверка актуальной версии файлов.
+  - actor: Codex
+    action: review_accepted
+    at: '2026-12-14T18:26:22Z'
+    detail: Техническая приёмка. Проверены изоляция проектов, восстановление выбранной
+      папки после перезапуска, путь при ошибке и сохранение данных при отключении
+      папки. Сборка с проверкой предупреждений Clang, статический анализ C++ и нативный
+      прогон Qt Quick прошли.
+reviews:
+- round: 1
+  state: superseded
+  summary: На двух папках проверено, что доски изолированы, при ошибке активный проект
+    остаётся доступен, отключение сохраняет файлы. Клиент записывает выбранный проект
+    в настройки.
+  files:
+    src/ergasis/Main.qml: a83f59385655fc1e07b30d701f7a13db511dd545e560194b3fae10a8a2a7b71c
+    src/ergasis/workspace.cpp: 5d46ce2f19cd3cb9c4514c1393eb0cc12d8d5175eb8f65b00cad92f3cdd8b5ae
+    src/ergasis/workspace.hpp: a838577cfdb1bf1aaa6844b331d4a381a84d62d7fa16c6c2b984990f55bd9ca3
+    src/ergasis/main.cpp: 646730f619dd1bc619225d9fd516db0cdce8dc0a01b5cb32a21f5f997c1d4bed
+- round: 2
+  summary: На двух папках проверено, что доски изолированы, при ошибке активный проект
+    остаётся доступен, отключение сохраняет файлы. Клиент записывает выбранный проект
+    в настройки.
+  files:
+    src/ergasis/Main.qml: 5c909f4912c36d2cc9d72b2bc606f6f03b3e18af9433ba89358fd2f9dd4a31e8
+    src/ergasis/workspace.cpp: a68dbca01ebea45b3713ca13ded3c1ead9c7231671842cd7ed7231c6001ad800
+    src/ergasis/workspace.hpp: 99e621860d7d271be0c74476d603059dc75c2c49ea52d8f27882865282b70c4b
+    src/ergasis/main.cpp: 646730f619dd1bc619225d9fd516db0cdce8dc0a01b5cb32a21f5f997c1d4bed
+  state: accepted
+  decision_by: Codex
+  decision_at: '2026-12-14T18:26:22Z'
+  note: Техническая приёмка. Проверены изоляция проектов, восстановление выбранной
+    папки после перезапуска, путь при ошибке и сохранение данных при отключении папки.
+    Сборка с проверкой предупреждений Clang, статический анализ C++ и нативный прогон
+    Qt Quick прошли.
+status: completed
