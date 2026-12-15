@@ -29,11 +29,31 @@ def main(binary, root):
         assert (proc.returncode == 0) == ok, (args, proc.stdout, proc.stderr)
         return json.loads(proc.stdout or proc.stderr)
 
+    index_before = index.read_bytes()
+    for classification in (
+        (), ("--tag", "cli"), ("--type", " "), ("--type", "story", "--tag", "cli"),
+        ("--type", "task", "--type", "bug"),
+    ):
+        cli("create", "--caption", "Invalid", "--description", "Invalid classification", *classification, ok=False)
+    assert index.read_bytes() == index_before and not list((project / "ergasis").iterdir())
+
     description = "d" * 700 + "needle"
-    a = cli("create", "--caption", "First", "--description", description)["id"]
-    b = cli("create", "--caption", "Dependency", "--description", "Second")["id"]
+    created = cli("create", "--caption", "First", "--description", description,
+                  "--type", "feature", "--tag", " cli ", "--tag", "storage", "--tag", "cli")
+    a = created["id"]
+    assert created["type"] == "feature" and created["tags"] == ["cli", "storage"]
+    untagged = cli("create", "--caption", "Dependency", "--description", "Second", "--type", "bug")
+    b = untagged["id"]
+    assert untagged["type"] == "bug" and cli("show", b, "--full").get("tags", []) == []
     assert a != b
     assert cli("check")["ok"]
+    card_file = project / "ergasis" / f"{a}.yaml"
+    valid_card = card_file.read_bytes()
+    invalid_card = valid_card.replace(b"type: feature", b"type: story")
+    assert invalid_card != valid_card
+    card_file.write_bytes(invalid_card)
+    assert "type" in {error["field"] for error in cli("check", ok=False)["errors"]}
+    card_file.write_bytes(valid_card)
     # A literal option-like caption is data when it follows a value-taking option.
     cli("update", b, "--caption", "--project")
     assert cli("show", b)["caption"] == "--project"
@@ -42,7 +62,12 @@ def main(binary, root):
     brief = cli("show", a)
     assert brief["description_truncated"] and len(brief["description"]) == 600
     assert cli("show", a, "--section", "description") == description
-    assert cli("show", a, "--full")["description"] == description
+    full = cli("show", a, "--full")
+    assert full["description"] == description and full["type"] == "feature" and full["tags"] == ["cli", "storage"]
+    cli("update", a, "--type", "story", ok=False)
+    assert cli("show", a)["revision"] == brief["revision"]
+    cli("update", a, "--tag", "")
+    assert cli("show", a, "--full")["tags"] == []
     cli("show", a, "--section", "reviews", "--full", ok=False)
     cli("update", a, "--executor", "agent-1", "--result", "Assessment")
     assert cli("find", "--executor", "agent-1")[0]["id"] == a
@@ -87,6 +112,8 @@ def main(binary, root):
     cli("check", ok=False)
     assert cli("sync", "--apply")["ok"] and cli("check")["ok"]
     assert cli("show", a)["links"]["children"]["ids"] == ["T-3"]
+    assert "type" not in cli("show", "T-3")
+    assert cli("update", "T-3", "--caption", "Orphan")["caption"] == "Orphan"
 
     # Reading old minimal cards remains possible. The validator explains missing required fields.
     original = orphan.read_bytes()
@@ -100,10 +127,13 @@ def main(binary, root):
     broken_plan = cli("sync", "--apply", ok=False)
     assert broken_plan["errors"] and orphan.read_bytes() == cyclic_bytes
     orphan.write_bytes(original)
+    classified = cli("update", "T-3", "--type", "task", "--tag", "storage")
+    assert classified["type"] == "task" and classified["tags"] == ["storage"]
 
     # A manual block and two dependencies lift separately without erasing the saved plan (C2).
-    owner = cli("create", "--caption", "Owner work", "--description", "Owner task", "--actor", "Владелец")["id"]
-    child = cli("create", "--caption", "Analysis", "--description", "Assigned work")["id"]
+    owner = cli("create", "--caption", "Owner work", "--description", "Owner task", "--type", "epic",
+                "--tag", "workflow", "--actor", "Владелец")["id"]
+    child = cli("create", "--caption", "Analysis", "--description", "Assigned work", "--type", "task", "--tag", "workflow")["id"]
     cli("update", owner, "--status", "planned")
     cli("update", owner, "--relation", "add_dependency", "--other", b)
     cli("update", owner, "--relation", "add_dependency", "--other", child)
@@ -120,8 +150,10 @@ def main(binary, root):
     cli("start", child, "--branch", "feature/work")
     assert cli("find", "--executor", "analysis-agent")[0]["visible_status"] == "in_progress"
     cli("update", child, "--status", "completed", "--actor", "Владелец", ok=False)
-    implementation = cli("create", "--caption", "Implementation", "--description", "Implement change")["id"]
-    verification = cli("create", "--caption", "Verification", "--description", "Check change")["id"]
+    implementation = cli("create", "--caption", "Implementation", "--description", "Implement change",
+                         "--type", "task", "--tag", "workflow")["id"]
+    verification = cli("create", "--caption", "Verification", "--description", "Check change",
+                       "--type", "task", "--tag", "workflow")["id"]
     for part, executor, result_note in (
         (implementation, "implementation-agent", "Implementation ready"),
         (verification, "verification-agent", "Verification ready"),

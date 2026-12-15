@@ -12,6 +12,10 @@ ApplicationWindow {
     minimumHeight: 550
     visible: true
     title: "Ergasis"
+    FontLoader { id: bodyTypeface; source: "qrc:/ergasis/GolosText.ttf" }
+    FontLoader { id: monoTypeface; source: "qrc:/ergasis/JetBrainsMono.ttf" }
+    font.family: bodyTypeface.status === FontLoader.Ready ? bodyTypeface.name : Qt.application.font.family
+    readonly property string monoFontFamily: monoTypeface.status === FontLoader.Ready ? monoTypeface.name : font.family
     color: "#101010"
     property color panel: "#191919"
     property color surface: "#1e1e1e"
@@ -251,7 +255,13 @@ ApplicationWindow {
     component Label: Text {
         color: window.textColor
         font.pixelSize: 13
+        font.family: window.font.family
+        font.weight: Font.Normal
         verticalAlignment: Text.AlignVCenter
+    }
+    component Heading: Label {
+        font.family: window.monoFontFamily
+        font.weight: Font.DemiBold
     }
     component Action: Button {
         id: control
@@ -263,7 +273,7 @@ ApplicationWindow {
             id: label
             text: control.text
             horizontalAlignment: Text.AlignHCenter
-            font.weight: Font.DemiBold
+            font.weight: control.selected ? Font.DemiBold : Font.Medium
             color: control.selected ? window.textColor : window.muted
         }
         background: Rectangle {
@@ -288,7 +298,7 @@ ApplicationWindow {
             id: label
             text: newTask.text; horizontalAlignment: Text.AlignHCenter
             color: newTask.primary ? "#171717" : window.textColor
-            font.weight: Font.DemiBold
+            font.weight: newTask.primary ? Font.DemiBold : Font.Medium
         }
         background: Rectangle {
             radius: 7
@@ -322,7 +332,7 @@ ApplicationWindow {
         }
         contentItem: RowLayout {
             spacing: 12
-            Label { text: row.task.id; color: window.muted; Layout.preferredWidth: 78; font.weight: Font.DemiBold }
+            Label { text: row.task.id; color: window.muted; Layout.preferredWidth: 78 }
             Label { text: row.task.caption; Layout.fillWidth: true; elide: Text.ElideRight }
             Unread { unread: row.task.unread }
             Label {
@@ -370,7 +380,7 @@ ApplicationWindow {
                     background: Rectangle { color: window.panel; border.color: window.edge; radius: 8 }
                     contentItem: ColumnLayout {
                         spacing: 8
-                        Label { text: "Projects"; font.bold: true; font.pixelSize: 17 }
+                        Heading { objectName: "projectsHeading"; text: "Projects"; font.pixelSize: 17 }
                         ListView {
                             id: projectFolders
                             Layout.fillWidth: true
@@ -559,7 +569,12 @@ ApplicationWindow {
         anchors.rightMargin: window.boardSplit ? window.contentItem.width - window.boardPaneWidth : 0
         visible: window.activeId === ""
         ColumnLayout {
-            anchors.fill: parent; anchors.margins: 14; spacing: 10
+            anchors.fill: parent
+            anchors.margins: 14
+            anchors.leftMargin: window.boardSplit ? window.splitLaneCount === 2 ? 18 : 21 : 14
+            anchors.rightMargin: window.boardSplit ? window.splitLaneCount === 2 ? 15 : 23 : 14
+            anchors.topMargin: window.boardSplit ? 21 : 14
+            spacing: 10
             RowLayout {
                 Layout.fillWidth: true
                 visible: !window.boardSplit
@@ -597,7 +612,7 @@ ApplicationWindow {
             spacing: 10
             RowLayout {
                 Layout.fillWidth: true
-                Label { text: window.searching ? "Search" : "Board"; font.pixelSize: 20; font.bold: true }
+                Heading { objectName: "boardHeading"; text: window.searching ? "Search" : "Board"; font.pixelSize: 20 }
                 Label { text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"; color: window.muted; font.pixelSize: 11 }
                 Item { Layout.fillWidth: true }
                 Repeater {
@@ -620,6 +635,7 @@ ApplicationWindow {
                 visible: window.boardSplit && !window.searching && window.activeCount > 0
                 Layout.fillWidth: true
                 Layout.preferredHeight: implicitHeight
+                Layout.bottomMargin: window.boardSplit ? 8 : 0
                 spacing: 6
                 Repeater {
                     model: window.activeLanes
@@ -680,13 +696,14 @@ ApplicationWindow {
                 id: columns
                 visible: !window.searching && window.activeCount > 0
                 Layout.fillWidth: true; Layout.fillHeight: true
+                Layout.topMargin: window.boardSplit && window.splitLaneCount === 2 ? 5 : 0
                 contentWidth: window.boardSplit ? width : Math.max(width, 905)
                 contentHeight: height
                 clip: true; flickableDirection: Flickable.HorizontalFlick
                 ScrollBar.horizontal: ScrollBar { policy: window.boardSplit ? ScrollBar.AlwaysOff : ScrollBar.AsNeeded }
                 onContentWidthChanged: if (window.boardSplit) contentX = 0
                 RowLayout {
-                    width: columns.contentWidth; height: columns.height; spacing: 12
+                    width: columns.contentWidth; height: columns.height; spacing: window.boardSplit ? 11 : 12
                     Repeater {
                         model: window.boardSplit
                             ? window.splitLanes.slice(window.firstSplitLane, window.firstSplitLane + window.splitLaneCount)
@@ -696,17 +713,23 @@ ApplicationWindow {
                             required property var modelData
                             readonly property var rows: window.visibleTasks.filter(task => task.status === modelData.id)
                             Layout.fillHeight: true; Layout.fillWidth: true; Layout.preferredWidth: 170
-                            spacing: 7
+                            spacing: window.boardSplit ? 13 : 7
                             RowLayout {
                                 Layout.fillWidth: true
-                                Label { text: lane.modelData.name; font.bold: true; font.pixelSize: 12; Layout.fillWidth: true; elide: Text.ElideRight }
+                                Label { text: lane.modelData.name; font.weight: Font.Medium; font.pixelSize: 12; Layout.fillWidth: true; elide: Text.ElideRight }
                                 Label { text: lane.rows.length; color: window.muted; font.pixelSize: 11 }
+                            }
+                            Rectangle {
+                                visible: window.boardSplit
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 1
+                                color: window.edge
                             }
                             ListView {
                                 id: cardsInLane
                                 objectName: "boardLane-" + lane.modelData.id
                                 Layout.fillWidth: true; Layout.fillHeight: true
-                                clip: true; spacing: 8; model: lane.rows
+                                clip: true; spacing: window.boardSplit ? 12 : 8; model: lane.rows
                                 ScrollBar.vertical: ScrollBar {}
                                 delegate: ItemDelegate {
                                     id: tile
@@ -714,7 +737,9 @@ ApplicationWindow {
                                     required property var modelData
                                     objectName: "boardTask-" + modelData.id
                                     width: cardsInLane.width
-                                    height: tileBody.implicitHeight + 24
+                                    height: window.boardSplit
+                                        ? Math.max(tileBody.implicitHeight + 24, window.drawerId === tile.modelData.id ? 192 : 152)
+                                        : tileBody.implicitHeight + 24
                                     padding: 12
                                     Accessible.name: modelData.id + " " + modelData.caption
                                     ToolTip.visible: hovered && (caption.truncated || tag.truncated)
@@ -737,18 +762,18 @@ ApplicationWindow {
                                     }
                                     contentItem: ColumnLayout {
                                         id: tileBody
-                                        spacing: 7
+                                        spacing: window.boardSplit ? 9 : 7
                                         RowLayout {
                                             Layout.fillWidth: true
-                                            Label { text: tile.modelData.id; color: window.muted; font.pixelSize: 11; Layout.fillWidth: true; elide: Text.ElideRight }
+                                            Label { text: tile.modelData.id; color: window.muted; font.family: window.monoFontFamily; font.pixelSize: 11; Layout.fillWidth: true; elide: Text.ElideRight }
                                             Label {
                                                 id: tag
                                                 visible: tile.modelData.tags.length > 0
                                                 text: tile.modelData.tags.join(" · ")
                                                 Layout.maximumWidth: tile.width * 0.48; elide: Text.ElideRight
                                                 leftPadding: 6; rightPadding: 6; topPadding: 3; bottomPadding: 3
-                                                color: window.mint; font.pixelSize: 10
-                                                Rectangle { anchors.fill: parent; z: -1; color: "#20332f"; radius: 5 }
+                                                color: "#e2d5f4"; font.pixelSize: 10
+                                                Rectangle { anchors.fill: parent; z: -1; color: "#332943"; radius: 5 }
                                             }
                                         }
                                         Label {
@@ -769,6 +794,13 @@ ApplicationWindow {
                                         Label {
                                             Layout.fillWidth: true; color: window.muted; font.pixelSize: 11
                                             text: "Files " + tile.modelData.attachments + "   Comments " + tile.modelData.comments
+                                        }
+                                        Item { visible: window.boardSplit; Layout.fillHeight: true }
+                                        Rectangle {
+                                            visible: window.boardSplit && window.drawerId === tile.modelData.id
+                                            Layout.fillWidth: true
+                                            Layout.preferredHeight: 1
+                                            color: window.edge
                                         }
                                         RowLayout {
                                             visible: tile.modelData.unread || window.drawerId === tile.modelData.id
@@ -856,6 +888,8 @@ ApplicationWindow {
             required pinned
             objectName: "card-" + taskId
             controller: handle
+            bodyFontFamily: window.font.family
+            monoFontFamily: window.monoFontFamily
             onChangesRequested: eventIds => workspace.markChangesRead(taskId, eventIds)
             Component.onCompleted: waitingChanges = workspace.taskChanges(taskId)
             Connections {
@@ -864,6 +898,7 @@ ApplicationWindow {
             }
             visible: pinned ? window.activeId === taskId : window.activeId === "" && window.drawerId === taskId
             readonly property bool split: window.boardSplit && !pinned && !full
+            embedded: split
             x: split ? window.boardPaneWidth : pinned || full ? (window.contentItem.width - width) / 2 : window.contentItem.width - width - 12
             y: split ? 0 : pinned || full ? 13 : 53
             width: split ? window.contentItem.width - window.boardPaneWidth

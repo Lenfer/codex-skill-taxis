@@ -189,7 +189,7 @@ Task taskFrom(const QString &path, const QByteArray &bytes)
         fail(path + " requires id, caption, and status");
     return {id, caption, value(data["description"]), status, path,
             QDate::fromString(value(data["due_date"]), Qt::ISODate),
-            values(data["tags"]), digest(bytes), data};
+            values(data["tags"]), digest(bytes), data, QString::fromUtf8(bytes)};
 }
 
 } // namespace
@@ -206,6 +206,19 @@ QStringList values(const YAML::Node &node)
         for (const auto &item : node)
             result.append(value(item));
     return result;
+}
+
+const QStringList &taskTypes()
+{
+    static const QStringList types{"feature", "epic", "task", "bug"};
+    return types;
+}
+
+QString taskTypeError(const YAML::Node &task)
+{
+    if (!taskTypes().contains(value(task["type"])))
+        return "Choose a task type: feature, epic, task, or bug.";
+    return {};
 }
 
 bool Task::blocked() const
@@ -335,6 +348,9 @@ Task Project::saveUnlocked(const Task &before, YAML::Node updated) const
         fail("This task changed on disk. Copy your edits before reopening it.");
     const auto bytes = serialize(updated);
     const auto after = taskFrom(before.relativePath, bytes);
+    if (before.data["type"].IsDefined() || after.data["type"].IsDefined())
+        if (const auto error = taskTypeError(after.data); !error.isEmpty())
+            fail(error);
     writeAtomically(path, bytes);
     return after;
 }
@@ -585,10 +601,24 @@ Deletion prepareDeletion(const Project &project, const Task &task)
 
 } // namespace
 
-Task Project::createTask(const QString &caption, const QString &description, const QString &actor) const
+Task Project::createTask(const QString &caption, const QString &description, const QString &type,
+                         const QStringList &tags, const QString &actor) const
 {
     if (caption.trimmed().isEmpty() || description.trimmed().isEmpty())
         fail("A new task needs a title and description.");
+    YAML::Node card;
+    card["type"] = type.toStdString();
+    card["tags"] = YAML::Node(YAML::NodeType::Sequence);
+    QStringList components = tags;
+    for (auto &tag : components)
+        tag = tag.trimmed();
+    components.removeAll(QString());
+    components.removeDuplicates();
+    for (const auto &tag : components)
+        card["tags"].push_back(tag.toStdString());
+    if (const auto error = taskTypeError(card); !error.isEmpty())
+        fail(error);
+
     const auto journal = transactionPath(root);
     QLockFile lock(journal + ".lock");
     takeLock(lock);
@@ -619,7 +649,6 @@ Task Project::createTask(const QString &caption, const QString &description, con
     const auto path = "ergasis/" + id + ".yaml";
     if (number >= std::numeric_limits<qlonglong>::max() || QFileInfo::exists(root.filePath(path)))
         fail("Task number is in use or out of range: " + id);
-    YAML::Node card;
     card["id"] = id.toStdString();
     card["caption"] = caption.trimmed().toStdString();
     card["description"] = description.toStdString();

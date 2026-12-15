@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="16" viewBox="0 0 920 160" role="img" aria-labelledby="ergasis-wordmark-title">
+  <title id="ergasis-wordmark-title">Эргазис</title>
+  <defs>
+    <linearGradient id="ergasis-enamel" x1="0" y1="10" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF7E7"/>
+      <stop offset=".55" stop-color="#F5EBD5"/>
+      <stop offset="1" stop-color="#B7CEC5"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#ergasis-enamel)" fill-rule="evenodd">
+    <path id="e-reversed" d="M0 10H61Q120 10 120 69V91Q120 150 61 150H0L11 120H57Q87 120 87 89V71Q87 40 57 40H11Z"/>
+    <path id="er" d="M140 10H210Q259 10 259 58Q259 106 210 106H173V139L140 150ZM173 40V76H207Q226 76 226 58T207 40Z"/>
+    <path id="ghe" d="M280 10H389L378 40H313V139L280 150Z"/>
+    <path id="a" d="M360 150L411 10H450L501 150H466L457 123H403L394 150ZM412 95H448L430 42Z"/>
+    <path id="ze" d="M515 10H580Q624 10 624 48Q624 69 606 78Q628 86 628 110Q628 150 581 150H515L526 120H578Q595 120 595 106Q595 92 578 92H544V65H575Q591 65 591 52Q591 40 575 40H526Z"/>
+    <path id="i" d="M650 10H682V98L744 10H776V150H744V62L682 150H650Z"/>
+    <path id="es" d="M920 10L909 40H863Q833 40 833 71V89Q833 120 863 120H909L920 150H859Q800 150 800 91V69Q800 10 859 10Z"/>
+  </g>
+  <path id="visor" fill="#53D2BB" d="M1 77Q43 75 88 63L87 86L48 99Z"/>
+</svg>

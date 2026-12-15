@@ -40,7 +40,8 @@ public:
                           const QString &resolution = {}, const QString &comparedValue = {}, const QString &field = {});
     Q_INVOKABLE bool post(QQuickTextDocument *editor, const QString &reference = {}, bool edit = false);
     Q_INVOKABLE bool loadComment(QQuickTextDocument *editor, const QString &reference);
-    Q_INVOKABLE bool editMetadata(const QString &tags, const QString &level);
+    Q_INVOKABLE bool editMetadata(const QString &type, const QStringList &tags, const QString &level,
+                                  const QString &expectedRevision);
     Q_INVOKABLE bool changeStatus(const QString &target);
     Q_INVOKABLE bool setBlockedReason(const QString &reason);
     Q_INVOKABLE bool transformImage(QQuickTextDocument *editor, int position, int width, int direction);

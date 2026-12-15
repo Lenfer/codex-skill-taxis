@@ -1,0 +1,40 @@
+type: task
+tags:
+  - ergasis
+  - Типографика
+id: TX-017
+caption: Применить утверждённую типографику Эргазиса
+description: Golos Text для текста и названий задач, JetBrains Mono для коротких заголовков, основная кнопка весом 600. Включить шрифты в пакет, проверить нативный клиент и приложить снимки после сборки.
+status: in_progress
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-15T11:18:19Z
+    - actor: Codex
+      action: updated
+      at: 2026-12-15T11:21:38Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-15T11:22:01Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-15T11:22:01Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-15T11:27:15Z
+assignment:
+  executor: Codex
+  result: Техническая приёмка Codex, 15.12.2026. Golos Text в названиях задач и тексте, JetBrains Mono в коротких заголовках, основная кнопка Golos Text 600. Обе гарнитуры и лицензии включены в Qt-ресурсы. Пройдены нативная регрессия при ширинах 1024 и 1360, регрессия CLI, проверка подписи и запуск локального Эргазис.app с двумя проектами. Проверено на macOS.
+git:
+  branch: dev
+comments:
+  - id: 7cabce82-64c4-4489-91fa-04ce71fda6b4
+    actor: Codex
+    at: 2026-12-15T11:22:01Z
+    body: Техническая приёмка пройдена и записана в результате задачи. Текущий клиент разрешает перевод в Completed только актору «Владелец».
+  - id: 8d92ff43-9018-4612-b8cb-618dff956565
+    actor: Codex
+    at: 2026-12-15T11:27:15Z
+    body: "Повторная техническая приёмка по стресс-макету Penpot серии 12. На 1024 × 850 и 1360 × 850 обе кнопки решения имеют высоту 34 px и подписи Golos Text 10 px, вес 600. Проверены переход к последнему из 125 изменений, поступление нового события без сдвига панели, изменённые файлы и смена раунда. Снимки: _work/ergasis-review-pixel/verified/qt-stress-new-1024.png и _work/ergasis-review-pixel/verified/qt-stress-new-1360.png."

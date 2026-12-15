@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="455" viewBox="0 0 990 455">
+  <title>Ergasis task properties · approved dialog</title>
+  <desc>Task properties with tags and without tags. A chosen type enables Save in both states.</desc>
+  <style>
+    text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #fefefe; }
+    .heading { font-size: 20px; font-weight: 700; }
+    .label { font-size: 13px; font-weight: 600; }
+    .value { font-size: 14px; }
+    .hint { font-size: 12px; fill: #b7b7b7; }
+    .strong { font-size: 13px; font-weight: 700; }
+    .muted { fill: #b7b7b7; }
+    .ink { fill: #101010; }
+    .mint { fill: #7dd9d0; }
+    .panel { fill: #191919; stroke: #2b2b2b; }
+    .input { fill: #141414; stroke: #3b3b3b; }
+    .button { fill: #1e1e1e; stroke: #3b3b3b; }
+    .accent { fill: #ff6363; }
+    .selected { fill: #213332; stroke: #7dd9d0; }
+    .line { stroke: #2b2b2b; }
+  </style>
+  <rect width="990" height="455" rx="16" fill="#101010"/>
+  <g transform="translate(34 43)">
+    <text class="hint" x="0" y="-14">Сохранённые свойства</text>
+    <rect class="panel" width="456" height="369" rx="12"/>
+    <text class="heading" x="24" y="41">Task properties</text>
+    <text class="label" x="24" y="82">Type</text>
+    <rect class="input" x="24" y="94" width="408" height="40" rx="7"/>
+    <path class="line" d="M126 101v26 M228 101v26 M330 101v26"/>
+    <rect class="selected" x="27" y="97" width="96" height="34" rx="5"/>
+    <text class="strong mint" text-anchor="middle" x="75" y="119">Feature</text>
+    <text class="label" text-anchor="middle" x="177" y="119">Epic</text>
+    <text class="label" text-anchor="middle" x="279" y="119">Task</text>
+    <text class="label" text-anchor="middle" x="381" y="119">Bug</text>
+    <text class="label" x="24" y="160">Tags</text>
+    <rect class="input" x="24" y="172" width="408" height="48" rx="7"/>
+    <rect x="32" y="183" width="106" height="26" rx="5" fill="#3b3050"/>
+    <text class="label" x="40" y="201" style="fill:#e2d1fb">Onboarding</text>
+    <path d="m123 192 7 7m0-7-7 7" stroke="#e2d1fb" stroke-linecap="round"/>
+    <rect x="145" y="183" width="51" height="26" rx="5" fill="#293e57"/>
+    <text class="label" x="153" y="201" style="fill:#c6ddff">UI</text>
+    <path d="m181 192 7 7m0-7-7 7" stroke="#c6ddff" stroke-linecap="round"/>
+    <text class="value muted" x="207" y="201">Add a tag…</text>
+    <rect class="button" x="393" y="181" width="30" height="30" rx="5"/>
+    <path d="M402 196h12m-6-6v12" stroke="#fefefe" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="label" x="24" y="247">Priority</text>
+    <text class="hint" x="76" y="247">Optional</text>
+    <rect class="input" x="24" y="259" width="408" height="40" rx="7"/>
+    <text class="value" x="36" y="285">High</text>
+    <path class="line" d="M0 318h456"/>
+    <text class="strong" x="274" y="348">Cancel</text>
+    <rect class="accent" x="335" y="327" width="97" height="34" rx="6"/>
+    <text class="strong ink" text-anchor="middle" x="383.5" y="349">Save</text>
+  </g>
+  <g transform="translate(550 43)">
+    <text class="hint" x="0" y="-14">Узкое окно · без тегов</text>
+    <rect class="panel" width="406" height="369" rx="12"/>
+    <text class="heading" x="24" y="41">Task properties</text>
+    <text class="label" x="24" y="82">Type</text>
+    <rect class="input" x="24" y="94" width="358" height="40" rx="7"/>
+    <path class="line" d="M113.5 101v26 M203 101v26 M292.5 101v26"/>
+    <rect class="selected" x="295.5" y="97" width="83.5" height="34" rx="5"/>
+    <text class="label" text-anchor="middle" x="68.75" y="119">Feature</text>
+    <text class="label" text-anchor="middle" x="158.25" y="119">Epic</text>
+    <text class="label" text-anchor="middle" x="247.75" y="119">Task</text>
+    <text class="strong mint" text-anchor="middle" x="337.25" y="119">Bug</text>
+    <text class="label" x="24" y="160">Tags</text>
+    <rect class="input" x="24" y="172" width="358" height="48" rx="7"/>
+    <text class="value muted" x="36" y="201">Add a tag…</text>
+    <rect class="button" x="343" y="181" width="30" height="30" rx="5"/>
+    <path d="M352 196h12m-6-6v12" stroke="#b7b7b7" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="label" x="24" y="247">Priority</text>
+    <text class="hint" x="76" y="247">Optional</text>
+    <rect class="input" x="24" y="259" width="358" height="40" rx="7"/>
+    <path class="line" d="M0 318h406"/>
+    <text class="strong" x="224" y="348">Cancel</text>
+    <rect class="accent" x="285" y="327" width="97" height="34" rx="6"/>
+    <text class="strong ink" text-anchor="middle" x="333.5" y="349">Save</text>
+  </g>
+</svg>

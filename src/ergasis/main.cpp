@@ -19,7 +19,9 @@ int main(int argc, char **argv)
     if (!qEnvironmentVariableIsSet("QT_QUICK_BACKEND") && !qEnvironmentVariableIsSet("QSG_RHI_BACKEND"))
         qputenv("QT_QUICK_BACKEND", "software");
     QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedKingdom));
+#ifndef Q_OS_MACOS
     QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
+#endif
     QGuiApplication app(argc, argv);
     app.setOrganizationName("Taxis");
     app.setApplicationName("Ergasis");

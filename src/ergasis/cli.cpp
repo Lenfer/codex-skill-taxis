@@ -23,8 +23,8 @@ void require(bool condition, const QString &message)
 const QString usage = QStringLiteral(
     "ergasis-cli [--project DIR] COMMAND [ID] [options]\n"
     "  find [TEXT] [--executor NAME] [--status VISIBLE_STATUS]  |  show ID [--full | --section FIELD [--round N] | --attachment PATH]\n"
-    "  create --caption TEXT --description TEXT\n"
-    "  update ID [--caption TEXT] [--description TEXT] [--due YYYY-MM-DD|''] [--tag TAG ...]\n"
+    "  create --caption TEXT --description TEXT --type feature|epic|task|bug [--tag TAG ...]\n"
+    "  update ID [--caption TEXT] [--description TEXT] [--due YYYY-MM-DD|''] [--type TYPE] [--tag TAG ...]\n"
     "            [--executor NAME] [--result TEXT] [--revision SHA256]\n"
     "  update ID --status backlog|planned|completed | --blocked-reason TEXT | --relation OP --other ID\n"
     "  comment ID --body TEXT [--reply-to COMMENT_ID]  |  start ID --branch BRANCH\n"
@@ -52,8 +52,8 @@ Args parse(QStringList args)
 {
     const QMap<QString, QStringList> allowed{
         {"find", {"executor","status"}}, {"show", {"full","section","round","attachment"}},
-        {"create", {"caption","description","actor"}},
-        {"update", {"caption","description","due","tag","executor","result","status","relation","other","blocked-reason","actor","revision"}},
+        {"create", {"caption","description","type","tag","actor"}},
+        {"update", {"caption","description","due","type","tag","executor","result","status","relation","other","blocked-reason","actor","revision"}},
         {"comment", {"body","reply-to","actor","revision"}}, {"start", {"branch","actor","revision"}},
         {"request-review", {"summary","file","actor","revision"}},
         {"approve", {"round","note","actor","revision"}}, {"return-to-work", {"round","note","actor","revision"}},
@@ -170,6 +170,10 @@ QJsonObject summary(const Project &project, const Task &task)
         {"visible_status", project.visibleStatus(task)}, {"revision", QString::fromLatin1(task.revision)}};
     if (task.due.isValid())
         obj.insert("due_date", task.due.toString(Qt::ISODate));
+    if (task.data["type"].IsDefined())
+        obj.insert("type", value(task.data["type"]));
+    if (!task.tags.isEmpty())
+        obj.insert("tags", QJsonArray::fromStringList(task.tags));
     limited(obj, "description", task.description, 600);
     const auto links = task.data["links"];
     QJsonObject relations;
@@ -244,6 +248,8 @@ void updateFields(const Args &args, YAML::Node &data)
         data["caption"] = args.need("caption").trimmed().toStdString();
     if (args.has("description"))
         data["description"] = args.get("description").toStdString();
+    if (args.has("type"))
+        data["type"] = args.need("type").trimmed().toStdString();
     if (args.has("due")) {
         const auto due = args.get("due");
         if (due.isEmpty())
@@ -310,7 +316,8 @@ QJsonValue run(const Args &args)
     const bool decision = cmd == "approve" || cmd == "return-to-work";
     const auto actor = args.has("actor") ? args.need("actor") : decision ? "Владелец" : "ИИ";
     if (cmd == "create") {
-        const auto created = project.createTask(args.need("caption"), args.need("description"), actor);
+        const auto created = project.createTask(args.need("caption"), args.need("description"),
+                                                args.need("type").trimmed(), args.options.value("tag"), actor);
         return summary(project, created);
     }
     const auto *task = project.find(args.positionals.first());

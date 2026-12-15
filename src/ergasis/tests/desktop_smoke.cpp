@@ -4,11 +4,13 @@
 #include <QClipboard>
 #include <QFile>
 #include <QFileInfo>
+#include <QFontInfo>
 #include <QGuiApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMimeData>
+#include <QProcess>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickItem>
@@ -22,7 +24,13 @@
 #include <QTextCursor>
 #include <QTextBlock>
 #include <QTextImageFormat>
+#include <algorithm>
 #include <stdexcept>
+
+#ifdef Q_OS_MACOS
+#include <objc/message.h>
+#include <objc/runtime.h>
+#endif
 
 namespace {
 void check(bool condition, const char *message)
@@ -70,6 +78,156 @@ void replace(const QString &path, const QByteArray &bytes)
 QByteArray hash(const QByteArray &data)
 {
     return QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex();
+}
+
+#ifdef Q_OS_MACOS
+bool captureNativeOpenPanel(const QDir &shots)
+{
+    const auto send = [](id target, const char *method) {
+        return reinterpret_cast<id (*)(id, SEL)>(objc_msgSend)(target, sel_registerName(method));
+    };
+    const auto app = send(reinterpret_cast<id>(objc_getClass("NSApplication")), "sharedApplication");
+    const auto windows = send(app, "windows");
+    const auto count = reinterpret_cast<unsigned long (*)(id, SEL)>(objc_msgSend)(windows, sel_registerName("count"));
+    const auto openPanel = objc_getClass("NSOpenPanel");
+    for (unsigned long i = 0; i < count; ++i) {
+        const auto window = reinterpret_cast<id (*)(id, SEL, unsigned long)>(objc_msgSend)(
+            windows, sel_registerName("objectAtIndex:"), i);
+        if (!reinterpret_cast<BOOL (*)(id, SEL, Class)>(objc_msgSend)(
+                window, sel_registerName("isKindOfClass:"), openPanel)
+            || !reinterpret_cast<BOOL (*)(id, SEL)>(objc_msgSend)(window, sel_registerName("isVisible")))
+            continue;
+        const auto parent = send(window, "sheetParent");
+        const auto number = reinterpret_cast<long (*)(id, SEL)>(objc_msgSend)(
+            parent ? parent : window, sel_registerName("windowNumber"));
+        const auto screenshot = shots.filePath("macos-attachment-picker.png");
+        if (QProcess::execute("/usr/sbin/screencapture", {"-x", "-l", QString::number(number), screenshot}) != 0)
+            qWarning("Native NSOpenPanel verified. macOS did not allow capturing it.");
+        return true;
+    }
+    return false;
+}
+#endif
+
+void captureDiffPreview(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
+{
+    const QString id = "СВ-24";
+    const auto path = root.filePath("ergasis/" + id + ".yaml");
+    const auto capture = [&](const QString &state, int width) {
+        window->resize(width, 850);
+        QTest::qWait(180);
+        const auto frame = window->grabWindow();
+        check(!frame.isNull() && frame.scaled(width, 850, Qt::IgnoreAspectRatio, Qt::SmoothTransformation)
+              .save(shots.filePath(QString("qt-%1-%2.png").arg(state).arg(width))), "diff capture");
+    };
+    const auto acknowledge = [&] {
+        QStringList ids;
+        for (const auto &event : workspace.taskChanges(id))
+            ids.append(event.toMap().value("id").toString());
+        workspace.markChangesRead(id, ids);
+    };
+    const auto update = [&](const QString &file) {
+        replace(path, contents(root.filePath(file)));
+        workspace.refresh();
+        QTest::qWait(140);
+    };
+    act(window, "showTask", id);
+    auto *card = needItem(window->contentItem(), "card-" + id);
+    check(workspace.taskChanges(id).isEmpty(), "initial load reported changes");
+    update("example-after.yaml");
+    const auto normal = workspace.taskChanges(id);
+    check(normal.size() == 3, "expected three external edits");
+    const auto hunks = normal.first().toMap().value("hunks").toList();
+    check(hunks.size() == 3, "expected three separate YAML diff blocks");
+    const auto rows = hunks.first().toMap().value("rows").toList();
+    check(std::any_of(rows.cbegin(), rows.cend(), [](const QVariant &row) {
+        return row.toMap().value("oldLine") == 10008 && row.toMap().value("kind").toString() == "removed";
+    }), "old YAML line number is incorrect");
+    for (const int width : {1024, 1360})
+        capture("changes-closed", width);
+    press(needItem(card, "showReviewChanges"));
+    check(workspace.taskChanges(id).isEmpty(), "disclosure did not acknowledge the captured events");
+    for (const int width : {1024, 1360})
+        capture("changes", width);
+    auto *context = needItem(card, "toggleDiffContext");
+    press(context);
+    check(context->property("text").toString() == "Hide context", "context did not expand");
+    capture("changes-context", 1024);
+    act(window, "removeCard", id);
+    update("stress-before.yaml");
+    acknowledge();
+    update("stress-first-block.yaml");
+    update("stress-early-comments.yaml");
+    update("stress-attachment.yaml");
+    update("stress-late-comments.yaml");
+    update("stress-after.yaml");
+    const auto many = workspace.taskChanges(id);
+    qsizetype blocks = 0;
+    for (const auto &event : many)
+        blocks += event.toMap().value("hunks").toList().size();
+    check(many.size() == 125 && blocks == 125, "expected 125 independent updates and YAML blocks");
+    act(window, "showTask", id);
+    card = needItem(window->contentItem(), "card-" + id);
+    press(needItem(card, "showReviewChanges"));
+    check(workspace.taskChanges(id).isEmpty(), "stress disclosure did not acknowledge the captured events");
+    for (const auto &[position, name] : {std::pair{0, "stress-first"}, {62, "stress-middle"}, {124, "stress-last"}}) {
+        if (position == 124) {
+            press(needItem(card, "lastDiffBlock"));
+        } else if (position == 62) {
+            auto *jump = needItem(card, "changeBlockNumber");
+            jump->setProperty("text", "63");
+            check(QMetaObject::invokeMethod(jump, "accepted"), "diff jump failed");
+        }
+        check(card->property("changeBlock").toInt() == position, "diff navigation landed on the wrong block");
+        for (const int width : {1024, 1360})
+            capture(name, width);
+    }
+    check(!needItem(card, "nextDiffBlock")->isEnabled(), "next is enabled at the final block");
+    update("stress-new.yaml");
+    check(workspace.taskChanges(id).size() == 1 && card->property("changeBlock").toInt() == 124
+          && card->property("disclosedChanges").toList().size() == 125, "new change disturbed the disclosed selection");
+    for (const int width : {1024, 1360}) {
+        capture("stress-new", width);
+        for (const auto *name : {"approveReview", "returnReview"}) {
+            const auto *button = needItem(card, name);
+            const auto *label = button->property("contentItem").value<QQuickItem *>();
+            const auto font = label ? label->property("font").value<QFont>() : QFont{};
+            check(button->height() == 34 && button->width() == (width == 1024 ? 296 : 404)
+                && font.pixelSize() == 10 && font.weight() == QFont::DemiBold,
+                "review actions must retain the compact Penpot geometry and type");
+        }
+    }
+    check(needItem(card, "reviewDiffFeed")->height() == 356, "new event changed the height of the long diff");
+    press(needItem(card, "showNewDiff"));
+    check(workspace.taskChanges(id).isEmpty() && card->property("disclosedChanges").toList().size() == 1,
+          "new event disclosure did not open its own selection");
+    card->setProperty("section", 1);
+    QTest::qWait(110);
+    press(needItem(card, "add_child"));
+    auto *target = needItem(card, "add_childTarget");
+    auto *popup = target->property("popup").value<QObject *>();
+    check(popup && QMetaObject::invokeMethod(popup, "open"), "cannot open subtask selector");
+    capture("subtask", 1024);
+    QMetaObject::invokeMethod(popup, "close");
+    card->setProperty("section", 2);
+    QTest::qWait(120);
+    press(needItem(card, "add_dependency"));
+    auto *dependency = needItem(card, "add_dependencyTarget")->property("popup").value<QObject *>();
+    check(dependency && QMetaObject::invokeMethod(dependency, "open"), "cannot open dependency selector");
+    capture("dependency", 1360);
+    QMetaObject::invokeMethod(dependency, "close");
+    card->setProperty("section", 0);
+    press(needItem(card, "showChanges"));
+    capture("description", 1024);
+#ifdef Q_OS_MACOS
+    auto *picker = card->findChild<QObject *>("attachmentPicker");
+    check(picker && QMetaObject::invokeMethod(picker, "open"), "cannot open attachment dialog");
+    QTest::qWait(250);
+    const bool native = captureNativeOpenPanel(shots);
+    QMetaObject::invokeMethod(picker, "close");
+    check(native, "attachment picker did not open a native NSOpenPanel");
+#endif
+    qInfo("PASS native diff captures, numbered YAML rows, 125 changes and isolated new events");
 }
 
 void exerciseMaintenance(QQuickWindow *window, const QDir &shots)
@@ -210,22 +368,27 @@ int main(int argc, char **argv)
     QGuiApplication app(argc, argv);
     try {
         const auto args = app.arguments();
-        check(args.size() == 3, "test usage");
+        check(args.size() == 3 || (args.size() == 4 && args[3] == "--diff-preview"), "test usage");
         const QDir root(args[1]);
         const QDir shots(args[2]);
         Workspace workspace(false);
         check(workspace.openProject(QUrl::fromLocalFile(root.absolutePath())), "opening legacy index");
-        const auto oldSnapshot = contents(root.filePath("ergasis.yaml"));
-        const auto oldYaml = contents(root.filePath("ergasis/TX-001.yaml"));
         QQmlApplicationEngine engine;
         engine.rootContext()->setContextProperty("workspace", &workspace);
         engine.load(QUrl("qrc:/ergasis/Main.qml"));
         check(!engine.rootObjects().isEmpty(), "can't load production QML");
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().front());
         check(window, "no production window");
+        if (args.size() == 4) {
+            captureDiffPreview(window, workspace, root, shots);
+            return 0;
+        }
+        const auto oldSnapshot = contents(root.filePath("ergasis.yaml"));
+        const auto oldYaml = contents(root.filePath("ergasis/TX-001.yaml"));
         check(window->title() == "Ergasis", "window title is not English");
         auto *scene = window->contentItem();
-        QTest::qWait(400);
+        check(QTest::qWaitForWindowExposed(window), "Ergasis window was not exposed");
+        QTest::qWait(300);
         check(needItem(scene, "boardButton")->property("text").toString() == "Board"
               && needItem(scene, "tableButton")->property("text").toString() == "Table"
               && needItem(scene, "timelineButton")->property("text").toString() == "Timeline",
@@ -234,6 +397,9 @@ int main(int argc, char **argv)
         check(projectPicker && projectPicker->property("title").toString() == "Open project folder"
               && projectPicker->property("rejectLabel").toString() == "Cancel", "folder picker is not English");
         check(item(scene, "boardTask-TX-001") && item(scene, "boardTask-OS-005"), "old tasks not rendered in board");
+        const auto fontOf = [](const QQuickItem *label) { return label->property("font").value<QFont>(); };
+        check(QFontInfo(fontOf(needItem(scene, "boardHeading"))).family() == "JetBrains Mono",
+              "board heading did not resolve to the bundled mono font");
         check(window->grabWindow().save(shots.filePath("board.png")), "board capture");
         act(window, "showTask", "TX-001");
         auto *splitCard = needItem(scene, "card-TX-001");
@@ -245,7 +411,10 @@ int main(int argc, char **argv)
         }
         act(window, "removeCard", "TX-001");
         press(needItem(scene, "tableButton"));
-        check(item(scene, "tableTask-TX-001") && item(scene, "tableTask-OS-005"), "legacy tasks not rendered in table");
+        window->grabWindow();
+        check(QTest::qWaitFor([&] {
+            return item(scene, "tableTask-TX-001") && item(scene, "tableTask-OS-005");
+        }, 2000), "legacy tasks not rendered in table");
         check(window->grabWindow().save(shots.filePath("table.png")), "table capture");
         auto *search = needItem(scene, "search");
         search->setProperty("text", "Онбординг");
@@ -264,6 +433,7 @@ int main(int argc, char **argv)
         press(needItem(scene, "timelineTask-TX-001"));
         auto *oldCard = needItem(scene, "card-TX-001");
         check(oldCard->isVisible() && oldCard->property("ready").toBool(), "old card not loaded");
+        check(needItem(oldCard, "taskType")->property("text").toString().isEmpty(), "legacy card acquired a type");
         check(contents(root.filePath("ergasis/TX-001.yaml")) == oldYaml, "read-only open rewrote original YAML");
         act(window, "pin", "TX-001");
         check(oldCard->property("pinned").toBool(), "card didn't enter tab");
@@ -278,15 +448,21 @@ int main(int argc, char **argv)
         check(card["status"].toString() == "In Review" && firstComment["actor"].toString() == "Owner"
               && firstComment["body"].toString().startsWith("Нужно объяснить"),
               "task status or actor label was not translated, or comment content changed");
+        reviewCard->setProperty("section", 0);
         auto *dueDateButton = needItem(reviewCard, "dueDateButton");
         check(dueDateButton->property("text").toString() == "18 December 2026", "due date is not English");
+        check(QTest::qWaitFor([&] { return dueDateButton->isVisible(); }, 1000), "due date is hidden in task details");
         press(dueDateButton);
         check(needItem(scene, "calendarMonth")->property("text").toString() == "December 2026", "calendar month is not English");
         check(window->grabWindow().save(shots.filePath("calendar.png")), "calendar capture");
+        window->requestActivate();
+        check(QTest::qWaitFor([&] {
+            return window->activeFocusItem() && window->activeFocusItem()->objectName() == "calendarBody";
+        }, 1500), "calendar did not receive keyboard focus");
         QTest::keyClick(window, Qt::Key_Escape);
-        QTest::qWait(130);
         const auto *datePopup = reviewCard->findChild<QObject *>("datePopup");
-        check(datePopup && !datePopup->property("visible").toBool(), "Escape did not close the calendar");
+        check(datePopup && QTest::qWaitFor([&] { return !datePopup->property("visible").toBool(); }, 1000),
+              "Escape did not close the calendar");
         auto attachments = card["attachments"].toList();
         check(attachments.size() == 2, "legacy attachment paths missing");
         const auto imagePath = attachments[0].toMap()["path"].toString();
@@ -304,8 +480,31 @@ int main(int argc, char **argv)
         check(legacyImage.canConvert<QImage>() && !legacyImage.value<QImage>().isNull(), "legacy inline PNG was not loaded");
         reviewCard->setProperty("section", 0);
         QTest::qWait(100);
+        const auto *typeLabel = needItem(reviewCard, "taskType");
+        check(typeLabel->isVisible() && typeLabel->property("text").toString() == "Feature", "task type is missing");
         check(window->grabWindow().save(shots.filePath("card.png")), "card capture");
+        press(needItem(reviewCard, "editMetadata"));
+        auto *tagsInput = needItem(scene, "metadataTags");
+        auto *saveProperties = needItem(scene, "saveMetadata");
+        check(needItem(scene, "metadataType-feature")->property("selected").toBool(), "properties did not load the saved type");
+        press(needItem(scene, "metadataType-bug"));
+        press(needItem(scene, "removeMetadataTag-1"));
+        tagsInput->setProperty("text", "CLI");
+        press(needItem(scene, "addMetadataTag"));
+        check(tagsInput->property("text").toString().isEmpty() && saveProperties->isEnabled(),
+              "adding a tag did not clear the input or enable Save");
+        check(window->grabWindow().save(shots.filePath("task-properties.png")), "task properties capture");
+        const auto revision = controller->card().value("revision").toString();
+        check(!controller->editMetadata("", {}, {}, revision), "model accepted a task without a type");
+        check(!controller->editMetadata("bug", {"cli"}, {}, "stale"), "model accepted a stale properties edit");
+        press(saveProperties);
+        const auto classified = Project::load(root.absolutePath());
+        const auto *savedTask = classified.find("OS-005");
+        check(savedTask && value(savedTask->data["type"]) == "bug" && savedTask->tags == QStringList{"Интерфейс", "CLI"}
+              && typeLabel->property("text").toString() == "Bug", "type and tags did not save together");
         const auto caption = needItem(reviewCard, "caption")->property("text");
+        check(QFontInfo(fontOf(needItem(reviewCard, "caption"))).family() == "Golos Text",
+              "task title did not resolve to the bundled body font");
         needItem(reviewCard, "caption")->setProperty("text", "Черновик намеренно сохранён");
         act(window, "selectTab", "TX-001");
         act(window, "selectTab", "OS-005");
@@ -383,6 +582,10 @@ int main(int argc, char **argv)
         auto *approve = needItem(reviewCard, "approveReview");
         check(approve->isEnabled() && approve->property("text").toString() == "Approve round 2",
               "valid legacy review is disabled or not English");
+        const auto *approveText = approve->property("contentItem").value<QQuickItem *>();
+        check(approveText && fontOf(approveText).weight() == QFont::DemiBold
+              && QFontInfo(fontOf(approveText)).family() == "Golos Text",
+              "review action did not use Golos Text at weight 600");
         check(window->grabWindow().save(shots.filePath("review.png")), "review capture");
         replace(resultUrl.toLocalFile(), resultBytes + "\nизменено");
         workspace.refresh();
@@ -572,6 +775,17 @@ int main(int argc, char **argv)
         QTest::qWait(130);
         check(workspace.taskChanges("OS-012").size() == 1, "later comment was not counted separately");
         check(minimal->property("disclosedChanges").toList().size() == 6, "later comment changed disclosed set");
+        press(needItem(minimal, "editMetadata"));
+        auto *legacySave = needItem(scene, "saveMetadata");
+        check(!legacySave->isEnabled(), "legacy properties allowed saving without a type");
+        press(needItem(scene, "metadataType-task"));
+        check(legacySave->isEnabled(), "a type alone did not enable Save");
+        check(window->grabWindow().save(shots.filePath("task-properties-no-tags.png")), "untagged properties capture");
+        press(legacySave);
+        const auto classifiedLegacy = Project::load(root.absolutePath());
+        const auto *savedLegacy = classifiedLegacy.find("OS-012");
+        check(savedLegacy && value(savedLegacy->data["type"]) == "task" && savedLegacy->tags.isEmpty(),
+              "legacy card did not persist its new classification");
         QTemporaryDir secondProject;
         check(secondProject.isValid(), "could not create project fixture");
         const auto secondIndex = secondProject.filePath("ergasis.yaml");
@@ -579,6 +793,12 @@ int main(int argc, char **argv)
         const auto secondFolder = QUrl::fromLocalFile(secondProject.path());
         check(workspace.openProject(secondFolder) && workspace.tasks().isEmpty(), "tasks leaked across project switch");
         check(workspace.openProject(QUrl::fromLocalFile(root.absolutePath())), "could not return to first project");
+        auto *projectMenuButton = needItem(scene, "projectMenuButton");
+        press(projectMenuButton);
+        check(QFontInfo(fontOf(needItem(scene, "projectsHeading"))).family() == "JetBrains Mono",
+              "project menu heading did not resolve to the bundled mono font");
+        check(window->grabWindow().save(shots.filePath("projects.png")), "project menu capture");
+        press(projectMenuButton);
         check(QFile::remove(secondIndex), "could not simulate invalid project");
         check(!workspace.openProject(secondFolder) && workspace.current() == root.absolutePath()
               && workspace.message().contains(secondProject.path()), "failed project replaced the active board or omitted its path");

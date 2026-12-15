@@ -3,5 +3,9 @@
         <file alias="app-icon.png">../../design/assets/ergasis/helmet-orbital.png</file>
         <file alias="open-task-tab.svg">../../design/assets/ergasis/open-task-tab.svg</file>
         <file alias="close-tab.svg">../../design/assets/ergasis/close-tab.svg</file>
+        <file alias="GolosText.ttf">../../design/assets/ergasis/GolosText.ttf</file>
+        <file alias="JetBrainsMono.ttf">../../design/assets/ergasis/JetBrainsMono.ttf</file>
+        <file alias="GolosText-OFL.txt">../../design/assets/ergasis/GolosText-OFL.txt</file>
+        <file alias="JetBrainsMono-OFL.txt">../../design/assets/ergasis/JetBrainsMono-OFL.txt</file>
     </qresource>
 </RCC>

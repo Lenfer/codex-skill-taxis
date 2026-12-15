@@ -295,7 +295,10 @@ QVariantMap CardController::card() const
             for (const auto &file : files) {
                 const auto path = value(file.first);
                 manifest.insert(path, value(file.second));
-                resultFiles.append(QVariantMap{{"path", path}, {"name", QFileInfo(path).fileName()}});
+                const auto url = attachmentUrl(path);
+                const QFileInfo info(url.toLocalFile());
+                resultFiles.append(QVariantMap{{"path", path}, {"name", QFileInfo(path).fileName()},
+                    {"size", url.isEmpty() ? QString() : QString::number(qMax(qint64(1), info.size() / 1024)) + " KB"}});
             }
         }
         QString version = value(round["commit"]).left(12);
@@ -309,10 +312,13 @@ QVariantMap CardController::card() const
             version = QString::fromLatin1(hash.result().toHex().left(12));
         }
         const auto stamp = QDateTime::fromString(value(round["decision_at"]), Qt::ISODate);
+        const auto requestStamp = QDateTime::fromString(value(round["requested_at"]), Qt::ISODate);
         rounds.append(QVariantMap{{"number", value(round["round"])}, {"state", state},
             {"decision", decisions.value(state, state)}, {"summary", value(round["summary"])},
             {"note", value(round["note"])}, {"files", resultFiles}, {"author", actorLabel(value(round["decision_by"]))},
             {"time", stamp.isValid() ? stamp.toLocalTime().toString("dd.MM · HH:mm") : QString()},
+            {"requestAuthor", actorLabel(value(round["requested_by"]))},
+            {"requestTime", requestStamp.isValid() ? requestStamp.toLocalTime().toString("dd.MM, HH:mm") : QString()},
             {"version", version}});
     }
     for (const auto &relative : values(task.data["attachments"]) + staged) {
@@ -409,7 +415,8 @@ QVariantMap CardController::card() const
         {"status", statusLabel(project->visibleStatus(task))}, {"statusId", project->visibleStatus(task)},
         {"savedStatus", task.status}, {"staleReview", staleReview}, {"captionConflict", captionConflict},
         {"due", task.due.toString(Qt::ISODate)},
-        {"dateLabel", date}, {"tags", task.tags}, {"level", value(task.data["level"])},
+        {"dateLabel", date}, {"type", value(task.data["type"])}, {"taskTypes", taskTypes()},
+        {"revision", QString::fromLatin1(task.revision)}, {"tags", task.tags}, {"level", value(task.data["level"])},
         {"rounds", rounds}, {"attachments", attachments},
         {"comments", comments}, {"history", history}, {"subtasks", getRelations(subtasks)}, {"depends", getRelations(depends)}, {"blocked", getRelations(blocks)},
         {"parents", getRelations(parents)}, {"relationChoices", relationChoices}, {"blockedReason", blockedReason},
@@ -784,13 +791,16 @@ bool CardController::post(QQuickTextDocument *editor, const QString &reference, 
     }, edit ? "Comment saved" : "Comment posted");
 }
 
-bool CardController::editMetadata(const QString &tags, const QString &level)
+bool CardController::editMetadata(const QString &type, const QStringList &tags, const QString &level,
+                                  const QString &expectedRevision)
 {
     return perform([&] {
+        require(expectedRevision.toLatin1() == task.revision, "This task changed. Reopen its properties to edit the latest version.");
         auto data = YAML::Clone(task.data);
+        data["type"] = type.toStdString();
         YAML::Node normalized(YAML::NodeType::Sequence);
         QStringList seen;
-        for (const auto &entry : tags.split(',')) {
+        for (const auto &entry : tags) {
             const auto tag = entry.trimmed();
             if (!tag.isEmpty() && !seen.contains(tag)) {
                 normalized.push_back(tag.toStdString());
@@ -804,7 +814,7 @@ bool CardController::editMetadata(const QString &tags, const QString &level)
             data["level"] = level.trimmed().toStdString();
         recordEvent(data, "updated");
         commit(data, task);
-    }, "Tags and priority saved");
+    }, "Task properties saved");
 }
 
 bool CardController::changeStatus(const QString &target)

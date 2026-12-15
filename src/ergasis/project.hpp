@@ -11,6 +11,8 @@
 QString statusLabel(const QString &status);
 QString value(const YAML::Node &node);
 QStringList values(const YAML::Node &node);
+const QStringList &taskTypes();
+QString taskTypeError(const YAML::Node &task);
 
 struct Task {
     QString id;
@@ -22,6 +24,7 @@ struct Task {
     QStringList tags;
     QByteArray revision;
     YAML::Node data;
+    QString source;
 
     bool blocked() const;
 };
@@ -47,7 +50,8 @@ struct Project {
     QStringList blockingReasons(const Task &task) const;
     QString localFile(const QString &relativePath) const;
     Task save(const Task &before, YAML::Node updated) const;
-    Task createTask(const QString &caption, const QString &description, const QString &actor) const;
+    Task createTask(const QString &caption, const QString &description, const QString &type,
+                    const QStringList &tags, const QString &actor) const;
     Task changeStatus(const Task &before, const QString &target, const QString &branch, const QString &actor) const;
     Task setBlockedReason(const Task &before, const QString &reason, const QString &actor) const;
     Task requestReview(const Task &before, const QString &summary, const QStringList &paths, const QString &actor) const;

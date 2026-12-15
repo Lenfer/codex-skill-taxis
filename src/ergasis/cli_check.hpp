@@ -94,6 +94,9 @@ void inspectCard(const Project &project, const QString &path, const YAML::Node &
     }
     for (const auto field : {"attachments","comments","tags","reviews"})
         if (card[field].IsDefined() && !card[field].IsSequence()) err(field, "Ожидается список.");
+    if (card["type"].IsDefined())
+        if (const auto error = taskTypeError(card); !error.isEmpty())
+            err("type", error);
     for (const auto &relative : values(card["attachments"])) {
         try {
             if (!QFileInfo(project.localFile(relative)).isFile()) err("attachments", "Ожидается файл: " + relative);

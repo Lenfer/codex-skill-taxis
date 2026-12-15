@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(ergasis LANGUAGES CXX)
+project(ergasis VERSION 0.4.1 LANGUAGES CXX)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2)
 option(ERGASIS_FETCH_YAML_CPP "Build yaml-cpp from its release source" OFF)
@@ -52,6 +52,8 @@ elseif(APPLE)
         MACOSX_BUNDLE_ICON_FILE ergasis.icns
         MACOSX_BUNDLE_GUI_IDENTIFIER local.taxis.ergasis
         MACOSX_BUNDLE_BUNDLE_NAME Ergasis
+        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
         INSTALL_RPATH "@executable_path/../Frameworks"
     )
 endif()
@@ -79,6 +81,9 @@ if(ERGASIS_BUILD_DESKTOP_TESTS)
     target_include_directories(ergasis-smoke PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_compile_features(ergasis-smoke PRIVATE cxx_std_20)
     target_link_libraries(ergasis-smoke PRIVATE Qt6::Quick Qt6::QuickControls2 Qt6::Test yaml-cpp::yaml-cpp)
+    if(APPLE)
+        target_link_libraries(ergasis-smoke PRIVATE "-lobjc")
+    endif()
     qt_add_resources(ergasis-smoke "desktop_test_qml"
         PREFIX "/ergasis"
         FILES Main.qml Card.qml
@@ -109,7 +114,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     if(NOT ERGASIS_DEPLOY_QT)
         set(CPACK_GENERATOR DEB)
         set(CPACK_PACKAGE_NAME "ergasis")
-        set(CPACK_PACKAGE_VERSION "0.4.0")
+        set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
         set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
         set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Taxis")
         set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
