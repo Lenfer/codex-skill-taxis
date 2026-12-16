@@ -38,6 +38,14 @@ Item {
             section = 4
     }
 
+    function showChanges() {
+        section = 0
+        taskFeed.disclose()
+        Qt.callLater(function() {
+            cardScroll.contentY = Math.max(0, Math.min(taskFeed.y, cardScroll.contentHeight - cardScroll.height))
+        })
+    }
+
     function loadCard() {
         ready = false
         titleField.text = item.caption
@@ -1396,7 +1404,7 @@ Item {
                                 }
                             }
                         }
-                        ChangeFeed { showing: shell.section === 0 }
+                        ChangeFeed { id: taskFeed; showing: shell.section === 0 }
                         GridLayout {
                             visible: shell.section === 0
                             columns: 2; rowSpacing: 6; columnSpacing: 12

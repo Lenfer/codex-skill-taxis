@@ -148,13 +148,15 @@ Workspace::Workspace(bool rememberProjects) : remember(rememberProjects)
         const auto selected = QSettings().value("currentProject").toString();
         if (!selected.isEmpty())
             openProject(QUrl::fromLocalFile(selected));
+        if (!project)
+            watch();
     }
 }
 
 QVariantMap Workspace::projectItem(const QString &path, const QString &name, const QString &logo) const
 {
     return {{"path", QUrl::fromLocalFile(path)}, {"name", name}, {"selected", path == current()},
-        {"avatar", name.trimmed().left(2).toUpper()},
+        {"avatar", name.simplified().remove(' ').left(2).toUpper()},
         {"icon", logo.isEmpty() ? QUrl() : QUrl::fromLocalFile(logo)}};
 }
 
@@ -193,15 +195,9 @@ bool Workspace::openProject(const QUrl &folder)
         return true;
     try {
         auto loaded = Project::load(path);
-        QString logo;
-        if (!loaded.logo.isEmpty())
-            try {
-                logo = loaded.localFile(loaded.logo);
-            } catch (const std::exception &) {
-            }
         captureChanges(loaded);
         project = std::make_shared<Project>(std::move(loaded));
-        const auto item = projectItem(current(), project->name, logo);
+        const auto item = projectItem(current(), project->name);
         bool known = false;
         for (auto &entry : directories) {
             auto old = entry.toMap();
@@ -265,6 +261,7 @@ void Workspace::disconnectProject(const QUrl &folder)
         QSettings().remove(cacheKey(path));
     changes.remove(path);
     feedback.clear();
+    watch();
     storeProjects();
     emit changed();
 }
@@ -470,33 +467,80 @@ void Workspace::watch()
     const auto previous = watcher.directories() + watcher.files();
     if (!previous.isEmpty())
         watcher.removePaths(previous);
-    if (!project)
-        return;
-    QStringList paths{current(), project->root.filePath("ergasis"), project->root.filePath("ergasis.yaml")};
-    for (const auto &task : project->tasks) {
-        paths.append(project->root.filePath(task.relativePath));
-        const auto rounds = task.data["reviews"];
-        if (task.status != "in_review" || !rounds.IsDefined() || !rounds.IsSequence() || !rounds.size())
-            continue;
-        const auto files = rounds[rounds.size() - 1]["files"];
-        if (!files.IsDefined() || !files.IsMap())
-            continue;
-        for (const auto &file : files)
-            try {
-                const auto path = project->localFile(value(file.first));
-                paths.append(path);
-                paths.append(QFileInfo(path).absolutePath());
-            } catch (const std::exception &) {
-            }
+    QStringList paths;
+    for (auto &entry : directories) {
+        auto item = entry.toMap();
+        const auto path = item.value("path").toUrl().toLocalFile();
+        const QDir root(path);
+        paths << path << root.filePath("ergasis") << root.filePath("ergasis.yaml");
+        try {
+            const auto update = [&](const Project &source) {
+                QString logo;
+                if (!source.logo.isEmpty()) {
+                    try {
+                        logo = source.localFile(source.logo);
+                        paths << logo;
+                    } catch (const std::exception &) {
+                        // A missing avatar does not invalidate task counts.
+                    }
+                }
+                item = projectItem(path, source.name, logo);
+                int progress = 0, review = 0;
+                for (const auto &task : source.tasks) {
+                    paths << root.filePath(task.relativePath);
+                    if (task.status != "in_progress" && task.status != "in_review")
+                        continue;
+                    const auto status = source.visibleStatus(task);
+                    progress += status == "in_progress";
+                    review += status == "in_review";
+                }
+                item["progress"] = progress;
+                item["review"] = review;
+            };
+            if (path == current())
+                update(*project);
+            else
+                update(Project::preview(path));
+        } catch (const std::exception &error) {
+            item["error"] = QString::fromUtf8(error.what());
+            // Directory notifications alone miss in-place repairs of a broken card.
+            const QDir cards(root.filePath("ergasis"));
+            for (const auto &file : cards.entryList({"*.yaml", "*.yml"}, QDir::Files | QDir::NoSymLinks))
+                paths << cards.filePath(file);
+            if (!root.exists())
+                paths << QFileInfo(path).absolutePath();
+        }
+        entry = item;
+    }
+    if (project) {
+        for (const auto &task : project->tasks) {
+            const auto rounds = task.data["reviews"];
+            if (task.status != "in_review" || !rounds.IsDefined() || !rounds.IsSequence() || !rounds.size())
+                continue;
+            const auto files = rounds[rounds.size() - 1]["files"];
+            if (!files.IsDefined() || !files.IsMap())
+                continue;
+            for (const auto &file : files)
+                try {
+                    const auto path = project->localFile(value(file.first));
+                    paths.append(path);
+                    paths.append(QFileInfo(path).absolutePath());
+                } catch (const std::exception &) {
+                }
+        }
     }
     paths.removeDuplicates();
-    watcher.addPaths(paths);
+    if (!paths.isEmpty())
+        watcher.addPaths(paths);
 }
 
 void Workspace::refresh()
 {
-    if (!project)
+    if (!project) {
+        watch();
+        emit changed();
         return;
+    }
     try {
         auto fresh = Project::load(current());
         captureChanges(fresh);
@@ -508,6 +552,14 @@ void Workspace::refresh()
         watch();
     } catch (const std::exception &error) {
         feedback = QString::fromUtf8(error.what());
+        watch();
+        for (auto &entry : directories) {
+            auto item = entry.toMap();
+            if (item.value("selected").toBool()) {
+                item["error"] = feedback;
+                entry = item;
+            }
+        }
     }
     emit changed();
 }

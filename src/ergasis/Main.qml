@@ -128,7 +128,13 @@ ApplicationWindow {
         viewIndex = index
         activeId = ""
     }
-    function showTask(id) {
+    function showTask(id) { openTask(id, false) }
+    function openTask(id, disclose) {
+        const reveal = () => {
+            const view = cardViews.itemAt(indexOf(id))
+            if (view && view.visible && view.waitingChanges.length)
+                view.showChanges()
+        }
         const existing = indexOf(id)
         if (existing >= 0) {
             if (cards.get(existing).pinned)
@@ -138,6 +144,7 @@ ApplicationWindow {
             else {
                 drawerId = id
             }
+            if (disclose) Qt.callLater(reveal)
             return
         }
         const inTab = activeId !== ""
@@ -154,6 +161,7 @@ ApplicationWindow {
                 activeId = id
             else
                 drawerId = id
+            if (disclose) Qt.callLater(reveal)
         }
         if (!inTab && previous && previous.dirty)
             confirmDiscard("Open another task", open)
@@ -198,7 +206,6 @@ ApplicationWindow {
         const open = () => {
             const before = workspace.current
             if (workspace.openProject(path) && workspace.current !== before) {
-                projectMenu.close()
                 while (cards.count)
                     removeCard(cards.get(0).taskId)
                 search.clear()
@@ -220,20 +227,6 @@ ApplicationWindow {
     Shortcut {
         sequences: [StandardKey.Find, "Ctrl+K"]
         onActivated: { window.selectTab(""); search.forceActiveFocus(); search.selectAll() }
-    }
-    Dialog {
-        id: creationGuide
-        anchors.centerIn: parent
-        modal: true
-        title: "New task"
-        standardButtons: Dialog.Ok
-        contentItem: Label {
-            padding: 12
-            text: "Ask AI in the project chat to create a task. It will appear in the backlog."
-            wrapMode: Text.WordWrap
-        }
-        width: Math.min(390, window.width - 48)
-        background: Rectangle { color: window.panel; border.color: window.edge; radius: 8 }
     }
     ListModel { id: cards }
     LinkMenu {
@@ -336,34 +329,32 @@ ApplicationWindow {
             }
         }
     }
-    component NewTask: Button {
-        id: newTask
-        property bool primary: false
-        text: primary ? "+  Create first task" : "New task"
-        implicitWidth: label.implicitWidth + 24
-        implicitHeight: 36
-        Accessible.name: "How to create a task with AI in the project chat"
-        onClicked: creationGuide.open()
-        contentItem: Label {
-            id: label
-            text: newTask.text
-            horizontalAlignment: window.boardSplit && !newTask.primary ? Text.AlignLeft : Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-            leftPadding: newTask.primary ? 0 : window.boardSplit ? 22 : 20
-            Image {
-                visible: !newTask.primary
-                source: "qrc:/ergasis/review-plus.svg"
-                x: window.boardSplit ? 2 : Math.round((parent.width - parent.contentWidth) / 2) - 10
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.verticalCenterOffset: 1
-            }
-            color: newTask.primary ? "#171717" : window.textColor
-            font.weight: newTask.primary ? Font.DemiBold : Font.Medium
+    component ProjectCount: Row {
+        required property bool review
+        required property var entry
+        objectName: review ? "projectReviewCount" : "projectProgressCount"
+        readonly property string title: review ? "In Review" : "In Progress"
+        readonly property string value: entry.error ? "–" : String(review ? entry.review : entry.progress)
+        spacing: 3
+        Accessible.role: Accessible.StaticText
+        Accessible.name: title + ": " + (entry.error || value)
+        Image {
+            objectName: "projectCountIcon"
+            anchors.verticalCenter: parent.verticalCenter
+            width: 12; height: 12
+            sourceSize: Qt.size(12 * Screen.devicePixelRatio, 12 * Screen.devicePixelRatio)
+            source: parent.review ? "qrc:/ergasis/project-review.svg" : "qrc:/ergasis/project-progress.svg"
         }
-        background: Rectangle {
-            radius: 7
-            color: newTask.primary ? window.accent : newTask.hovered ? "#292929" : window.surface
-            border.color: newTask.activeFocus ? window.mint : newTask.primary ? window.accent : window.edge
+        Label {
+            objectName: "projectCountValue"
+            // JetBrains Mono at 11 px sits one device pixel high at 2×.
+            transform: Translate { y: Screen.devicePixelRatio === 2 ? 0.5 : 0 }
+            height: 14
+            text: parent.value
+            color: parent.review ? window.tones.in_review : window.tones.in_progress
+            font.family: window.monoFontFamily
+            font.pixelSize: 11
+            anchors.verticalCenter: parent.verticalCenter
         }
     }
     component Unread: Rectangle {
@@ -430,113 +421,13 @@ ApplicationWindow {
                     radius: 6
                     color: brand.hovered || brand.activeFocus ? window.surface : "transparent"
                 }
-                Rectangle {
-                    x: parent.width + 1
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 1; height: 26
-                    color: window.edge
+                onClicked: {
+                    if (window.drawerId)
+                        window.pin(window.drawerId)
+                    window.selectView(0)
                 }
-                onClicked: window.selectTab("")
             }
 
-            Action {
-                id: projectButton
-                labelColor: window.textColor
-                Layout.topMargin: 2
-                objectName: "projectMenuButton"
-                text: workspace.projects.find(project => project.selected)?.name || "Projects"
-                leftPadding: 11
-                rightPadding: 6
-                implicitWidth: Math.ceil(projectName.implicitWidth) + leftPadding + rightPadding
-                Layout.maximumWidth: Math.max(120, window.width / 4)
-                contentItem: Label {
-                    id: projectName
-                    text: projectButton.text
-                    font.weight: Font.Medium
-                    rightPadding: 18
-                    elide: Text.ElideRight
-                    Image {
-                        source: "qrc:/ergasis/review-down.svg"
-                        anchors.verticalCenterOffset: -1
-                        anchors.right: parent.right
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-                }
-                Accessible.name: "Connected projects"
-                onClicked: if (projectMenu.opened) projectMenu.close(); else projectMenu.open()
-                Popup {
-                    id: projectMenu
-                    x: 0; y: projectButton.height + 8
-                    width: Math.min(510, window.width - projectButton.x - 30)
-                    padding: 14
-                    background: Rectangle { color: window.panel; border.color: window.edge; radius: 8 }
-                    contentItem: ColumnLayout {
-                        spacing: 8
-                        Heading { objectName: "projectsHeading"; text: "Projects"; font.pixelSize: 17 }
-                        ListView {
-                            id: projectFolders
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: Math.min(contentHeight, 400)
-                            clip: true
-                            spacing: 4
-                            model: workspace.projects
-                            ScrollBar.vertical: ScrollBar {}
-                            delegate: Rectangle {
-                                required property var modelData
-                                width: ListView.view.width
-                                height: folderRow.implicitHeight + 12
-                                radius: 6
-                                color: modelData.selected ? "#232323" : "transparent"
-                                RowLayout {
-                                    id: folderRow
-                                    anchors.left: parent.left; anchors.right: parent.right
-                                    anchors.top: parent.top; anchors.margins: 6
-                                    ColumnLayout {
-                                        Layout.fillWidth: true
-                                        Layout.minimumWidth: 0
-                                        spacing: 0
-                                        Action {
-                                            text: modelData.name + (modelData.selected ? "  ✓" : "")
-                                            Layout.fillWidth: true
-                                            onClicked: window.openProject(modelData.path)
-                                        }
-                                        Label {
-                                            text: decodeURI(String(modelData.path)).replace(/^file:\/\//, "")
-                                            Layout.fillWidth: true
-                                            elide: Text.ElideMiddle
-                                            color: window.muted
-                                            textFormat: Text.PlainText
-                                        }
-                                        Label {
-                                            visible: !!modelData.error
-                                            text: modelData.error || ""
-                                            Layout.fillWidth: true
-                                            wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                                            textFormat: Text.PlainText
-                                            color: "#eab658"
-                                        }
-                                    }
-                                    Action {
-                                        visible: !modelData.selected
-                                        text: "Disconnect"
-                                        onClicked: workspace.disconnectProject(modelData.path)
-                                    }
-                                }
-                            }
-                        }
-                        Action {
-                            text: "Connect folder…"
-                            onClicked: projectPicker.open()
-                        }
-                    }
-                }
-            }
-            Action {
-                text: "Project board"
-                Layout.topMargin: 2
-                Accessible.name: "Back to project board"
-                onClicked: window.selectView(0)
-            }
             ListView {
                 Layout.fillHeight: true; Layout.fillWidth: true
                 orientation: ListView.Horizontal
@@ -607,7 +498,7 @@ ApplicationWindow {
     Rectangle {
         id: sidebar
         objectName: "sidebar"
-        width: window.boardSplit ? 0 : 184
+        width: window.boardSplit ? 0 : Math.min(248, Math.max(204, window.width / 5))
         visible: !window.boardSplit
         anchors.top: parent.top; anchors.bottom: parent.bottom
         color: window.panel
@@ -621,34 +512,93 @@ ApplicationWindow {
                     id: projectEntry
                     required property var modelData
                     width: ListView.view.width; height: 43
+                    verticalPadding: 8
+                    objectName: "project-" + modelData.name
+                    readonly property string details: modelData.name + " · " + decodeURI(String(modelData.path))
+                        + (modelData.error ? "\n" + modelData.error : "")
+                    Accessible.name: details + ", " + progress.title + " " + progress.value
+                        + ", " + reviewCount.title + " " + reviewCount.value
+                    ToolTip.visible: hovered && !projectActions.visible
+                    ToolTip.text: details
+                    ToolTip.delay: 450
                     onClicked: window.openProject(modelData.path)
+                    Keys.onPressed: event => {
+                        if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
+                            projectActions.popup(12, height)
+                            event.accepted = true
+                        }
+                    }
+                    TapHandler {
+                        acceptedButtons: Qt.RightButton
+                        onTapped: point => {
+                            projectEntry.forceActiveFocus()
+                            projectActions.popup(point.position.x, point.position.y)
+                        }
+                    }
+                    Menu {
+                        id: projectActions
+                        width: 98; padding: 3
+                        background: Rectangle { radius: 7; color: "#282828"; border.color: "#484848" }
+                        MenuItem {
+                            id: deleteProject
+                            objectName: "deleteProject-" + projectEntry.modelData.name
+                            ToolTip.visible: projectActions.visible && !enabled
+                            ToolTip.text: "Switch projects first"
+                            enabled: !projectEntry.modelData.selected
+                            text: "Delete"
+                            Accessible.name: "Delete " + projectEntry.modelData.name + " from project list"
+                            Accessible.description: enabled ? "Keep files on disk" : "Switch projects first"
+                            implicitHeight: 30
+                            background: Rectangle { radius: 5; color: deleteProject.highlighted ? "#40302f" : "transparent" }
+                            contentItem: Row {
+                                spacing: 9
+                                opacity: deleteProject.enabled ? 1 : 0.45
+                                Image { anchors.verticalCenter: parent.verticalCenter; width: 13; height: 13; source: "qrc:/ergasis/delete-project.svg" }
+                                Label { anchors.verticalCenter: parent.verticalCenter; text: deleteProject.text; color: "#ff8888" }
+                            }
+                            onTriggered: workspace.disconnectProject(projectEntry.modelData.path)
+                        }
+                    }
                     background: Rectangle {
                         radius: 7
                         color: projectEntry.hovered || projectEntry.modelData.selected
                             ? "#293746" : "transparent"
                     }
                     contentItem: RowLayout {
-                        spacing: 8
+                        spacing: 7
                         Rectangle {
                             width: 25; height: 25; radius: 13
-                            color: String(projectEntry.modelData.icon) ? "#bcd5d1" : "#32495c"
+                            color: projectLogo.status === Image.Ready ? "#15242c" : "#32495c"
                             Image {
-                                anchors.fill: parent; anchors.margins: 4
+                                id: projectLogo
+                                objectName: "projectLogo-" + projectEntry.modelData.name
+                                anchors.fill: parent; anchors.margins: 2
                                 source: projectEntry.modelData.icon
                                 fillMode: Image.PreserveAspectFit
                             }
                             Label {
                                 anchors.centerIn: parent
-                                visible: !String(projectEntry.modelData.icon)
+                                objectName: "projectAvatar-" + projectEntry.modelData.name
+                                visible: projectLogo.status !== Image.Ready
                                 text: projectEntry.modelData.avatar
                                 font.pixelSize: 10; font.bold: true
                             }
                         }
-                        Label { text: projectEntry.modelData.name; Layout.fillWidth: true; elide: Text.ElideRight }
+                        Label { text: projectEntry.modelData.name; Layout.fillWidth: true; Layout.minimumWidth: 0; elide: Text.ElideRight }
+                        ProjectCount { id: progress; review: false; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
+                        ProjectCount { id: reviewCount; review: true; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
                     }
                 }
             }
-            Action { text: "+ Add project"; Layout.fillWidth: true; onClicked: projectPicker.open() }
+            Action {
+                objectName: "addProject"
+                text: "Add project"; Layout.fillWidth: true; onClicked: projectPicker.open()
+                contentItem: Row {
+                    spacing: 10
+                    Image { anchors.verticalCenter: parent.verticalCenter; source: "qrc:/ergasis/add-project.svg" }
+                    Label { anchors.verticalCenter: parent.verticalCenter; text: "Add project" }
+                }
+            }
             Label { text: "Completed  " + window.finished + "/" + workspace.tasks.length; color: window.muted; leftPadding: 7 }
         }
     }
@@ -746,8 +696,9 @@ ApplicationWindow {
                     }
                     background: Rectangle {
                         radius: 5
-                        color: !readAll.enabled ? window.panel : readAll.down ? "#16302e" : readAll.hovered ? "#233937" : window.surface
-                        border.color: readAll.visualFocus ? window.mint : "transparent"
+                        color: !readAll.enabled ? window.panel : readAll.down ? "#16302e" : readAll.hovered ? "#29413e" : "#203230"
+                        border.width: readAll.visualFocus ? 2 : 1
+                        border.color: readAll.visualFocus ? window.mint : readAll.enabled ? "#41625e" : window.edge
                     }
                     Keys.onReturnPressed: click()
                     Keys.onEnterPressed: click()
@@ -830,17 +781,23 @@ ApplicationWindow {
                 visible: !window.searching && !window.activeCount
                 ColumnLayout {
                     anchors.centerIn: parent; width: Math.min(parent.width, 390); spacing: 12
+                    Image {
+                        visible: !!workspace.current && !window.finished
+                        Layout.alignment: Qt.AlignHCenter
+                        source: "qrc:/ergasis/empty-board.svg"
+                    }
                     Label {
                         Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap; font.bold: true; font.pixelSize: 19
-                        text: !workspace.current ? "Connect a project" : window.finished ? "All tasks completed" : "No tasks in this project yet"
+                        objectName: "emptyBoardTitle"
+                        text: !workspace.current ? "Connect a project" : window.finished ? "All tasks completed" : "No tasks yet"
                     }
                     Label {
-                        visible: !!workspace.current; Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter
+                        visible: !!workspace.current && window.finished > 0
+                        Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap; color: window.muted
-                        text: window.finished ? "You can find completed tasks using Search." : "The first task will appear in the project backlog."
+                        text: "You can find completed tasks using Search."
                     }
-                    NewTask { objectName: "firstTaskGuide"; visible: !!workspace.current; primary: true; Layout.alignment: Qt.AlignHCenter; text: window.finished ? "+  New task" : "+  Create first task" }
                     Action { visible: !workspace.current; Layout.alignment: Qt.AlignHCenter; text: "Connect folder…"; onClicked: projectPicker.open() }
                 }
             }
@@ -885,20 +842,22 @@ ApplicationWindow {
                                 Layout.topMargin: board.wideSplit ? 16 : window.boardSplit ? 14 : 0
                                 objectName: "boardLane-" + lane.modelData.id
                                 Layout.fillWidth: true; Layout.fillHeight: true
-                                clip: true; spacing: window.boardSplit ? 12 : 8; model: lane.rows
-                                ScrollBar.vertical: ScrollBar {}
+                                clip: true; spacing: 0; model: lane.rows
+                                ScrollBar.vertical: ScrollBar { width: 4 }
                                 delegate: ItemDelegate {
                                     id: tile
                                     required property int index
                                     required property var modelData
                                     objectName: "boardTask-" + modelData.id
                                     width: cardsInLane.width
-                                    height: window.boardSplit
+                                    topInset: badge.height / 2; rightInset: badge.width / 2
+                                    rightPadding: padding + rightInset
+                                    height: topInset + (window.boardSplit
                                         ? Math.max(tileBody.implicitHeight + 24, window.drawerId === tile.modelData.id ? 192 : 154)
-                                        : tileBody.implicitHeight + 24
+                                        : tileBody.implicitHeight + 24)
                                     padding: 12
                                     leftPadding: lane.insetFirstLane ? 14 : 12
-                                    topPadding: board.wideSplit ? 10 : 12
+                                    topPadding: topInset + (board.wideSplit ? 10 : 12)
                                     Accessible.name: modelData.id + " " + modelData.caption
                                     ToolTip.visible: hovered && !linkMenu.visible && (caption.truncated || tileId.truncated)
                                     ToolTip.delay: 600
@@ -917,6 +876,45 @@ ApplicationWindow {
                                     background: Rectangle {
                                         radius: window.boardSplit ? 10 : 8; color: window.drawerId === tile.modelData.id ? "#211d1c" : tile.hovered ? "#242424" : window.panel
                                         border.color: tile.activeFocus ? window.mint : window.drawerId === tile.modelData.id ? "#b44e4d" : window.edge
+                                    }
+                                    ToolButton {
+                                        id: badge
+                                        objectName: "events-" + tile.modelData.id
+                                        visible: tile.modelData.changeCount > 0
+                                        text: String(tile.modelData.changeCount)
+                                        Accessible.name: "Show changes for " + tile.modelData.id + ": " + text
+                                        width: Math.max(24, Math.ceil(circle.width / 2) * 2 + 2)
+                                        height: width; padding: 0
+                                        x: tile.width - width; y: 0; z: 2
+                                        focusPolicy: Qt.StrongFocus
+                                        background: Rectangle {
+                                            color: "transparent"; radius: width / 2
+                                            border.color: badge.visualFocus ? window.mint : "transparent"
+                                        }
+                                        contentItem: Item {
+                                            Rectangle {
+                                                anchors.centerIn: parent
+                                                id: circle
+                                                objectName: "badgeCircle"
+                                                width: badge.text.length < 3 ? 16 : badge.text.length === 3 ? 20
+                                                    : Math.ceil(number.implicitWidth / 2) * 2 + 6
+                                                height: width; radius: width / 2
+                                                color: badge.hovered ? "#ff8888" : window.accent
+                                                Label {
+                                                    id: number
+                                                    objectName: "badgeNumber"
+                                                    anchors.centerIn: parent
+                                                    text: badge.text
+                                                    color: "#101010"
+                                                    font.family: window.monoFontFamily
+                                                    font.weight: Font.DemiBold
+                                                    font.pixelSize: text.length === 1 ? 10 : 8
+                                                }
+                                            }
+                                        }
+                                        onClicked: window.openTask(tile.modelData.id, true)
+                                        Keys.onReturnPressed: click()
+                                        Keys.onEnterPressed: click()
                                     }
                                     contentItem: ColumnLayout {
                                         id: tileBody
@@ -1032,41 +1030,12 @@ ApplicationWindow {
                                             Item { Layout.fillWidth: true }
                                         }
                                         Item { visible: window.boardSplit; Layout.fillHeight: true }
-                                        Rectangle {
-                                            visible: window.boardSplit && window.drawerId === tile.modelData.id
-                                            Layout.fillWidth: true
-                                            Layout.preferredHeight: 1
-                                            Layout.bottomMargin: board.wideSplit ? -1 : 1
-                                            color: window.edge
-                                        }
-                                        RowLayout {
-                                            visible: tile.modelData.unread || window.drawerId === tile.modelData.id
-                                            Layout.bottomMargin: board.wideSplit ? 8 : window.boardSplit ? 6 : 0
-                                            spacing: window.boardSplit ? 4 : 5
-                                            Image {
-                                                visible: window.boardSplit && tile.modelData.unread
-                                                source: "qrc:/ergasis/review-clock.svg"
-                                                transform: Translate { x: 1; y: -1 }
-                                            }
-                                            Unread { unread: !window.boardSplit && tile.modelData.unread }
-                                            Label {
-                                                text: tile.modelData.unread ? (tile.modelData.changeCount ? "New events: " + tile.modelData.changeCount : "Unseen changes") : "✓  Up to date"
-                                                color: window.boardSplit && tile.modelData.unread ? window.accent : window.mint
-                                                font.pixelSize: 11
-                                            }
-                                        }
                                     }
                                 }
                             }
                         }
                     }
                 }
-            }
-            NewTask {
-                objectName: "newTaskGuide"
-                visible: !window.searching && window.activeCount > 0
-                Layout.alignment: Qt.AlignRight
-                Layout.preferredWidth: Math.min(board.width, 184)
             }
         }
     }
