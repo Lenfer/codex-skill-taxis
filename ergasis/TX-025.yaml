@@ -1,0 +1,51 @@
+type: task
+tags:
+  - Таксис
+  - Git
+id: TX-025
+caption: Завершать Goal после проверки слияния в родительскую ветку
+description: При запуске и возобновлении задачи проверять непосредственную родительскую ветку. Итоги — отмена, пауза или блокировка, успех после проверенного слияния. Приёмка без слияния оставляет цель открытой. Проверить действующие задачи и передать правило исполнителям.
+status: completed
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-16T12:01:02Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-16T12:01:23Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T12:01:23Z
+    - actor: Codex
+      action: updated
+      at: 2026-12-16T12:05:38Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T12:12:24Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T12:12:35Z
+      detail: Владелец принял правило TX-025 в чате 16 декабря 2026. Проверка интеграции проводится отдельно по итоговому SHA родительской ветки dev.
+git:
+  branch: codex/task/TX-025
+comments:
+  - id: e67768de-c3b1-4cfb-8d57-207e6b31ed64
+    actor: Codex
+    at: 2026-12-16T12:01:23Z
+    body: Родительская ветка codex/task/TX-025 — dev, исходный коммит 2853788. Отдельное рабочее дерево для изоляции от TX-019.
+assignment:
+  result: Раздел запуска Goal и приёмка в Таксисе обновлены. Родитель codex/task/TX-025 — dev. Независимая вычитка плана EGM, повторная проверка без блокеров. Были проверены запуск, возобновление, ветка функции, разрешения, отмена и пауза. Проверены check.py, test_cleanup.py и quick_validate.py в исходнике и установленном навыке. Итог интеграции проверяется в Git отдельно.
+reviews:
+  - round: 1
+    state: accepted
+    summary: Проверка непосредственного родителя при запуске и возобновлении Goal. Приёмка карточки отделена от факта слияния. Проверены EGM, quick_validate.py, check.py и test_cleanup.py. TX-019 уже в dev, TX-023 включена в dev как 91e27af. Исполнители TX-019/022/024 получили правило.
+    requested_by: Codex
+    requested_at: 2026-12-16T12:12:24Z
+    files:
+      src/project-structure/SKILL.md: 8790b3450648ddd73eaca82290c9cef2be5416c9416992e02b0863bd521b76de
+    decision_by: Владелец
+    decision_at: 2026-12-16T12:12:35Z
+    note: Владелец принял правило TX-025 в чате 16 декабря 2026. Проверка интеграции проводится отдельно по итоговому SHA родительской ветки dev.
