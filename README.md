@@ -10,7 +10,7 @@ Open this repository in Codex and try `$project-structure Check this project's s
 
 Describe the idea in chat, even before a repository exists. Taxis helps draft a brief and define the smallest experiment that could disprove the idea. Agree on what would justify continuing, changing direction or stopping.
 
-Taxis uses [LPlan](src/project-structure/references/planning.md) whenever you need to decide scope, behavior, appearance or acceptance criteria, including during review, design or implementation. EGM chooses the engineering workflow and depth for the current task. Reply in your own words or use `3b` to accept the first two recommendations and choose option B for the third. Later items stay open. Agreed criteria go into one Ergasis card. Clear fixes skip the discussion.
+Taxis uses [LPlan](src/project-structure/references/planning.md) whenever you need to decide scope, behavior, appearance or acceptance criteria, including during review, design or implementation. EGM chooses the engineering workflow and depth for the current task. Reply in your own words or use `3b` to accept the first two recommendations and choose option B for the third. Later items stay open. Questions stay in chat. A direct request to do work uses one Ergasis card unless you opt out. If intent is unclear, Taxis asks first. As soon as the chat has its own task ID, it takes the title `ID — short name`. Clear fixes skip the discussion.
 
 Every change starts with updated documentation and an independent EGM Goldfish review of affected scenarios. Visual changes then go through Design and approval in Penpot before implementation. Test the task and related behavior on the final version. Run the full project suite on each release candidate. See the [change process](docs/designs/taxis.md#порядок-любого-изменения).
 
@@ -78,7 +78,7 @@ Group code under `src/` by component, such as `api/`, `backend/`, `crawlers/`, `
 
 ## Branches and releases
 
-Give each task its own branch named `codex/<type>/<ID>`, such as `codex/bug/TX-042`. Branch from `dev` or the immediate parent branch. Once the task is accepted, merge it back into that branch. Merge the parent into its own base only after the parent is accepted. Promote tested release candidates to `master` and tag releases there. GitHub Actions checks both branches. Projects with deployment environments can deploy successful builds from `dev` to development and from `master` to production. Taxis itself only needs CI and release packaging.
+When working without a card by request, use a short name in place of the ID and record both branches in the report. Give each tracked task its own branch named `codex/<type>/<ID>`, such as `codex/bug/TX-042`. Branch from `dev` or the immediate parent branch. Once the task is accepted, merge it back into that branch. Merge the parent into its own base only after the parent is accepted. Promote tested release candidates to `master` and tag releases there. GitHub Actions checks both branches. Projects with deployment environments can deploy successful builds from `dev` to development and from `master` to production. Taxis itself only needs CI and release packaging.
 
 ## Review temporary files
 
