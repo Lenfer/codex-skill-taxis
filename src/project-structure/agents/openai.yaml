@@ -1,4 +1,4 @@
 interface:
   display_name: "Таксис · Структура проекта"
-  short_description: "Структура проекта и проверка временных файлов"
+  short_description: "Бриф, проверка концепции, задачи и структура проекта"
   default_prompt: "Примени $project-structure к структуре проекта."
