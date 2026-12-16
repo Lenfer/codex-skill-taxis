@@ -24,6 +24,18 @@ ApplicationWindow {
     property color muted: "#b7b7b7"
     property color mint: "#7dd9d0"
     property color accent: "#ff6363"
+    readonly property var tagPalette: [
+        {fill: "#30291d", ink: "#eab658"}, {fill: "#1e282f", ink: "#97c9f1"},
+        {fill: "#332943", ink: "#e2d5f4"}, {fill: "#311f2c", ink: "#f189bb"},
+        {fill: "#1b2c24", ink: "#59d499"}
+    ]
+    function tagStyle(name) {
+        // A tag retains the same color across columns and sorting changes.
+        let hash = 0
+        for (let i = 0; i < name.length; ++i)
+            hash = (31 * hash + name.charCodeAt(i)) >>> 0
+        return tagPalette[hash % tagPalette.length]
+    }
     palette.window: panel
     palette.windowText: textColor
     palette.base: color
@@ -90,8 +102,8 @@ ApplicationWindow {
         return result
     }
 
-    function dateLabel(date) {
-        return date ? Qt.locale("en_GB").toString(new Date(date + "T12:00:00"), "d MMMM yyyy") : "—"
+    function dateLabel(date, compact = false) {
+        return date ? Qt.locale("en_GB").toString(new Date(date + "T12:00:00"), compact ? "d MMM" : "d MMMM yyyy") : "—"
     }
     function indexOf(id) {
         for (let i = 0; i < cards.count; ++i)
@@ -224,6 +236,43 @@ ApplicationWindow {
         background: Rectangle { color: window.panel; border.color: window.edge; radius: 8 }
     }
     ListModel { id: cards }
+    LinkMenu {
+        id: linkMenu
+        host: window
+        onTaskRequested: id => window.showTask(id)
+    }
+
+    component LinkButton: ToolButton {
+        id: trigger
+        required property var task
+        required property Item tileItem
+        property bool leftSide: false
+        readonly property int linkCount: leftSide ? task.parents.length + task.blocks.length
+                                                  : task.children.length + task.dependsOn.length
+        objectName: (leftSide ? "linksLeft-" : "linksRight-") + task.id
+        visible: linkCount > 0
+        hoverEnabled: true
+        focusPolicy: Qt.StrongFocus
+        Layout.preferredWidth: 14
+        Layout.preferredHeight: 13
+        padding: 3
+        Accessible.name: (leftSide ? "Parent and tasks depending on " : "Children and dependencies of ") + task.id
+        Accessible.description: linkCount + " links"
+        contentItem: Image {
+            source: trigger.leftSide ? "qrc:/ergasis/links-left.svg" : "qrc:/ergasis/links-right.svg"
+            sourceSize: Qt.size(8, 7)
+        }
+        background: Rectangle {
+            radius: 3
+            readonly property bool highlighted: linkMenu.visible ? linkMenu.isTrigger(trigger.task.id, trigger.leftSide)
+                                                                 : trigger.hovered || trigger.down || trigger.visualFocus
+            color: highlighted ? "#30251b" : "transparent"
+            border.color: trigger.visualFocus && !linkMenu.visible ? window.mint : "transparent"
+        }
+        onClicked: linkMenu.showLinks(trigger, tileItem, task, leftSide)
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+    }
     FolderDialog {
         id: projectPicker
         objectName: "projectPicker"
@@ -266,6 +315,7 @@ ApplicationWindow {
     component Action: Button {
         id: control
         property bool selected: false
+        property color labelColor: selected ? window.textColor : window.muted
         implicitWidth: label.implicitWidth + 22
         implicitHeight: 35
         hoverEnabled: true
@@ -274,7 +324,7 @@ ApplicationWindow {
             text: control.text
             horizontalAlignment: Text.AlignHCenter
             font.weight: control.selected ? Font.DemiBold : Font.Medium
-            color: control.selected ? window.textColor : window.muted
+            color: control.labelColor
         }
         background: Rectangle {
             radius: 6
@@ -289,14 +339,24 @@ ApplicationWindow {
     component NewTask: Button {
         id: newTask
         property bool primary: false
-        text: primary ? "+  Create first task" : "+  New task"
+        text: primary ? "+  Create first task" : "New task"
         implicitWidth: label.implicitWidth + 24
         implicitHeight: 36
         Accessible.name: "How to create a task with AI in the project chat"
         onClicked: creationGuide.open()
         contentItem: Label {
             id: label
-            text: newTask.text; horizontalAlignment: Text.AlignHCenter
+            text: newTask.text
+            horizontalAlignment: window.boardSplit && !newTask.primary ? Text.AlignLeft : Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            leftPadding: newTask.primary ? 0 : window.boardSplit ? 22 : 20
+            Image {
+                visible: !newTask.primary
+                source: "qrc:/ergasis/review-plus.svg"
+                x: window.boardSplit ? 2 : Math.round((parent.width - parent.contentWidth) / 2) - 10
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenterOffset: 1
+            }
             color: newTask.primary ? "#171717" : window.textColor
             font.weight: newTask.primary ? Font.DemiBold : Font.Medium
         }
@@ -351,25 +411,57 @@ ApplicationWindow {
         height: 64; color: window.panel
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: window.edge }
         RowLayout {
-            anchors.fill: parent; anchors.leftMargin: 15; anchors.rightMargin: 12; spacing: 10
+            anchors.fill: parent; anchors.leftMargin: 15; anchors.rightMargin: 23; spacing: 10
             ToolButton {
                 id: brand
-                icon.source: "qrc:/ergasis/app-icon.png"
-                icon.width: 38; icon.height: 38
-                icon.color: "transparent"
-                text: "Ergasis"; display: AbstractButton.TextBesideIcon
-                font.bold: true
+                objectName: "brandButton"
+                text: "Ergasis"
+                Accessible.name: text
+                leftPadding: 4; rightPadding: 8
+                implicitWidth: 138 + leftPadding + rightPadding
+                implicitHeight: 38 + topPadding + bottomPadding
+                contentItem: Image {
+                    objectName: "brandImage"
+                    source: Screen.devicePixelRatio === 1 ? "qrc:/ergasis/brand-1x.png" : "qrc:/ergasis/brand.png"
+                    sourceSize: Qt.size(138 * Screen.devicePixelRatio, 38 * Screen.devicePixelRatio)
+                    fillMode: Image.PreserveAspectFit
+                }
                 background: Rectangle {
                     radius: 6
                     color: brand.hovered || brand.activeFocus ? window.surface : "transparent"
+                }
+                Rectangle {
+                    x: parent.width + 1
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 1; height: 26
+                    color: window.edge
                 }
                 onClicked: window.selectTab("")
             }
 
             Action {
                 id: projectButton
+                labelColor: window.textColor
+                Layout.topMargin: 2
                 objectName: "projectMenuButton"
-                text: (workspace.projects.find(project => project.selected)?.name || "Projects") + "  ▾"
+                text: workspace.projects.find(project => project.selected)?.name || "Projects"
+                leftPadding: 11
+                rightPadding: 6
+                implicitWidth: Math.ceil(projectName.implicitWidth) + leftPadding + rightPadding
+                Layout.maximumWidth: Math.max(120, window.width / 4)
+                contentItem: Label {
+                    id: projectName
+                    text: projectButton.text
+                    font.weight: Font.Medium
+                    rightPadding: 18
+                    elide: Text.ElideRight
+                    Image {
+                        source: "qrc:/ergasis/review-down.svg"
+                        anchors.verticalCenterOffset: -1
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                }
                 Accessible.name: "Connected projects"
                 onClicked: if (projectMenu.opened) projectMenu.close(); else projectMenu.open()
                 Popup {
@@ -441,6 +533,7 @@ ApplicationWindow {
             }
             Action {
                 text: "Project board"
+                Layout.topMargin: 2
                 Accessible.name: "Back to project board"
                 onClicked: window.selectView(0)
             }
@@ -487,22 +580,20 @@ ApplicationWindow {
             TextField {
                 id: search
                 objectName: "search"
-                Layout.preferredWidth: Math.min(314, window.width * 0.3)
+                Layout.preferredWidth: Math.min(314, window.width * 0.31)
+                font.pixelSize: 12
                 placeholderText: "Search project"
+                topPadding: 7; bottomPadding: 5
                 Accessible.name: "Search project, including completed tasks"
                 leftPadding: 34
                 rightPadding: 45
                 implicitHeight: 36
-                Rectangle {
-                    x: 12; y: (parent.height - 12) / 2
-                    width: 11; height: 11; radius: 6
-                    color: "transparent"; border.color: window.muted
-                    Rectangle {
-                        x: 9; y: 9; width: 5; height: 1; rotation: 45
-                        transformOrigin: Item.Left; color: window.muted
-                    }
+                Image {
+                    source: "qrc:/ergasis/review-search.svg"
+                    x: 11
+                    anchors.verticalCenter: parent.verticalCenter
                 }
-                Label { anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter; visible: !search.text; text: Qt.platform.os === "osx" ? "⌘ K" : "Ctrl K"; color: window.muted; font.pixelSize: 11 }
+                Label { anchors.right: parent.right; anchors.rightMargin: 9; anchors.verticalCenter: parent.verticalCenter; anchors.verticalCenterOffset: 1; visible: !search.text; text: Qt.platform.os === "osx" ? "⌘ K" : "Ctrl K"; color: window.muted; font.pixelSize: 11 }
                 onTextEdited: if (window.activeId) window.selectTab("")
                 Keys.onEscapePressed: clear()
                 color: window.textColor
@@ -571,9 +662,10 @@ ApplicationWindow {
         ColumnLayout {
             anchors.fill: parent
             anchors.margins: 14
-            anchors.leftMargin: window.boardSplit ? window.splitLaneCount === 2 ? 18 : 21 : 14
+            anchors.leftMargin: window.boardSplit ? window.splitLaneCount === 2 ? 16 : 21 : 14
             anchors.rightMargin: window.boardSplit ? window.splitLaneCount === 2 ? 15 : 23 : 14
             anchors.topMargin: window.boardSplit ? 21 : 14
+            anchors.bottomMargin: window.boardSplit ? 23 : 14
             spacing: 10
             RowLayout {
                 Layout.fillWidth: true
@@ -609,11 +701,12 @@ ApplicationWindow {
         ColumnLayout {
             id: board
             objectName: "board"
+            readonly property bool wideSplit: window.boardSplit && window.splitLaneCount === 2
             spacing: 10
             RowLayout {
                 Layout.fillWidth: true
-                Heading { objectName: "boardHeading"; text: window.searching ? "Search" : "Board"; font.pixelSize: 20 }
-                Label { text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"; color: window.muted; font.pixelSize: 11 }
+                Heading { Layout.leftMargin: board.wideSplit ? 2 : 0; objectName: "boardHeading"; text: window.searching ? "Search" : "Board"; font.pixelSize: 20 }
+                Label { Layout.topMargin: window.boardSplit ? 2 : 0; text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"; color: window.muted; font.pixelSize: 11 }
                 Item { Layout.fillWidth: true }
                 Repeater {
                     model: window.boardSplit && !window.searching ? [-1, 1] : []
@@ -622,7 +715,16 @@ ApplicationWindow {
                         required property int modelData
                         background: Rectangle { radius: 4; color: laneArrow.hovered ? window.surface : "transparent"; border.color: laneArrow.activeFocus ? window.mint : "transparent" }
                         objectName: modelData < 0 ? "previousBoardLane" : "nextBoardLane"
-                        text: modelData < 0 ? "‹" : "›"
+                        contentItem: Item {
+                            implicitWidth: 16; implicitHeight: 16
+                            Image {
+                                anchors.centerIn: parent
+                                anchors.verticalCenterOffset: 1
+                                source: laneArrow.modelData < 0 ? "qrc:/ergasis/review-left.svg" : "qrc:/ergasis/review-right.svg"
+                            }
+                        }
+                        Layout.preferredHeight: 27
+                        Layout.rightMargin: modelData < 0 ? -4 : board.wideSplit ? -3 : -11
                         Accessible.name: modelData < 0 ? "Previous column" : "Next column"
                         Layout.preferredWidth: 24
                         enabled: modelData < 0 ? window.firstSplitLane > 0
@@ -635,7 +737,8 @@ ApplicationWindow {
                 visible: window.boardSplit && !window.searching && window.activeCount > 0
                 Layout.fillWidth: true
                 Layout.preferredHeight: implicitHeight
-                Layout.bottomMargin: window.boardSplit ? 8 : 0
+                Layout.leftMargin: board.wideSplit ? 2 : 0
+                Layout.bottomMargin: board.wideSplit ? 11 : 5
                 spacing: 6
                 Repeater {
                     model: window.activeLanes
@@ -644,7 +747,9 @@ ApplicationWindow {
                         required property var modelData
                         background: Rectangle { radius: 4; color: laneCount.hovered ? window.surface : "transparent"; border.color: laneCount.activeFocus ? window.mint : "transparent" }
                         text: modelData.name + "  " + workspace.tasks.filter(row => row.status === modelData.id).length
-                        font.pixelSize: 10
+                        font.pixelSize: 11
+                        palette.buttonText: window.muted
+                        topPadding: 4; bottomPadding: 2
                         padding: 3
                         onClicked: window.boardLaneId = modelData.id
                     }
@@ -696,14 +801,14 @@ ApplicationWindow {
                 id: columns
                 visible: !window.searching && window.activeCount > 0
                 Layout.fillWidth: true; Layout.fillHeight: true
-                Layout.topMargin: window.boardSplit && window.splitLaneCount === 2 ? 5 : 0
+                Layout.topMargin: board.wideSplit ? -1 : 0
                 contentWidth: window.boardSplit ? width : Math.max(width, 905)
                 contentHeight: height
                 clip: true; flickableDirection: Flickable.HorizontalFlick
                 ScrollBar.horizontal: ScrollBar { policy: window.boardSplit ? ScrollBar.AlwaysOff : ScrollBar.AsNeeded }
                 onContentWidthChanged: if (window.boardSplit) contentX = 0
                 RowLayout {
-                    width: columns.contentWidth; height: columns.height; spacing: window.boardSplit ? 11 : 12
+                    width: columns.contentWidth; height: columns.height; spacing: window.boardSplit ? 13 : 12
                     Repeater {
                         model: window.boardSplit
                             ? window.splitLanes.slice(window.firstSplitLane, window.firstSplitLane + window.splitLaneCount)
@@ -711,22 +816,26 @@ ApplicationWindow {
                         ColumnLayout {
                             id: lane
                             required property var modelData
+                            required property int index
+                            readonly property bool insetFirstLane: board.wideSplit && index === 0
                             readonly property var rows: window.visibleTasks.filter(task => task.status === modelData.id)
                             Layout.fillHeight: true; Layout.fillWidth: true; Layout.preferredWidth: 170
-                            spacing: window.boardSplit ? 13 : 7
+                            spacing: window.boardSplit ? 14 : 7
                             RowLayout {
                                 Layout.fillWidth: true
-                                Label { text: lane.modelData.name; font.weight: Font.Medium; font.pixelSize: 12; Layout.fillWidth: true; elide: Text.ElideRight }
-                                Label { text: lane.rows.length; color: window.muted; font.pixelSize: 11 }
-                            }
-                            Rectangle {
-                                visible: window.boardSplit
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 1
-                                color: window.edge
+                                Label { Layout.leftMargin: lane.insetFirstLane ? 2 : 0; text: lane.modelData.name; font.weight: Font.Medium; font.pixelSize: 12; Layout.fillWidth: true; elide: Text.ElideRight }
+                                Label {
+                                    text: lane.rows.length
+                                    color: window.muted; font.pixelSize: 11
+                                    transform: Translate {
+                                        x: lane.insetFirstLane ? 2 : 0
+                                        y: window.boardSplit ? 1 : 0
+                                    }
+                                }
                             }
                             ListView {
                                 id: cardsInLane
+                                Layout.topMargin: board.wideSplit ? 16 : window.boardSplit ? 14 : 0
                                 objectName: "boardLane-" + lane.modelData.id
                                 Layout.fillWidth: true; Layout.fillHeight: true
                                 clip: true; spacing: window.boardSplit ? 12 : 8; model: lane.rows
@@ -738,13 +847,15 @@ ApplicationWindow {
                                     objectName: "boardTask-" + modelData.id
                                     width: cardsInLane.width
                                     height: window.boardSplit
-                                        ? Math.max(tileBody.implicitHeight + 24, window.drawerId === tile.modelData.id ? 192 : 152)
+                                        ? Math.max(tileBody.implicitHeight + 24, window.drawerId === tile.modelData.id ? 192 : 154)
                                         : tileBody.implicitHeight + 24
                                     padding: 12
+                                    leftPadding: lane.insetFirstLane ? 14 : 12
+                                    topPadding: board.wideSplit ? 10 : 12
                                     Accessible.name: modelData.id + " " + modelData.caption
-                                    ToolTip.visible: hovered && (caption.truncated || tag.truncated)
+                                    ToolTip.visible: hovered && !linkMenu.visible && (caption.truncated || tag.truncated || tileId.truncated)
                                     ToolTip.delay: 600
-                                    ToolTip.text: [modelData.caption, modelData.tags.join(" · ")].filter(Boolean).join("\n")
+                                    ToolTip.text: [tileId.truncated ? modelData.id : "", modelData.caption, modelData.tags.join(" · ")].filter(Boolean).join("\n")
                                     onClicked: window.showTask(modelData.id)
                                     Keys.onReturnPressed: window.showTask(modelData.id)
                                     Keys.onEnterPressed: window.showTask(modelData.id)
@@ -757,33 +868,72 @@ ApplicationWindow {
                                     Keys.onUpPressed: focusRow(index - 1)
                                     Keys.onDownPressed: focusRow(index + 1)
                                     background: Rectangle {
-                                        radius: 8; color: window.drawerId === tile.modelData.id ? "#211d1c" : tile.hovered ? "#242424" : window.panel
-                                        border.color: tile.activeFocus ? window.mint : window.drawerId === tile.modelData.id ? window.accent : window.edge
+                                        radius: window.boardSplit ? 10 : 8; color: window.drawerId === tile.modelData.id ? "#211d1c" : tile.hovered ? "#242424" : window.panel
+                                        border.color: tile.activeFocus ? window.mint : window.drawerId === tile.modelData.id ? "#b44e4d" : window.edge
                                     }
                                     contentItem: ColumnLayout {
                                         id: tileBody
-                                        spacing: window.boardSplit ? 9 : 7
+                                        spacing: window.boardSplit ? 8 : 7
                                         RowLayout {
                                             Layout.fillWidth: true
-                                            Label { text: tile.modelData.id; color: window.muted; font.family: window.monoFontFamily; font.pixelSize: 11; Layout.fillWidth: true; elide: Text.ElideRight }
+                                            RowLayout {
+                                                Layout.fillWidth: true
+                                                Layout.minimumWidth: (leftLinks.visible ? 16 : 0) + (rightLinks.visible ? 16 : 0)
+                                                                     + Math.min(46, tileId.implicitWidth)
+                                                Layout.leftMargin: leftLinks.visible ? 22 - tile.leftPadding : 0
+                                                spacing: 2
+                                                LinkButton { id: leftLinks; task: tile.modelData; tileItem: tile; leftSide: true }
+                                                Label {
+                                                    id: tileId
+                                                    objectName: "tileId-" + tile.modelData.id
+                                                    text: tile.modelData.id
+                                                    color: window.muted
+                                                    font.family: window.monoFontFamily
+                                                    font.pixelSize: 11
+                                                    elide: Text.ElideMiddle
+                                                    Layout.minimumWidth: Math.min(46, implicitWidth)
+                                                    Layout.fillWidth: true
+                                                    Layout.maximumWidth: implicitWidth
+                                                }
+                                                LinkButton { id: rightLinks; task: tile.modelData; tileItem: tile }
+                                                Item { Layout.fillWidth: true; Layout.preferredWidth: 0 }
+                                            }
                                             Label {
                                                 id: tag
+                                                objectName: "tileTag-" + tile.modelData.id
+                                                Layout.minimumWidth: 0
+                                                readonly property var styleColors: window.tagStyle(tile.modelData.tags[0] || "")
                                                 visible: tile.modelData.tags.length > 0
                                                 text: tile.modelData.tags.join(" · ")
-                                                Layout.maximumWidth: tile.width * 0.48; elide: Text.ElideRight
-                                                leftPadding: 6; rightPadding: 6; topPadding: 3; bottomPadding: 3
-                                                color: "#e2d5f4"; font.pixelSize: 10
-                                                Rectangle { anchors.fill: parent; z: -1; color: "#332943"; radius: 5 }
+                                                Layout.maximumWidth: Math.max(0, Math.min(tile.width * 0.48, tileBody.width
+                                                    - (leftLinks.visible ? 38 - tile.leftPadding : 0)
+                                                    - (rightLinks.visible ? 16 : 0) - Math.min(46, tileId.implicitWidth) - 8))
+                                                elide: Text.ElideRight
+                                                Layout.rightMargin: lane.insetFirstLane ? 1 : 0
+                                                leftPadding: window.boardSplit && !lane.insetFirstLane ? 9 : 8
+                                                rightPadding: leftPadding
+                                                topPadding: window.boardSplit ? 6 : 3
+                                                bottomPadding: window.boardSplit ? 6 : 3
+                                                color: styleColors.ink; font.pixelSize: 10
+                                                Rectangle {
+                                                    anchors.fill: parent
+                                                    z: -1; color: tag.styleColors.fill; radius: 5
+                                                }
                                             }
                                         }
                                         Label {
                                             id: caption
+                                            Layout.topMargin: window.boardSplit ? 5 : 0
+                                            Layout.rightMargin: window.boardSplit ? 24 : 0
+                                            lineHeight: window.boardSplit ? 1.12 : 1
                                             Layout.fillWidth: true; text: tile.modelData.caption; wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                                            maximumLineCount: 3; elide: Text.ElideRight; font.weight: Font.DemiBold
+                                            maximumLineCount: 3; elide: Text.ElideRight; font.weight: Font.Medium
                                         }
                                         Label {
-                                            Layout.fillWidth: true; visible: text.length > 0; color: window.muted; font.pixelSize: 11
-                                            text: [tile.modelData.due ? window.dateLabel(tile.modelData.due) : "",
+                                            Layout.fillWidth: true; visible: text.length > 0
+                                            color: window.drawerId === tile.modelData.id ? "#eab658" : window.muted
+                                            font.pixelSize: 11
+                                            text: [tile.modelData.due ? window.dateLabel(tile.modelData.due, window.boardSplit) : "",
                                                    ({normal:"Normal", high:"High", low:"Low"})[tile.modelData.level] || tile.modelData.level].filter(Boolean).join(" · ")
                                             elide: Text.ElideRight
                                         }
@@ -791,23 +941,58 @@ ApplicationWindow {
                                             visible: !!tile.modelData.blockReason; text: tile.modelData.blockReason || ""
                                             Layout.fillWidth: true; wrapMode: Text.WrapAtWordBoundaryOrAnywhere; color: "#efbc72"; font.pixelSize: 11
                                         }
-                                        Label {
-                                            Layout.fillWidth: true; color: window.muted; font.pixelSize: 11
-                                            text: "Files " + tile.modelData.attachments + "   Comments " + tile.modelData.comments
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 5
+                                            Image {
+                                                visible: window.boardSplit
+                                                source: "qrc:/ergasis/review-file.svg"
+                                                transform: Translate { x: lane.insetFirstLane ? -1 : 1; y: -1 }
+                                            }
+                                            Label {
+                                                id: fileCount
+                                                text: (window.boardSplit ? "" : "Files ") + tile.modelData.attachments
+                                                Accessible.name: "Files " + tile.modelData.attachments
+                                                color: window.muted; font.pixelSize: 11
+                                            }
+                                            Image {
+                                                source: "qrc:/ergasis/review-comments.svg"
+                                                visible: window.boardSplit
+                                                Layout.leftMargin: 10
+                                                transform: Translate {
+                                                    x: (lane.insetFirstLane ? -1 : 1) + Math.max(0, 7 - Math.ceil(fileCount.implicitWidth))
+                                                    y: -1
+                                                }
+                                            }
+                                            Label {
+                                                text: (window.boardSplit ? "" : "Comments ") + tile.modelData.comments
+                                                Accessible.name: "Comments " + tile.modelData.comments
+                                                color: window.muted; font.pixelSize: 11
+                                            }
+                                            Item { Layout.fillWidth: true }
                                         }
                                         Item { visible: window.boardSplit; Layout.fillHeight: true }
                                         Rectangle {
                                             visible: window.boardSplit && window.drawerId === tile.modelData.id
                                             Layout.fillWidth: true
                                             Layout.preferredHeight: 1
+                                            Layout.bottomMargin: board.wideSplit ? -1 : 1
                                             color: window.edge
                                         }
                                         RowLayout {
                                             visible: tile.modelData.unread || window.drawerId === tile.modelData.id
-                                            Unread { unread: tile.modelData.unread }
+                                            Layout.bottomMargin: board.wideSplit ? 8 : window.boardSplit ? 6 : 0
+                                            spacing: window.boardSplit ? 4 : 5
+                                            Image {
+                                                visible: window.boardSplit && tile.modelData.unread
+                                                source: "qrc:/ergasis/review-clock.svg"
+                                                transform: Translate { x: 1; y: -1 }
+                                            }
+                                            Unread { unread: !window.boardSplit && tile.modelData.unread }
                                             Label {
                                                 text: tile.modelData.unread ? (tile.modelData.changeCount ? "New events: " + tile.modelData.changeCount : "Unseen changes") : "✓  Up to date"
-                                                color: window.mint; font.pixelSize: 11
+                                                color: window.boardSplit && tile.modelData.unread ? window.accent : window.mint
+                                                font.pixelSize: 11
                                             }
                                         }
                                     }
@@ -821,7 +1006,7 @@ ApplicationWindow {
                 objectName: "newTaskGuide"
                 visible: !window.searching && window.activeCount > 0
                 Layout.alignment: Qt.AlignRight
-                Layout.preferredWidth: Math.min(board.width, 182)
+                Layout.preferredWidth: Math.min(board.width, 184)
             }
         }
     }

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>TAXIS · Гиперпрыжок</title>
+<g id="starship">
+  <g id="orbit">
+  <path fill="#6F9C93" fill-rule="evenodd" d="M36 117C-3 33 127 -26 192 39C118 0 31 54 36 117Z"/>
+  <path fill="#B4F0D9" fill-rule="evenodd" d="M176 207C224 174 238 134 225 90C260 141 235 206 173 218Z"/>
+  <g id="spark" transform="translate(82 76) scale(1.75)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M0 -12Q2 -2 12 0Q2 2 0 12Q-2 2 -12 0Q-2 -2 0 -12Z"/>
+</g>
+</g>
+  <g id="engine-trails">
+  <path fill="#82E4C6" fill-rule="evenodd" d="M78 163L98 182L8 250ZM57 155L68 164L13 197ZM101 190L111 201L56 243Z"/>
+</g>
+  <g id="delta">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M74 150L116 100L245 10L170 139L113 183L126 146L110 130Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M245 10L170 139L113 183L126 146Z"/>
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M110 99L74 140L5 153L22 135Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M177 146L164 230L137 251L126 191Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M82 149L113 126L133 146L111 178Z"/>
+  <path fill="#B4F0D9" fill-rule="evenodd" d="M88 157L108 137L119 148L99 168Z"/>
+  <path fill="#288C82" fill-rule="evenodd" d="M157 90L204 54L168 102L142 122L137 115Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M122 103L152 133L129 156L99 126Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M122 109L147 134L137 144L112 119Z"/>
+</g>
+</g>
+</svg>

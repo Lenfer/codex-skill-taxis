@@ -1,0 +1,68 @@
+type: feature
+tags:
+  - Эргазис
+  - Карточка
+  - Связи
+id: TX-020
+caption: Показывать родителей и потомков рядом с ID задачи на доске
+description: "На доске показать связи рядом с ID и дать быстрый переход в связанную задачу. 16 декабря 2026 владелец выбрал вариант В «Развилка» из серии 09. Он заменяет знаки 06. Компоновка 07 и состояния 08 приняты без изменений. В серии 10 уменьшены кнопка и подсветка. Реализовано 16 декабря 2026.\n\nКритерии приёмки\n• Иконки 8 × 7 px, линия 1 px, цвет #CB9B52 без градиента и свечения. Область нажатия каждой кнопки 14 × 13 px с отступом 3 px со всех сторон. [Левый SVG](../design/assets/ergasis/tx020-09-c-left.svg) · [Правый SVG](../design/assets/ergasis/tx020-09-c-right.svg)\n• Слева от ID — родитель и задачи, которые зависят от текущей. Справа — прямые потомки и задачи, от которых зависит текущая.\n• Скрывать пустые группы. Если обе группы на стороне пусты, скрывать и кнопку с её отступом.\n• Наведение подсвечивает знак. Клик открывает список с ID и названиями. Выбор строки открывает связанную задачу в панели. Повторный клик, клик снаружи или Esc закрывает список.\n• Проверить окна 1360 × 850 и 1024 × 850. При нехватке места снизу открыть список вверх. Проверить сокращение длинных значений, прокрутку и сохранение выбора.\n• При удалении цели в открытом списке сохранить ID, показать «Задача удалена» без стрелки и отключить переход. Текущая задача остаётся открытой.\n\n[Спецификация и макеты](../design/README.md#спецификация-tx-020) · [Список у нижнего края](../design/ergasis-tx020-10-edge.png) · [Удалённая цель](../design/ergasis-tx020-10-gone.png).\nЭкран 10.11 — https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=d6c16a64-91b6-8079-8009-18686b70b59d"
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-15T15:09:11Z
+    - actor: ИИ
+      action: updated
+      at: 2026-12-15T18:48:26Z
+    - actor: ИИ
+      action: updated
+      at: 2026-12-15T18:54:06Z
+    - actor: ИИ
+      action: updated
+      at: 2026-12-16T10:56:33Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-16T11:09:44Z
+      detail: In Progress
+    - actor: Codex
+      action: updated
+      at: 2026-12-16T11:22:22Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T11:22:44Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T11:26:41Z
+git:
+  branch: codex/feature/ergasis-pixel-pilot
+assignment:
+  result: Техническая приёмка Codex пройдена 16.12.2026. Эргазис 0.4.2, рабочее дерево на 0c93a20. Реализованы вариант В и кнопка 10, меню обеих сторон и переход в карточку. Подписи на английском по языку приложения. В Penpot сверены 42 экземпляра. Пройдены тесты CLI и Qt на macOS, включая 1360 × 850 и 1024 × 850, отступы, мышь, клавиатуру, длинные ID, прокрутку, открытие вверх, удаление и переход к завершённой задаче. Проверены git diff --check, тесты сравнения и очистки, проверка пакета навыка, подпись и запуск на Cocoa. Пакет src/ergasis/_dist/package/ergasis.app, SHA-256 исполняемого файла 5a83f93bc50ad9e5bf7382f5a4ab4267600374312a19d1b38e31e5410372ef6a. Windows и Linux не проверялись.
+reviews:
+  - round: 1
+    state: accepted
+    summary: Техническая приёмка Codex пройдена. Связи рядом с ID доступны мышью и клавиатурой. Проверены кнопки 14 × 13 px, переходы и пограничные состояния. Версии файлов зафиксированы для закрытия через CLI.
+    requested_by: Codex
+    requested_at: 2026-12-16T11:22:44Z
+    files:
+      design/README.md: 2b7881b37d8052618911f16cd867c5af06d48bcbcfe07f3fec5f19467992c5c1
+      docs/designs/ergasis.md: 1136edf49837df8b333484e9ded000ad53ab2910c310a851daa7e9976a3e8a10
+      design/ergasis-tx020-10-kit.png: 61e78a1241c21e986937a50577be1758b9b3fbd1639af9c50768d4860603fd11
+      design/ergasis-tx020-10-main.png: 3224578931c30071e42bbc13ad8dc1c0f900ee5ec9a9be9ae81c5a6d04dbf84e
+      design/assets/ergasis/tx020-09-c-left.svg: 4dada2f92d1bbdbbad28ec1209e4b663a487d5a97b52a88c66911d30808c5902
+      design/assets/ergasis/tx020-09-c-right.svg: 439541ab1ec32bdd566cbcf598a10df606edb13bdf2a90a45348910f96b3553e
+      src/ergasis/CMakeLists.txt: 88f126329c7e02fdd5b8eb665b07a8cbe6be95fa8d297d2b874888c32ecf4f86
+      src/ergasis/Main.qml: bb2f01473a8d1b25f073602641da256ea71747324d62288f4700043f20d090e3
+      src/ergasis/LinkMenu.qml: 60fc17a80657e16992b1f0a87b0fc97899eafc90d422ba69618af46a2395890c
+      src/ergasis/ergasis.qrc: 6a215fc98b208d30a2388197bc6ad2848eded2a567ec0bea60ea5e4181718b84
+      src/ergasis/card.cpp: 56cf212d47a457038d3fbf32f2802928be78fda063e1db047f323199d669ae12
+      src/ergasis/project.cpp: 6645ddcc586717cd8c6c606578da8d9cae54d910bd68293e76520d1d7102a052
+      src/ergasis/project.hpp: 94b4784d61bb82e7b72fe0b69358e61e5d1652779988242aa163b83cc93db767
+      src/ergasis/workspace.cpp: 75888268ab3f230e82a3b8c528027cc562eecc7d98f35ae959035156ecf923ba
+      src/ergasis/workspace.hpp: 840b7bd0984c21ea17efc6495ab858a8d2b99ed8e1603c6be696a667fc00014d
+      src/ergasis/tests/desktop_smoke.cpp: 2b6bb14f0cfbd78d3e632fbb21677c767bad72660b0057566bb7466d87da865a
+      src/ergasis/tests/test_desktop.py: 4edb30c6536b45c7f80a1d2ccc53dabda8d067d58e3f5676b248b37df5aca335
+    decision_by: Владелец
+    decision_at: 2026-12-16T11:26:41Z
+    note: ""

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="38" viewBox="0 0 138 38">
+<title>ERGASIS · Реликварий</title>
+<g id="helm-reliquary" transform="scale(0.1484375)">
+  <g id="templar">
+  <g id="aureole">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M97 32C17 57 2 158 59 194C-7 156 0 46 93 20ZM159 32C239 57 254 158 197 194C263 156 256 46 163 20Z"/>
+  <g id="orbs">
+  <g id="orbs-left">
+  <path fill="#191919" fill-rule="evenodd" d="M25 88L39 112L25 136L11 112Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M25 95L35 112L25 129L15 112Z"/>
+</g>
+  <g id="orbs-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#191919" fill-rule="evenodd" d="M25 88L39 112L25 136L11 112Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M25 95L35 112L25 129L15 112Z"/>
+</g>
+</g>
+</g>
+  <g id="crown">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M128 3L148 26L128 49L108 26Z"/>
+  <path fill="#C58A47" fill-rule="evenodd" d="M128 11V40L141 26Z"/>
+</g>
+  <g id="vault">
+  <g id="vault-left">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M53 101L59 67L98 40L122 60V108L77 91Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M53 101L59 67L98 40L77 73V91Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M94 82L97 56L106 78L101 90Z"/>
+</g>
+  <g id="vault-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M53 101L59 67L98 40L122 60V108L77 91Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M53 101L59 67L98 40L77 73V91Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M94 82L97 56L106 78L101 90Z"/>
+</g>
+</g>
+  <g id="visor">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M53 119L75 110L128 128L181 110L203 119L193 203L128 249L63 203Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M128 128L181 110L203 119L193 203L128 249Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M53 119L75 110L128 128L181 110L203 119L184 125L128 143L72 125Z"/>
+  <path fill="#C58A47" fill-rule="evenodd" d="M128 128L181 110L203 119L184 125L128 143Z"/>
+  <g id="lancets">
+  <g id="lancets-left">
+  <path fill="#191919" fill-rule="evenodd" d="M73 145L84 155L88 201L76 192ZM94 154L108 165L111 218L98 208Z"/>
+</g>
+  <g id="lancets-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#191919" fill-rule="evenodd" d="M73 145L84 155L88 201L76 192ZM94 154L108 165L111 218L98 208Z"/>
+</g>
+</g>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M120 151L128 145L136 151L128 229Z"/>
+</g>
+  <g id="brow">
+  <path fill="#191919" fill-rule="evenodd" d="M128 72L151 115L128 158L105 115Z"/>
+  <g id="spark" transform="translate(128 115) scale(2.6666666666666665)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M0 -12Q2 -2 12 0Q2 2 0 12Q-2 2 -12 0Q-2 -2 0 -12Z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="ERGASIS" transform="translate(45 10.28046) scale(0.1779497)">
+<g id="E" transform="translate(0 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M77 -7L65 15L44 9V42L63 34V58L44 52V88L75 73L69 92L39 106C-15 95 -12 13 37 -4L58 0ZM34 11Q8 45 34 86V54L27 49L34 43Z"/>
+</g>
+<g id="R" transform="translate(83 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 7L16 -4L25 3L48 -4L70 10V41L49 53L62 59V85L76 99L65 111L42 95V65L27 57V94L15 104L0 93L6 87V16ZM27 16V46L49 36V20L37 12Z"/>
+</g>
+<g id="G" transform="translate(163 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M74 3L60 23L36 10L25 18V76L48 89L53 86V59L35 52L46 39L74 47V94L41 106L4 87V17L39 -4Z"/>
+</g>
+<g id="A" transform="translate(248 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 96L7 87V20L38 -7L72 17V86L79 94L63 105L50 96V62L29 70V95L16 105ZM29 24V54L50 46V28L36 16Z"/><path fill="#FFBB69" fill-rule="evenodd" d="M38 -32L47 -22L38 -13L29 -22Z"/>
+</g>
+<g id="S1" transform="translate(337 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M65 6L52 23L28 13L20 19V34L63 55V84L33 105L0 93L12 75L41 88L44 85V69L1 47V17L31 -4Z"/>
+</g>
+<g id="I" transform="translate(410 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 18L18 5L32 18L26 24V84L33 92L16 105L1 92L6 85V25Z"/><g id="glint" transform="translate(17 -10) scale(1)">
+<path fill="#FFBB69" fill-rule="evenodd" d="M0 -12Q2 -2 12 0Q2 2 0 12Q-2 2 -12 0Q-2 -2 0 -12Z"/>
+</g>
+</g>
+<g id="S2" transform="translate(452 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M65 6L52 23L28 13L20 19V34L63 55V84L33 105L0 93L12 75L41 88L44 85V69L1 47V17L31 -4Z"/>
+</g>
+</g>
+</svg>

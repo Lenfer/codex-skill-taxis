@@ -38,6 +38,10 @@ struct TaskDeletion {
     QString error;
 };
 
+struct TaskLinks {
+    QStringList parents, children, dependsOn, blocks;
+};
+
 struct Project {
     QDir root;
     QString name;
@@ -46,6 +50,7 @@ struct Project {
 
     static Project load(const QString &directory);
     const Task *find(const QString &id) const;
+    QMap<QString, TaskLinks> linkIndex() const;
     QString visibleStatus(const Task &task) const;
     QStringList blockingReasons(const Task &task) const;
     QString localFile(const QString &relativePath) const;

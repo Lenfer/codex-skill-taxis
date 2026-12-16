@@ -10,6 +10,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMimeData>
+#include <QPointer>
 #include <QProcess>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -63,6 +64,48 @@ void press(QQuickItem *control)
     check(QMetaObject::invokeMethod(control, "clicked"), "click failed");
     QTest::qWait(160);
 }
+
+void captureTaskProperties(QQuickWindow *window, const QDir &shots)
+{
+    window->resize(1360, 850);
+    check(QTest::qWaitForWindowExposed(window), "Ergasis window was not exposed");
+    act(window, "showTask", QString("PX-001"));
+    auto *scene = window->contentItem();
+    press(needItem(scene, "editMetadata"));
+    check(needItem(scene, "metadataType-feature")->property("selected").toBool()
+        && needItem(scene, "removeMetadataTag-0")->property("text").toString() == "Onboarding  ×"
+        && needItem(scene, "removeMetadataTag-1")->property("text").toString() == "UI  ×"
+        && !item(scene, "removeMetadataTag-2")
+        && needItem(scene, "saveMetadata")->isEnabled(), "Penpot fixture did not render its saved properties");
+    const auto *priority = needItem(scene, "metadataPriority");
+    check(priority->property("text").toString() == "High", "wrong priority in the Penpot fixture");
+    const auto verifyFont = [](const QQuickItem *label, int size, QFont::Weight weight) {
+        check(label, "missing label in task properties");
+        const auto font = label->property("font").value<QFont>();
+        check(QFontInfo(font).family() == "Golos Text" && font.pixelSize() == size
+            && font.weight() == weight, "unexpected font in task properties");
+    };
+    verifyFont(needItem(scene, "metadataTitle"), 20, QFont::DemiBold);
+    verifyFont(priority, 14, QFont::Normal);
+    verifyFont(needItem(scene, "metadataTags"), 14, QFont::Normal);
+    for (const auto *id : {"removeMetadataTag-0", "removeMetadataTag-1"}) {
+        auto *label = needItem(scene, id)->property("contentItem").value<QQuickItem *>();
+        verifyFont(label, 13, QFont::DemiBold);
+        check(!label->property("truncated").toBool(), "task properties clipped a fixture tag");
+    }
+    verifyFont(needItem(scene, "metadataType-feature")->property("contentItem").value<QQuickItem *>(),
+               13, QFont::DemiBold);
+    verifyFont(needItem(scene, "saveMetadata")->property("contentItem").value<QQuickItem *>(),
+               13, QFont::DemiBold);
+    const auto *panel = needItem(scene, "metadataPanel");
+    const auto topLeft = panel->mapToScene(QPointF(0, 0)).toPoint();
+    const QRect bounds(topLeft, panel->size().toSize());
+    check(bounds.size() == QSize(456, 369), "task properties diverged from the Penpot panel size");
+    const auto frame = window->grabWindow();
+    check(frame.size() == window->size() && frame.rect().contains(bounds), "pixel capture requires a 1x frame");
+    check(frame.copy(bounds).save(shots.filePath("task-properties.png")), "pixel capture failed");
+}
+
 QByteArray contents(const QString &path)
 {
     QFile file(path);
@@ -109,7 +152,62 @@ bool captureNativeOpenPanel(const QDir &shots)
 }
 #endif
 
-void captureDiffPreview(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
+// Keep the strings and logical bounds alongside the 1x PNG. Penpot can then
+// use the exact labels from this build, including computed dates and hashes.
+void collectReviewText(QQuickItem *item, QRectF clip, QJsonArray &labels)
+{
+    if (!item->isVisible() || item->opacity() <= 0)
+        return;
+    const auto bounds = item->mapRectToScene(item->boundingRect());
+    if (item->clip())
+        clip = clip.intersected(bounds);
+    if (clip.isEmpty())
+        return;
+    if (bounds.intersects(clip) && item->property("contentWidth").isValid()) {
+        const auto text = item->property("text").toString();
+        const auto font = item->property("font").value<QFont>();
+        if (!text.isEmpty() && font.pixelSize() > 0) {
+            labels.append(QJsonObject{{"text", text}, {"x", bounds.x()}, {"y", bounds.y()},
+                {"width", bounds.width()}, {"height", bounds.height()},
+                {"family", QFontInfo(font).family()}, {"size", font.pixelSize()}, {"weight", int(font.weight())},
+                {"color", item->property("color").value<QColor>().name()}});
+        }
+    }
+    for (auto *child : item->childItems())
+        collectReviewText(child, clip, labels);
+}
+
+// Change only text ink in the disposable preview. Hiding entire Text items
+// would also hide their child icons and could cause a layout pass.
+void captureBackground(QQuickWindow *window, const QImage &original, const QString &path)
+{
+    QList<std::pair<QPointer<QQuickItem>, QColor>> saved;
+    const auto hideInk = [&](auto &&visit, QQuickItem *item) -> void {
+        if (!item->isVisible())
+            return;
+        if (item->property("font").isValid() && item->property("contentWidth").isValid()
+            && !item->property("text").toString().isEmpty() && item->property("color").isValid()) {
+            saved.append({item, item->property("color").value<QColor>()});
+            item->setProperty("color", QColor(Qt::transparent));
+        }
+        for (auto *child : item->childItems())
+            visit(visit, child);
+    };
+    hideInk(hideInk, window->contentItem());
+    QTest::qWait(80);
+    const auto background = window->grabWindow();
+    for (const auto &[item, color] : saved) {
+        check(!item.isNull(), "review item destroyed during text isolation");
+        item->setProperty("color", color);
+    }
+    QTest::qWait(80);
+    check(!saved.isEmpty() && background != original && window->grabWindow() == original,
+          "text isolation changed the native frame");
+    check(background.save(path), "text-free control capture");
+}
+
+void captureDiffPreview(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots,
+                        bool reviewPreview)
 {
     const QString id = "СВ-24";
     const auto path = root.filePath("ergasis/" + id + ".yaml");
@@ -117,6 +215,69 @@ void captureDiffPreview(QQuickWindow *window, Workspace &workspace, const QDir &
         window->resize(width, 850);
         QTest::qWait(180);
         const auto frame = window->grabWindow();
+        if (reviewPreview) {
+            check(frame.size() == QSize(width, 850) && frame.devicePixelRatio() == 1,
+                  "review capture requires a 1x frame");
+            // Verify the painted cross separately from its larger hit target.
+            const QPoint center(width - 38, 87);
+            QRect ink;
+            int peak = 0;
+            for (int dy = -8; dy < 8; ++dy) {
+                for (int dx = -8; dx < 8; ++dx) {
+                    const auto point = center + QPoint(dx, dy);
+                    const auto color = frame.pixelColor(point);
+                    if (color != QColor(0x19, 0x19, 0x19)) {
+                        ink |= QRect(point, QSize(1, 1));
+                        peak = std::max(peak, color.red());
+                    }
+                }
+            }
+            check(ink == QRect(center - QPoint(5, 5), QSize(10, 10)) && peak == 0xb7,
+                  "review close icon must be centered, 10x10 and muted");
+            // Measure painted pixels, including the verification marks. The
+            // containing buttons stay wider than the artwork for hit testing.
+            const int left = width == 1024 ? 264 : 448;
+            const int badge = width == 1024 ? 589 : 839;
+            const auto checkIcon = [&](int x, int y, const QRect &expected, QRgb foreground) {
+                QRect painted;
+                bool hasForeground = false;
+                for (int row = y - 2; row < y + 18; ++row) {
+                    for (int col = x - 2; col < x + 16; ++col) {
+                        const auto rgb = frame.pixel(col, row);
+                        hasForeground |= rgb == foreground;
+                        // Separate the red/green strokes from the dark badge and row.
+                        if (std::abs(qRed(rgb) - qGreen(rgb)) > 30)
+                            painted |= QRect(col, row, 1, 1);
+                    }
+                }
+                check(hasForeground && painted == expected.translated(x, y),
+                      "attachment icon color, position or size differs from Penpot");
+            };
+            checkIcon(left, 708, {2, 0, 12, 16}, qRgb(255, 99, 99));
+            checkIcon(left, 769, {2, 0, 12, 16}, qRgb(89, 212, 153));
+            checkIcon(badge, 710, {2, 3, 12, 9}, qRgb(89, 212, 153));
+            checkIcon(badge + 37, 771, {2, 3, 12, 9}, qRgb(89, 212, 153));
+            check(frame.save(shots.filePath(QString("qt-%1-%2.png").arg(state).arg(width))), "review capture");
+            QJsonArray labels;
+            collectReviewText(window->contentItem(), frame.rect(), labels);
+            const auto *card = needItem(window->contentItem(), "card-" + id);
+            const auto rounds = card->property("item").toMap().value("rounds").toList();
+            const auto selection = card->property("disclosedChanges").toList();
+            check(!rounds.isEmpty() && !selection.isEmpty(), "missing review round or selection");
+            const auto current = rounds.first().toMap();
+            const auto hunks = selection.last().toMap().value("hunks").toList();
+            check(!hunks.isEmpty(), "missing selected Git diff");
+            const auto last = hunks.last().toMap();
+            const QJsonObject snapshot{{"task", id}, {"width", width}, {"height", frame.height()},
+                {"version", current.value("version").toString()}, {"round", current.value("number").toString()},
+                {"seen", int(selection.size())}, {"incoming", int(workspace.taskChanges(id).size())},
+                {"lastHunk", QJsonObject::fromVariantMap(last)}, {"labels", labels}};
+            const auto bytes = QJsonDocument(snapshot).toJson();
+            QFile output(shots.filePath(QString("qt-%1-%2.json").arg(state).arg(width)));
+            check(output.open(QIODevice::WriteOnly) && output.write(bytes) == bytes.size(), "review data export");
+            captureBackground(window, frame, shots.filePath(QString("background-%1.png").arg(width)));
+            return;
+        }
         check(!frame.isNull() && frame.scaled(width, 850, Qt::IgnoreAspectRatio, Qt::SmoothTransformation)
               .save(shots.filePath(QString("qt-%1-%2.png").arg(state).arg(width))), "diff capture");
     };
@@ -131,6 +292,47 @@ void captureDiffPreview(QQuickWindow *window, Workspace &workspace, const QDir &
         workspace.refresh();
         QTest::qWait(140);
     };
+    if (reviewPreview) {
+        check(QTest::qWaitForWindowExposed(window), "review window was not exposed");
+        for (int i = 1; i <= 31; ++i) {
+            replace(path, contents(root.filePath(QString("revision-%1.yaml").arg(i))));
+            workspace.refresh();
+        }
+        update("removed.yaml");
+        const auto events = workspace.taskChanges(id);
+        check(events.size() == 125, "review fixture must have 125 changes");
+        const auto hunks = events.last().toMap().value("hunks").toList();
+        check(hunks.size() == 1 && hunks.first().toMap().value("removed").toInt() == 3,
+              "expected the three-line deletion at the end");
+        act(window, "showTask", id);
+        auto *card = needItem(window->contentItem(), "card-" + id);
+        press(needItem(card, "showReviewChanges"));
+        press(needItem(card, "lastDiffBlock"));
+        update("incoming.yaml");
+        check(workspace.taskChanges(id).size() == 1 && card->property("changeBlock").toInt() == 124
+              && card->property("disclosedChanges").toList().size() == 125,
+              "incoming change disturbed the final diff block");
+        const auto task = card->property("item").toMap();
+        check(task.value("comments").toList().size() == 4 && task.value("attachments").toList().size() == 2
+              && needItem(card, "approveReview")->isEnabled(), "review data differs from the reference");
+        for (const int width : {1024, 1360}) {
+            capture("stress-new", width);
+            auto *close = needItem(card, "closeTask");
+            const auto center = close->mapToScene(close->boundingRect().center());
+            check(close->width() == 28 && close->height() == 30
+                  && center == QPointF(width - 38, 87), "review close button geometry");
+        }
+        auto *leading = needItem(card, "toggleLeadingContext");
+        press(leading);
+        check(leading->property("text").toString() == "⌃"
+              && needItem(card, "reviewDiffFeed")->height() == 356,
+              "preceding lines could not be expanded in the existing diff panel");
+        press(leading);
+        press(needItem(card, "writeReviewComment"));
+        check(card->property("section").toInt() == 0 && needItem(card, "commentEditor")->hasActiveFocus(),
+              "write comment did not focus the editor");
+        return;
+    }
     act(window, "showTask", id);
     auto *card = needItem(window->contentItem(), "card-" + id);
     check(workspace.taskChanges(id).isEmpty(), "initial load reported changes");
@@ -361,6 +563,120 @@ esac
     check(!loaded.find("QA-002") && !QFile::exists(child) && !QFile::exists(journal) && contents(third) == afterThird,
           "interrupted deletion was not recovered");
 }
+
+void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
+{
+    check(QTest::qWaitForWindowExposed(window), "links fixture window");
+    auto *scene = window->contentItem();
+    auto click = [&](QQuickItem *target) {
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
+                          target->mapToScene(target->boundingRect().center()).toPoint());
+        QTest::qWait(90);
+    };
+    auto capture = [&](const QString &name) {
+        check(window->grabWindow().save(shots.filePath("links-" + name + ".png")), "links capture");
+    };
+    auto *popup = window->findChild<QObject *>("boardLinks");
+    check(popup, "missing links popup");
+    auto open = [&] { return popup->property("visible").toBool(); };
+    act(window, "showTask", "СВ-24");
+    for (int width : {1360, 1024}) {
+        window->resize(width, 850);
+        QTest::qWait(200);
+        auto *tile = needItem(scene, "boardTask-СВ-24");
+        auto *left = needItem(tile, "linksLeft-СВ-24");
+        auto *right = needItem(tile, "linksRight-СВ-24");
+        for (auto *button : {left, right}) {
+            auto *icon = button->property("contentItem").value<QQuickItem *>();
+            check(icon && icon->size() == QSizeF(8, 7) && icon->position() == QPointF(3, 3)
+                  && icon->property("paintedWidth").toReal() == 8, "bad SVG or padding");
+        }
+        check(left->size() == QSizeF(14, 13) && right->size() == QSizeF(14, 13), "compact link geometry");
+        check(left->property("linkCount").toInt() == 3 && right->property("linkCount").toInt() == 3,
+              "mirrored relations, legacy subtasks or deduplication");
+        check(!needItem(scene, "linksLeft-СВ-2026-00000037")->isVisible(), "unexpected parent button");
+        auto *longId = needItem(scene, "tileId-СВ-2026-00000037");
+        auto *longTag = needItem(scene, "tileTag-СВ-2026-00000037");
+        auto *side = needItem(scene, "linksRight-СВ-2026-00000037");
+        check(longId->property("truncated").toBool() && longTag->property("truncated").toBool()
+              && side->mapToScene(QPointF(14, 0)).x() <= longTag->mapToScene(QPointF()).x() - 5,
+              "long ID and tag must leave room for the link button");
+        if (width == 1360) {
+            check(!needItem(scene, "linksRight-СВ-32")->isVisible(), "unexpected children");
+            check(!needItem(scene, "linksLeft-СВ-35")->isVisible()
+                  && !needItem(scene, "linksRight-СВ-35")->isVisible(), "unlinked tile");
+        }
+        capture(QString::number(width));
+        click(left);
+        check(open() && item(scene, "linkTarget-СВ-12") && item(scene, "linkTarget-СВ-31"), "left groups");
+        auto *body = needItem(scene, "linkMenuBody");
+        check(body->size() == QSizeF(388, 228)
+              && qAbs(body->mapToScene(QPointF()).y() - left->mapToScene(QPointF(0, 13)).y() - 4) <= 1,
+              "menu must be placed 4 px below the button");
+        capture("left-" + QString::number(width));
+        click(left);
+        check(!open(), "second link click did not dismiss the popup");
+        left->forceActiveFocus();
+        QTest::keyClick(window, Qt::Key_Tab);
+        check(right->hasActiveFocus(), "Tab must reach the second link button");
+        QTest::keyClick(window, Qt::Key_Return);
+        QTest::qWait(120);
+        check(open() && item(scene, "linkTarget-СВ-25") && item(scene, "linkTarget-СВ-18"), "right groups");
+        capture("right-" + QString::number(width));
+        QTest::keyClick(window, Qt::Key_Escape);
+        QTest::qWait(100);
+        check(!open() && right->hasActiveFocus(), "Escape must restore the trigger");
+    }
+    click(needItem(scene, "linksRight-СВ-24"));
+    QTest::keyClick(window, Qt::Key_Down);
+    QTest::keyClick(window, Qt::Key_Return);
+    QTest::qWait(180);
+    check(window->property("drawerId").toString() == "СВ-26", "open completed child via keyboard");
+    act(window, "showTask", "СВ-24");
+    click(needItem(scene, "linksLeft-СВ-24"));
+    click(needItem(scene, "linkTarget-СВ-12"));
+    check(window->property("drawerId").toString() == "СВ-12", "open parent via mouse");
+    act(window, "showTask", "СВ-24");
+    click(needItem(scene, "linksRight-СВ-24"));
+    const auto index = root.filePath("ergasis.yaml");
+    replace(index, contents(index).replace("  СВ-26: ergasis/СВ-26.yaml\n", ""));
+    workspace.refresh();
+    QTest::qWait(180);
+    auto *deleted = needItem(scene, "linkTarget-СВ-26");
+    check(open() && !deleted->isEnabled(), "removed target still active");
+    capture("deleted");
+    click(deleted);
+    check(window->property("drawerId").toString() == "СВ-24", "deleted target changed selection");
+    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, QPoint(650, 90));
+    check(!open(), "click outside did not close");
+    const auto file = root.filePath("ergasis/СВ-24.yaml");
+    replace(file, contents(file).split('\n').mid(0, 3).join('\n')
+            + "\ntags: [LongUnbrokenTagName]\nlinks: {children: [СВ-25, СВ-27, СВ-28, СВ-29, СВ-30, СВ-2026-00000037, СВ-38]}\n");
+    replace(root.filePath("ergasis/СВ-18.yaml"), "id: СВ-18\ncaption: Done\nstatus: completed\n");
+    replace(root.filePath("ergasis/СВ-28.yaml"), "id: СВ-28\ncaption: A very long task title that wraps across lines in the popup\nstatus: completed\n");
+    workspace.refresh();
+    QTest::qWait(350);
+    click(needItem(scene, "linksRight-СВ-24"));
+    auto *list = needItem(scene, "linkMenuList");
+    check(list->property("count").toInt() == 7 && list->property("contentHeight").toReal() > list->height(),
+          "overflow list must scroll");
+    for (int i = 0; i < 6; ++i)
+        QTest::keyClick(window, Qt::Key_Down);
+    QTest::qWait(180);
+    check(list->property("currentIndex").toInt() == 6 && list->property("contentY").toReal() > 0, "last child");
+    capture("scroll");
+    QTest::keyClick(window, Qt::Key_Escape);
+    window->resize(1024, 550);
+    QTest::qWait(150);
+    auto *lower = needItem(scene, "linksRight-СВ-2026-00000037");
+    click(lower);
+    auto *body = needItem(scene, "linkMenuBody");
+    check(open() && body->mapToScene(QPointF(0, body->height())).y() <= lower->mapToScene(QPointF()).y() - 3,
+          "open above a button near the lower edge");
+    capture("above");
+    QTest::keyClick(window, Qt::Key_Escape);
+    qInfo("PASS compact board links, keyboard, mouse, deletion, scroll and both widths");
+}
 }
 
 int main(int argc, char **argv)
@@ -368,7 +684,9 @@ int main(int argc, char **argv)
     QGuiApplication app(argc, argv);
     try {
         const auto args = app.arguments();
-        check(args.size() == 3 || (args.size() == 4 && args[3] == "--diff-preview"), "test usage");
+        check(args.size() == 3 || (args.size() == 4
+            && (args[3] == "--diff-preview" || args[3] == "--properties-preview"
+                || args[3] == "--links-preview" || args[3] == "--review-preview")), "test usage");
         const QDir root(args[1]);
         const QDir shots(args[2]);
         Workspace workspace(false);
@@ -379,8 +697,16 @@ int main(int argc, char **argv)
         check(!engine.rootObjects().isEmpty(), "can't load production QML");
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().front());
         check(window, "no production window");
+        if (args.value(3) == "--links-preview") {
+            testBoardLinks(window, workspace, root, shots);
+            return 0;
+        }
+        if (args.value(3) == "--properties-preview") {
+            captureTaskProperties(window, shots);
+            return 0;
+        }
         if (args.size() == 4) {
-            captureDiffPreview(window, workspace, root, shots);
+            captureDiffPreview(window, workspace, root, shots, args[3] == "--review-preview");
             return 0;
         }
         const auto oldSnapshot = contents(root.filePath("ergasis.yaml"));
@@ -401,6 +727,11 @@ int main(int argc, char **argv)
         check(QFontInfo(fontOf(needItem(scene, "boardHeading"))).family() == "JetBrains Mono",
               "board heading did not resolve to the bundled mono font");
         check(window->grabWindow().save(shots.filePath("board.png")), "board capture");
+        auto *brand = needItem(scene, "brandButton");
+        auto *logo = brand->property("contentItem").value<QQuickItem *>();
+        check(logo && logo->mapToScene(QPointF()) == QPointF(19, 13)
+              && logo->property("paintedWidth").toReal() == 138
+              && logo->property("paintedHeight").toReal() == 38, "Ergasis logo did not load at 138 x 38");
         act(window, "showTask", "TX-001");
         auto *splitCard = needItem(scene, "card-TX-001");
         for (const auto [width, pane] : {std::pair{1024, 228}, std::pair{1360, 412}}) {
@@ -409,7 +740,11 @@ int main(int argc, char **argv)
             check(splitCard->x() == pane && splitCard->width() == width - pane, "review drawer geometry");
             check(window->grabWindow().save(shots.filePath(QString("split-%1.png").arg(width))), "split capture");
         }
-        act(window, "removeCard", "TX-001");
+        auto *closeTask = needItem(splitCard, "closeTask");
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
+                          closeTask->mapToScene(closeTask->boundingRect().center()).toPoint());
+        check(QTest::qWaitFor([&] { return !item(scene, "card-TX-001"); }),
+              "clicking the close icon did not close the card");
         press(needItem(scene, "tableButton"));
         window->grabWindow();
         check(QTest::qWaitFor([&] {
@@ -437,6 +772,10 @@ int main(int argc, char **argv)
         check(contents(root.filePath("ergasis/TX-001.yaml")) == oldYaml, "read-only open rewrote original YAML");
         act(window, "pin", "TX-001");
         check(oldCard->property("pinned").toBool(), "card didn't enter tab");
+        press(brand);
+        check(window->property("activeId").toString().isEmpty() && oldCard->property("pinned").toBool(),
+              "brand button did not return to the project while keeping the tab");
+        act(window, "selectTab", "TX-001");
         act(window, "showTask", "OS-005");
         auto *reviewCard = needItem(scene, "card-OS-005");
         check(reviewCard->isVisible() && !oldCard->isVisible(), "separate task tabs did not switch");

@@ -82,7 +82,12 @@ Item {
         id: control
         property bool primary: false
         property bool quiet: false
+        property color labelColor: primary ? "#101010" : shell.mainText
+        property url leadingIcon: ""
         property int labelSize: 13
+        property bool decisionAction: false
+        property color disabledInk: shell.muted
+        property int labelOffset: 0
         property int labelWeight: primary ? Font.DemiBold : Font.Medium
         implicitHeight: quiet ? 30 : 34
         implicitWidth: Math.max(quiet ? 28 : 52, textLabel.implicitWidth + (quiet ? 16 : 25))
@@ -90,11 +95,22 @@ Item {
         contentItem: Caption {
             id: textLabel
             text: control.text
+            leftPadding: control.leadingIcon.toString() ? 18 : 0
+            topPadding: control.labelOffset * 2
+            Image {
+                visible: source.toString() !== ""
+                source: control.leadingIcon
+                anchors.verticalCenter: parent.verticalCenter
+                x: control.decisionAction
+                   ? Math.max(0, Math.round((parent.width - parent.contentWidth - parent.leftPadding) / 2) - 1)
+                   : 0
+                opacity: control.enabled || control.disabledInk === control.labelColor ? 1 : 0.5
+            }
             font.pixelSize: control.labelSize
             font.weight: control.labelWeight
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
-            color: control.enabled ? (control.primary ? "#101010" : shell.mainText) : shell.muted
+            color: control.enabled ? control.labelColor : control.disabledInk
             wrapMode: Text.NoWrap
             elide: Text.ElideMiddle
         }
@@ -135,14 +151,26 @@ Item {
         property string text
         property int labelSize: 12
         property color ink: "#d9c9f4"
+        property bool showClock: false
         property color fill: "#352e4a"
-        implicitWidth: chipLabel.implicitWidth + 16
+        implicitWidth: chipLabel.implicitWidth + (showClock ? 40 : 16)
         implicitHeight: 22
         radius: 5
         color: fill
+        Image {
+            id: chipClock
+            visible: parent.showClock
+            source: "qrc:/ergasis/awaiting-clock.svg"
+            anchors.right: chipLabel.left
+            anchors.rightMargin: 6
+            anchors.verticalCenter: parent.verticalCenter
+        }
         Caption {
             id: chipLabel
             anchors.centerIn: parent
+            // Compensate for the label’s pixel rounding at 10 px.
+            anchors.horizontalCenterOffset: parent.showClock ? (chipClock.width + chipClock.anchors.rightMargin) / 2 - 1 : 0
+            anchors.verticalCenterOffset: parent.showClock ? -1 : 0
             text: parent.text
             color: parent.ink
             font.pixelSize: parent.labelSize
@@ -152,6 +180,8 @@ Item {
 
     component ChangeFeed: Rectangle {
         id: feed
+        readonly property color headingInk: "#f2f2f2"
+        readonly property color linkInk: "#c8c0ff"
         Layout.fillWidth: true
         implicitHeight: shell.changesExpanded && paged ? 356 : changeBody.implicitHeight + 16
         radius: 8
@@ -203,6 +233,8 @@ Item {
 
         ColumnLayout {
             id: changeBody
+            z: 1
+            height: feed.paged && shell.changesExpanded ? feed.height - 14 : implicitHeight
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
@@ -219,9 +251,11 @@ Item {
                     y: 43
                     width: feed.width
                     height: 1
-                    color: shell.edge
+                    color: "#373737"
                 }
                 Caption {
+                    color: feed.headingInk
+                    Layout.topMargin: 2
                     text: shell.changesExpanded || !shell.waitingChanges.length
                         ? "Seen changes · " + shell.disclosedChanges.length
                         : "New changes · " + shell.waitingChanges.length
@@ -231,6 +265,15 @@ Item {
                 Action {
                     objectName: shell.section === 4 ? "showReviewChanges" : "showChanges"
                     text: shell.changesExpanded ? "Hide" : "Show"
+                    labelColor: feed.headingInk
+                    labelOffset: 1
+                    implicitWidth: 88
+                    implicitHeight: 28
+                    background: Rectangle {
+                        radius: 6
+                        color: parent.hovered ? "#333333" : "#282828"
+                        border.color: parent.activeFocus ? shell.mint : "transparent"
+                    }
                     labelSize: 12
                     labelWeight: Font.DemiBold
                     quiet: true
@@ -246,14 +289,14 @@ Item {
                 id: newChangesNotice
                 Layout.fillWidth: true
                 implicitHeight: 34
-                Layout.topMargin: 6
+                Layout.topMargin: 9
                 radius: 5
                 color: "#352b1e"
                 visible: shell.changesExpanded && shell.waitingChanges.length > 0
                 RowLayout {
                     anchors.fill: parent
                     anchors.leftMargin: 9
-                    anchors.rightMargin: 3
+                    anchors.rightMargin: 9
                     Caption {
                         text: "New changes · " + shell.waitingChanges.length
                         font.pixelSize: 12
@@ -264,6 +307,15 @@ Item {
                     Action {
                         objectName: feed.visible ? "showNewDiff" : ""
                         text: "Show new"
+                        implicitHeight: 26
+                        implicitWidth: 109
+                        labelColor: feed.linkInk
+                        labelOffset: 1
+                        background: Rectangle {
+                            radius: 4
+                            color: parent.hovered ? "#39334e" : "#2d293c"
+                            border.color: parent.activeFocus ? shell.mint : "transparent"
+                        }
                         quiet: true
                         labelSize: 12
                         labelWeight: Font.DemiBold
@@ -274,21 +326,33 @@ Item {
             RowLayout {
                 id: diffNavigation
                 Layout.fillWidth: true
+                Layout.rightMargin: 4
                 visible: shell.changesExpanded && feed.paged
-                Layout.topMargin: newChangesNotice.visible ? 12 : 4
+                Layout.topMargin: newChangesNotice.visible ? 13 : 4
                 spacing: 4
-                Caption { text: "Diff block"; font.pixelSize: 12; font.weight: Font.DemiBold }
+                Caption { text: "Diff block"; color: feed.headingInk; font.pixelSize: 12; font.weight: Font.DemiBold; Layout.minimumWidth: 68 }
                 TextField {
                     objectName: feed.visible ? "changeBlockNumber" : ""
-                    Layout.preferredWidth: Math.max(52, implicitWidth > 82 ? 82 : implicitWidth)
-                    implicitHeight: 28
+                    Layout.preferredWidth: Math.max(100, countSuffix.implicitWidth * 2 + 18)
+                    implicitHeight: 26
+                    rightPadding: countSuffix.implicitWidth + 18
                     text: String(shell.changeBlock + 1)
                     font.family: shell.monoFontFamily
                     font.pixelSize: 12
                     horizontalAlignment: TextInput.AlignHCenter
                     Accessible.name: "Go to diff block"
                     validator: IntValidator { bottom: 1; top: Math.max(1, feed.blocks.length) }
-                    color: shell.mainText
+                    color: feed.headingInk
+                    Caption {
+                        id: countSuffix
+                        color: feed.headingInk
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.right: parent.right
+                        anchors.rightMargin: 17
+                        text: "/ " + feed.blocks.length
+                        font.family: shell.monoFontFamily
+                        font.pixelSize: 12
+                    }
                     background: Rectangle {
                         radius: 4; color: "#282828"
                         border.color: parent.activeFocus ? shell.mint : "transparent"
@@ -296,7 +360,6 @@ Item {
                     onAccepted: shell.changeBlock = Number(text) - 1
                     onEditingFinished: text = Qt.binding(() => String(shell.changeBlock + 1))
                 }
-                Caption { text: "/ " + feed.blocks.length; font.family: shell.monoFontFamily; font.pixelSize: 12; color: shell.muted }
                 Item { Layout.fillWidth: true }
                 Repeater {
                     model: [
@@ -314,6 +377,15 @@ Item {
                         ToolTip.visible: hovered
                         quiet: true
                         implicitWidth: 28
+                        implicitHeight: 26
+                        disabledInk: "#757575"
+                        labelColor: feed.linkInk
+                        labelOffset: 1
+                        background: Rectangle {
+                            radius: 4
+                            color: !parent.enabled ? "#222222" : parent.hovered ? "#39334e" : "#2d293c"
+                            border.color: parent.activeFocus ? shell.mint : "transparent"
+                        }
                         enabled: modelData.index >= 0 && modelData.index < feed.blocks.length
                             && modelData.index !== shell.changeBlock
                         onClicked: shell.changeBlock = modelData.index
@@ -344,14 +416,20 @@ Item {
                     color: "#b0edc3"
                 }
             }
+            Rectangle {
+                parent: feed
+                visible: feed.paged && diffScroll.visible
+                x: changeBody.x; y: changeBody.y + diffScroll.y + 30
+                width: diffScroll.width
+                height: Math.max(0, diffScroll.height - 30)
+                color: shell.panel
+            }
             Flickable {
                 id: diffScroll
                 Layout.fillWidth: true
-                Layout.preferredHeight: feed.paged
-                    ? 356 - 16 - feedHeader.implicitHeight - diffNavigation.implicitHeight
-                        - diffNavigation.Layout.topMargin - diffFooter.implicitHeight - 18
-                        - (newChangesNotice.visible ? newChangesNotice.implicitHeight + 12 : 0)
-                    : diffBlocks.implicitHeight
+                Layout.topMargin: feed.paged ? 3 : 0
+                Layout.fillHeight: feed.paged
+                Layout.preferredHeight: feed.paged ? 0 : diffBlocks.implicitHeight
                 visible: shell.changesExpanded && feed.blocks.length > 0
                 contentHeight: diffBlocks.implicitHeight
                 clip: true
@@ -377,6 +455,7 @@ Item {
                             showPath: feed.paged || !feed.path
                             showColumns: feed.paged || index === 0
                             showContext: feed.paged
+                            paged: feed.paged
                             compactContext: !feed.paged && index > 0
                             collapsed: !feed.paged && modelData.section === "comments"
                         }
@@ -386,10 +465,13 @@ Item {
             Caption {
                 id: diffFooter
                 Layout.fillWidth: true
+                Layout.preferredHeight: 14
+                Layout.topMargin: 6
                 visible: shell.changesExpanded && feed.paged
                 opacity: shell.changeBlock === feed.blocks.length - 1 ? 1 : 0
                 text: "Last change in this view"
-                color: shell.muted
+                topPadding: 1
+                color: "#b4b4b4"
                 font.pixelSize: 11
             }
         }
@@ -397,6 +479,9 @@ Item {
 
     component DiffBlock: Rectangle {
         id: patchBlock
+        property bool paged: false
+        property bool expandLeading: false
+        readonly property int leading: paged ? Math.max(0, block.rows.findIndex(row => row.kind !== "context")) : 0
         required property var block
         property bool showPath: true
         property bool showColumns: true
@@ -406,12 +491,14 @@ Item {
         readonly property bool numbered: !!block.path
         readonly property int contextCount: block.rows.filter(row => row.kind === "context").length
         readonly property font codeFont: Qt.font({family: shell.monoFontFamily, pixelSize: 11})
-        readonly property string title: block.label || ({
+        readonly property string title: block.section === "comments" && !block.added
+            && block.rows.some(row => row.kind === "removed" && /^\s*- (id|body):/.test(row.content))
+            ? "Comment removed" : block.label || ({
             caption: "Title", description: "Description", tags: "Tags", due_date: "Due date",
             status: "Status", attachments: "Attachments", comments: "Comments", reviews: "Review",
             links: "Task links", meta: "History"
         })[block.section] || block.section || "YAML"
-        color: "#171717"
+        color: paged ? "transparent" : "#171717"
         radius: 5
         clip: true
         Layout.fillWidth: true
@@ -422,9 +509,12 @@ Item {
             spacing: 0
             RowLayout {
                 Layout.fillWidth: true
-                Layout.margins: 7
+                Layout.margins: patchBlock.paged ? 0 : 7
+                Layout.preferredHeight: patchBlock.paged ? 30 : -1
                 Caption {
                     text: patchBlock.title
+                    color: "#f2f2f2"
+                    Layout.bottomMargin: patchBlock.paged ? 2 : 0
                     textFormat: Text.PlainText
                     elide: Text.ElideMiddle
                     wrapMode: Text.NoWrap
@@ -439,7 +529,8 @@ Item {
                     elide: Text.ElideMiddle
                     wrapMode: Text.NoWrap
                     font: patchBlock.codeFont
-                    color: shell.muted
+                    color: "#b4b4b4"
+                    horizontalAlignment: Text.AlignRight
                     Layout.fillWidth: true
                 }
                 Caption {
@@ -455,6 +546,18 @@ Item {
                     font: patchBlock.codeFont
                 }
                 Action {
+                    visible: patchBlock.leading > 0
+                    objectName: visible ? "toggleLeadingContext" : ""
+                    text: patchBlock.expandLeading ? "⌃" : "…"
+                    Accessible.name: patchBlock.expandLeading ? "Hide preceding lines" : "Show preceding lines"
+                    ToolTip.text: Accessible.name
+                    ToolTip.visible: hovered
+                    implicitWidth: 24
+                    implicitHeight: 24
+                    quiet: true
+                    onClicked: patchBlock.expandLeading = !patchBlock.expandLeading
+                }
+                Action {
                     visible: patchBlock.collapsed || (patchBlock.compactContext && patchBlock.contextCount > 0)
                     text: patchBlock.collapsed ? "Show" : patchBlock.showContext ? "Hide context" : "Context"
                     quiet: true
@@ -467,34 +570,45 @@ Item {
                 }
             }
             RowLayout {
+                id: columnTitles
                 Layout.fillWidth: true
-                Layout.preferredHeight: 20
+                Layout.preferredHeight: patchBlock.paged ? 24 : 20
                 spacing: 0
                 visible: patchBlock.numbered && patchBlock.showColumns && !patchBlock.collapsed
+                Rectangle {
+                    parent: patchBlock
+                    x: columnTitles.x; y: columnTitles.y
+                    width: columnTitles.width; height: columnTitles.height
+                    visible: patchBlock.paged && columnTitles.visible
+                    color: "#242424"
+                    z: -1
+                }
                 Repeater {
                     model: ["Old", "New"]
                     Caption {
                         required property string modelData
                         text: modelData
                         font.pixelSize: 10
-                        color: shell.muted
+                        color: "#b4b4b4"
+                        Layout.topMargin: 2
                         horizontalAlignment: Text.AlignHCenter
                         Layout.preferredWidth: 44
                     }
                 }
-                Caption { text: "YAML"; color: shell.muted; font.pixelSize: 10; Layout.leftMargin: 18 }
+                Caption { text: "YAML"; color: "#b4b4b4"; Layout.topMargin: 2; font.pixelSize: 10; Layout.leftMargin: 18 }
                 Item { Layout.fillWidth: true }
             }
             Repeater {
-                model: patchBlock.collapsed ? [] : patchBlock.showContext ? patchBlock.block.rows
+                model: patchBlock.collapsed ? [] : patchBlock.showContext
+                    ? patchBlock.block.rows.slice(patchBlock.expandLeading ? 0 : patchBlock.leading)
                     : patchBlock.block.rows.filter(row => row.kind !== "context")
                 delegate: Rectangle {
                     id: diffRow
                     required property var modelData
                     readonly property bool removed: modelData.kind === "removed"
                     readonly property bool added: modelData.kind === "added"
-                    readonly property color ink: removed ? "#ffc2c7" : added ? "#b0edc3" : shell.muted
-                    color: removed ? "#362327" : added ? "#202f25" : "#171717"
+                    readonly property color ink: removed ? "#ffc2c7" : added ? "#b0edc3" : "#b4b4b4"
+                    color: removed ? "#362327" : added ? "#202f25" : patchBlock.paged ? shell.panel : "#171717"
                     Layout.fillWidth: true
                     implicitHeight: Math.max(20, payload.implicitHeight + 4)
                     RowLayout {
@@ -512,7 +626,7 @@ Item {
                                         required property var modelData
                                         text: modelData ? String(modelData) : ""
                                         width: 44
-                                        topPadding: 2
+                                        topPadding: 3
                                         horizontalAlignment: Text.AlignHCenter
                                         color: diffRow.ink
                                         font: patchBlock.codeFont
@@ -527,7 +641,7 @@ Item {
                             horizontalAlignment: Text.AlignHCenter
                             Layout.preferredWidth: 20
                             Layout.alignment: Qt.AlignTop
-                            Layout.topMargin: 2
+                            Layout.topMargin: 3
                         }
                         Caption {
                             id: payload
@@ -538,8 +652,8 @@ Item {
                             color: diffRow.ink
                             Layout.fillWidth: true
                             Layout.minimumWidth: 0
-                            Layout.topMargin: 2
-                            Layout.bottomMargin: 2
+                            Layout.topMargin: 3
+                            Layout.bottomMargin: 1
                             Layout.rightMargin: 6
                             Layout.alignment: Qt.AlignTop
                         }
@@ -547,7 +661,7 @@ Item {
                 }
             }
             Action {
-                visible: !patchBlock.collapsed && !patchBlock.compactContext && patchBlock.contextCount > 0
+                visible: !patchBlock.paged && !patchBlock.collapsed && !patchBlock.compactContext && patchBlock.contextCount > 0
                 objectName: "toggleDiffContext"
                 Layout.fillWidth: true
                 quiet: true
@@ -713,15 +827,26 @@ Item {
         implicitWidth: 456
         width: Math.min(parent.width - 30, implicitWidth)
         padding: 24
+        topPadding: 20
+        bottomPadding: 19
         modal: true
-        background: Rectangle { radius: 12; color: shell.panel; border.color: shell.edge }
-        header: Caption {
-            text: metadataDialog.title
-            font.pixelSize: 20
-            font.bold: true
-            topPadding: 22
-            leftPadding: 24
-            bottomPadding: 2
+        background: Rectangle {
+            objectName: "metadataPanel"
+            radius: 12
+            color: shell.panel
+            border.color: shell.edge
+        }
+        header: Item {
+            implicitHeight: 46
+            Caption {
+                anchors.fill: parent
+                objectName: "metadataTitle"
+                text: metadataDialog.title
+                font.pixelSize: 20
+                font.weight: Font.DemiBold
+                topPadding: 23
+                leftPadding: 25
+            }
         }
         onAboutToShow: {
             expectedRevision = shell.item.revision
@@ -733,29 +858,34 @@ Item {
             levelInput.text = shell.item.level
         }
         contentItem: ColumnLayout {
-            spacing: 9
-            Caption { text: "Type"; font.weight: Font.DemiBold }
+            spacing: 0
+            Caption { text: "Type"; topPadding: 1; font.weight: Font.DemiBold; Layout.preferredHeight: 16 }
             Rectangle {
                 Layout.fillWidth: true
+                Layout.topMargin: 12
                 implicitHeight: 40
                 color: "#141414"
                 border.color: "#3b3b3b"
                 radius: 7
                 RowLayout {
                     anchors.fill: parent
-                    anchors.margins: 3
-                    spacing: 2
+                    spacing: 0
                     Repeater {
                         model: shell.item.taskTypes
                         Button {
                             id: typeChoice
                             required property string modelData
+                            required property int index
                             readonly property bool selected: metadataDialog.selectedType === modelData
                             objectName: "metadataType-" + modelData
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             Layout.preferredWidth: 1
                             Layout.minimumWidth: 0
+                            leftInset: 3
+                            rightInset: 3
+                            topInset: 3
+                            bottomInset: 3
                             text: shell.typeLabelFor(modelData)
                             Accessible.role: Accessible.RadioButton
                             Accessible.checked: selected
@@ -772,21 +902,30 @@ Item {
                                 color: typeChoice.selected ? "#213332" : typeChoice.hovered ? shell.surface : "transparent"
                                 border.color: typeChoice.selected || typeChoice.activeFocus ? shell.mint : "transparent"
                             }
+                            Rectangle {
+                                visible: typeChoice.index > 0
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 1
+                                height: 26
+                                color: shell.edge
+                            }
                         }
                     }
                 }
             }
-            Caption { text: "Tags"; font.weight: Font.DemiBold; Layout.topMargin: 6 }
+            Caption { text: "Tags"; topPadding: 1; font.weight: Font.DemiBold; Layout.preferredHeight: 16; Layout.topMargin: 10 }
             Rectangle {
                 Layout.fillWidth: true
-                implicitHeight: tagArea.implicitHeight + 14
+                Layout.topMargin: 12
+                implicitHeight: Math.max(48, tagArea.implicitHeight + 16)
                 color: "#141414"
                 border.color: tagsInput.activeFocus ? shell.mint : "#3b3b3b"
                 radius: 7
                 RowLayout {
                     id: tagArea
                     anchors.fill: parent
-                    anchors.margins: 7
+                    anchors.margins: 8
+                    anchors.rightMargin: 9
                     spacing: 7
                     Flickable {
                         id: tagScroll
@@ -799,25 +938,44 @@ Item {
                         Flow {
                             id: tagFlow
                             width: tagScroll.width - 6
-                            spacing: 5
+                            spacing: 7
                             Repeater {
                                 model: metadataDialog.tags
-                                Action {
-                                    id: tagChip
+                                Item {
+                                    id: tagCell
                                     required property string modelData
                                     required property int index
-                                    objectName: "removeMetadataTag-" + index
-                                    width: Math.min(implicitWidth, tagFlow.width)
-                                    height: 29
-                                    text: modelData + "  ×"
-                                    Accessible.name: "Remove tag " + modelData
-                                    ToolTip.visible: hovered
-                                    ToolTip.text: Accessible.name
-                                    onClicked: metadataDialog.tags = metadataDialog.tags.filter((tag, i) => i !== index)
-                                    background: Rectangle {
-                                        radius: 5
-                                        color: tagChip.index % 2 ? "#293e57" : "#3b3050"
-                                        border.color: tagChip.activeFocus ? shell.mint : "transparent"
+                                    width: Math.min(Math.max(51, Math.ceil(chipLabel.implicitWidth) + 10), tagFlow.width)
+                                    height: 32
+                                    Action {
+                                        id: tagChip
+                                        objectName: "removeMetadataTag-" + tagCell.index
+                                        anchors.left: parent.left
+                                        anchors.right: parent.right
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        height: 26
+                                        padding: 0
+                                        horizontalPadding: 0
+                                        text: tagCell.modelData + "  ×"
+                                        Accessible.name: "Remove tag " + tagCell.modelData
+                                        ToolTip.visible: hovered
+                                        ToolTip.text: Accessible.name
+                                        onClicked: metadataDialog.tags = metadataDialog.tags.filter((tag, i) => i !== tagCell.index)
+                                        contentItem: Caption {
+                                            id: chipLabel
+                                            text: tagChip.text
+                                            font.weight: Font.DemiBold
+                                            color: tagCell.index % 2 ? "#c6ddff" : "#e2d1fb"
+                                            leftPadding: 8
+                                            wrapMode: Text.NoWrap
+                                            elide: Text.ElideRight
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        background: Rectangle {
+                                            radius: 5
+                                            color: tagCell.index % 2 ? "#293e57" : "#3b3050"
+                                            border.color: tagChip.activeFocus ? shell.mint : "transparent"
+                                        }
                                     }
                                 }
                             }
@@ -829,34 +987,56 @@ Item {
                                 placeholderText: "Add a tag…"
                                 placeholderTextColor: shell.muted
                                 color: shell.mainText
+                                font.family: shell.bodyFontFamily
+                                font.pixelSize: 14
                                 Accessible.name: "Tag to add"
                                 padding: 4
+                                leftPadding: 4
+                                topPadding: 2
                                 background: Item {}
                                 onAccepted: metadataDialog.addTags()
                             }
                         }
                     }
                     Action {
+                        id: addTag
                         objectName: "addMetadataTag"
                         text: "+"
                         Accessible.name: "Add tag"
-                        implicitWidth: 32
-                        implicitHeight: 32
+                        implicitWidth: 30
+                        implicitHeight: 30
+                        labelSize: 20
+                        labelOffset: 1
+                        labelWeight: Font.Normal
+                        padding: 0
+                        background: Rectangle {
+                            radius: 5
+                            color: addTag.hovered ? "#282828" : shell.surface
+                            border.color: addTag.activeFocus ? shell.mint : "#3b3b3b"
+                        }
                         enabled: metadataDialog.pendingTags.length > 0
                         onClicked: metadataDialog.addTags()
                     }
                 }
             }
             RowLayout {
-                Layout.topMargin: 6
-                Caption { text: "Priority"; font.weight: Font.DemiBold }
+                Layout.preferredHeight: 16
+                Layout.topMargin: 11
+                spacing: 9
+                Caption { text: "Priority"; topPadding: 1; font.weight: Font.DemiBold }
                 Caption { text: "Optional"; color: shell.muted; font.pixelSize: 12 }
             }
             TextField {
                 id: levelInput
+                objectName: "metadataPriority"
                 Layout.fillWidth: true
+                Layout.topMargin: 12
                 implicitHeight: 40
                 color: shell.mainText
+                font.family: shell.bodyFontFamily
+                font.pixelSize: 14
+                leftPadding: 12
+                topPadding: 6
                 Accessible.name: "Priority"
                 background: Rectangle {
                     color: "#141414"
@@ -872,21 +1052,39 @@ Item {
             }
         }
         footer: ColumnLayout {
-            spacing: 9
+            spacing: 8
             Line {}
             RowLayout {
                 Layout.fillWidth: true
                 Layout.leftMargin: 24
                 Layout.rightMargin: 24
-                Layout.bottomMargin: 12
+                Layout.bottomMargin: 8
                 Item { Layout.fillWidth: true }
-                Action { text: "Cancel"; quiet: true; onClicked: metadataDialog.reject() }
                 Action {
+                    text: "Cancel"
+                    padding: 0
+                    leftPadding: 6
+                    bottomPadding: 4
+                    quiet: true
+                    Layout.preferredWidth: 72
+                    labelWeight: Font.DemiBold
+                    onClicked: metadataDialog.reject()
+                }
+                Action {
+                    id: saveMetadata
+                    labelWeight: Font.DemiBold
+                    padding: 0
+                    bottomPadding: 2
                     objectName: "saveMetadata"
                     text: "Save"
                     primary: true
                     Layout.preferredWidth: 97
                     enabled: metadataDialog.selectedType !== ""
+                    background: Rectangle {
+                        radius: 6
+                        color: !saveMetadata.enabled ? "#282828" : saveMetadata.hovered ? "#ff7777" : "#ff6363"
+                        border.color: saveMetadata.activeFocus ? shell.mint : "transparent"
+                    }
                     onClicked: {
                         if (shell.controller.editMetadata(metadataDialog.selectedType, metadataDialog.combinedTags(),
                                                            levelInput.text, metadataDialog.expectedRevision))
@@ -1026,6 +1224,7 @@ Item {
             Rectangle {
                 visible: shell.embedded
                 anchors.left: parent.left
+                anchors.leftMargin: -1
                 height: parent.height
                 width: 1
                 color: shell.edge
@@ -1039,6 +1238,7 @@ Item {
                     Caption {
                         visible: shell.embeddedReview
                         text: shell.item.id
+                        Layout.bottomMargin: shell.embeddedReview ? 2 : 0
                         color: shell.muted
                         font.family: shell.monoFontFamily
                         font.pixelSize: 12
@@ -1047,7 +1247,7 @@ Item {
                     Caption {
                         visible: shell.embeddedReview
                         text: shell.item.status
-                        color: "#e8bb74"
+                        color: "#eab658"
                         font.pixelSize: 12
                     }
                     Item { visible: shell.embeddedReview; Layout.fillWidth: true }
@@ -1055,6 +1255,7 @@ Item {
                         visible: shell.embeddedReview
                         quiet: true
                         text: "Details"
+                        labelColor: shell.muted
                         onClicked: shell.section = 0
                     }
                     Action { quiet: true; text: shell.full ? "Collapse" : "⛶"; Accessible.name: "Expand task"; onClicked: shell.full = !shell.full }
@@ -1093,7 +1294,7 @@ Item {
                     }
                     Action {
                         objectName: "taskActions"
-                        text: "⋯"; quiet: true
+                        text: "⋯"; quiet: true; labelOffset: 1
                         Accessible.name: "Task actions"
                         onClicked: taskActions.open()
                         Menu {
@@ -1109,7 +1310,19 @@ Item {
                             }
                         }
                     }
-                    Action { quiet: true; text: "×"; Accessible.name: "Close task"; onClicked: shell.closeRequested() }
+                    Action {
+                        objectName: "closeTask"
+                        quiet: true
+                        implicitWidth: 28
+                        Accessible.name: "Close task"
+                        contentItem: Item {
+                            Image {
+                                anchors.centerIn: parent
+                                source: "qrc:/ergasis/close-task.svg"
+                            }
+                        }
+                        onClicked: shell.closeRequested()
+                    }
                 }
                 Line { visible: !shell.embeddedReview }
                 Flickable {
@@ -1140,8 +1353,8 @@ Item {
                         }
                         Line {
                             visible: shell.embeddedReview
-                            Layout.topMargin: 8
-                            Layout.bottomMargin: 6
+                            Layout.topMargin: 10
+                            Layout.bottomMargin: 4
                         }
                         ColumnLayout {
                             Layout.fillWidth: true
@@ -1688,18 +1901,21 @@ Item {
                                     font.weight: Font.DemiBold
                                 }
                                 Chip {
-                                    text: shell.reviewStale ? "Round changed" : "◷  Awaiting decision"
+                                    text: shell.reviewStale ? "Round changed" : "Awaiting decision"
+                                    showClock: !shell.reviewStale
                                     fill: "#30291d"
-                                    ink: "#e8bb74"
+                                    ink: "#eab658"
                                     labelSize: 10
                                     implicitHeight: 24
-                                    Layout.leftMargin: 12
+                                    Layout.minimumWidth: 131
+                                    Layout.leftMargin: 11
                                 }
                                 Item { Layout.fillWidth: true }
                                 Caption {
                                     text: shell.currentRound ? shell.currentRound.version.slice(0, 7) : ""
                                     font.family: shell.monoFontFamily
                                     font.pixelSize: 12
+                                    Layout.bottomMargin: 2
                                     color: shell.muted
                                 }
                                 Caption {
@@ -1742,27 +1958,34 @@ Item {
                                     }
                                     Caption {
                                         text: shell.currentRound ? shell.currentRound.summary : ""
+                                        Layout.rightMargin: shell.embeddedReview ? 20 : 0
+                                        Layout.topMargin: shell.embeddedReview ? 2 : 0
                                         textFormat: Text.PlainText
                                         wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                                        lineHeightMode: Text.FixedHeight
+                                        lineHeight: 19
                                         Layout.fillWidth: true
-                                        Layout.bottomMargin: 16
+                                        Layout.bottomMargin: shell.embeddedReview ? 9 : 11
                                     }
                                     Repeater {
                                         model: shell.pending ? shell.currentRound.files : []
                                         Action {
                                             required property var modelData
+                                            required property int index
+                                            horizontalPadding: 10
                                             Layout.fillWidth: true
                                             Layout.minimumWidth: 0
                                             Layout.preferredHeight: 53
                                             text: modelData.name
                                             contentItem: RowLayout {
                                                 spacing: 9
-                                                Caption {
-                                                    Layout.preferredWidth: 22
-                                                    text: "▤"
-                                                    font.pixelSize: 16
-                                                    horizontalAlignment: Text.AlignHCenter
-                                                    color: /\.pdf$/i.test(modelData.name) ? "#ff6363" : "#58cda0"
+                                                Image {
+                                                    Layout.leftMargin: 2
+                                                    Layout.rightMargin: 4
+                                                    Layout.bottomMargin: 4
+                                                    source: /\.pdf$/i.test(modelData.name) ? "qrc:/ergasis/review-pdf.svg"
+                                                        : /\.xlsx?$/i.test(modelData.name) ? "qrc:/ergasis/review-sheet.svg"
+                                                        : "qrc:/ergasis/review-file.svg"
                                                 }
                                                 ColumnLayout {
                                                     spacing: 3
@@ -1773,6 +1996,9 @@ Item {
                                                         wrapMode: Text.NoWrap
                                                         elide: Text.ElideMiddle
                                                         textFormat: Text.PlainText
+                                                        // Keep punctuation at the filename's script boundary
+                                                        // from pulling the extension into the stem.
+                                                        font.kerning: false
                                                         font.weight: Font.Medium
                                                         font.pixelSize: 10
                                                     }
@@ -1782,11 +2008,28 @@ Item {
                                                         font.pixelSize: 9
                                                     }
                                                 }
-                                                Caption {
-                                                    text: "✓  Verified"
+                                                Rectangle {
                                                     visible: !shell.reviewStale && !shell.item.invalidVersion
-                                                    color: shell.mint
-                                                    font.pixelSize: 10
+                                                    Accessible.role: Accessible.StaticText
+                                                    Accessible.name: "Verified"
+                                                    implicitWidth: index === 0 ? Math.ceil(verifiedLabel.implicitWidth) + 23 : 22
+                                                    implicitHeight: 21
+                                                    Layout.rightMargin: 1
+                                                    color: index === 0 ? "#1b2c24" : "transparent"
+                                                    radius: 5
+                                                    Image {
+                                                        source: "qrc:/ergasis/review-check.svg"
+                                                        x: index === 0 ? 2 : 4
+                                                        y: 3
+                                                    }
+                                                    Caption {
+                                                        id: verifiedLabel
+                                                        visible: index === 0
+                                                        x: 19; y: 5
+                                                        text: "Verified"
+                                                        color: "#59d499"
+                                                        font.pixelSize: 9
+                                                    }
                                                 }
                                             }
                                             background: Rectangle { color: "#1e1e1e"; border.color: shell.edge; radius: 6 }
@@ -1797,11 +2040,37 @@ Item {
                                             onClicked: shell.controller.openReviewFile(shell.currentRound.number, modelData.path)
                                         }
                                     }
-                                    Action {
-                                        text: "All comments (" + shell.item.comments.length + ")"
-                                        labelSize: 12
-                                        quiet: true
-                                        onClicked: shell.section = 0
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        Layout.topMargin: 9
+                                        Action {
+                                            text: "All comments (" + shell.item.comments.length + ")"
+                                            leftPadding: 0
+                                            rightPadding: 5
+                                            implicitWidth: contentItem.implicitWidth + 15
+                                            labelOffset: 1
+                                            leadingIcon: "qrc:/ergasis/review-comments.svg"
+                                            labelSize: 12
+                                            quiet: true
+                                            onClicked: shell.section = 0
+                                        }
+                                        Item { Layout.fillWidth: true }
+                                        Action {
+                                            text: "Write a comment"
+                                            objectName: "writeReviewComment"
+                                            labelOffset: 1
+                                            labelSize: 12
+                                            labelColor: shell.mint
+                                            quiet: true
+                                            onClicked: {
+                                                shell.section = 0
+                                                Qt.callLater(() => {
+                                                    composer.input.forceActiveFocus()
+                                                    cardScroll.contentY = Math.max(0, composer.mapToItem(cardBody, 0, 0).y
+                                                        + composer.height + cardBody.y - cardScroll.height + 16)
+                                                })
+                                            }
+                                        }
                                     }
                                 }
                                 ColumnLayout {
@@ -1820,7 +2089,7 @@ Item {
                                             visible: decisionGrid.columns === 2
                                             x: -Math.floor(decisionGrid.columnSpacing / 2)
                                             width: 1
-                                            height: decisionPanel.height + 10
+                                            height: decisionPanel.height + 17
                                             color: shell.edge
                                         }
                                     }
@@ -1828,6 +2097,7 @@ Item {
                                         visible: shell.pending && !!shell.currentRound?.version
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 20
+                                        Image { source: "qrc:/ergasis/review-branch.svg" }
                                         Caption {
                                             text: shell.currentRound ? shell.currentRound.version.slice(0, 7) : ""
                                             font.family: shell.monoFontFamily
@@ -1838,31 +2108,40 @@ Item {
                                             ToolTip.visible: versionHover.hovered
                                             ToolTip.text: shell.currentRound?.version || ""
                                         }
-                                        Caption { text: "Current version"; font.pixelSize: 11; color: shell.muted }
+                                        Caption { text: "Current version"; Layout.topMargin: 2; font.pixelSize: 11; color: shell.muted; Layout.rightMargin: 10 }
                                     }
                                     Rectangle {
                                         Layout.fillWidth: true
                                         Layout.topMargin: 11
-                                        Layout.bottomMargin: 17
+                                        Layout.bottomMargin: 19
                                         visible: shell.pending
                                         implicitHeight: Math.max(65, verification.implicitHeight + 24)
                                         radius: 6
                                         color: shell.item.invalidVersion || shell.reviewStale ? "#30291d" : "#191f1c"
                                         border.color: shell.edge
+                                        Image {
+                                            id: verifiedIcon
+                                            visible: !shell.reviewStale && !shell.item.invalidVersion
+                                            source: "qrc:/ergasis/review-verified.svg"
+                                            x: 10
+                                            y: verification.y + verificationTitle.y + (verificationTitle.height - height) / 2
+                                        }
                                         ColumnLayout {
                                             id: verification
                                             anchors.left: parent.left
                                             anchors.right: parent.right
                                             anchors.verticalCenter: parent.verticalCenter
                                             anchors.margins: 12
+                                            anchors.leftMargin: verifiedIcon.visible ? 36 : 12
                                             spacing: 5
                                             Caption {
+                                                id: verificationTitle
                                                 Layout.fillWidth: true
                                                 text: shell.reviewStale ? "This round changed. Your note has been saved."
-                                                    : shell.item.invalidVersion || "✓  Files verified"
+                                                    : shell.item.invalidVersion || "Files verified"
                                                 font.pixelSize: 10
                                                 font.weight: Font.Medium
-                                                color: shell.item.invalidVersion || shell.reviewStale ? "#eab658" : shell.mint
+                                                color: shell.item.invalidVersion || shell.reviewStale ? "#eab658" : "#59d499"
                                                 textFormat: Text.PlainText
                                                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                                             }
@@ -1885,6 +2164,7 @@ Item {
                                         font.family: shell.bodyFontFamily
                                         font.pixelSize: 11
                                         placeholderText: "What needs to change?"
+                                        topPadding: 13; bottomPadding: 11
                                         placeholderTextColor: shell.muted
                                         color: shell.mainText
                                         wrapMode: TextEdit.Wrap
@@ -1910,21 +2190,37 @@ Item {
                                     }
                                     Action {
                                         objectName: "approveReview"
+                                        decisionAction: true
+                                        leadingIcon: "qrc:/ergasis/review-approve.svg"
                                         Layout.fillWidth: true
                                         visible: shell.pending
                                         text: shell.currentRound ? "Approve round " + shell.currentRound.number : "Approve"
                                         primary: true
                                         labelSize: 10
+                                        background: Rectangle {
+                                            radius: 7
+                                            color: !parent.enabled ? "#282828" : parent.hovered ? "#ff7777" : "#ff6363"
+                                            border.color: parent.activeFocus ? shell.mint : "transparent"
+                                        }
                                         enabled: shell.pending && !shell.reviewStale && !shell.item.invalidVersion && !shell.cardDirty && composer.input.length === 0
                                         onClicked: { if (shell.controller.decide(shell.noteRound || shell.currentRound.number, true, note.text)) note.clear() }
                                     }
                                     Action {
                                         objectName: "returnReview"
+                                        disabledInk: shell.mainText
+                                        decisionAction: true
+                                        leadingIcon: "qrc:/ergasis/review-return.svg"
                                         Layout.fillWidth: true
                                         visible: shell.pending
                                         text: "Request changes"
                                         labelSize: 10
                                         labelWeight: Font.DemiBold
+                                        Layout.topMargin: 1
+                                        background: Rectangle {
+                                            radius: 6
+                                            color: parent.hovered ? "#282828" : shell.surface
+                                            border.color: parent.activeFocus ? shell.mint : shell.edge
+                                        }
                                         enabled: shell.pending && !shell.reviewStale && !shell.cardDirty && composer.input.length === 0 && note.text.trim() !== ""
                                         onClicked: { if (shell.controller.decide(shell.noteRound || shell.currentRound.number, false, note.text)) note.clear() }
                                     }
@@ -1933,6 +2229,12 @@ Item {
                                         visible: shell.pending
                                         Layout.topMargin: 3
                                         text: "The files and round are checked again on approval."
+                                        leftPadding: 20
+                                        Image {
+                                            source: "qrc:/ergasis/review-lock.svg"
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            anchors.verticalCenterOffset: 1
+                                        }
                                         color: shell.muted
                                         font.pixelSize: 10
                                     }

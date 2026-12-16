@@ -1,0 +1,49 @@
+type: bug
+tags:
+  - Эргазис
+  - Ревью
+id: TX-023
+caption: Выровнять отступы и иконку в шапке Awaiting decision
+description: "В открытом раунде ревью иконка в верхнем блоке Awaiting decision прижата к нижнему краю. Замечено при приёмке TX-020. Воспроизводить на тестовом раунде в ожидании решения.\n\nВыровнять верхний и нижний отступы, проверить боковые поля и расстояние до текста. Оптически центрировать иконку по вертикали относительно строки статуса. Проверить в узкой и широкой панели, в том числе после изменения ширины. Приложить снимки до и после."
+status: completed
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-16T11:27:27Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-16T11:27:37Z
+      detail: In Progress
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T11:33:29Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T11:55:44Z
+      detail: Владелец принял макеты Penpot и реализацию Qt в чате 16 декабря 2026. Приняты шапка Awaiting decision, кнопки решения, щит, замок, теги и плюс в свойствах. Сборка и нативные тесты прошли. Визуальная приёмка подтверждена при совпадении полных кадров 95,96% и 96,57%, порог 99% не достигнут.
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T12:05:38Z
+git:
+  branch: codex/feature/ergasis-pixel-pilot
+reviews:
+  - round: 1
+    state: accepted
+    summary: Codex проверил и принял исправление кода в Card.qml (SHA-256 56f305e6b2e00ab073afab013038e201061ca93b718ffcf45fddd5165e6e6b06). Часы центрированы по высоте плашки, зазор до подписи 6 px. Поля часов сверху/снизу 7/3 → 5/5 px, группы слева/справа 7/19 → 13/13 px. Изолированная Release-сборка ergasis и ergasis-smoke, Qt Quick offscreen 1×, открытый раунд с 125 изменениями, 1024 и 1360 × 850. Различия только внутри плашки. После изменения ширины 1440 → 1024 → 1360 плашка попиксельно совпала. git diff --check для Card.qml пройден. Визуальное решение владельца ожидается.
+    requested_by: Codex
+    requested_at: 2026-12-16T11:33:29Z
+    files:
+      ergasis/TX-023/before-1024.png: 4a86a3f320b57681409f253b04f87bace452152f25adddabfbabbcd04c728a7f
+      ergasis/TX-023/after-1024.png: 2170d0669f3850778fd5e90f0aecf49316d98cf7584f18665f351bc73329a7e3
+      ergasis/TX-023/before-1360.png: 7e431df6ce063517b7ee16bcb8c5f15c16cdcffdf75584e13a091a12fdf06615
+      ergasis/TX-023/after-1360.png: e1bcc7c6e9afdea6d677407c6acf3cad5bb60fc77e27fbc8c32cb09b28973256
+    decision_by: Владелец
+    decision_at: 2026-12-16T11:55:44Z
+    note: Владелец принял макеты Penpot и реализацию Qt в чате 16 декабря 2026. Приняты шапка Awaiting decision, кнопки решения, щит, замок, теги и плюс в свойствах. Сборка и нативные тесты прошли. Визуальная приёмка подтверждена при совпадении полных кадров 95,96% и 96,57%, порог 99% не достигнут.
+comments:
+  - id: eabecddd-ce52-4c37-be1b-78c9cbd3f882
+    actor: Codex
+    at: 2026-12-16T12:05:38Z
+    body: Прежняя ветка codex/feature/ergasis-pixel-pilot создана из dev. Принятые изменения выделены в codex/bug/TX-023 от dev (2853788) вместе с зависимостями TX-017, TX-018, TX-020. Изолированная сборка Release, CLI, 13 тестов сравнения и нативная регрессия прошли. Кадры 1024 и 1360 совпали по SHA-256 с принятым результатом.

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="38" viewBox="0 0 138 38">
+<title>TAXIS · Реликварий</title>
+<g id="emblem-reliquary" transform="scale(0.1484375)">
+  <g id="scriptorium">
+  <g id="arch">
+  <g id="arch-left">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M116 11L116 34Q52 69 52 131L35 126Q35 55 116 11Z"/>
+  <path fill="#C58A47" fill-rule="evenodd" d="M102 54Q68 88 72 138L61 134Q59 80 102 54Z"/>
+</g>
+  <g id="arch-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M116 11L116 34Q52 69 52 131L35 126Q35 55 116 11Z"/>
+  <path fill="#C58A47" fill-rule="evenodd" d="M102 54Q68 88 72 138L61 134Q59 80 102 54Z"/>
+</g>
+</g>
+  <path fill="#B4F0D9" fill-rule="evenodd" d="M128 1L139 17L128 33L117 17Z"/>
+  <g id="illumination">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M84 94L98 78L128 87L158 78L172 94L143 102L128 96L113 102Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M108 108L128 103L148 108L137 119L136 151L128 169L120 151L119 119Z"/>
+  <g id="spark" transform="translate(128 57) scale(1.8333333333333333)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M0 -12Q2 -2 12 0Q2 2 0 12Q-2 2 -12 0Q-2 -2 0 -12Z"/>
+</g>
+</g>
+  <g id="codex">
+  <g id="codex-left">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M27 136Q78 139 119 179L119 215Q84 184 27 182Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M27 136L45 139V164Q93 173 119 215Q84 184 27 182Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M16 153V191Q83 195 121 231L112 237Q72 211 2 211L2 167Z"/>
+  <path fill="#6F9C93" fill-rule="evenodd" d="M57 156L90 169L100 182L57 165Z"/>
+</g>
+  <g id="codex-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M27 136Q78 139 119 179L119 215Q84 184 27 182Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M27 136L45 139V164Q93 173 119 215Q84 184 27 182Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M16 153V191Q83 195 121 231L112 237Q72 211 2 211L2 167Z"/>
+  <path fill="#6F9C93" fill-rule="evenodd" d="M57 156L90 169L100 182L57 165Z"/>
+</g>
+</g>
+  <path fill="#B4F0D9" fill-rule="evenodd" d="M128 222L145 236L128 253L111 236Z"/>
+</g>
+</g>
+<g id="TAXIS" transform="translate(45 7.91566) scale(0.2216867)">
+  <g id="T" transform="translate(0 0)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M0 26L18 -3L58 5L98 -3L111 23L93 16L70 22V81L84 92L58 106L31 92L45 81V22L23 16Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M23 24L37 28V44ZM94 24L78 28V44Z"/>
+</g>
+<g id="A" transform="translate(113 0)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M0 96L7 87V20L38 -7L72 17V86L79 94L63 105L50 96V62L29 70V95L16 105ZM29 24V54L50 46V28L36 16Z"/>
+</g>
+<g id="X" transform="translate(200 0)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M0 6L19 -5L33 6L47 35L68 4L64 -4L93 4L57 50L80 85L98 95L77 107L62 98L40 66L22 92L26 104L-3 95L31 51L12 15Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M47 -16L56 -6L47 4L38 -6Z"/>
+</g>
+<g id="I" transform="translate(306 0)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M0 18L18 5L32 18L26 24V84L33 92L16 105L1 92L6 85V25Z"/>
+  <g id="dot-star" transform="translate(17 -11) scale(1)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M0 -12Q2 -2 12 0Q2 2 0 12Q-2 2 -12 0Q-2 -2 0 -12Z"/>
+</g>
+</g>
+<g id="S" transform="translate(350 0)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M65 6L52 23L28 13L20 19V34L63 55V84L33 105L0 93L12 75L41 88L44 85V69L1 47V17L31 -4Z"/>
+</g>
+</g>
+</svg>

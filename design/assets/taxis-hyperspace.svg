@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="38" viewBox="0 0 138 38">
+<title>TAXIS · Гиперпрыжок</title>
+<g id="emblem-hyperspace" transform="scale(0.1484375)">
+  <g id="starship">
+  <g id="orbit">
+  <path fill="#6F9C93" fill-rule="evenodd" d="M36 117C-3 33 127 -26 192 39C118 0 31 54 36 117Z"/>
+  <path fill="#B4F0D9" fill-rule="evenodd" d="M176 207C224 174 238 134 225 90C260 141 235 206 173 218Z"/>
+  <g id="spark" transform="translate(82 76) scale(1.75)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M0 -12Q2 -2 12 0Q2 2 0 12Q-2 2 -12 0Q-2 -2 0 -12Z"/>
+</g>
+</g>
+  <g id="engine-trails">
+  <path fill="#82E4C6" fill-rule="evenodd" d="M78 163L98 182L8 250ZM57 155L68 164L13 197ZM101 190L111 201L56 243Z"/>
+</g>
+  <g id="delta">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M74 150L116 100L245 10L170 139L113 183L126 146L110 130Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M245 10L170 139L113 183L126 146Z"/>
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M110 99L74 140L5 153L22 135Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M177 146L164 230L137 251L126 191Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M82 149L113 126L133 146L111 178Z"/>
+  <path fill="#B4F0D9" fill-rule="evenodd" d="M88 157L108 137L119 148L99 168Z"/>
+  <path fill="#288C82" fill-rule="evenodd" d="M157 90L204 54L168 102L142 122L137 115Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M122 103L152 133L129 156L99 126Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M122 109L147 134L137 144L112 119Z"/>
+</g>
+</g>
+</g>
+<g id="TAXIS" transform="translate(45 10.74173) scale(0.1448819)">
+  <g id="thrust" transform="matrix(1 0 -0.19 1 19 0)">
+  <g id="T" transform="translate(0 0)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M0 0H145L132 25H90V100H56V25H15Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M24 33H48V45H33ZM98 33H125L117 45H98Z"/>
+</g>
+  <g id="A" transform="translate(108 0)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M0 100L51 0H90L140 100H103L70 29L49 77H86L96 100Z"/>
+</g>
+  <g id="X" transform="translate(252 0)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M0 0H43L75 30L53 48ZM85 70L106 55L157 100H114Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M-4 111L115 0H158L51 91Z"/>
+</g>
+  <g id="I" transform="translate(419 0)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M0 0H33V100H0Z"/>
+</g>
+  <g id="S" transform="translate(466 0)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M151 0L139 24H44C29 24 29 38 44 38H83C133 38 130 100 79 100H-2L9 76H76C92 76 92 62 76 62H38C-12 62 -9 0 44 0Z"/>
+</g>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M80 110H221L210 121H100ZM321 110H556L533 121H335Z"/>
+  <g id="terminal-star" transform="translate(607 56) scale(1.25)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M0 -12Q2 -2 12 0Q2 2 0 12Q-2 2 -12 0Q-2 -2 0 -12Z"/>
+</g>
+</g>
+</g>
+</svg>

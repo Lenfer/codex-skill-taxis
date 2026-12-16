@@ -168,9 +168,12 @@ QVariantList Workspace::tasks() const
     QVariantList result;
     if (!project)
         return result;
+    const auto links = project->linkIndex();
     for (const auto &task : project->tasks) {
+        const auto row = links.value(task.id);
         const auto status = project->visibleStatus(task);
         result.append(QVariantMap{{"id", task.id}, {"caption", task.caption}, {"description", task.description}, {"status", status},
+            {"parents", row.parents}, {"children", row.children}, {"dependsOn", row.dependsOn}, {"blocks", row.blocks},
             {"statusLabel", statusLabel(status)}, {"due", task.due.toString(Qt::ISODate)},
             {"tags", task.tags}, {"unread", !taskChanges(task.id).isEmpty()},
             {"level", value(task.data["level"])}, {"changeCount", taskChanges(task.id).size()},
@@ -264,6 +267,12 @@ void Workspace::disconnectProject(const QUrl &folder)
     feedback.clear();
     storeProjects();
     emit changed();
+}
+
+bool Workspace::taskAvailable(const QString &id) const
+{
+    const auto *task = project ? project->find(id) : nullptr;
+    return task && QFileInfo(project->root.filePath(task->relativePath)).isFile();
 }
 
 QObject *Workspace::openCard(const QString &id)

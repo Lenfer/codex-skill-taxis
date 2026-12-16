@@ -101,7 +101,7 @@ reviews:
     subprocess.run([str(binary), *args], env=env, check=True, timeout=90)
 
 
-def diff_preview(binary, sample, captures):
+def diff_preview(binary, sample, captures, review=False, export_project=False):
     cards = sample / "ergasis"
     files = cards / "СВ-24"
     files.mkdir(parents=True)
@@ -127,6 +127,11 @@ def diff_preview(binary, sample, captures):
         if key == "СВ-24":
             header = fields[:4] + ["level: Высокий", "type: task"]
         else:
+            if review and key == "СВ-37":
+                attachment = cards / key / "Прайс.csv"
+                attachment.parent.mkdir()
+                attachment.write_text("Товар,Цена\nА,150\n", encoding="utf-8")
+                fields.extend(["level: Обычный", f"attachments: [{q('ergasis/' + key + '/Прайс.csv')}]"])
             (cards / f"{key}.yaml").write_text("\n".join(fields) + "\n", encoding="utf-8")
     (sample / "ergasis.yaml").write_text("\n".join(index) + "\n", encoding="utf-8")
     manifest = {}
@@ -135,7 +140,8 @@ def diff_preview(binary, sample, captures):
         (files / name).write_bytes(data)
         manifest[f"ergasis/СВ-24/{name}"] = sha256(data).hexdigest()
 
-    header += ["#"] * (10006 - len(header))
+    if not review:
+        header += ["#"] * (10006 - len(header))
     summary = "Добавил итог за май в отчёт и сверил сумму с продажами за четыре недели."
     reviews = [
         "reviews:",
@@ -155,6 +161,39 @@ def diff_preview(binary, sample, captures):
     ]
     tail = ["attachments:", *(f"  - {q(path)}" for path in manifest), "links: {subtasks: [СВ-32]}"]
     normal = ["Сверить продажи за май.", "Добавил сводку по регионам.", "Суммы проверены."]
+
+    if review:
+        # 31 revisions of the description and three comments produce 124 real
+        # changes without inflating the number of comments in the final card.
+        def write_revision(path, revision, last=()):
+            body = [*header, "due_date: 2026-12-14", *tail, *reviews,
+                    f"description: Сверить продажи за май. Версия {revision}.", "comments:"]
+            for number, comment in enumerate(normal, 1):
+                body.extend(["    #"] * 5)
+                body.extend([f"  - id: comment-{number}", "    actor: ИИ",
+                             "    at: 2026-12-14T08:14:00Z", f"    body: {q(comment + ' ' + str(revision))}"])
+            body.extend(["    #"] * (10308 - len(body)))
+            body.extend([*last, "meta:", "  history: []"])
+            path.write_text("\n".join(body) + "\n", encoding="utf-8")
+
+        draft = ["  - body: |", "      Проверю черновик таблицы.", "      Напишу после сверки."]
+        write_revision(cards / "СВ-24.yaml", 0, draft)
+        for revision in range(1, 32):
+            write_revision(sample / f"revision-{revision}.yaml", revision, draft)
+        write_revision(sample / "removed.yaml", 31)
+        write_revision(sample / "incoming.yaml", 31, ["  - body: Дополнить таблицу."])
+        env = dict(os.environ, QT_QUICK_BACKEND="software", QT_QPA_PLATFORM="offscreen",
+                   TZ="Europe/Moscow", ERGASIS_REDUCED_MOTION="1")
+        subprocess.run([str(binary), str(sample), str(captures), "--review-preview"],
+                       env=env, check=True, timeout=90)
+        if export_project:
+            # Preserve the final board separately from the replay history.
+            # A fresh project load alone cannot reconstruct unread events.
+            project = captures / "north"
+            project.mkdir()
+            shutil.copyfile(sample / "ergasis.yaml", project / "ergasis.yaml")
+            shutil.copytree(cards, project / "ergasis")
+        return
 
     def write_state(path, due, description, comments, extra_attachment=None):
         attachments = [*tail[:3], *([f"  - {q(extra_attachment)}"] if extra_attachment else []), tail[-1]]
@@ -190,6 +229,57 @@ def diff_preview(binary, sample, captures):
                    env=env, check=True, timeout=90)
 
 
+def links_preview(binary, sample, captures):
+    cards = sample / "ergasis"
+    cards.mkdir(parents=True)
+    captures.mkdir(parents=True, exist_ok=True)
+    tasks = [
+        ("СВ-32", "Проверить расчёт выручки", "in_progress", "parent: СВ-12"),
+        ("СВ-35", "Сверить остатки на складе", "in_progress", ""),
+        ("СВ-24", "Отчёт по продажам за май", "in_review",
+         "parent: СВ-12, children: [СВ-25], subtasks: [СВ-25, СВ-26], depends_on: [СВ-18]"),
+        ("СВ-2026-00000037", "Обновить прайс-лист", "in_review", "children: [СВ-38]"),
+        ("СВ-12", "Подготовить отчётность за май", "completed", "children: [СВ-24]"),
+        ("СВ-31", "Разослать отчёт по филиалам", "completed", "depends_on: [СВ-24]"),
+        ("СВ-33", "Передать сводку в бухгалтерию", "completed", "depends_on: [СВ-24]"),
+        ("СВ-18", "Получить итоговые данные за май", "completed", "blocks: [СВ-24]"),
+    ]
+    tasks.extend((f"СВ-{i}", f"Сверить суммы по филиалам {i}", "completed", "")
+                 for i in (25, 26, 27, 28, 29, 30, 38))
+    index = ["schema_version: 1", "project: {name: Север, prefix: СВ}", "next_number: 39", "tasks:"]
+    for key, title, status, links in tasks:
+        index.append(f"  {key}: ergasis/{key}.yaml")
+        tag = "ОченьДлинноеНазваниеТега" if key.endswith("37") else "Отчёты"
+        (cards / f"{key}.yaml").write_text(
+            f"id: {key}\ncaption: {title}\nstatus: {status}\ntags: [{tag}]\nlinks: {{{links}}}\n",
+            encoding="utf-8")
+    (sample / "ergasis.yaml").write_text("\n".join(index) + "\n", encoding="utf-8")
+    env = dict(os.environ, QT_QUICK_BACKEND="software")
+    subprocess.run([str(binary), str(sample), str(captures), "--links-preview"],
+                   env=env, check=True, timeout=90)
+
+
+def properties_preview(binary, sample, captures):
+    cards = sample / "ergasis"
+    cards.mkdir(parents=True)
+    captures.mkdir(parents=True, exist_ok=True)
+    (sample / "ergasis.yaml").write_text("""schema_version: 1
+project: {name: Pixel Pilot, prefix: PX}
+next_number: 2
+tasks: {PX-001: ergasis/PX-001.yaml}
+""", encoding="utf-8")
+    (cards / "PX-001.yaml").write_text("""id: PX-001
+caption: Task properties fixture
+status: planned
+type: feature
+tags: [Onboarding, UI]
+level: High
+""", encoding="utf-8")
+    env = dict(os.environ, QT_QUICK_BACKEND="software", QT_QPA_PLATFORM="offscreen")
+    subprocess.run([str(binary), str(sample), str(captures), "--properties-preview"],
+                   env=env, check=True, timeout=90)
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="ergasis-desktop-test-") as directory:
         scratch = Path(directory).resolve()
@@ -197,7 +287,15 @@ if __name__ == "__main__":
         startup = mode == "--startup"
         captures = Path(mode).resolve() if mode and not startup else scratch / "captures"
         binary = Path(sys.argv[1]).resolve()
-        if mode == "--diff-preview":
-            diff_preview(binary, scratch / "review", Path(sys.argv[3]).resolve())
+        if mode in ("--diff-preview", "--review-preview", "--review-project"):
+            captures = Path(sys.argv[3]).resolve()
+            if mode == "--review-project" and (captures / "north").exists():
+                sys.exit("Choose a new capture directory to preserve the existing north project.")
+            diff_preview(binary, scratch / "review", captures, review=mode != "--diff-preview",
+                         export_project=mode == "--review-project")
+        elif mode == "--properties-preview":
+            properties_preview(binary, scratch / "properties", Path(sys.argv[3]).resolve())
         else:
             run(binary, scratch / "legacy", captures, startup)
+            if not startup:
+                links_preview(binary, scratch / "links", captures)

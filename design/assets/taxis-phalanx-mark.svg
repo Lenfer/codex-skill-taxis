@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>TAXIS · Фаланга</title>
+<g id="aspis">
+  <g id="laurel">
+  <g id="laurel-left">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M31 102Q19 68 60 44Q58 78 31 102ZM27 148Q3 128 9 90Q33 108 27 148ZM45 188Q11 180 7 146Q36 155 45 188ZM80 220Q45 224 25 195Q60 194 80 220ZM120 233Q99 256 66 233Q87 223 120 233Z"/>
+</g>
+  <g id="laurel-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M31 102Q19 68 60 44Q58 78 31 102ZM27 148Q3 128 9 90Q33 108 27 148ZM45 188Q11 180 7 146Q36 155 45 188ZM80 220Q45 224 25 195Q60 194 80 220ZM120 233Q99 256 66 233Q87 223 120 233Z"/>
+</g>
+</g>
+  <g id="helm">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M50 114C52 64 80 36 128 36C176 36 204 64 206 114L164 101L128 115L92 101Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M128 36C176 36 204 64 206 114L164 101L128 115Z"/>
+  <path fill="#191919" fill-rule="evenodd" d="M102 17L128 6L154 17L145 55H111Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M111 21L128 13L145 21L139 50H117Z"/>
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M59 120L79 144L103 151L110 219L64 184Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M197 120L177 144L153 151L146 219L192 184Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M88 72H168L158 88H98Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M105 94H151L142 105H114Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M94 111L128 124L162 111L142 139L139 178L128 189L117 178L114 139Z"/>
+  <path fill="#6F9C93" fill-rule="evenodd" d="M128 124L162 111L142 139L139 178L128 189Z"/>
+</g>
+</g>
+</svg>

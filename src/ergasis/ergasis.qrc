@@ -1,11 +1,33 @@
 <RCC>
     <qresource prefix="/ergasis">
-        <file alias="app-icon.png">../../design/assets/ergasis/helmet-orbital.png</file>
+        <file alias="app-icon.png">../../design/assets/ergasis/helmet-phalanx.png</file>
+        <file alias="brand.png">../../design/assets/ergasis/ergasis-phalanx-v2.png</file>
+        <file alias="brand-1x.png">../../design/assets/ergasis/ergasis-phalanx-1x.png</file>
         <file alias="open-task-tab.svg">../../design/assets/ergasis/open-task-tab.svg</file>
+        <file alias="links-left.svg">../../design/assets/ergasis/tx020-09-c-left.svg</file>
+        <file alias="links-right.svg">../../design/assets/ergasis/tx020-09-c-right.svg</file>
         <file alias="close-tab.svg">../../design/assets/ergasis/close-tab.svg</file>
+        <file alias="close-task.svg">../../design/assets/ergasis/close-task.svg</file>
         <file alias="GolosText.ttf">../../design/assets/ergasis/GolosText.ttf</file>
         <file alias="JetBrainsMono.ttf">../../design/assets/ergasis/JetBrainsMono.ttf</file>
         <file alias="GolosText-OFL.txt">../../design/assets/ergasis/GolosText-OFL.txt</file>
         <file alias="JetBrainsMono-OFL.txt">../../design/assets/ergasis/JetBrainsMono-OFL.txt</file>
+        <file alias="review-verified.svg">../../design/assets/ergasis/review-verified.svg</file>
+        <file alias="awaiting-clock.svg">../../design/assets/ergasis/awaiting-clock.svg</file>
+        <file alias="review-pdf.svg">../../design/assets/ergasis/review-pdf.svg</file>
+        <file alias="review-sheet.svg">../../design/assets/ergasis/review-sheet.svg</file>
+        <file alias="review-clock.svg">../../design/assets/ergasis/review-clock.svg</file>
+        <file alias="review-lock.svg">../../design/assets/ergasis/review-lock.svg</file>
+        <file alias="review-approve.svg">../../design/assets/ergasis/review-approve.svg</file>
+        <file alias="review-return.svg">../../design/assets/ergasis/review-return.svg</file>
+        <file alias="review-branch.svg">../../design/assets/ergasis/review-branch.svg</file>
+        <file alias="review-file.svg">../../design/assets/ergasis/review-file.svg</file>
+        <file alias="review-comments.svg">../../design/assets/ergasis/review-comments.svg</file>
+        <file alias="review-down.svg">../../design/assets/ergasis/review-down.svg</file>
+        <file alias="review-search.svg">../../design/assets/ergasis/review-search.svg</file>
+        <file alias="review-right.svg">../../design/assets/ergasis/review-right.svg</file>
+        <file alias="review-left.svg">../../design/assets/ergasis/review-left.svg</file>
+        <file alias="review-plus.svg">../../design/assets/ergasis/review-plus.svg</file>
+        <file alias="review-check.svg">../../design/assets/ergasis/review-check.svg</file>
     </qresource>
 </RCC>

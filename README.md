@@ -1,82 +1,92 @@
-# Skill · Таксис
+<img src="design/assets/taxis-phalanx-readme.png" alt="TAXIS" width="324" height="112">
 
-«Таксис» (τάξις, «порядок и расположение») помогает организовать документацию, дизайн и исследования в проектах Codex. В комплект передачи входят согласованные материалы EGM и редактируемый дизайн, если он есть.
+# Taxis · Project structure for Codex
 
-Codex обнаруживает навык в чате, открытом из корня этого репозитория. Вызовите `$project-structure`, например: «Проверь структуру этого проекта и перечисли расхождения». Для изменений укажите целевой проект и объём работы.
+Taxis helps you organize project documentation, design files and research. A handoff includes the agreed Elephant & Goldfish Model (EGM) documents and editable designs when available. The name comes from the Greek word for order and arrangement.
 
-## От идеи до задачи
+Open this repository in Codex and try `$project-structure Check this project's structure and list any discrepancies.` To request changes, specify the target project and the scope of the work.
 
-Опишите идею в чате. Таксис поможет собрать первый бриф, выбрать минимальный эксперимент и определить, при каких результатах продолжить работу, изменить замысел или остановиться.
+## From idea to task
 
-Для согласования решений Таксис использует [LPlan и EGM](src/project-structure/references/planning.md). Отвечайте своими словами или коротко. Например, `3b` принимает первые две рекомендации и выбирает вариант B для третьей. Следующие пункты остаются открытыми. Решения и критерии попадают в одну карточку Эргазиса.
+Describe the idea in chat, even before a repository exists. Taxis helps draft a brief and define the smallest experiment that could disprove the idea. Agree on what would justify continuing, changing direction or stopping.
 
-[Любое изменение](docs/designs/taxis.md#порядок-любого-изменения) начинается с документации и независимой вычитки Goldfish. Для визуальных изменений до реализации пройдите Design и приёмку в Penpot. Проверьте задачу и связанные сценарии на итоговой версии. На каждом релиз-кандидате выполните полный набор тестов проекта.
+For substantial tasks, Taxis uses [LPlan and EGM](src/project-structure/references/planning.md) to clarify the goal, propose decisions and arrange a concept review when needed. Reply in your own words or use `3b` to accept the first two recommendations and choose option B for the third. Later items stay open. Agreed criteria go into one Ergasis card. Clear fixes skip the discussion.
 
-## Структура проекта
+Every change starts with updated documentation and an independent EGM Goldfish review of affected scenarios. Visual changes then go through Design and approval in Penpot before implementation. Test the task and related behavior on the final version. Run the full project suite on each release candidate. See the [change process](docs/designs/taxis.md#порядок-любого-изменения).
 
-| Путь | Назначение |
+## Repository map
+
+| Path | Contents |
 | --- | --- |
-| [`docs/`](docs/README.md) | Документация EGM. ТЗ на навык «Таксис», трекер «Эргазис» и карточку задачи. |
-| `design/` | Собственный дизайн и рабочие версии входящих макетов. Папка появляется с первым таким материалом. |
-| [eisodos/](eisodos/) | Входящие первичные материалы, включая бриф проекта. |
-| `ergasis.yaml` | Индекс задач, по которому «Эргазис» открывает выбранный проект. |
-| `ergasis/` | Карточки задач в YAML и вложения, принадлежащие задачам. |
-| [memory/](memory/README.md) | Точка входа в Memory Beacon («Маяк памяти»). |
-| [src/](src/) | Исходники навыка и скрипты проверки. В новом проекте `src/` появляется с первым кодом. |
-| [AGENTS.md](AGENTS.md) | Правила работы с этим проектом. |
+| [docs/](docs/README.md) | EGM documentation, including specifications for Taxis, Ergasis and the task card |
+| [design/](design/README.md) | Original designs and working copies of incoming designs |
+| [eisodos/](eisodos/) | Original source materials, including the project brief |
+| [ergasis.yaml](ergasis.yaml) | Task index for the project board |
+| [ergasis/](ergasis/) | YAML task cards and their attachments |
+| [memory/](memory/README.md) | Memory Beacon setup and status |
+| [src/](src/) | Skill source, Ergasis, tests and deployment scripts |
+| [AGENTS.md](AGENTS.md) | Project rules for contributors and agents |
 
-Локальные команды лежат в `.bin/`. Временные каталоги создаём по мере необходимости: `_outputs/` для выгрузок, `_reports/` для отчётов, `_research/` для экспериментов и `_work/` для промежуточных материалов. Эти пути исключены из Git.
+Create `design/` and `src/` when you have the first design or code to store. Keep local commands in `.bin/`. Use `_outputs/` for exports, `_reports/` for reports, `_research/` for experiments and `_work/` for intermediate files. Git ignores these local directories.
 
-## Доска задач «Эргазис»
+## Ergasis task board
 
-Актуальные требования и сценарии приёмки описывает [бизнес-ТЗ Эргазиса 0.2](docs/designs/ergasis-business.md). При выборе папки приложение читает её `ergasis.yaml` и открывает задачи выбранного проекта. В CI предусмотрены архивы для macOS, Linux и Windows.
+[Download Ergasis](https://github.com/Lenfer/codex-skill-taxis/releases/latest) for macOS on Apple silicon, Windows x64 or Debian 13 on amd64. The macOS and Windows archives include the desktop app and the CLI. The Debian package uses the system Qt runtime and declares its dependencies for APT.
 
-Клиент Qt Quick и CLI находятся в [src/ergasis/](src/ergasis/). Доска, таблица, таймлайн и карточки читают существующий YAML. В клиенте доступны правки карточки, связи, обсуждение, вложения и решения ревью. Новые задачи создаются из чата через CLI. Локальная сборка для macOS находится в `src/ergasis/_dist/Эргазис.app`.
+Open a folder containing `ergasis.yaml` to load the project. The [Qt Quick client and CLI](src/ergasis/) share the same YAML files. You can switch between the board, table and timeline, open a task card, edit its details, manage links and attachments, join a discussion and review work. Create tasks from a Codex chat using the CLI.
 
-- Раскрытие списка изменений отмечает только события открытой выборки. С `ERGASIS_REDUCED_MOTION=1` индикатор остаётся статичным.
-- ID задачи постоянен. Срок — одна календарная дата. Комментарии поддерживают ответы и редактирование с сохранением ID.
-- Техническое ТЗ предусматривает визуальное редактирование Markdown в описании и комментариях, включая списки, полужирный, курсив, подчёркивание, зачёркивание и таблицы. Чек-листы доступны в описании задачи. Таблицы из буфера вставляются как редактируемые таблицы.
-- Для изображений предусмотрена вставка из буфера, перетаскивание в редактор или выбор в окне открытия файла. В редакторе предусмотрены перемещение и изменение размера отображения.
-- Статус, ревью и завершение доступны из карточки. Изменения фиксируются в истории задачи. Настольное приложение и команды для ИИ работают с теми же файлами проекта.
+- Task IDs stay fixed. Each due date is a single calendar date. Comments support replies and retain their IDs when edited.
+- Expanding a change list marks only the events in the current selection as viewed. Set `ERGASIS_REDUCED_MOTION=1` to keep the indicator static.
+- The task card records status changes, review decisions and completion in the task history.
 
-Для сборки нужны C++20, Qt 6.8 с Quick и Quick Controls 2, CMake и yaml-cpp. Укажите Qt и yaml-cpp в `CMAKE_PREFIX_PATH`, если они установлены в пользовательском каталоге.
+The [business requirements](docs/designs/ergasis-business.md) describe acceptance scenarios. The [task card specification](docs/designs/ergasis-card.md) covers visual Markdown editing in descriptions and comments, including lists, bold, italic, underline, strikethrough and editable tables pasted from the clipboard. It also covers description checklists and inserting images by pasting, dragging or selecting a file, then moving or resizing them in the editor.
+
+### Work with tasks
+
+Run the CLI from the project root or pass `--project DIR` to select another project. The local Taxis checkout uses `.bin/ergasis-cli` after installation. Release archives include the CLI under `bin/`.
+
+```sh
+ergasis-cli find
+ergasis-cli show TX-007
+ergasis-cli check
+ergasis-cli create --caption "Check task links" --description "Verify dependencies against the index" --type task --tag ergasis --tag cli
+```
+
+Use `find` to search, `show` for a summary and `check` to validate the project. Run `sync` to preview repairs and `sync --apply` to write them. See `--help` for the full command list.
+
+Every new task needs a type of `feature`, `epic`, `task` or `bug`. Add tags for components, sections or importance when useful. Repeat `--tag` for multiple tags. Edit the type and tags in task properties or use `ergasis-cli update ID --type TYPE --tag TAG`.
+
+On macOS, if Ergasis is installed in the global skill, run `~/.codex/skills/project-structure/scripts/open-ergasis.sh /path/to/project` to open a project. Supply more paths to open several projects, or omit them to reopen the last project.
+
+### Build and package
+
+Use a C++20 compiler, CMake 3.21 or later, Qt 6.8 with Quick, Quick Controls 2 and SVG support, and yaml-cpp 0.8. Set `CMAKE_PREFIX_PATH` if Qt or yaml-cpp is installed in a custom location. To fetch yaml-cpp during configuration, add `-DERGASIS_FETCH_YAML_CPP=ON` to the first command.
 
 ```sh
 cmake -S src/ergasis -B src/ergasis/_dist -DCMAKE_BUILD_TYPE=Release
 cmake --build src/ergasis/_dist --config Release
+cmake --install src/ergasis/_dist --config Release --prefix src/ergasis/_dist/package
 ```
 
-Из корня проекта `ergasis-cli find` ищет задачи, `ergasis-cli show TX-007` возвращает краткую сводку, а `ergasis-cli check` проверяет проект. Флаг `--project DIR` переключает папку, `--help` показывает команды записи. `sync` показывает план исправлений, `sync --apply` записывает их.
+The installed macOS bundle is at `src/ergasis/_dist/package/ergasis.app`. To build a Debian 13 package, configure with `-DERGASIS_DEPLOY_QT=OFF`, build and run `cpack --config src/ergasis/_dist/CPackConfig.cmake -G DEB -B src/ergasis/_dist/package`.
 
-Для новой задачи обязателен тип `feature`, `epic`, `task` или `bug`. По возможности добавляйте теги для поиска по компоненту, разделу или важности. Для нескольких тегов повторите `--tag`. Тип и теги можно изменить в свойствах карточки или через `update ID --type TYPE --tag TAG`.
+The [pre-commit hook](src/ergasis/hooks/pre-commit) checks the staged snapshot. Run it manually with `python3 src/ergasis/hooks/pre-commit`. Put `ergasis-cli` on `PATH` or set `ERGASIS_CLI` to its absolute path. CI checks the committed project and runs the [CLI integration tests](src/ergasis/test_cli.py).
 
-```sh
-ergasis-cli create --caption "Проверить связи" --description "Сверить зависимости по индексу" --type task --tag ergasis --tag cli
-```
+## Organize a new project
 
-В локальном Таксисе собранный CLI доступен через `.bin/ergasis-cli`. В архиве сборки он лежит в `bin/` рядом с приложением. Для сборки архива из чистого окружения включите `-DERGASIS_FETCH_YAML_CPP=ON`, затем выполните `cmake --install`.
+Group code under `src/` by component, such as `api/`, `backend/`, `crawlers/`, `frontend/`, `admin/`, `backoffice/`, `site/` or `landing/`. Keep component tests alongside the code and cross-component tests in `src/tests/`. Keep stack configuration, dependencies, local builds (`_dist/`) and temporary files (`_tmp/`) under `src/`. Put deployment scripts in `src/deploy/` and CI configuration where the provider expects it.
 
-После установки приложения в глобальный навык на macOS команда `~/.codex/skills/project-structure/scripts/open-ergasis.sh <папка-проекта> [ещё-папка]` открывает Эргазис и подключает указанные проекты. Каждый проект содержит `ergasis.yaml` в корне. Без аргументов открывается последний выбранный проект.
+## Branches and releases
 
-Для пакета Debian 13 включите `-DERGASIS_DEPLOY_QT=OFF` и после сборки запустите `cpack --config <папка-сборки>/CPackConfig.cmake -G DEB`. Пакет использует системный Qt и объявляет зависимости для установки через APT.
+Give each task its own branch named `codex/<type>/<ID>`, such as `codex/bug/TX-042`. Branch from `dev` or the immediate parent branch. Once the task is accepted, merge it back into that branch. Merge the parent into its own base only after the parent is accepted. Promote tested release candidates to `master` and tag releases there. GitHub Actions checks both branches. Projects with deployment environments can deploy successful builds from `dev` to development and from `master` to production. Taxis itself only needs CI and release packaging.
 
-Версионируемый [pre-commit](src/ergasis/hooks/pre-commit) проверяет подготовленные файлы из Git index. Для отдельной проверки хука запустите `python3 src/ergasis/hooks/pre-commit` с доступным в `PATH` бинарником `ergasis-cli` либо укажите его полный путь в `ERGASIS_CLI`. CI проверяет содержимое полученного коммита и прогоняет [интеграционные тесты CLI](src/ergasis/test_cli.py).
+## Review temporary files
 
-## Как устроен код нового проекта
+Ask `$project-structure` to review temporary files. Taxis checks their age and references in the project and active chats, then saves a dated report in `_reports/taxis-cleanup/`. Deleting files requires a separate request. See the [cleanup procedure](src/project-structure/references/cleanup.md).
 
-Внутри `src/` заводите каталоги по фактическим компонентам: например, `api/`, `backend/`, `crawlers/`, `frontend/`, `admin/`, `backoffice/`, `site/` или `landing/`. Тесты компонента живут рядом с ним, межкомпонентные — в `src/tests/`. Конфигурация стека, зависимости, `_dist/`, `_tmp/` и скрипты в `src/deploy/` остаются внутри `src/`. Конфигурация CI лежит по пути, который ожидает провайдер.
+## Validate the skill
 
-## Ветки и поставка
-
-`dev` — основная ветка разработки. Для каждой задачи создаём отдельную ветку `codex/<тип>/<ID>`, например `codex/bug/TX-042`. После приёмки вливаем её в исходную ветку — обычно в `dev` или в ветку родительской задачи. На каждом уровне требуется своя приёмка. В `master` вливаются только проверенные релиз-кандидаты. GitHub Actions запускает проверки для обеих веток. Если у проекта есть dev-среда или продакшен, обновление соответствующей ветки после успешных проверок автоматически развёртывает её. Таксису как пакету навыка для текущей проверки достаточно CI.
-
-## Очистка временных файлов
-
-Для инвентаризации временных файлов вызовите `$project-structure очистка`. Таксис сверит связи с проектом и текущими чатами, проверит возраст и сохранит датированный отчёт в `_reports/taxis-cleanup/`. [Регламент команды](src/project-structure/references/cleanup.md).
-
-## Проверка навыка
-
-Запустите из корня репозитория. Нужны Git и Python 3.9 или новее.
+Run these checks from the repository root with Git and Python 3.9 or later.
 
 ```sh
 python3 src/deploy/check.py

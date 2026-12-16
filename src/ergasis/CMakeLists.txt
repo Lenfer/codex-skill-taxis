@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(ergasis VERSION 0.4.1 LANGUAGES CXX)
+project(ergasis VERSION 0.4.2 LANGUAGES CXX)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2)
 option(ERGASIS_FETCH_YAML_CPP "Build yaml-cpp from its release source" OFF)
@@ -28,7 +28,7 @@ if(MSVC)
 endif()
 
 set(ergasis_desktop_sources card.cpp card.hpp workspace.cpp workspace.hpp project.cpp ergasis.qrc)
-set(ergasis_icon_source "${CMAKE_CURRENT_SOURCE_DIR}/../../design/assets/ergasis/helmet-orbital.png")
+set(ergasis_icon_source "${CMAKE_CURRENT_SOURCE_DIR}/../../design/assets/ergasis/helmet-phalanx.png")
 qt_add_executable(ergasis MACOSX_BUNDLE WIN32 main.cpp ${ergasis_desktop_sources})
 if(WIN32)
     enable_language(RC)
@@ -61,7 +61,7 @@ qt_add_qml_module(ergasis
     URI Ergasis
     RESOURCE_PREFIX /ergasis
     NO_RESOURCE_TARGET_PATH
-    QML_FILES Main.qml Card.qml
+    QML_FILES Main.qml Card.qml LinkMenu.qml
 )
 target_compile_features(ergasis PRIVATE cxx_std_20)
 target_link_libraries(ergasis PRIVATE Qt6::Quick Qt6::QuickControls2 yaml-cpp::yaml-cpp)
@@ -86,7 +86,7 @@ if(ERGASIS_BUILD_DESKTOP_TESTS)
     endif()
     qt_add_resources(ergasis-smoke "desktop_test_qml"
         PREFIX "/ergasis"
-        FILES Main.qml Card.qml
+        FILES Main.qml Card.qml LinkMenu.qml
     )
 endif()
 
@@ -94,6 +94,14 @@ install(TARGETS ergasis BUNDLE DESTINATION . RUNTIME DESTINATION bin)
 install(TARGETS ergasis-cli RUNTIME DESTINATION bin)
 option(ERGASIS_DEPLOY_QT "Bundle Qt instead of using the system Qt runtime" ON)
 if(ERGASIS_DEPLOY_QT)
+    if(APPLE)
+        # macdeployqt can miss the image decoder for SVG assets referenced
+        # only from QML, even when the QtSvg library is already bundled.
+        find_package(Qt6 6.8 REQUIRED COMPONENTS Svg)
+        target_link_libraries(ergasis PRIVATE Qt6::Svg)
+        install(FILES "$<TARGET_FILE:Qt6::QSvgPlugin>"
+                DESTINATION ergasis.app/Contents/PlugIns/imageformats)
+    endif()
     qt_generate_deploy_qml_app_script(TARGET ergasis OUTPUT_SCRIPT deploy_script
         NO_UNSUPPORTED_PLATFORM_ERROR
     )

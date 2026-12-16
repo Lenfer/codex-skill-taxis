@@ -4,6 +4,7 @@
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QIcon>
+#include <QImage>
 #include <QLocale>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -37,6 +38,10 @@ int main(int argc, char **argv)
     const bool startupTest = args.size() >= 3 && args[1] == "--smoke-startup";
     std::optional<QTemporaryDir> isolatedSettings;
     if (startupTest) {
+        if (QImage(QStringLiteral(":/ergasis/review-pdf.svg")).isNull()) {
+            qCritical("Packaged Ergasis cannot decode SVG icons");
+            return 1;
+        }
         isolatedSettings.emplace(QDir::temp().filePath("ergasis-startup-XXXXXX"));
         if (!isolatedSettings->isValid())
             return 1;
@@ -60,7 +65,13 @@ int main(int argc, char **argv)
     if (startupTest) {
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
         QTimer::singleShot(0, &app, [&] {
-            const bool ready = openedRequestedProjects && window && window->isVisible()
+            const auto *logo = window ? window->findChild<QObject *>("brandImage") : nullptr;
+            if (!logo || logo->property("paintedWidth").toReal() <= 0) {
+                qCritical("Packaged Ergasis logo did not load");
+                app.exit(1);
+                return;
+            }
+            const bool ready = openedRequestedProjects && window->isVisible()
                 && !workspace.tasks().isEmpty() && workspace.projects().size() == roots.size();
             if (ready)
                 qInfo("PASS packaged Ergasis window and legacy board opened");

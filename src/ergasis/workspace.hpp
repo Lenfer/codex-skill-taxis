@@ -27,6 +27,7 @@ public:
 
     Q_INVOKABLE bool openProject(const QUrl &folder);
     Q_INVOKABLE void disconnectProject(const QUrl &folder);
+    Q_INVOKABLE bool taskAvailable(const QString &id) const;
     Q_INVOKABLE QObject *openCard(const QString &id);
     Q_INVOKABLE void closeCard(QObject *card);
     Q_INVOKABLE QVariantList taskChanges(const QString &id) const;

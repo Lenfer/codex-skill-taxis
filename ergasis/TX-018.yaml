@@ -1,0 +1,78 @@
+type: task
+tags:
+  - Таксис
+  - Эргазис
+  - Дизайн
+id: TX-018
+caption: Подключить «Фалангу» для TAXIS и ERGASIS
+description: Владелец принял вариант 01 обоих логотипов. Показать TAXIS в README и знак в индексе проекта. Взять ERGASIS с коринфским шлемом для кнопки 138 × 38 и системной иконки. Проверить читаемость на светлом и тёмном фоне README, рендер и возврат из вкладки в нативном приложении, запуск пакета macOS.
+status: completed
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-15T12:03:52Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-15T12:04:01Z
+      detail: In Progress
+    - actor: Codex
+      action: updated
+      at: 2026-12-15T12:12:49Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-15T12:13:08Z
+      detail: 1
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-15T18:11:29Z
+      detail: 2
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-15T18:11:29Z
+      detail: По прямому поручению владельца закрыть TX-018. Решение внесено через Codex.
+git:
+  branch: codex/feature/ergasis-pixel-pilot
+assignment:
+  result: Codex принял реализацию «Фаланги» в локальной сборке macOS arm64 0.4.1 от 15.12.2026. SHA-256 исполняемого файла 92ced1338198d5769f0faf0451c82ea5ccf9980c4d63674ad5b71f46f9249205. TAXIS в README на светлом и тёмном фоне и отдельный знак в ergasis.yaml. ERGASIS в кнопке 138 × 38 и системной иконке. Проверены нативные сценарии, возврат с закреплённой вкладки, окна 1024 и 1360, запуск автономного пакета на двух досках, подпись, палитра семи слоёв ICO, git diff --check и проверка проекта. На Windows и Linux приложение не запускалось. Снимки в src/ergasis/_dist/_phalanx/dpi-shots/.
+reviews:
+  - round: 1
+    state: superseded
+    summary: Техническая приёмка утверждённых логотипов TAXIS и ERGASIS. Нативный регрессионный тест, запуск пакета и проверка иконок пройдены.
+    requested_by: Codex
+    requested_at: 2026-12-15T12:13:08Z
+    files:
+      README.md: 1efcdce14dbe4e9d364beac6f96d8c9799dd8b475ba0c4bacc06ae6067031461
+      design/assets/taxis-phalanx-mark.svg: 37bdfefce28fb991bdbb55e801e2318f7148eae29dd23988a565f5943e77ab04
+      design/assets/taxis-phalanx-readme.png: 8cb4b445a0f887604aa1fe04150a20a80c661e547e7970c9de98697eff14b6b6
+      design/assets/ergasis/ergasis-phalanx-v2.png: 659776ae4631d4daa8d2b8d48f84056379689ea6d7eb4116fdefd601db6148e2
+      design/assets/ergasis/helmet-phalanx.png: ddccb2cffdcb2c150488d8801ed3ceb972171833bbd26cbf08fe534739f6ba9c
+      design/assets/ergasis/ergasis.ico: b16825b05d980e5518d8acb072f13612137e590def7d59a7aeb1c4647ddaa8a9
+      src/ergasis/ergasis.qrc: 78ac986cb0a86f165d2a7f3da54ac30869e37fe9cc492b062dc2398439aa9ae4
+      src/ergasis/CMakeLists.txt: d889015306a5f0379a3d7de47b314f7b96e70c74791ef417e31027d634cd9dc8
+      src/ergasis/Main.qml: 8142c4749c7c7c6e660c851aba73783459fbc34aa7988d127300086d663d3e6d
+      src/ergasis/main.cpp: 8def3c777e4876c9d5eb553eebbc0cb9ed5b981215291f62abc12222e05b5237
+      src/ergasis/tests/desktop_smoke.cpp: 17cc096036e14b780a2a477f6f2f65b3de4df2411af89fd9643215478ca2395f
+      src/ergasis/tests/check_windows_icon.ps1: 6f9c49910f24340ce4db6ab880ffa23257a7eb86adeac7151bafab210cab2b54
+  - round: 2
+    state: accepted
+    summary: Обновлены хеши пяти файлов интеграции и тестов, добавлен ресурс 1x. Логотипы первого раунда и исполняемый файл принятой сборки macOS совпадают по SHA-256. Проверены ссылки QRC, размеры кнопки и git diff --check.
+    requested_by: Codex
+    requested_at: 2026-12-15T18:11:29Z
+    files:
+      README.md: 1efcdce14dbe4e9d364beac6f96d8c9799dd8b475ba0c4bacc06ae6067031461
+      design/assets/ergasis/ergasis-phalanx-v2.png: 659776ae4631d4daa8d2b8d48f84056379689ea6d7eb4116fdefd601db6148e2
+      design/assets/ergasis/ergasis-phalanx-1x.png: 82817bb5732f3726780363194fea953f5a6300aabf966326e7c66a83082e243a
+      design/assets/ergasis/ergasis.ico: b16825b05d980e5518d8acb072f13612137e590def7d59a7aeb1c4647ddaa8a9
+      design/assets/ergasis/helmet-phalanx.png: ddccb2cffdcb2c150488d8801ed3ceb972171833bbd26cbf08fe534739f6ba9c
+      design/assets/taxis-phalanx-mark.svg: 37bdfefce28fb991bdbb55e801e2318f7148eae29dd23988a565f5943e77ab04
+      design/assets/taxis-phalanx-readme.png: 8cb4b445a0f887604aa1fe04150a20a80c661e547e7970c9de98697eff14b6b6
+      src/ergasis/CMakeLists.txt: 06b2c192a56fe230e018c7f2b7b5bfd4846876944650906566032a651fbe08f9
+      src/ergasis/Main.qml: bbb1416f376bb76c8568516dbbfd83151e20d1fe6bfd5441d46fa31e6a846ebd
+      src/ergasis/ergasis.qrc: 73c985e7800f6242c3e7ff159bb306acdc6d6320de4d2b2dc59c6b8e59197d20
+      src/ergasis/main.cpp: e1e3c68a8c4adf31d46a6f0c283dcb55260fb59e94ed174458e4e0bd5fb4d745
+      src/ergasis/tests/check_windows_icon.ps1: 6f9c49910f24340ce4db6ab880ffa23257a7eb86adeac7151bafab210cab2b54
+      src/ergasis/tests/desktop_smoke.cpp: ca97eb4d80af577e94a22691ba53b84628d874295f3bd25afab4bcbe4a74ee83
+    decision_by: Владелец
+    decision_at: 2026-12-15T18:11:29Z
+    note: По прямому поручению владельца закрыть TX-018. Решение внесено через Codex.

@@ -61,7 +61,7 @@ function Save-CheckedIcon($bitmap, [string]$name) {
             }
         }
         $bitmap.Save((Join-Path $Evidence "$name.png"), [Drawing.Imaging.ImageFormat]::Png)
-        if (!$teal -or !$ivory) { throw "$name does not contain the orbital helmet palette" }
+        if (!$teal -or !$ivory) { throw "$name does not contain the Phalanx helmet palette" }
         Write-Host "PASS $name $($bitmap.Width)x$($bitmap.Height)"
     } finally { $bitmap.Dispose() }
 }

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="38" viewBox="0 0 138 38">
+<title>ERGASIS · Фаланга</title>
+<g id="orbital" transform="scale(0.1484375)">
+<rect x="5" y="5" width="246" height="246" rx="55" fill="#15242C"/>
+  <g id="hinges">
+    <path fill="#53D2BB" d="M46 98h4v55h-4l-10-11v-33Zm164 0h-4v55h4l10-11v-33Z"/>
+    <path fill="#08171E" d="M56 97h144v44l-72 44-72-44Z"/>
+  </g>
+  <g id="shell">
+    <path fill="#F5EBD5" d="M56 97Q58 41 117 31L128 48l11-17q59 10 61 66l-72 13Z"/>
+    <path fill="#A5BDB6" d="M139 31q59 10 61 66l-22 4q-1-47-39-70Z"/>
+    <path fill="#15242C" d="M106 30h44l-5 68-17 12-17-12Z"/>
+    <path fill="#53D2BB" d="M114 30l6-5h16l6 5-5 62-9 6-9-6Z"/>
+  </g>
+  <g id="visor">
+    <path fill="#53D2BB" d="M75 135q61-1 115-26l-7 23-55 17Z"/>
+    <path fill="#FFBB69" d="M88 109q2 10 12 12-10 2-12 12-2-10-12-12 10-2 12-12Z"/>
+  </g>
+  <g id="bevor">
+    <path fill="#F5EBD5" d="M56 141l72 22 72-22-8 39-64 51-64-51Z"/>
+    <path fill="#A5BDB6" d="M128 163l72-22-8 39-64 51Z"/>
+    <path fill="#15242C" d="M75 158l8 3 3 19-8-6Zm15 5 8 3 4 27-9-7Zm15 5 8 3 5 34-9-7Z"/>
+  </g>
+</g>
+<g id="ERGASIS" transform="translate(45 11.59937) scale(0.1451104)">
+<g id="E" transform="translate(0 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 0H78V24L65 11H29V43H58L68 36V61L58 54H29V89H66L81 73L77 100H0L9 90V10Z"/>
+</g>
+<g id="R" transform="translate(91 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 0H48C96 0 96 46 59 55C73 81 90 103 116 118C83 116 59 96 39 59H29V91L40 100H0L9 91V9ZM29 11V48H42C69 48 71 11 44 11Z"/>
+</g>
+<g id="G" transform="translate(185 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M93 4V30Q81 9 56 9C11 9 11 91 55 91Q68 91 75 85V60L60 50H105L95 60V92Q76 102 54 102C-17 102 -14 -2 56 -2Q78 -2 93 4Z"/>
+</g>
+<g id="A" transform="translate(295 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 100L12 89L54 -17L99 89L111 100H67L75 91L49 24L24 91L32 100Z"/><path fill="#53D2BB" fill-rule="evenodd" d="M34 63L49 67L63 59L68 72L49 82L29 76Z"/>
+</g>
+<g id="S1" transform="translate(416 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M68 4V29Q57 9 36 9C17 9 13 27 34 36L52 44C94 62 76 102 37 102Q17 102 3 95L1 67Q16 91 37 91C62 91 64 72 42 63L23 54C-15 37 0 -2 37 -2Q56 -2 68 4Z"/>
+</g>
+<g id="I" transform="translate(503 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 0H44L32 10V90L44 100H0L12 90V10Z"/>
+</g>
+<g id="S2" transform="translate(558 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M68 4V29Q57 9 36 9C17 9 13 27 34 36L52 44C94 62 76 102 37 102Q17 102 3 95L1 67Q16 91 37 91C62 91 64 72 42 63L23 54C-15 37 0 -2 37 -2Q56 -2 68 4Z"/>
+</g>
+</g>
+</svg>

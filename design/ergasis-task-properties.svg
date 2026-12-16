@@ -2,12 +2,13 @@
   <title>Ergasis task properties · approved dialog</title>
   <desc>Task properties with tags and without tags. A chosen type enables Save in both states.</desc>
   <style>
-    text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #fefefe; }
-    .heading { font-size: 20px; font-weight: 700; }
+    @font-face { font-family: "Golos Text"; src: url("assets/ergasis/GolosText.ttf"); font-weight: 400 900; }
+    text { font-family: "Golos Text", Arial, sans-serif; fill: #fefefe; }
+    .heading { font-size: 20px; font-weight: 600; }
     .label { font-size: 13px; font-weight: 600; }
     .value { font-size: 14px; }
     .hint { font-size: 12px; fill: #b7b7b7; }
-    .strong { font-size: 13px; font-weight: 700; }
+    .strong { font-size: 13px; font-weight: 600; }
     .muted { fill: #b7b7b7; }
     .ink { fill: #101010; }
     .mint { fill: #7dd9d0; }
@@ -20,7 +21,7 @@
   </style>
   <rect width="990" height="455" rx="16" fill="#101010"/>
   <g transform="translate(34 43)">
-    <text class="hint" x="0" y="-14">Сохранённые свойства</text>
+    <text class="hint" x="0" y="-14">С тегами</text>
     <rect class="panel" width="456" height="369" rx="12"/>
     <text class="heading" x="24" y="41">Task properties</text>
     <text class="label" x="24" y="82">Type</text>
@@ -43,7 +44,7 @@
     <rect class="button" x="393" y="181" width="30" height="30" rx="5"/>
     <path d="M402 196h12m-6-6v12" stroke="#fefefe" stroke-width="1.5" stroke-linecap="round"/>
     <text class="label" x="24" y="247">Priority</text>
-    <text class="hint" x="76" y="247">Optional</text>
+    <text class="hint" x="80" y="247">Optional</text>
     <rect class="input" x="24" y="259" width="408" height="40" rx="7"/>
     <text class="value" x="36" y="285">High</text>
     <path class="line" d="M0 318h456"/>
@@ -69,7 +70,7 @@
     <rect class="button" x="343" y="181" width="30" height="30" rx="5"/>
     <path d="M352 196h12m-6-6v12" stroke="#b7b7b7" stroke-width="1.5" stroke-linecap="round"/>
     <text class="label" x="24" y="247">Priority</text>
-    <text class="hint" x="76" y="247">Optional</text>
+    <text class="hint" x="80" y="247">Optional</text>
     <rect class="input" x="24" y="259" width="358" height="40" rx="7"/>
     <path class="line" d="M0 318h406"/>
     <text class="strong" x="224" y="348">Cancel</text>

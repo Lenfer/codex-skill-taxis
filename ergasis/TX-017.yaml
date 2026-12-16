@@ -5,7 +5,7 @@ tags:
 id: TX-017
 caption: Применить утверждённую типографику Эргазиса
 description: Golos Text для текста и названий задач, JetBrains Mono для коротких заголовков, основная кнопка весом 600. Включить шрифты в пакет, проверить нативный клиент и приложить снимки после сборки.
-status: in_progress
+status: completed
 meta:
   history:
     - actor: Codex
@@ -24,6 +24,17 @@ meta:
     - actor: Codex
       action: commented
       at: 2026-12-15T11:27:15Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-15T15:12:06Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-15T18:14:44Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-15T18:14:44Z
+      detail: По поручению владельца закрыть задачу по типографике. Решение внесено через Codex.
 assignment:
   executor: Codex
   result: Техническая приёмка Codex, 15.12.2026. Golos Text в названиях задач и тексте, JetBrains Mono в коротких заголовках, основная кнопка Golos Text 600. Обе гарнитуры и лицензии включены в Qt-ресурсы. Пройдены нативная регрессия при ширинах 1024 и 1360, регрессия CLI, проверка подписи и запуск локального Эргазис.app с двумя проектами. Проверено на macOS.
@@ -38,3 +49,24 @@ comments:
     actor: Codex
     at: 2026-12-15T11:27:15Z
     body: "Повторная техническая приёмка по стресс-макету Penpot серии 12. На 1024 × 850 и 1360 × 850 обе кнопки решения имеют высоту 34 px и подписи Golos Text 10 px, вес 600. Проверены переход к последнему из 125 изменений, поступление нового события без сдвига панели, изменённые файлы и смена раунда. Снимки: _work/ergasis-review-pixel/verified/qt-stress-new-1024.png и _work/ergasis-review-pixel/verified/qt-stress-new-1360.png."
+  - id: e805d78f-91ba-4018-ba75-f2608443d40c
+    actor: Codex
+    at: 2026-12-15T15:12:06Z
+    body: 15.12.2026. Сверка СВ-24 с Penpot, ревизия 107, версия файлов 6920b2f07cd0. Исправлены контуры и размещение иконок, кернинг имён вложений, логотип 1× и поставка SVG-декодера в пакет macOS. Подпись и запуск пакета проверены. Нативные тесты, 13 тестов сравнения и 10 отрицательных контролей прошли. Повтор Qt идентичен при 1024 × 850 и 1360 × 850. По контурам 99,1595% и 99,2889%. Строгие 96,1988% и 96,7686% ниже цели 99%, оставляю в работе. Снимки, карты и JSON в _work/ergasis-review-pixel/review107/, исходники сравнения в src/ergasis/tests/compare_review.py.
+reviews:
+  - round: 1
+    state: accepted
+    summary: В Эргазисе названия задач и основной текст набраны Golos Text, короткие заголовки — JetBrains Mono. Основная кнопка использует Golos Text с весом 600. Обе гарнитуры входят в приложение. Снимки экрана ревью при ширине 1024 и 1360 пикселей приложены. По результатам проверки на macOS нативные тесты прошли. Строгое совпадение всего экрана с Penpot составило 96,20% и 96,77%, ниже 99%.
+    requested_by: Codex
+    requested_at: 2026-12-15T18:14:44Z
+    files:
+      _work/ergasis-review-pixel/review107/qt-stress-new-1024.png: 3f1401cd389a2d80ad2fdcfe5bbb2927aba382f1c76b7bfbcfdd825dfcbfec56
+      _work/ergasis-review-pixel/review107/qt-stress-new-1360.png: 0902475a4082c06ad9741b8064fee63ed8c7b77b23094d4de9790de0bdd36b1f
+      src/ergasis/ergasis.qrc: 73c985e7800f6242c3e7ff159bb306acdc6d6320de4d2b2dc59c6b8e59197d20
+      src/ergasis/Card.qml: 97433abaa107931957778b5e7007e99d53a45e6ff539ed93b95d5ec7a57fb96b
+      src/ergasis/Main.qml: bbb1416f376bb76c8568516dbbfd83151e20d1fe6bfd5441d46fa31e6a846ebd
+      design/assets/ergasis/GolosText.ttf: 7beaf350d662e9304e61f0781d90ff340ed013c04b2e56607a160db444be2a4c
+      design/assets/ergasis/JetBrainsMono.ttf: 48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda
+    decision_by: Владелец
+    decision_at: 2026-12-15T18:14:44Z
+    note: По поручению владельца закрыть задачу по типографике. Решение внесено через Codex.

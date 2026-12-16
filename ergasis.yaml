@@ -2,8 +2,8 @@ schema_version: 1
 project:
   name: Таксис
   prefix: TX
-  logo: design/assets/taxis-symbol.svg
-next_number: 18
+  logo: design/assets/taxis-phalanx-mark.svg
+next_number: 26
 tasks:
   TX-001: ergasis/TX-001.yaml
   TX-002: ergasis/TX-002.yaml
@@ -22,3 +22,6 @@ tasks:
   TX-015: ergasis/TX-015.yaml
   TX-016: ergasis/TX-016.yaml
   TX-017: ergasis/TX-017.yaml
+  TX-018: ergasis/TX-018.yaml
+  TX-020: ergasis/TX-020.yaml
+  TX-023: ergasis/TX-023.yaml

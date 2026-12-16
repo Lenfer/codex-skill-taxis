@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>TAXIS · Реликварий</title>
+<g id="scriptorium">
+  <g id="arch">
+  <g id="arch-left">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M116 11L116 34Q52 69 52 131L35 126Q35 55 116 11Z"/>
+  <path fill="#C58A47" fill-rule="evenodd" d="M102 54Q68 88 72 138L61 134Q59 80 102 54Z"/>
+</g>
+  <g id="arch-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M116 11L116 34Q52 69 52 131L35 126Q35 55 116 11Z"/>
+  <path fill="#C58A47" fill-rule="evenodd" d="M102 54Q68 88 72 138L61 134Q59 80 102 54Z"/>
+</g>
+</g>
+  <path fill="#B4F0D9" fill-rule="evenodd" d="M128 1L139 17L128 33L117 17Z"/>
+  <g id="illumination">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M84 94L98 78L128 87L158 78L172 94L143 102L128 96L113 102Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M108 108L128 103L148 108L137 119L136 151L128 169L120 151L119 119Z"/>
+  <g id="spark" transform="translate(128 57) scale(1.8333333333333333)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M0 -12Q2 -2 12 0Q2 2 0 12Q-2 2 -12 0Q-2 -2 0 -12Z"/>
+</g>
+</g>
+  <g id="codex">
+  <g id="codex-left">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M27 136Q78 139 119 179L119 215Q84 184 27 182Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M27 136L45 139V164Q93 173 119 215Q84 184 27 182Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M16 153V191Q83 195 121 231L112 237Q72 211 2 211L2 167Z"/>
+  <path fill="#6F9C93" fill-rule="evenodd" d="M57 156L90 169L100 182L57 165Z"/>
+</g>
+  <g id="codex-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M27 136Q78 139 119 179L119 215Q84 184 27 182Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M27 136L45 139V164Q93 173 119 215Q84 184 27 182Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M16 153V191Q83 195 121 231L112 237Q72 211 2 211L2 167Z"/>
+  <path fill="#6F9C93" fill-rule="evenodd" d="M57 156L90 169L100 182L57 165Z"/>
+</g>
+</g>
+  <path fill="#B4F0D9" fill-rule="evenodd" d="M128 222L145 236L128 253L111 236Z"/>
+</g>
+</svg>

@@ -379,33 +379,8 @@ QVariantMap CardController::card() const
         return relations;
     };
     const auto links = task.data["links"];
-    QStringList subtasks, depends, blocks, parents;
-    QString blockedReason;
-    if (links.IsDefined() && links.IsMap()) {
-        subtasks = values(links["children"]);
-        for (const auto &id : values(links["subtasks"]))
-            if (!subtasks.contains(id))
-                subtasks.append(id);
-        depends = values(links["depends_on"]);
-        blocks = values(links["blocks"]);
-        blockedReason = value(links["blocked_reason"]);
-        if (const auto parent = value(links["parent"]); !parent.isEmpty())
-            parents.append(parent);
-    }
-    for (const auto &candidate : project->tasks) {
-        const auto refs = candidate.data["links"];
-        if (!refs.IsDefined() || !refs.IsMap())
-            continue;
-        if (value(refs["parent"]) == task.id && !subtasks.contains(candidate.id))
-            subtasks.append(candidate.id);
-        if ((values(refs["subtasks"]).contains(task.id) || values(refs["children"]).contains(task.id))
-                && !parents.contains(candidate.id))
-            parents.append(candidate.id);
-        if (values(refs["depends_on"]).contains(task.id) && !blocks.contains(candidate.id))
-            blocks.append(candidate.id);
-        if (values(refs["blocks"]).contains(task.id) && !depends.contains(candidate.id))
-            depends.append(candidate.id);
-    }
+    const auto relations = project->linkIndex().value(task.id);
+    const auto blockedReason = links.IsDefined() && links.IsMap() ? value(links["blocked_reason"]) : QString();
     QVariantList relationChoices;
     for (const auto &candidate : project->tasks)
         if (candidate.id != task.id)
@@ -418,8 +393,8 @@ QVariantMap CardController::card() const
         {"dateLabel", date}, {"type", value(task.data["type"])}, {"taskTypes", taskTypes()},
         {"revision", QString::fromLatin1(task.revision)}, {"tags", task.tags}, {"level", value(task.data["level"])},
         {"rounds", rounds}, {"attachments", attachments},
-        {"comments", comments}, {"history", history}, {"subtasks", getRelations(subtasks)}, {"depends", getRelations(depends)}, {"blocked", getRelations(blocks)},
-        {"parents", getRelations(parents)}, {"relationChoices", relationChoices}, {"blockedReason", blockedReason},
+        {"comments", comments}, {"history", history}, {"subtasks", getRelations(relations.children)}, {"depends", getRelations(relations.dependsOn)}, {"blocked", getRelations(relations.blocks)},
+        {"parents", getRelations(relations.parents)}, {"relationChoices", relationChoices}, {"blockedReason", blockedReason},
         {"blockingReasons", project->blockingReasons(task)}, {"missing", missing},
         {"root", QUrl::fromLocalFile(project->root.absolutePath() + '/')}, {"invalidVersion", invalidVersion}};
 }

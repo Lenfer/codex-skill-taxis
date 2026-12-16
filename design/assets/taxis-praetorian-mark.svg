@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>TAXIS · Преторианец</title>
+<g id="standard">
+  <g id="pinions">
+  <g id="pinions-left">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M0 37L63 55L84 82L18 69Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M15 80L58 90L74 118L31 106Z"/>
+  <path fill="#6F9C93" fill-rule="evenodd" d="M32 118L54 124L70 150L48 142Z"/>
+  <path fill="#527477" fill-rule="evenodd" d="M53 155L68 158L76 183L66 178Z"/>
+</g>
+  <g id="pinions-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M0 37L63 55L84 82L18 69Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M15 80L58 90L74 118L31 106Z"/>
+  <path fill="#6F9C93" fill-rule="evenodd" d="M32 118L54 124L70 150L48 142Z"/>
+  <path fill="#527477" fill-rule="evenodd" d="M53 155L68 158L76 183L66 178Z"/>
+</g>
+</g>
+  <g id="falcon">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M75 39L57 11L130 11L163 29L149 49L126 49L152 81L108 76Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M92 29L144 31L132 43L108 40Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M111 32H135L127 39Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M164 38L178 43L183 57L164 75L165 59L151 54Z"/>
+</g>
+  <g id="insignia">
+  <path fill="#B4F0D9" fill-rule="evenodd" d="M68 91L128 99L188 91L166 125L128 133L90 125Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M94 136L128 143L162 136L151 157L105 157Z"/>
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M113 166H143V213L128 238L113 213Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M128 166H143V213L128 238Z"/>
+  <g id="tail">
+  <g id="tail-left">
+  <path fill="#6F9C93" fill-rule="evenodd" d="M78 142L104 169V214L88 198Z"/>
+</g>
+  <g id="tail-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#6F9C93" fill-rule="evenodd" d="M78 142L104 169V214L88 198Z"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

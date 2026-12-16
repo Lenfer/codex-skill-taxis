@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>ERGASIS · Преторианец</title>
+<g id="praetor">
+  <g id="wings">
+  <g id="wings-left">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M1 43L62 67L52 83V99L15 82Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M18 94L52 111V137L29 123Z"/>
+  <path fill="#527477" fill-rule="evenodd" d="M31 134L52 147V171L41 162Z"/>
+</g>
+  <g id="wings-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M1 43L62 67L52 83V99L15 82Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M18 94L52 111V137L29 123Z"/>
+  <path fill="#527477" fill-rule="evenodd" d="M31 134L52 147V171L41 162Z"/>
+</g>
+</g>
+  <g id="crown-plate">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M59 107V76L82 37L111 26L119 68H137L145 26L174 37L197 76V107L163 93L128 108L93 93Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M145 26L174 37L197 76V107L163 93L184 88L165 48Z"/>
+  <path fill="#53D2BB" fill-rule="evenodd" d="M116 17H140L135 60H121Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M78 81L103 72L128 82L153 72L178 81L128 103Z"/>
+</g>
+  <g id="ocular">
+  <g id="ocular-left">
+  <path fill="#53D2BB" fill-rule="evenodd" d="M70 108L117 123L112 140L82 130Z"/>
+  <path fill="#A0F4E6" fill-rule="evenodd" d="M70 108L117 123L115 130L75 117Z"/>
+</g>
+  <g id="ocular-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#53D2BB" fill-rule="evenodd" d="M70 108L117 123L112 140L82 130Z"/>
+  <path fill="#A0F4E6" fill-rule="evenodd" d="M70 108L117 123L115 130L75 117Z"/>
+</g>
+</g>
+  <g id="cheeks">
+  <g id="cheeks-left">
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M60 118L76 139L101 148L78 201L60 184Z"/>
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M60 118L76 139L101 148L90 171L60 152Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M60 161L78 173L73 183L60 174Z"/>
+</g>
+  <g id="cheeks-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M60 118L76 139L101 148L78 201L60 184Z"/>
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M60 118L76 139L101 148L90 171L60 152Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M60 161L78 173L73 183L60 174Z"/>
+</g>
+</g>
+  <g id="respirator">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M85 206L112 151L128 141L144 151L171 206L128 240Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M128 141L144 151L171 206L128 240Z"/>
+  <path fill="#191919" fill-rule="evenodd" d="M98 200L118 160L138 160L158 200L128 219Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M124 169H132V194L128 197L124 194ZM114 181L119 172V191L114 188ZM142 181L137 172V191L142 188Z"/>
+  <path fill="#53D2BB" fill-rule="evenodd" d="M109 197L128 207L147 197L128 218Z"/>
+</g>
+</g>
+</svg>

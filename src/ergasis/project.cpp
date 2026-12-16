@@ -284,6 +284,41 @@ QString statusLabel(const QString &status)
     return labels.value(status, status);
 }
 
+QMap<QString, TaskLinks> Project::linkIndex() const
+{
+    QMap<QString, TaskLinks> links;
+    for (const auto &task : tasks) {
+        const auto fields = task.data["links"];
+        if (!fields.IsDefined() || !fields.IsMap())
+            continue;
+        auto &row = links[task.id];
+        const auto parent = value(fields["parent"]);
+        if (!parent.isEmpty())
+            row.parents.append(parent);
+        row.children = values(fields["children"]) + values(fields["subtasks"]);
+        row.dependsOn = values(fields["depends_on"]);
+        row.blocks = values(fields["blocks"]);
+    }
+    // Preserve declared order, then fill in one-sided links from older files.
+    const auto declared = links;
+    for (auto it = declared.cbegin(); it != declared.cend(); ++it) {
+        for (const auto &parent : it->parents)
+            links[parent].children.append(it.key());
+        for (const auto &child : it->children)
+            links[child].parents.append(it.key());
+        for (const auto &id : it->dependsOn)
+            links[id].blocks.append(it.key());
+        for (const auto &id : it->blocks)
+            links[id].dependsOn.append(it.key());
+    }
+    for (auto &row : links)
+        for (auto *group : {&row.parents, &row.children, &row.dependsOn, &row.blocks}) {
+            group->removeAll(QString());
+            group->removeDuplicates();
+        }
+    return links;
+}
+
 QString Project::visibleStatus(const Task &task) const
 {
     return task.status != "completed" && !blockingReasons(task).isEmpty() ? "blocked" : task.status;
