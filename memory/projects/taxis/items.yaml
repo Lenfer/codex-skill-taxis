@@ -1,5 +1,12 @@
 [
   {
+    "id": "d02",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d02-lplan.md",
+    "fact": "В раундах LPlan показываем свёрнутые пояснения через Visualize и принимаем обычное сообщение в чате без промпта и формы."
+  },
+  {
     "id": "d01",
     "category": "milestone",
     "status": "active",
@@ -21,5 +28,13 @@
     "source": ".gitignore",
     "quote": "!/.bin/beacon",
     "fact": "Исключение для корневой команды Маяка."
+  },
+  {
+    "id": "f05",
+    "category": "fact",
+    "status": "active",
+    "source": "docs/designs/taxis.md",
+    "quote": "Памятка первого раунда находится внутри визуализации.",
+    "fact": "Памятка первого раунда находится внутри визуализации."
   }
 ]

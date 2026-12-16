@@ -2,11 +2,16 @@
   "reviewed_blobs": {
     "memory/decisions/d01-beacon.md": "a26fd5df0aac719b4a3bf6214ea864dad6b53706",
     "eisodos/project-brief.md": "96f906de12b8c1ee317f34d3071fabe5cbd724c3",
-    ".gitignore": "7d6d0f128b15bcb31ac269fd86b322b64e05b44a"
+    ".gitignore": "7d6d0f128b15bcb31ac269fd86b322b64e05b44a",
+    "memory/decisions/d02-lplan.md": "d11815f1ca4b8aaafdcafc87ca96f70cfc61af70",
+    "docs/designs/taxis.md": "69706925b046ec05756bcf3f3962834b524d4411"
   },
   "decision_inputs": {
     "taxis/d01": [
       ".gitignore"
+    ],
+    "taxis/d02": [
+      "docs/designs/taxis.md"
     ]
   }
 }
