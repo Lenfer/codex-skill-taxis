@@ -59,7 +59,9 @@ struct Project {
                     const QStringList &tags, const QString &actor) const;
     Task changeStatus(const Task &before, const QString &target, const QString &branch, const QString &actor) const;
     Task setBlockedReason(const Task &before, const QString &reason, const QString &actor) const;
-    Task requestReview(const Task &before, const QString &summary, const QStringList &paths, const QString &actor) const;
+    Task requestReview(const Task &before, const QString &summary, const QStringList &paths, const QString &actor,
+                       const QStringList &screenshots = {}, const QStringList &captions = {}) const;
+    QByteArray reviewImage(const YAML::Node &review, const QString &path) const;
     Task decideReview(const Task &before, const QString &round, bool accept, const QString &note,
                       const QString &actor = QStringLiteral("Владелец")) const;
     void syncIndex(const QMap<QString, QString> &missing) const;

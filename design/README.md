@@ -1,5 +1,11 @@
 # Эргазис · макет настольного приложения
 
+## [TX-024](ergasis-tx024.md) · снимки приложения в ревью
+
+Приняты экраны 03. [Галерея](ergasis-tx024-03-1024.png) · [Один снимок](ergasis-tx024-03-1360.png) · [Увеличение](ergasis-tx024-03-zoom1024.png) · [Борды Penpot](ergasis-tx024.md#экраны-03--приняты)
+
+[Эскиз UX 01](ergasis-tx024-ux-01.png) принят. [Компоненты UI 02 в Penpot](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=64d213f5-e98a-8024-8009-1af04efe96f8) приняты владельцем.
+
 ## [TX-022](../ergasis/TX-022.yaml) · просмотр изменений доски
 
 16 декабря 2026 · [Review 01 в Penpot](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=9a542f3b-f38e-8090-8009-1aecbc314adf) · [Монохромный эскиз](ergasis-tx022-01.png) · Эскиз принят владельцем.

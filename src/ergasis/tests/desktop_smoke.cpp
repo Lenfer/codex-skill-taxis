@@ -448,12 +448,17 @@ void exerciseMaintenance(QQuickWindow *window, const QDir &shots)
         "schema_version: 1\nproject: {name: Maintenance, prefix: QA}\nnext_number: 4\n"
         "tasks: {QA-001: ergasis/QA-001.yaml, QA-002: ergasis/QA-002.yaml, QA-003: ergasis/QA-003.yaml}\n";
     check(root.mkpath("ergasis/QA-001"), "could not create test attachment folder");
+    const QString shot = "ergasis/QA-001/QA-001-round-1-1.png";
+    const QString sharedShot = "ergasis/QA-001/QA-001-round-1-2.png";
+    replace(root.filePath(shot), "own capture");
+    replace(root.filePath(sharedShot), "shared capture");
     replace(index, indexed);
     replace(parent, "id: QA-001\ncaption: Родитель\nstatus: completed\nlinks: {subtasks: [QA-002]}\n"
+                    "reviews: [{screenshots: [{path: ergasis/QA-001/QA-001-round-1-1.png}, {path: ergasis/QA-001/QA-001-round-1-2.png}]}]\n"
                     "attachments: [ergasis/QA-001/private.txt, ergasis/QA-001/shared.txt]\n");
     replace(child, "id: QA-002\ncaption: Дочерняя\nstatus: backlog\n");
     replace(third, "id: QA-003\ncaption: Третья\nstatus: backlog\nreviews:\n"
-                   "  - files: {ergasis/QA-001/shared.txt: placeholder}\n");
+                   "  - files: {ergasis/QA-001/shared.txt: placeholder, ergasis/QA-001/QA-001-round-1-2.png: shared, ergasis/QA-003/QA-003-round-1-1.png: other}\n");
     replace(privateFile, "private backup fixture");
     replace(shared, "shared backup fixture");
     act(window, "openProject", QUrl::fromLocalFile(root.absolutePath()));
@@ -507,8 +512,11 @@ esac
     check(QFile::setPermissions(git, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner), "could not enable Git verifier fixture");
     qputenv("PATH", commands.path().toUtf8() + ":" + oldPath);
     qputenv("ERGASIS_SMOKE_BACKUP", backup.path().toUtf8());
+    check(!controller->prepareDeletion().value("error").toString().isEmpty(), "unbacked capture allowed");
+    replace(backup.filePath(shot), contents(root.filePath(shot)));
     auto plan = controller->prepareDeletion();
-    check(!plan.value("token").toString().isEmpty() && plan.value("files").toStringList().size() == 2
+    check(!plan.value("token").toString().isEmpty() && plan.value("files").toStringList().size() == 3
+          && plan.value("files").toStringList().contains(shot)
           && plan.value("files").toStringList().contains("ergasis/QA-001/private.txt"),
           "preview failed to retain shared attachment");
     replace(privateFile, "updated since backup");
@@ -526,7 +534,8 @@ esac
     qputenv("PATH", oldPath);
     qunsetenv("ERGASIS_SMOKE_BACKUP");
     loaded = Project::load(root.absolutePath());
-    check(!loaded.find("QA-001") && !QFile::exists(parent) && !QFile::exists(privateFile) && QFile::exists(shared),
+    check(!loaded.find("QA-001") && !QFile::exists(parent) && !QFile::exists(privateFile) && QFile::exists(shared)
+          && !QFile::exists(root.filePath(shot)) && QFile::exists(root.filePath(sharedShot)),
           "confirmed deletion did not preserve ownership boundaries");
     check(values(loaded.find("QA-002")->data["links"]["depends_on"]).isEmpty(), "deletion left reverse relation");
     check(contents(index).contains("next_number: 4"), "deletion reused task number");
@@ -652,6 +661,131 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
     qInfo("PASS board read in five lanes, search, split, mouse, history, new event and keyboard");
 }
 
+void testGallery(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots, const QString &mode)
+{
+    check(QTest::qWaitForWindowExposed(window), "gallery window");
+    auto *scene = window->contentItem();
+    act(window, "showTask", "QA-024");
+    auto *card = needItem(scene, "card-QA-024");
+    auto *controller = card->property("controller").value<CardController *>();
+    auto *scroll = needItem(card, "cardScroll");
+    const auto capture = [&](const QString &name) {
+        QTest::qWait(120);
+        check(window->grabWindow().save(shots.filePath(name + ".png")), "gallery capture");
+    };
+    if (mode == "--gallery-history") {
+        card->setProperty("section", 4);
+        QTest::qWait(180);
+        auto *past = needItem(card, "gallery-2");
+        check(past->isVisible() && past->property("valid").toBool(), "history lost evidence");
+        check(!needItem(card, "gallery-1")->isVisible(), "empty history gallery");
+        press(needItem(past, "enlargeScreenshot"));
+        check(needItem(scene, "screenshotViewer")->isVisible(), "history enlargement");
+        capture("history");
+        return;
+    }
+    auto *gallery = needItem(card, "gallery-2");
+    auto *approve = needItem(card, "approveReview");
+    if (mode == "--gallery-error") {
+        check(!approve->isEnabled() && needItem(gallery, "screenshotError")->isVisible(), "tampered frame");
+        capture(QFile::exists(root.filePath("ergasis/QA-024/QA-024-round-2-1.png")) ? "changed" : "missing");
+        press(needItem(gallery, "nextScreenshot"));
+        check(gallery->property("valid").toBool() && !approve->isEnabled(), "other frame after tamper");
+        auto *note = needItem(card, "reviewNote");
+        note->setProperty("text", "Replace this image");
+        check(needItem(card, "returnReview")->isEnabled(), "cannot return a changed capture");
+        return;
+    }
+    const auto count = gallery->property("count").toInt();
+    auto *note = needItem(card, "reviewNote");
+    for (int width : {1024, 1360}) {
+        window->resize(width, 850);
+        scroll->setProperty("contentY", 0);
+        QTest::qWait(200);
+        const auto name = QString("gallery-%1-%2").arg(count).arg(width);
+        check(gallery->isVisible() == (count > 0) && approve->isEnabled(), "gallery visibility or approval");
+        capture(name);
+        if (!count)
+            continue;
+        check(gallery->property("valid").toBool(), "valid png not loaded");
+        auto *preview = needItem(gallery, "screenshotPreview");
+        auto *next = needItem(gallery, "nextScreenshot");
+        auto *caption = needItem(gallery, "screenshotCaption");
+        check(next->isVisible() == (count > 1), "single image navigation");
+        check(preview->width() == (width == 1024 ? 403 : 469), "gallery width");
+        check(count == 1 || caption->mapToScene(QPointF(0, caption->height())).y()
+              <= next->mapToScene(QPointF()).y(), "caption overlaps controls");
+        if (count > 1) {
+            press(needItem(gallery, "previousScreenshot"));
+            check(gallery->property("position").toInt() == count - 1, "wrap to last");
+            press(next);
+            check(gallery->property("position").toInt() == 0, "wrap to first");
+            for (int i = 0; i < count / 2; ++i)
+                press(next);
+            check(gallery->property("position").toInt() == count / 2, "middle");
+            gallery->setProperty("position", 0);
+        }
+        const auto y = qMin(42., qMax(0., scroll->property("contentHeight").toReal() - scroll->height()));
+        scroll->setProperty("contentY", y);
+        auto *trigger = needItem(gallery, "enlargeScreenshot");
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
+                          trigger->mapToScene(trigger->boundingRect().center()).toPoint());
+        QTest::qWait(160);
+        auto *viewer = needItem(scene, "screenshotViewer");
+        check(viewer->isVisible(), "opening viewer");
+        QTest::keyClick(window, Qt::Key_Right);
+        QTest::qWait(120);
+        check(gallery->property("position").toInt() == (count > 1 ? 1 : 0), "viewer switch");
+        capture(name + "-zoom");
+        check(needItem(viewer, "fullScreenshotCaption")->width() > width - 240, "zoom caption squeezed");
+        QTest::keyClick(window, Qt::Key_Escape);
+        QTest::qWait(160);
+        check(!viewer->isVisible() && trigger->hasActiveFocus() && approve->isEnabled(), "return to review");
+        check(qAbs(scroll->property("contentY").toReal() - y) < 1, "lost scroll");
+        gallery->setProperty("position", 0);
+        needItem(card, "reviewFilesToggle")->forceActiveFocus();
+        QTest::keyClick(window, Qt::Key_Space);
+        QTest::qWait(100);
+        check(needItem(card, "reviewFilesToggle")->property("checked").toBool(), "files toggle");
+        needItem(card, "reviewFilesToggle")->forceActiveFocus();
+        QTest::keyClick(window, Qt::Key_Space);
+        QTest::qWait(100);
+    }
+    if (count == 2) {
+        note->setProperty("text", "Keep this draft");
+        QTest::qWait(100);
+        press(needItem(gallery, "screenshotPreview"));
+        auto *viewer = needItem(scene, "screenshotViewer");
+        check(viewer->isVisible(), "preview click");
+        auto p = Project::load(root.absolutePath());
+        const auto task = *p.find("QA-024");
+        const auto version = [&] { return controller->card()["rounds"].toList().first().toMap()["version"].toString(); };
+        const auto original = version();
+        auto data = YAML::Clone(task.data);
+        data["reviews"][1]["screenshots"][0]["caption"] = "New label";
+        auto updated = p.save(task, data);
+        workspace.refresh();
+        QTest::qWait(120);
+        check(!viewer->isVisible() && !approve->isEnabled(), "stale caption in viewer");
+        check(controller->reloadReview() && version() != original, "caption version");
+        const auto relabeled = version();
+        auto list = data["reviews"][1]["screenshots"];
+        auto first = YAML::Clone(list[0]);
+        list[0] = YAML::Clone(list[1]);
+        list[1] = first;
+        updated = p.save(updated, data);
+        check(controller->reloadReview() && version() != relabeled, "order version");
+        press(needItem(gallery, "enlargeScreenshot"));
+        p.requestReview(updated, "New round", {"Card.qml", "design.png"}, "AI");
+        workspace.refresh();
+        QTest::qWait(120);
+        check(!viewer->isVisible() && !controller->decide("2", true, ""), "stale round accepted");
+        check(controller->reloadReview() && note->property("text") == "Keep this draft", "lost review note");
+        check(controller->decide("3", true, "Checked"), "new round approval");
+    }
+    qInfo("PASS screenshots %d", count);
+}
+
 void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
 {
     check(QTest::qWaitForWindowExposed(window), "links fixture window");
@@ -773,11 +907,12 @@ int main(int argc, char **argv)
     try {
         const auto args = app.arguments();
         const bool boardRead = args.value(3) == "--board-read" || args.value(3) == "--board-restart";
+        const bool gallery = args.value(3).startsWith("--gallery");
         // Exercise keyboard navigation independently of the Mac user's text-fields-only setting.
-        if (boardRead)
+        if (boardRead || gallery || args.value(3) == "--links-preview")
             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
         check(args.size() == 3 || (args.size() == 4
-            && (boardRead || args[3] == "--diff-preview" || args[3] == "--properties-preview"
+            && (boardRead || gallery || args[3] == "--diff-preview" || args[3] == "--properties-preview"
                 || args[3] == "--links-preview" || args[3] == "--review-preview")), "test usage");
         const QDir root(args[1]);
         const QDir shots(args[2]);
@@ -797,6 +932,10 @@ int main(int argc, char **argv)
         check(window, "no production window");
         if (boardRead) {
             testBoardRead(window, workspace, root, shots, args[3] == "--board-restart");
+            return 0;
+        }
+        if (gallery) {
+            testGallery(window, workspace, root, shots, args[3]);
             return 0;
         }
         if (args.value(3) == "--links-preview") {

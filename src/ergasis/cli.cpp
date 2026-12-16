@@ -28,7 +28,7 @@ const QString usage = QStringLiteral(
     "            [--executor NAME] [--result TEXT] [--revision SHA256]\n"
     "  update ID --status backlog|planned|completed | --blocked-reason TEXT | --relation OP --other ID\n"
     "  comment ID --body TEXT [--reply-to COMMENT_ID]  |  start ID --branch BRANCH\n"
-    "  request-review ID --summary TEXT --file PATH [--file PATH ...]\n"
+    "  request-review ID --summary TEXT --file PATH [--file PATH ...] [--screenshot PNG --caption TEXT ...]\n"
     "  approve ID --round N [--note TEXT]  |  return-to-work ID --round N --note TEXT\n"
     "  check  |  sync [--apply]\n"
     "  Optional --actor NAME on writes. Command output is JSON.\n");
@@ -55,7 +55,7 @@ Args parse(QStringList args)
         {"create", {"caption","description","type","tag","actor"}},
         {"update", {"caption","description","due","type","tag","executor","result","status","relation","other","blocked-reason","actor","revision"}},
         {"comment", {"body","reply-to","actor","revision"}}, {"start", {"branch","actor","revision"}},
-        {"request-review", {"summary","file","actor","revision"}},
+        {"request-review", {"summary","file","screenshot","caption","actor","revision"}},
         {"approve", {"round","note","actor","revision"}}, {"return-to-work", {"round","note","actor","revision"}},
         {"check", {}}, {"sync", {"apply"}}};
     Args result;
@@ -85,7 +85,8 @@ Args parse(QStringList args)
             continue;
         }
         require(allowed.value(result.command).contains(name), "Недопустимый параметр --" + name);
-        require(name == "tag" || name == "file" || !result.has(name), "Параметр повторён: --" + name);
+        const bool frameOption = result.command == "request-review" && (name == "screenshot" || name == "caption");
+        require(name == "tag" || name == "file" || frameOption || !result.has(name), "Параметр повторён: --" + name);
         QString value;
         if (name != "apply" && name != "full") {
             require(++i < args.size(), "Не указано значение --" + name);
@@ -352,7 +353,8 @@ QJsonValue run(const Args &args)
         return summary(project, project.decideReview(*task, args.need("round"), cmd == "approve", args.get("note"), actor));
     if (cmd == "request-review") {
         args.need("file");
-        return summary(project, project.requestReview(*task, args.need("summary"), args.options.value("file"), actor));
+        return summary(project, project.requestReview(*task, args.need("summary"), args.options.value("file"), actor,
+                                                       args.options.value("screenshot"), args.options.value("caption")));
     }
     auto data = YAML::Clone(task->data);
     if (cmd == "comment")

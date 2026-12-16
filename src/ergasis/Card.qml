@@ -1327,6 +1327,7 @@ Item {
                 Line { visible: !shell.embeddedReview }
                 Flickable {
                     id: cardScroll
+                    objectName: "cardScroll"
                     visible: !deletionDialog.visible
                     Layout.fillWidth: true; Layout.fillHeight: true
                     contentHeight: cardBody.implicitHeight + 42
@@ -1967,8 +1968,43 @@ Item {
                                         Layout.fillWidth: true
                                         Layout.bottomMargin: shell.embeddedReview ? 9 : 11
                                     }
+                                    ReviewGallery {
+                                        id: gallery
+                                        round: shell.pending ? shell.currentRound : null
+                                        controller: shell.controller
+                                        family: shell.bodyFontFamily
+                                        stale: shell.reviewStale
+                                        scroll: cardScroll
+                                    }
+                                    Button {
+                                        id: fileToggle
+                                        implicitHeight: 34
+                                        padding: 0
+                                        background: Rectangle {
+                                            color: fileToggle.hovered ? "#282828" : "transparent"
+                                            border.color: fileToggle.visualFocus ? "#c8c0ff" : "transparent"
+                                            Rectangle { width: parent.width; height: 1; color: "#343434" }
+                                        }
+                                        contentItem: Caption {
+                                            text: fileToggle.text
+                                            font.weight: Font.DemiBold
+                                            verticalAlignment: Text.AlignVCenter
+                                            Image {
+                                                anchors.right: parent.right
+                                                anchors.verticalCenter: parent.verticalCenter
+                                                source: fileToggle.checked ? "qrc:/ergasis/review-down.svg" : "qrc:/ergasis/review-right.svg"
+                                            }
+                                        }
+                                        objectName: "reviewFilesToggle"
+                                        visible: gallery.visible
+                                        Layout.fillWidth: true
+                                        checkable: true
+                                        property string roundKey: gallery.roundKey
+                                        onRoundKeyChanged: checked = false
+                                        text: "Files (" + (shell.currentRound?.files.length ?? 0) + ")"
+                                    }
                                     Repeater {
-                                        model: shell.pending ? shell.currentRound.files : []
+                                        model: shell.pending && (!gallery.visible || fileToggle.checked) ? shell.currentRound.files : []
                                         Action {
                                             required property var modelData
                                             required property int index
@@ -2262,6 +2298,13 @@ Item {
                                             textFormat: Text.PlainText
                                             visible: text !== ""
                                             Layout.fillWidth: true
+                                        }
+                                        ReviewGallery {
+                                            round: modelData
+                                            controller: shell.controller
+                                            family: shell.bodyFontFamily
+                                            scroll: cardScroll
+                                            history: true
                                         }
                                     }
                                     Caption { text: modelData.decision; color: shell.muted }

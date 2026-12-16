@@ -1,6 +1,8 @@
 #include "project.hpp"
 
+#include <QBuffer>
 #include <QCryptographicHash>
+#include <QImageReader>
 #include <QDateTime>
 #include <QFile>
 #include <QFileInfo>
@@ -601,7 +603,18 @@ Deletion prepareDeletion(const Project &project, const Task &task)
             result.changes.append({neighbor.relativePath, neighbor.revision, std::nullopt, true});
     const auto ownedFolder = QDir::cleanPath(QFileInfo(task.relativePath).path() + '/'
                                             + QFileInfo(task.relativePath).completeBaseName()) + '/';
-    const auto attachments = values(task.data["attachments"]);
+    auto attachments = values(task.data["attachments"]);
+    const auto rounds = task.data["reviews"];
+    if (rounds.IsDefined() && rounds.IsSequence()) {
+        for (const auto &round : rounds) {
+            const auto shots = round["screenshots"];
+            if (!shots.IsDefined() || !shots.IsSequence())
+                continue;
+            for (const auto &shot : shots)
+                if (shot.IsMap())
+                    attachments.append(value(shot["path"]));
+        }
+    }
     for (const auto &file : attachments) {
         const auto path = QDir::cleanPath(file).normalized(QString::NormalizationForm_C);
         if (file != path || !path.startsWith(ownedFolder) || result.preview.files.contains(path))
@@ -801,7 +814,35 @@ Task Project::setBlockedReason(const Task &before, const QString &reason, const 
     return saveUnlocked(task, data);
 }
 
-Task Project::requestReview(const Task &before, const QString &summary, const QStringList &paths, const QString &actor) const
+namespace {
+constexpr qint64 maxPngBytes = 16 * 1024 * 1024;
+
+QByteArray readCapture(const QString &path)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        fail("Screenshot unavailable: " + path);
+    const auto bytes = file.read(maxPngBytes + 1);
+    if (bytes.size() > maxPngBytes || file.error() != QFile::NoError)
+        fail("Cannot read screenshot within 16 MiB: " + path);
+    return bytes;
+}
+
+void validateCapture(const QByteArray &bytes, const QString &path)
+{
+    QBuffer buffer;
+    buffer.setData(bytes);
+    buffer.open(QIODevice::ReadOnly);
+    QImageReader reader(&buffer, "png");
+    reader.setAutoDetectImageFormat(false);
+    const auto size = reader.size();
+    if (!size.isValid() || qint64(size.width()) * size.height() > 32000000 || reader.read().isNull())
+        fail("Expected a valid PNG up to 32 million pixels: " + path);
+}
+}
+
+Task Project::requestReview(const Task &before, const QString &summary, const QStringList &paths,
+                            const QString &actor, const QStringList &screenshots, const QStringList &captions) const
 {
     const auto journal = transactionPath(root);
     QLockFile lock(journal + ".lock");
@@ -830,19 +871,59 @@ Task Project::requestReview(const Task &before, const QString &summary, const QS
     review["summary"] = summary.trimmed().toStdString();
     review["requested_by"] = actor.toStdString();
     review["requested_at"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate).toStdString();
+    QSet<QString> resultPaths;
     for (const auto &relative : paths) {
         if (QDir::cleanPath(relative) != relative)
             fail("Use a relative file path: " + relative);
         QFile file(fresh.localFile(relative));
+        resultPaths.insert(file.fileName());
         QCryptographicHash hash(QCryptographicHash::Sha256);
         if (!QFileInfo(file.fileName()).isFile() || !file.open(QIODevice::ReadOnly) || !hash.addData(&file))
             fail("Could not read the result file: " + relative);
         review["files"][relative.toStdString()] = hash.result().toHex().toStdString();
     }
+    if (screenshots.size() != captions.size())
+        fail("Provide one --caption for each --screenshot.");
+    QList<Change> copies;
+    const QFileInfo card(task.relativePath);
+    const auto directory = card.path() + '/' + card.completeBaseName();
+    qint64 total = 0;
+    for (qsizetype i = 0; i < screenshots.size(); ++i) {
+        const auto caption = captions[i].trimmed();
+        const auto input = fresh.localFile(screenshots[i]);
+        if (caption.isEmpty() || resultPaths.contains(input) || !QFileInfo(input).isFile())
+            fail("Use a separate screenshot file and a non-empty caption.");
+        const auto bytes = readCapture(input);
+        total += bytes.size();
+        if (total > 4 * maxPngBytes)
+            fail("Screenshots exceed 64 MiB for this round.");
+        validateCapture(bytes, screenshots[i]);
+        const auto path = directory + '/' + card.completeBaseName() + "-round-"
+            + QString::number(number + 1) + '-' + QString::number(i + 1) + ".png";
+        YAML::Node shot;
+        shot["path"] = path.toStdString();
+        shot["caption"] = caption.toStdString();
+        review["screenshots"].push_back(shot);
+        review["files"][path.toStdString()] = digest(bytes).toStdString();
+        copies.append({path, {}, bytes});
+    }
     reviews.push_back(review);
     data["status"] = "in_review";
     recordEvent(data, "review_requested", QString::number(number + 1), actor);
-    return saveUnlocked(task, data);
+    if (copies.isEmpty())
+        return saveUnlocked(task, data);
+    if (task.data["type"].IsDefined())
+        if (const auto error = taskTypeError(data); !error.isEmpty())
+            fail(error);
+    QLockFile cardLock(targetPath(root, task.relativePath) + ".lock");
+    takeLock(cardLock);
+    if (!root.mkpath(directory))
+        fail("Could not create the screenshot directory.");
+    const auto bytes = serialize(data);
+    const auto after = taskFrom(task.relativePath, bytes);
+    copies.append({task.relativePath, task.revision, bytes});
+    transact(root, journal, copies);
+    return after;
 }
 
 Task Project::decideReview(const Task &before, const QString &round, bool accept, const QString &note, const QString &actor) const
@@ -989,6 +1070,21 @@ void Project::deleteTask(const QString &id, const QByteArray &revision, const QS
     transact(root, journal, operation.changes);
 }
 
+QByteArray Project::reviewImage(const YAML::Node &review, const QString &path) const
+{
+    const auto files = review["files"];
+    if (!files.IsDefined() || !files.IsMap() || path.isEmpty())
+        fail("Screenshot unavailable");
+    const auto local = localFile(path);
+    if (!QFileInfo(local).isFile())
+        fail("Screenshot unavailable");
+    const auto bytes = readCapture(local);
+    if (digest(bytes) != value(files[path.toStdString()]).toLower().toLatin1())
+        fail("Screenshot changed");
+    validateCapture(bytes, path);
+    return bytes;
+}
+
 QString Project::checkReview(const YAML::Node &review, const QString &requestedFile) const
 {
     const auto files = review["files"];
@@ -996,9 +1092,24 @@ QString Project::checkReview(const YAML::Node &review, const QString &requestedF
         fail("Approval requires a new round with result files from the working tree.");
 
     static const QRegularExpression sha("^[0-9a-fA-F]{64}$");
+    QSet<QString> captures;
+    const auto shots = review["screenshots"];
+    if (shots.IsDefined()) {
+        if (!shots.IsSequence())
+            fail("Invalid screenshot list.");
+        for (const auto &shot : shots) {
+            const auto path = shot.IsMap() ? value(shot["path"]) : QString();
+            if (path.isEmpty() || captures.contains(path) || value(shot["caption"]).trimmed().isEmpty())
+                fail("Invalid screenshot reference.");
+            reviewImage(review, path);
+            captures.insert(path);
+        }
+    }
     QString requestedPath;
     for (const auto &entry : files) {
         const auto relative = value(entry.first);
+        if (captures.contains(relative))
+            continue;
         const auto expected = value(entry.second);
         if (!sha.match(expected).hasMatch())
             fail("Invalid SHA-256 for result file: " + relative);
