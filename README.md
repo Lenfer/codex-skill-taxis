@@ -10,7 +10,7 @@ Open this repository in Codex and try `$project-structure Check this project's s
 
 Describe the idea in chat, even before a repository exists. Taxis helps draft a brief and define the smallest experiment that could disprove the idea. Agree on what would justify continuing, changing direction or stopping.
 
-For substantial tasks, Taxis uses [LPlan and EGM](src/project-structure/references/planning.md) to clarify the goal, propose decisions and arrange a concept review when needed. Reply in your own words or use `3b` to accept the first two recommendations and choose option B for the third. Later items stay open. Agreed criteria go into one Ergasis card. Clear fixes skip the discussion.
+Taxis uses [LPlan](src/project-structure/references/planning.md) whenever you need to decide scope, behavior, appearance or acceptance criteria, including during review, design or implementation. EGM chooses the engineering workflow and depth for the current task. Reply in your own words or use `3b` to accept the first two recommendations and choose option B for the third. Later items stay open. Agreed criteria go into one Ergasis card. Clear fixes skip the discussion.
 
 Every change starts with updated documentation and an independent EGM Goldfish review of affected scenarios. Visual changes then go through Design and approval in Penpot before implementation. Test the task and related behavior on the final version. Run the full project suite on each release candidate. See the [change process](docs/designs/taxis.md#порядок-любого-изменения).
 
