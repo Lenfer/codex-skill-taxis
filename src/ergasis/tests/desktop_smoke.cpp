@@ -1,5 +1,6 @@
 #include "card.hpp"
 #include "workspace.hpp"
+#include <QAccessible>
 #include <QCryptographicHash>
 #include <QClipboard>
 #include <QFile>
@@ -565,6 +566,89 @@ esac
           "interrupted deletion was not recovered");
 }
 
+void testTileCounters(QQuickItem *tile, const QString &id, const QString &files, const QString &comments)
+{
+    auto checkCounter = [&](const QString &iconName, const QString &labelName,
+                            const QString &count, const QString &prefix) {
+        auto *icon = needItem(tile, iconName + id);
+        auto *label = needItem(tile, labelName + id);
+        check(icon->isVisible() && icon->property("paintedWidth").toReal() > 0
+              && label->isVisible() && label->property("text").toString() == count,
+              "counter must show a loaded icon and only the number");
+        auto *accessible = QAccessible::queryAccessibleInterface(label);
+        check(accessible && accessible->text(QAccessible::Name) == prefix + count,
+              "missing accessible counter name");
+        check(icon->x() + icon->width() <= label->x()
+              && label->mapToItem(tile, QPointF(label->width(), label->height())).x() <= tile->width() - 10,
+              "counter overlap or clipping");
+    };
+    checkCounter("tileFileIcon-", "tileFiles-", files, "Files ");
+    checkCounter("tileCommentIcon-", "tileComments-", comments, "Comments ");
+    auto *fileCount = needItem(tile, "tileFiles-" + id);
+    check(fileCount->x() + fileCount->width() < needItem(tile, "tileCommentIcon-" + id)->x(),
+          "comment icon overlaps file count");
+}
+
+void testTileModes(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
+{
+    auto *scene = window->contentItem();
+    const QString id = "СВ-32";
+    const auto path = root.filePath("ergasis/" + id + ".yaml");
+    const auto original = contents(path);
+    for (const QByteArray status : {"backlog", "planned", "blocked", "in_review", "in_progress"}) {
+        window->resize(status == "planned" ? QSize(810, 550) : QSize(1360, 850));
+        auto data = original;
+        data.replace("status: in_progress", "status: " + status);
+        if (status == "blocked") {
+            data.replace("parent: СВ-12", "parent: СВ-12, blocked_reason: Ждём данные от финансового отдела");
+            data.replace("Май]", "Май, Склад, Срочно, Проверка, Сводка, Аналитика, Продажи]");
+        }
+        replace(path, data);
+        workspace.refresh();
+        QTest::qWait(180);
+        for (bool split : {false, true}) {
+            if (split)
+                act(window, "showTask", id);
+            check(window->property("boardSplit").toBool() == split, "unexpected panel mode");
+            auto *lane = needItem(scene, "boardLane-" + QString::fromUtf8(status));
+            auto *tile = needItem(lane, "boardTask-" + id);
+            testTileCounters(tile, id, "12", "4");
+            auto *flow = needItem(tile, "tileTags-" + id);
+            const QStringList tags{"Финансы", "Отчёты", "Май"};
+            const QStringList inks{"#59d499", "#97c9f1", "#eab658"};
+            for (int i = 0; i < tags.size(); ++i) {
+                auto *chip = needItem(flow, "tileTag-" + id + "-" + QString::number(i));
+                check(chip->isVisible() && chip->property("text").toString() == tags[i]
+                      && chip->property("color").value<QColor>().name() == inks[i]
+                      && chip->x() + chip->width() <= flow->width() + 1
+                      && chip->y() + chip->height() <= flow->height() + 1,
+                      "missing, clipped or incorrectly styled tag");
+            }
+            if (status == "backlog" || status == "in_progress")
+                check((needItem(flow, "tileTag-СВ-32-2")->y() > 0) == split, "unexpected chip row");
+            if (status == "blocked")
+                check(needItem(flow, "tileTag-СВ-32-8")->y() > 0, "many tags must wrap");
+            check(flow->mapToItem(tile, QPointF(0, flow->height())).y()
+                  < needItem(tile, "tileFiles-" + id)->mapToItem(tile, QPointF()).y(),
+                  "tags must precede file and comment counters");
+            const auto mode = split ? "-split" : "-board";
+            check(window->grabWindow().save(shots.filePath("tiles-" + QString::fromUtf8(status) + mode + ".png")),
+                  "tile capture");
+            if (split)
+                act(window, "closeCard", id);
+        }
+    }
+    auto *first = needItem(scene, "boardTask-СВ-32");
+    auto *next = needItem(scene, "boardTask-СВ-35");
+    testTileCounters(next, "СВ-35", "0", "0");
+    check(!needItem(next, "tileTags-СВ-35")->isVisible() && first->y() + first->height() <= next->y(),
+          "empty tags or overlapping tiles");
+    first->forceActiveFocus();
+    QTest::keyClick(window, Qt::Key_Down);
+    check(next->hasActiveFocus(), "navigation between tiles of different heights");
+    qInfo("PASS board tags, counters, accessible names, statuses and both panel modes");
+}
+
 void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots, bool restart)
 {
     check(QTest::qWaitForWindowExposed(window), "board window");
@@ -664,6 +748,7 @@ void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root
     auto capture = [&](const QString &name) {
         check(window->grabWindow().save(shots.filePath("links-" + name + ".png")), "links capture");
     };
+    testTileModes(window, workspace, root, shots);
     auto *popup = window->findChild<QObject *>("boardLinks");
     check(popup, "missing links popup");
     auto open = [&] { return popup->property("visible").toBool(); };
@@ -684,11 +769,17 @@ void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root
               "mirrored relations, legacy subtasks or deduplication");
         check(!needItem(scene, "linksLeft-СВ-2026-00000037")->isVisible(), "unexpected parent button");
         auto *longId = needItem(scene, "tileId-СВ-2026-00000037");
-        auto *longTag = needItem(scene, "tileTag-СВ-2026-00000037");
+        auto *longTag = needItem(scene, "tileTag-СВ-2026-00000037-0");
         auto *side = needItem(scene, "linksRight-СВ-2026-00000037");
-        check(longId->property("truncated").toBool() && longTag->property("truncated").toBool()
-              && side->mapToScene(QPointF(14, 0)).x() <= longTag->mapToScene(QPointF()).x() - 5,
-              "long ID and tag must leave room for the link button");
+        auto *longTile = needItem(scene, "boardTask-СВ-2026-00000037");
+        check(longId->mapToItem(longTile, QPointF(longId->width(), 0)).x() <= side->mapToItem(longTile, QPointF()).x()
+              && side->mapToItem(longTile, QPointF(side->width(), 0)).x() <= longTile->width() - 10,
+              "ID overlaps link or pushes it outside the tile");
+        check(!longTag->property("truncated").toBool() && longTag->property("lineCount").toInt() > 1
+              && longTag->mapToItem(longTile, QPointF(longTag->width(), 0)).x() <= longTile->width() - 10
+              && longTag->mapToItem(longTile, QPointF(0, longTag->height())).y()
+                 < needItem(longTile, "tileFiles-СВ-2026-00000037")->mapToItem(longTile, QPointF()).y(),
+              "long tag must wrap inside the tile above the counters");
         if (width == 1360) {
             check(!needItem(scene, "linksRight-СВ-32")->isVisible(), "unexpected children");
             check(!needItem(scene, "linksLeft-СВ-35")->isVisible()
@@ -757,6 +848,14 @@ void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root
     window->resize(1024, 550);
     QTest::qWait(150);
     auto *lower = needItem(scene, "linksRight-СВ-2026-00000037");
+    // Wrapped tags change the preceding tile's height. Reveal the button near the bottom edge.
+    auto *lane = needItem(scene, "boardLane-in_review");
+    const auto offset = lower->mapToItem(lane, QPointF()).y() - (lane->height() - 36);
+    if (offset > 0) {
+        lane->setProperty("contentY", lane->property("contentY").toReal() + offset);
+        QTest::qWait(100);
+    }
+    check(lower->mapToItem(lane, QPointF(0, lower->height())).y() <= lane->height(), "link outside viewport");
     click(lower);
     auto *body = needItem(scene, "linkMenuBody");
     check(open() && body->mapToScene(QPointF(0, body->height())).y() <= lower->mapToScene(QPointF()).y() - 3,

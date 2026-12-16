@@ -900,7 +900,7 @@ ApplicationWindow {
                                     leftPadding: lane.insetFirstLane ? 14 : 12
                                     topPadding: board.wideSplit ? 10 : 12
                                     Accessible.name: modelData.id + " " + modelData.caption
-                                    ToolTip.visible: hovered && !linkMenu.visible && (caption.truncated || tag.truncated || tileId.truncated)
+                                    ToolTip.visible: hovered && !linkMenu.visible && (caption.truncated || tileId.truncated)
                                     ToolTip.delay: 600
                                     ToolTip.text: [tileId.truncated ? modelData.id : "", modelData.caption, modelData.tags.join(" · ")].filter(Boolean).join("\n")
                                     onClicked: window.showTask(modelData.id)
@@ -923,50 +923,25 @@ ApplicationWindow {
                                         spacing: window.boardSplit ? 8 : 7
                                         RowLayout {
                                             Layout.fillWidth: true
-                                            RowLayout {
-                                                Layout.fillWidth: true
-                                                Layout.minimumWidth: (leftLinks.visible ? 16 : 0) + (rightLinks.visible ? 16 : 0)
-                                                                     + Math.min(46, tileId.implicitWidth)
-                                                Layout.leftMargin: leftLinks.visible ? 22 - tile.leftPadding : 0
-                                                spacing: 2
-                                                LinkButton { id: leftLinks; task: tile.modelData; tileItem: tile; leftSide: true }
-                                                Label {
-                                                    id: tileId
-                                                    objectName: "tileId-" + tile.modelData.id
-                                                    text: tile.modelData.id
-                                                    color: window.muted
-                                                    font.family: window.monoFontFamily
-                                                    font.pixelSize: 11
-                                                    elide: Text.ElideMiddle
-                                                    Layout.minimumWidth: Math.min(46, implicitWidth)
-                                                    Layout.fillWidth: true
-                                                    Layout.maximumWidth: implicitWidth
-                                                }
-                                                LinkButton { id: rightLinks; task: tile.modelData; tileItem: tile }
-                                                Item { Layout.fillWidth: true; Layout.preferredWidth: 0 }
-                                            }
+                                            Layout.minimumWidth: (leftLinks.visible ? 16 : 0) + (rightLinks.visible ? 16 : 0)
+                                                                 + Math.min(46, tileId.implicitWidth)
+                                            Layout.leftMargin: leftLinks.visible ? 22 - tile.leftPadding : 0
+                                            spacing: 2
+                                            LinkButton { id: leftLinks; task: tile.modelData; tileItem: tile; leftSide: true }
                                             Label {
-                                                id: tag
-                                                objectName: "tileTag-" + tile.modelData.id
-                                                Layout.minimumWidth: 0
-                                                readonly property var styleColors: window.tagStyle(tile.modelData.tags[0] || "")
-                                                visible: tile.modelData.tags.length > 0
-                                                text: tile.modelData.tags.join(" · ")
-                                                Layout.maximumWidth: Math.max(0, Math.min(tile.width * 0.48, tileBody.width
-                                                    - (leftLinks.visible ? 38 - tile.leftPadding : 0)
-                                                    - (rightLinks.visible ? 16 : 0) - Math.min(46, tileId.implicitWidth) - 8))
-                                                elide: Text.ElideRight
-                                                Layout.rightMargin: lane.insetFirstLane ? 1 : 0
-                                                leftPadding: window.boardSplit && !lane.insetFirstLane ? 9 : 8
-                                                rightPadding: leftPadding
-                                                topPadding: window.boardSplit ? 6 : 3
-                                                bottomPadding: window.boardSplit ? 6 : 3
-                                                color: styleColors.ink; font.pixelSize: 10
-                                                Rectangle {
-                                                    anchors.fill: parent
-                                                    z: -1; color: tag.styleColors.fill; radius: 5
-                                                }
+                                                id: tileId
+                                                objectName: "tileId-" + tile.modelData.id
+                                                text: tile.modelData.id
+                                                color: window.muted
+                                                font.family: window.monoFontFamily
+                                                font.pixelSize: 11
+                                                elide: Text.ElideMiddle
+                                                Layout.minimumWidth: Math.min(46, implicitWidth)
+                                                Layout.fillWidth: true
+                                                Layout.maximumWidth: implicitWidth
                                             }
+                                            LinkButton { id: rightLinks; task: tile.modelData; tileItem: tile }
+                                            Item { Layout.fillWidth: true; Layout.preferredWidth: 0 }
                                         }
                                         Label {
                                             id: caption
@@ -978,6 +953,7 @@ ApplicationWindow {
                                         }
                                         Label {
                                             Layout.fillWidth: true; visible: text.length > 0
+                                            Layout.topMargin: window.boardSplit ? 0 : 5
                                             color: window.drawerId === tile.modelData.id ? "#eab658" : window.muted
                                             font.pixelSize: 11
                                             text: [tile.modelData.due ? window.dateLabel(tile.modelData.due, window.boardSplit) : "",
@@ -988,32 +964,69 @@ ApplicationWindow {
                                             visible: !!tile.modelData.blockReason; text: tile.modelData.blockReason || ""
                                             Layout.fillWidth: true; wrapMode: Text.WrapAtWordBoundaryOrAnywhere; color: "#efbc72"; font.pixelSize: 11
                                         }
+                                        Flow {
+                                            id: tileTags
+                                            objectName: "tileTags-" + tile.modelData.id
+                                            visible: tile.modelData.tags.length > 0
+                                            Layout.fillWidth: true
+                                            Layout.topMargin: 5
+                                            Layout.minimumWidth: 0
+                                            Layout.preferredWidth: 0
+                                            spacing: 6
+                                            Repeater {
+                                                model: tile.modelData.tags
+                                                delegate: Label {
+                                                    required property string modelData
+                                                    required property int index
+                                                    readonly property var colors: window.tagStyle(modelData)
+                                                    objectName: "tileTag-" + tile.modelData.id + "-" + index
+                                                    width: Math.min(implicitWidth, tileTags.width)
+                                                    text: modelData
+                                                    textFormat: Text.PlainText
+                                                    wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                                                    horizontalAlignment: Text.AlignHCenter
+                                                    verticalAlignment: Text.AlignVCenter
+                                                    font.pixelSize: 10
+                                                    font.weight: Font.DemiBold
+                                                    leftPadding: 8
+                                                    rightPadding: 8
+                                                    topPadding: 6
+                                                    bottomPadding: 6
+                                                    color: colors.ink
+                                                    Rectangle {
+                                                        anchors.fill: parent
+                                                        z: -1
+                                                        color: parent.colors.fill
+                                                        radius: 6
+                                                    }
+                                                }
+                                            }
+                                        }
                                         RowLayout {
                                             Layout.fillWidth: true
+                                            Layout.topMargin: tileTags.visible ? 10 : 4
                                             spacing: 5
                                             Image {
-                                                visible: window.boardSplit
+                                                objectName: "tileFileIcon-" + tile.modelData.id
                                                 source: "qrc:/ergasis/review-file.svg"
-                                                transform: Translate { x: lane.insetFirstLane ? -1 : 1; y: -1 }
+                                                Accessible.ignored: true
                                             }
                                             Label {
-                                                id: fileCount
-                                                text: (window.boardSplit ? "" : "Files ") + tile.modelData.attachments
-                                                Accessible.name: "Files " + tile.modelData.attachments
+                                                objectName: "tileFiles-" + tile.modelData.id
+                                                text: tile.modelData.attachments
+                                                Accessible.name: "Files " + text
                                                 color: window.muted; font.pixelSize: 11
                                             }
                                             Image {
+                                                objectName: "tileCommentIcon-" + tile.modelData.id
                                                 source: "qrc:/ergasis/review-comments.svg"
-                                                visible: window.boardSplit
-                                                Layout.leftMargin: 10
-                                                transform: Translate {
-                                                    x: (lane.insetFirstLane ? -1 : 1) + Math.max(0, 7 - Math.ceil(fileCount.implicitWidth))
-                                                    y: -1
-                                                }
+                                                Layout.leftMargin: 12
+                                                Accessible.ignored: true
                                             }
                                             Label {
-                                                text: (window.boardSplit ? "" : "Comments ") + tile.modelData.comments
-                                                Accessible.name: "Comments " + tile.modelData.comments
+                                                objectName: "tileComments-" + tile.modelData.id
+                                                text: tile.modelData.comments
+                                                Accessible.name: "Comments " + text
                                                 color: window.muted; font.pixelSize: 11
                                             }
                                             Item { Layout.fillWidth: true }
