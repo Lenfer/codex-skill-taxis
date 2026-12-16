@@ -47,6 +47,7 @@ public:
     Q_INVOKABLE bool transformImage(QQuickTextDocument *editor, int position, int width, int direction);
     Q_INVOKABLE bool decide(const QString &expectedRound, bool accept, const QString &note);
     Q_INVOKABLE bool reloadReview();
+    Q_INVOKABLE QVariantMap illustration(const QString &round, const QString &path) const;
     Q_INVOKABLE QVariantMap screenshot(const QString &round, int index) const;
     Q_INVOKABLE bool editRelation(const QString &operation, const QString &other);
     Q_INVOKABLE QVariantMap prepareDeletion();

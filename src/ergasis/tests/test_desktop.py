@@ -319,4 +319,7 @@ if __name__ == "__main__":
                 board_read(binary, scratch, captures)
                 links_preview(binary, scratch / "links", captures)
                 from test_gallery import run as run_gallery
-                run_gallery(binary.with_name("ergasis-cli" + binary.suffix), binary, captures, captures)
+                cli = binary.with_name("ergasis-cli" + binary.suffix)
+                run_gallery(cli, binary, captures, captures)
+                from test_report import run as run_report
+                run_report(cli, binary, captures, captures / "reports")

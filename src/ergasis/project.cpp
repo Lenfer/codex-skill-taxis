@@ -841,6 +841,126 @@ void validateCapture(const QByteArray &bytes, const QString &path)
 }
 }
 
+ReviewReport parseReport(const YAML::Node &round)
+{
+    ReviewReport report;
+    const auto summary = value(round["summary"]);
+    const auto format = value(round["report_format"]);
+    const auto files = round["files"];
+    const auto shots = round["screenshots"];
+    auto text = [&](const QString &s, const QString &kind = "plain") {
+        report.blocks.append(QVariantMap{{"kind", kind}, {"text", s}});
+    };
+    if (!round["report_format"].IsDefined() && !round["report_sha256"].IsDefined()) {
+        text(summary);
+        if ((!shots.IsDefined() || !shots.size()) && files.IsDefined() && files.IsMap()) {
+            QStringList paths;
+            for (const auto &file : files)
+                if (value(file.first).endsWith(".png", Qt::CaseInsensitive))
+                    paths.append(value(file.first));
+            paths.sort();
+            if (!paths.isEmpty())
+                text("Иллюстрации из файлов", "heading");
+            for (const auto &path : paths)
+                report.blocks.append(QVariantMap{{"kind", "image"}, {"path", path},
+                    {"caption", QFileInfo(path).fileName()}});
+        }
+        return report;
+    }
+    report.legacy = false;
+    if (format != "markdown-v1" || !files.IsDefined() || !files.IsMap() || summary.trimmed().isEmpty())
+        fail("Invalid review report format.");
+    QMap<QByteArray, QString> sorted;
+    for (const auto &file : files)
+        sorted.insert(value(file.first).toUtf8(), value(file.second).toLower());
+    QJsonArray manifest, frames;
+    for (auto it = sorted.cbegin(); it != sorted.cend(); ++it)
+        manifest.append(QJsonArray{QString::fromUtf8(it.key()), it.value()});
+    QSet<QString> captures;
+    if (shots.IsDefined()) {
+        if (!shots.IsSequence())
+            fail("Invalid screenshot list.");
+        for (const auto &shot : shots) {
+            if (!shot.IsMap())
+                fail("Invalid screenshot.");
+            const auto path = value(shot["path"]);
+            captures.insert(path);
+            frames.append(QJsonArray{path, value(shot["caption"])});
+        }
+    }
+    report.version = QString::fromLatin1(digest(QJsonDocument(
+        QJsonArray{format, summary, manifest, frames}).toJson(QJsonDocument::Compact)));
+
+    static const QRegularExpression image(R"(^!\[([^\]]+)\]\((.+)\)$)");
+    static const QRegularExpression inlineCode(R"(\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\*([^*]+)\*)");
+    QString fence;
+    for (auto line : summary.split('\n')) {
+        if (line.endsWith('\r'))
+            line.chop(1);
+        if (!fence.isEmpty()) {
+            if (line.trimmed() == fence)
+                fence.clear();
+            else
+                text(line, "code");
+            continue;
+        }
+        if (line.startsWith("    ") || line.startsWith('\t')) {
+            text(line, "code");
+            continue;
+        }
+        if (line.startsWith("~~~") || line.startsWith(QString(3, QChar(96)))) {
+            fence = line.left(3);
+            continue;
+        }
+        if (line.startsWith("![")) {
+            const auto match = image.match(line.trimmed());
+            const auto caption = match.captured(1);
+            const auto ref = match.captured(2);
+            if (!match.hasMatch() || caption.trimmed().isEmpty())
+                fail("Expected ![caption](screenshot:1) or a result PNG.");
+            QVariantMap block{{"kind", "image"}, {"caption", caption}};
+            if (ref.startsWith("screenshot:")) {
+                const int number = ref.mid(11).toInt();
+                if (number <= 0 || number > frames.size() || report.embedded.contains(number - 1)
+                    || ref != "screenshot:" + QString::number(number)
+                    || caption != value(shots[number - 1]["caption"]))
+                    fail("Screenshot number or caption does not match.");
+                report.embedded.insert(number - 1);
+                block.insert("shot", number - 1);
+            } else {
+                if (!ref.endsWith(".png", Qt::CaseInsensitive) || ref.contains(':')
+                    || QDir::isAbsolutePath(ref) || ref.startsWith("../") || QDir::cleanPath(ref) != ref
+                    || !sorted.contains(ref.toUtf8()) || captures.contains(ref) || report.images.contains(ref))
+                    fail("Expected a unique result PNG from --file.");
+                report.images.append(ref);
+                block.insert("path", ref);
+            }
+            report.blocks.append(block);
+            continue;
+        }
+        if (line.startsWith("# ") || line.startsWith("## ") || line.startsWith("### ")) {
+            text(line.mid(line.indexOf(' ') + 1), line.startsWith("# ") ? "title" : "heading");
+            continue;
+        }
+        if (line.startsWith("- "))
+            line.replace(0, 2, "•   ");
+        // Only generated tags reach StyledText. Never feed a document loader raw Markdown.
+        QString styled;
+        qsizetype offset = 0;
+        auto tokens = inlineCode.globalMatch(line);
+        while (tokens.hasNext()) {
+            const auto m = tokens.next();
+            styled += line.mid(offset, m.capturedStart() - offset).toHtmlEscaped();
+            const int group = m.lastCapturedIndex();
+            const QString tag = group == 1 ? "code" : group == 2 ? "b" : "i";
+            styled += "<" + tag + ">" + m.captured(group).toHtmlEscaped() + "</" + tag + ">";
+            offset = m.capturedEnd();
+        }
+        text(styled + line.mid(offset).toHtmlEscaped(), "styled");
+    }
+    return report;
+}
+
 Task Project::requestReview(const Task &before, const QString &summary, const QStringList &paths,
                             const QString &actor, const QStringList &screenshots, const QStringList &captions) const
 {
@@ -868,7 +988,7 @@ Task Project::requestReview(const Task &before, const QString &summary, const QS
     YAML::Node review;
     review["round"] = number + 1;
     review["state"] = "pending";
-    review["summary"] = summary.trimmed().toStdString();
+    review["summary"] = summary.toStdString();
     review["requested_by"] = actor.toStdString();
     review["requested_at"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate).toStdString();
     QSet<QString> resultPaths;
@@ -907,6 +1027,14 @@ Task Project::requestReview(const Task &before, const QString &summary, const QS
         review["files"][path.toStdString()] = digest(bytes).toStdString();
         copies.append({path, {}, bytes});
     }
+    review["report_format"] = "markdown-v1";
+    const auto report = parseReport(review);
+    for (const auto &path : report.images) {
+        total += fresh.reviewImage(review, path).size();
+        if (total > 4 * maxPngBytes)
+            fail("Review images exceed 64 MiB.");
+    }
+    review["report_sha256"] = report.version.toStdString();
     reviews.push_back(review);
     data["status"] = "in_review";
     recordEvent(data, "review_requested", QString::number(number + 1), actor);
@@ -1073,7 +1201,7 @@ void Project::deleteTask(const QString &id, const QByteArray &revision, const QS
 QByteArray Project::reviewImage(const YAML::Node &review, const QString &path) const
 {
     const auto files = review["files"];
-    if (!files.IsDefined() || !files.IsMap() || path.isEmpty())
+    if (!files.IsDefined() || !files.IsMap() || path.isEmpty() || !files[path.toStdString()].IsScalar())
         fail("Screenshot unavailable");
     const auto local = localFile(path);
     if (!QFileInfo(local).isFile())
@@ -1091,6 +1219,17 @@ QString Project::checkReview(const YAML::Node &review, const QString &requestedF
     if (!files.IsDefined() || !files.IsMap() || !files.size())
         fail("Approval requires a new round with result files from the working tree.");
 
+    const auto report = parseReport(review);
+    if (!report.legacy && report.version != value(review["report_sha256"]))
+        fail("Review report changed. Request a new round.");
+    qint64 total = 0;
+    auto verifyImage = [&](const QString &path) {
+        total += reviewImage(review, path).size();
+        if (total > 4 * maxPngBytes)
+            fail("Review images exceed 64 MiB.");
+    };
+    for (const auto &path : report.images)
+        verifyImage(path);
     static const QRegularExpression sha("^[0-9a-fA-F]{64}$");
     QSet<QString> captures;
     const auto shots = review["screenshots"];
@@ -1101,7 +1240,7 @@ QString Project::checkReview(const YAML::Node &review, const QString &requestedF
             const auto path = shot.IsMap() ? value(shot["path"]) : QString();
             if (path.isEmpty() || captures.contains(path) || value(shot["caption"]).trimmed().isEmpty())
                 fail("Invalid screenshot reference.");
-            reviewImage(review, path);
+            verifyImage(path);
             captures.insert(path);
         }
     }

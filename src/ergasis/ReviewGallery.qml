@@ -10,23 +10,42 @@ ColumnLayout {
     required property Flickable scroll
     property bool history: false
     property bool stale: false
-    readonly property int count: round?.screenshots.length ?? 0
+    property var inlineFrame: null
+    readonly property int count: inlineFrame ? 1 : (round?.screenshots.length ?? 0)
     readonly property string roundKey: round ? round.number + "/" + round.version : ""
     property int position: 0
-    readonly property var frame: round?.screenshots[position]
+    readonly property var frame: inlineFrame ?? round?.screenshots[position]
     property var capture: ({})
     readonly property bool valid: !!capture.source && preview.status !== Image.Error
     property real savedY: 0
     property var trigger
 
-    objectName: "gallery-" + (round?.number ?? "")
+    objectName: (inlineFrame ? "illustration-" : "gallery-") + (round?.number ?? "")
     visible: count > 0
     Layout.fillWidth: true
     Layout.minimumWidth: 0
     spacing: 0
 
+    readonly property bool fileImage: !!inlineFrame && inlineFrame.shot === undefined
+    // Reserve space while an off-screen PNG is unloaded so scrolling stays stable.
+    property bool nearby: false
+    property real aspect: 0.75
+    function updateViewport() {
+        if (!inlineFrame || !scroll || !visible) return
+        const top = mapToItem(scroll, 0, 0).y
+        nearby = top < scroll.height + 160 && top + height > -160
+    }
+    Connections {
+        target: gallery.inlineFrame ? gallery.scroll : null
+        function onContentYChanged() { gallery.updateViewport() }
+        function onContentHeightChanged() { Qt.callLater(gallery.updateViewport) }
+        function onHeightChanged() { Qt.callLater(gallery.updateViewport) }
+    }
+    onNearbyChanged: verify()
     function verify() {
-        capture = visible && frame ? controller.screenshot(round.number, position) : {}
+        capture = !visible || !frame || (inlineFrame && !nearby && !viewer.visible) ? {} : frame.shot !== undefined
+            ? controller.screenshot(round.number, frame.shot)
+            : controller.illustration(round.number, frame.path)
     }
     function move(step) {
         if (count > 1)
@@ -46,10 +65,11 @@ ColumnLayout {
     onStaleChanged: if (stale) viewer.close()
     onVisibleChanged: {
         if (!visible) viewer.close()
+        else Qt.callLater(updateViewport)
         verify()
     }
     onFrameChanged: verify()
-    Component.onCompleted: verify()
+    Component.onCompleted: { verify(); Qt.callLater(updateViewport) }
 
     component LabelText: Text {
         font.family: gallery.family
@@ -118,6 +138,7 @@ ColumnLayout {
         }
     }
     RowLayout {
+        visible: !gallery.inlineFrame
         Layout.fillWidth: true
         LabelText {
             text: "App screenshots"
@@ -136,18 +157,25 @@ ColumnLayout {
     Button {
         id: picture
         objectName: "screenshotPreview"
-        visible: gallery.valid
-        enabled: !gallery.stale
+        visible: gallery.valid || (gallery.inlineFrame && !gallery.nearby)
+        enabled: gallery.valid && !gallery.stale
         Layout.topMargin: 10
         Layout.fillWidth: true
         Layout.minimumWidth: 0
-        Layout.preferredHeight: preview.sourceSize.width ? Math.min(400, width * preview.sourceSize.height / preview.sourceSize.width) : 0
+        Layout.preferredHeight: gallery.fileImage ? 96 : Math.min(400, width * gallery.aspect)
         padding: 0
         focusPolicy: Qt.StrongFocus
         Accessible.name: "Enlarge " + (gallery.frame?.caption ?? "")
-        background: null
+        topPadding: gallery.fileImage ? Math.max(8, (96 - preview.sourceSize.height) / 2) : 0
+        bottomPadding: topPadding
+        background: Rectangle { color: gallery.inlineFrame ? "#101010" : "transparent"; radius: 6 }
         contentItem: Image {
             id: preview
+            onSourceSizeChanged: {
+                if (sourceSize.width && sourceSize.height)
+                    gallery.aspect = sourceSize.height / sourceSize.width
+            }
+            verticalAlignment: Image.AlignVCenter
             source: gallery.capture.source ?? ""
             fillMode: Image.PreserveAspectFit
             cache: false
@@ -165,7 +193,7 @@ ColumnLayout {
     }
     Rectangle {
         objectName: "screenshotError"
-        visible: !gallery.valid
+        visible: !gallery.valid && (!gallery.inlineFrame || gallery.nearby)
         Layout.fillWidth: true
         Layout.topMargin: 10
         implicitHeight: errorText.implicitHeight + 24
@@ -180,12 +208,24 @@ ColumnLayout {
             color: "#ffc2c7"
         }
     }
-    LabelText {
-        objectName: "screenshotCaption"
-        text: gallery.frame?.caption ?? ""
-        Layout.topMargin: 12
+    RowLayout {
         Layout.fillWidth: true
-        Layout.minimumWidth: 0
+        Layout.topMargin: gallery.inlineFrame ? 5 : 12
+        LabelText {
+            objectName: "screenshotCaption"
+            text: gallery.frame?.caption ?? ""
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
+            font.pixelSize: gallery.inlineFrame ? 13 : 14
+        }
+        ControlButton {
+            objectName: "enlargeIllustration"
+            visible: !!gallery.inlineFrame
+            text: "Enlarge"
+            enabled: gallery.valid && !gallery.stale
+            accent: true
+            onClicked: gallery.enlarge(this)
+        }
     }
     Navigation {
         Layout.topMargin: 15
@@ -211,6 +251,7 @@ ColumnLayout {
         }
         contentItem: ColumnLayout {
             objectName: "screenshotViewer"
+            Keys.onEscapePressed: viewer.close()
             spacing: 0
             RowLayout {
                 Layout.fillWidth: true
@@ -218,7 +259,7 @@ ColumnLayout {
                 Layout.rightMargin: 24
                 Layout.preferredHeight: 56
                 LabelText {
-                    text: "Round " + (gallery.round?.number ?? "") + "    /    App screenshots"
+                    text: "Round " + (gallery.round?.number ?? "") + (gallery.inlineFrame ? "    /    Illustration" : "    /    App screenshots")
                     Layout.fillWidth: true
                     font.pixelSize: 15
                     font.weight: Font.DemiBold

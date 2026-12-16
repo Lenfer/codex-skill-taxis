@@ -1957,21 +1957,11 @@ Item {
                                         font.weight: Font.Medium
                                         Layout.topMargin: 8
                                     }
-                                    Caption {
-                                        text: shell.currentRound ? shell.currentRound.summary : ""
-                                        Layout.rightMargin: shell.embeddedReview ? 20 : 0
-                                        Layout.topMargin: shell.embeddedReview ? 2 : 0
-                                        textFormat: Text.PlainText
-                                        wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                                        lineHeightMode: Text.FixedHeight
-                                        lineHeight: 19
-                                        Layout.fillWidth: true
-                                        Layout.bottomMargin: shell.embeddedReview ? 9 : 11
-                                    }
-                                    ReviewGallery {
+                                    ReviewReport {
                                         id: gallery
                                         round: shell.pending ? shell.currentRound : null
                                         controller: shell.controller
+                                        monoFamily: shell.monoFontFamily
                                         family: shell.bodyFontFamily
                                         stale: shell.reviewStale
                                         scroll: cardScroll
@@ -1996,15 +1986,17 @@ Item {
                                             }
                                         }
                                         objectName: "reviewFilesToggle"
-                                        visible: gallery.visible
+                                        visible: !!shell.currentRound?.checksums
                                         Layout.fillWidth: true
                                         checkable: true
                                         property string roundKey: gallery.roundKey
-                                        onRoundKeyChanged: checked = false
+                                        property bool defaultOpen: !gallery.illustrated && !(shell.currentRound?.screenshots.length)
+                                        onRoundKeyChanged: Qt.callLater(() => checked = defaultOpen)
+                                        Component.onCompleted: checked = defaultOpen
                                         text: "Files (" + (shell.currentRound?.files.length ?? 0) + ")"
                                     }
                                     Repeater {
-                                        model: shell.pending && (!gallery.visible || fileToggle.checked) ? shell.currentRound.files : []
+                                        model: shell.pending && fileToggle.checked ? shell.currentRound.files : []
                                         Action {
                                             required property var modelData
                                             required property int index
@@ -2075,6 +2067,16 @@ Item {
                                             ToolTip.text: modelData.path
                                             onClicked: shell.controller.openReviewFile(shell.currentRound.number, modelData.path)
                                         }
+                                    }
+                                    Caption {
+                                        visible: fileToggle.checked && !!shell.currentRound?.checksums
+                                        Layout.fillWidth: true
+                                        Layout.minimumWidth: 0
+                                        text: visible ? shell.currentRound.checksums : ""
+                                        color: shell.muted
+                                        font.pixelSize: 12
+                                        textFormat: Text.PlainText
+                                        wrapMode: Text.WrapAnywhere
                                     }
                                     RowLayout {
                                         Layout.fillWidth: true
@@ -2293,15 +2295,10 @@ Item {
                                             color: shell.muted
                                         }
                                         Caption { text: modelData.note; color: shell.muted; Layout.fillWidth: true; visible: modelData.note !== "" }
-                                        Caption {
-                                            text: modelData.summary
-                                            textFormat: Text.PlainText
-                                            visible: text !== ""
-                                            Layout.fillWidth: true
-                                        }
-                                        ReviewGallery {
+                                        ReviewReport {
                                             round: modelData
                                             controller: shell.controller
+                                            monoFamily: shell.monoFontFamily
                                             family: shell.bodyFontFamily
                                             scroll: cardScroll
                                             history: true

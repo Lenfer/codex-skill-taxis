@@ -11,6 +11,7 @@
 #include <QJsonObject>
 #include <QMimeData>
 #include <QPointer>
+#include <QPainter>
 #include <QProcess>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -664,15 +665,75 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
 void testGallery(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots, const QString &mode)
 {
     check(QTest::qWaitForWindowExposed(window), "gallery window");
+    const auto activate = [&] {
+        window->requestActivate();
+        check(QTest::qWaitForWindowActive(window, 3000), "gallery window inactive");
+    };
+    activate();
     auto *scene = window->contentItem();
-    act(window, "showTask", "QA-024");
-    auto *card = needItem(scene, "card-QA-024");
+    const bool legacy = mode == "--gallery-legacy";
+    act(window, "showTask", legacy ? "TX-018" : "QA-024");
+    auto *card = needItem(scene, legacy ? "card-TX-018" : "card-QA-024");
     auto *controller = card->property("controller").value<CardController *>();
     auto *scroll = needItem(card, "cardScroll");
     const auto capture = [&](const QString &name) {
         QTest::qWait(120);
         check(window->grabWindow().save(shots.filePath(name + ".png")), "gallery capture");
     };
+    if (legacy || mode == "--gallery-report" || mode == "--gallery-accepted") {
+        if (legacy || mode == "--gallery-accepted")
+            card->setProperty("section", 4);
+        QTest::qWait(250);
+        const auto rounds = controller->card()["rounds"].toList();
+        const auto latest = rounds.first().toMap();
+        check(latest["checksums"].toString().contains(".png"), "missing PNG hashes");
+        auto *picture = needItem(card, "illustration-2");
+
+        if (legacy) {
+            // Render the actual README header copied to the disposable project.
+            QTextDocument header;
+            header.setBaseUrl(QUrl::fromLocalFile(root.absolutePath() + "/"));
+            header.setHtml(QString::fromUtf8(contents(root.filePath("README.md"))).section('\n', 0, 0)
+                           + "<h2>Taxis · Project structure for Codex</h2>");
+            header.setTextWidth(500);
+            QImage page(500, 180, QImage::Format_ARGB32_Premultiplied);
+            page.fill(Qt::white);
+            QPainter painter(&page);
+            header.drawContents(&painter);
+            painter.end();
+            check(page.save(root.filePath("readme.png")), "README illustration");
+            const auto hashes = latest["checksums"].toString();
+            check(hashes.contains("taxis-phalanx-readme.png") && hashes.contains("ergasis-phalanx-v2.png"),
+                  "missing legacy logos");
+        } else {
+            check(needItem(card, "report-title")->property("text").toString() == "Два логотипа «Фаланги»",
+                  "Markdown heading");
+            check(needItem(card, "gallery-2")->property("frame").toMap()["shot"].toInt() == 1,
+                  "filtered screenshot index");
+            check(rounds.size() == 2, "missing prior discussion");
+        }
+        for (int width : {1024, 1360}) {
+            window->resize(width, 850);
+            QTest::qWait(180);
+            if (legacy || mode == "--gallery-accepted")
+                scroll->setProperty("contentY", scroll->property("contentY").toReal()
+                                    + picture->mapToScene(QPointF()).y() - 160);
+            capture(mode.mid(10) + "-" + QString::number(width));
+        }
+        check(picture->property("valid").toBool(), "missing inline image");
+        const auto y = scroll->property("contentY").toReal();
+        auto *trigger = needItem(picture, "enlargeIllustration");
+        press(trigger);
+        auto *viewer = needItem(scene, "screenshotViewer");
+        check(viewer->isVisible(), "illustration enlargement");
+        QTest::keyClick(window, Qt::Key_Escape);
+        QTest::qWait(160);
+        check(!viewer->isVisible() && qAbs(scroll->property("contentY").toReal() - y) < 1,
+              "illustration return");
+        if (mode == "--gallery-report")
+            check(controller->decide("2", true, "Checked"), "report approval");
+        return;
+    }
     if (mode == "--gallery-history") {
         card->setProperty("section", 4);
         QTest::qWait(180);
@@ -686,6 +747,22 @@ void testGallery(QQuickWindow *window, Workspace &workspace, const QDir &root, c
     }
     auto *gallery = needItem(card, "gallery-2");
     auto *approve = needItem(card, "approveReview");
+    if (mode == "--gallery-mixed") {
+        const auto frame = [&] { return gallery->property("frame").toMap()["shot"].toInt(); };
+        check(gallery->property("count").toInt() == 2 && frame() == 0, "first remaining frame");
+        const auto firstImage = gallery->property("capture").toMap()["source"].toString();
+        press(needItem(gallery, "nextScreenshot"));
+        check(gallery->property("capture").toMap()["source"].toString() != firstImage, "duplicate image");
+        press(needItem(gallery, "enlargeScreenshot"));
+        auto *viewer = needItem(scene, "screenshotViewer");
+        check(viewer->isVisible() && needItem(viewer, "fullScreenshotCaption")->property("text") == "last",
+              "wrong enlarged frame");
+        press(needItem(viewer, "closeScreenshot"));
+        check(frame() == 2 && gallery->property("valid").toBool(), "skipped wrong frame");
+        press(needItem(gallery, "previousScreenshot"));
+        check(frame() == 0, "reverse selection");
+        return;
+    }
     if (mode == "--gallery-error") {
         check(!approve->isEnabled() && needItem(gallery, "screenshotError")->isVisible(), "tampered frame");
         capture(QFile::exists(root.filePath("ergasis/QA-024/QA-024-round-2-1.png")) ? "changed" : "missing");
@@ -737,17 +814,24 @@ void testGallery(QQuickWindow *window, Workspace &workspace, const QDir &root, c
         QTest::qWait(120);
         check(gallery->property("position").toInt() == (count > 1 ? 1 : 0), "viewer switch");
         capture(name + "-zoom");
+        activate();
         check(needItem(viewer, "fullScreenshotCaption")->width() > width - 240, "zoom caption squeezed");
         QTest::keyClick(window, Qt::Key_Escape);
         QTest::qWait(160);
-        check(!viewer->isVisible() && trigger->hasActiveFocus() && approve->isEnabled(), "return to review");
+        check(QTest::qWaitFor([&] { return !viewer->isVisible(); }, 1500), "close viewer");
+        check(QTest::qWaitFor([&] { return trigger->hasActiveFocus(); }, 1500), "restore gallery focus");
+        check(approve->isEnabled(), "approval disabled on return");
         check(qAbs(scroll->property("contentY").toReal() - y) < 1, "lost scroll");
         gallery->setProperty("position", 0);
+        activate();
         needItem(card, "reviewFilesToggle")->forceActiveFocus();
+        check(needItem(card, "reviewFilesToggle")->hasActiveFocus(), "files toggle focus");
         QTest::keyClick(window, Qt::Key_Space);
         QTest::qWait(100);
         check(needItem(card, "reviewFilesToggle")->property("checked").toBool(), "files toggle");
+        activate();
         needItem(card, "reviewFilesToggle")->forceActiveFocus();
+        check(needItem(card, "reviewFilesToggle")->hasActiveFocus(), "files toggle focus");
         QTest::keyClick(window, Qt::Key_Space);
         QTest::qWait(100);
     }

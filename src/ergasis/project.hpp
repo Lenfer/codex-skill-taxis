@@ -5,6 +5,8 @@
 #include <QDir>
 #include <QList>
 #include <QMap>
+#include <QVariant>
+#include <QSet>
 #include <QStringList>
 #include <yaml-cpp/yaml.h>
 
@@ -13,6 +15,15 @@ QString value(const YAML::Node &node);
 QStringList values(const YAML::Node &node);
 const QStringList &taskTypes();
 QString taskTypeError(const YAML::Node &task);
+
+struct ReviewReport {
+    QVariantList blocks;
+    QSet<int> embedded;
+    QStringList images;
+    QString version;
+    bool legacy = true;
+};
+ReviewReport parseReport(const YAML::Node &round);
 
 struct Task {
     QString id;
