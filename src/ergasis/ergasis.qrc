@@ -1,5 +1,10 @@
 <RCC>
     <qresource prefix="/ergasis">
+        <file alias="project-progress.svg">../../design/assets/ergasis/project-progress.svg</file>
+        <file alias="project-review.svg">../../design/assets/ergasis/project-review.svg</file>
+        <file alias="add-project.svg">../../design/assets/ergasis/add-project.svg</file>
+        <file alias="delete-project.svg">../../design/assets/ergasis/delete-project.svg</file>
+        <file alias="empty-board.svg">../../design/assets/ergasis/empty-board.svg</file>
         <file alias="app-icon.png">../../design/assets/ergasis/helmet-phalanx.png</file>
         <file alias="brand.png">../../design/assets/ergasis/ergasis-phalanx-v2.png</file>
         <file alias="brand-1x.png">../../design/assets/ergasis/ergasis-phalanx-1x.png</file>

@@ -59,6 +59,7 @@ struct Project {
     QString logo;
     QList<Task> tasks;
 
+    static Project preview(const QString &directory);
     static Project load(const QString &directory);
     const Task *find(const QString &id) const;
     QMap<QString, TaskLinks> linkIndex() const;

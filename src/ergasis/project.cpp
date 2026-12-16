@@ -243,6 +243,16 @@ Project Project::load(const QString &directory)
     return loadUnlocked(directory);
 }
 
+Project Project::preview(const QString &directory)
+{
+    // Never recover a transaction merely to display an inactive project's counts.
+    const auto journal = transactionPath(QDir(directory));
+    QLockFile lock(journal + ".lock");
+    if (!lock.tryLock() || QFileInfo::exists(journal))
+        fail("Project is being updated or needs recovery.");
+    return loadUnlocked(directory);
+}
+
 Project Project::loadUnlocked(const QString &directory)
 {
     Project result;

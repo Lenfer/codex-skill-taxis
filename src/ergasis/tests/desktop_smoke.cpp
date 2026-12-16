@@ -687,6 +687,24 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
     edit("QA-001", "Other");
     workspace.refresh();
     check(workspace.openProject(QUrl::fromLocalFile(root.absolutePath())), "original project");
+    const auto inactiveTask = root.absoluteFilePath("../other/ergasis/QA-003.yaml");
+    const auto original = contents(inactiveTask);
+    replace(inactiveTask, QByteArray(original).replace("in_progress", "in_review"));
+    check(QTest::qWaitFor([&] {
+        const auto row = workspace.projects().last().toMap();
+        return row.value("progress").toInt() == 0 && row.value("review").toInt() == 2;
+    }, 3500), "inactive project status counts did not update");
+    check(workspace.projects().first().toMap().value("progress").toInt() == 1
+          && workspace.current() == root.absolutePath(), "inactive update affected selection");
+    replace(inactiveTask, original + "links: {blocked_reason: Waiting}\n");
+    workspace.refresh();
+    check(workspace.projects().last().toMap().value("progress").toInt() == 0
+          && workspace.projects().last().toMap().value("review").toInt() == 1, "blocked task was counted");
+    replace(inactiveTask, "id: [broken");
+    const auto inactiveError = [&] { return workspace.projects().last().toMap().contains("error"); };
+    check(QTest::qWaitFor(inactiveError, 3500), "inactive project error missing");
+    replace(inactiveTask, original);
+    check(QTest::qWaitFor([&] { return !inactiveError(); }, 3500), "in-place repair was not detected");
     for (const auto &id : ids)
         edit(id, "Updated");
     workspace.refresh();
@@ -704,7 +722,98 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
         QTest::qWait(180);
         check(window->grabWindow().save(shots.filePath("board-read-" + name + ".png")), "board read capture");
     };
+    check(!needItem(scene, "projectAvatar-Taxis")->isVisible()
+          && needItem(scene, "projectAvatar-Oddsund")->property("text") == "OD", "project avatars");
+    capture("aligned");
+    const auto checkProjectCounts = [&](QQuickItem *row) {
+        const auto center = [row](QQuickItem *part) {
+            return part->mapToItem(row, part->boundingRect().center()).y();
+        };
+        for (auto name : {"projectProgressCount", "projectReviewCount"}) {
+            auto *counter = needItem(row, name);
+            auto *icon = needItem(counter, "projectCountIcon");
+            auto *digits = needItem(counter, "projectCountValue");
+            check(icon->size() == QSizeF(12, 12) && icon->property("paintedWidth").toReal() == 12
+                  && qAbs(center(icon) - center(digits)) <= 0.5
+                  && qAbs(center(icon) - row->height() / 2) <= 0.5
+                  && qAbs(digits->x() - icon->x() - icon->width() - 3) < 0.01,
+                  "project status alignment or spacing");
+        }
+    };
+    checkProjectCounts(needItem(scene, "project-Taxis"));
+    checkProjectCounts(needItem(scene, "project-Oddsund"));
+    const auto crowded = root.filePath("ergasis/QA-004.yaml");
+    auto data = contents(crowded) + "comments:\n";
+    int total = 1;
+    for (const int count : {12, 99, 100, 999, 1000}) {
+        while (total < count)
+            data += "  - {body: Message " + QByteArray::number(++total) + "}\n";
+        replace(crowded, data);
+        workspace.refresh();
+        for (const bool split : {false, true}) {
+            if (split)
+                act(window, "showTask", "QA-004");
+            QTest::qWait(90);
+            auto *target = needItem(scene, "events-QA-004");
+            auto *dot = needItem(target, "badgeCircle");
+            auto *number = needItem(dot, "badgeNumber");
+            auto *label = QAccessible::queryAccessibleInterface(target);
+            check(label && label->text(QAccessible::Name).contains("QA-004")
+                  && label->text(QAccessible::Name).contains(QString::number(count)), "badge accessible name");
+            check(target->isVisible() && target->width() >= 24 && target->height() >= 24
+                  && number->property("text").toString() == QString::number(count)
+                  && number->width() <= dot->width() && dot->width() <= target->width()
+                  && dot->width() == dot->height() && (count < 100 ? dot->width() == 16 : count < 1000 ? dot->width() == 20
+                      : dot->width() >= number->width() + 6)
+                  && QFontInfo(number->property("font").value<QFont>()).family() == "JetBrains Mono", "event count clipped");
+            if (count == 12 || count == 1000)
+                capture(QString::number(count) + (split ? "-split" : "-board"));
+            if (count == 1000) {
+                for (const QString &digits : {QString("9999"), QString("10000")}) {
+                    target->setProperty("text", digits);
+                    QTest::qWait(40);
+                    check(number->width() + 6 <= dot->width() && dot->width() <= target->width()
+                          && target->y() >= 0 && target->x() + target->width() <= target->parentItem()->width(),
+                          "large badge outside hit area");
+                }
+            }
+            if (split)
+                act(window, "closeCard", "QA-004");
+        }
+    }
+    qInfo("PASS badge boundaries in both modes at %g scale", window->devicePixelRatio());
     capture("full");
+    auto *badge = needItem(scene, "events-QA-001");
+    check(badge->isVisible() && badge->property("text").toString() == "1", "single event missing");
+    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, badge->mapToScene(QPointF(15, 9)).toPoint());
+    QTest::qWait(220);
+    capture("badge");
+    check(workspace.taskChanges("QA-001").isEmpty() && workspace.taskChanges("QA-005").size() == 2
+          && needItem(scene, "card-QA-001")->property("changesExpanded").toBool(),
+          "protruding badge did not disclose just this task");
+    auto *draft = needItem(needItem(scene, "card-QA-001"), "caption");
+    draft->setProperty("text", "Local draft");
+    press(needItem(scene, "brandButton"));
+    check(needItem(scene, "sidebar")->isVisible() && needItem(scene, "card-QA-001")->property("pinned").toBool(),
+          "brand failed to preserve the drawer as a tab");
+    check(!needItem(scene, "events-QA-001")->isVisible(), "zero badge is visible");
+    press(needItem(scene, "project-Oddsund"));
+    check(window->property("confirmTitle").toString() == "Switch project", "no draft guard");
+    QTest::keyClick(window, Qt::Key_Escape);
+    QTest::qWait(150);
+    check(workspace.current() == root.absolutePath() && draft->property("text") == "Local draft",
+          "cancelled project switch lost the draft");
+    const auto pinnedPath = root.filePath("ergasis/QA-001.yaml");
+    replace(pinnedPath, contents(pinnedPath) + "description: Pinned update\n");
+    workspace.refresh();
+    QTest::qWait(160);
+    auto *pinnedBadge = needItem(scene, "events-QA-001");
+    pinnedBadge->forceActiveFocus(Qt::TabFocusReason);
+    QTest::keyClick(window, Qt::Key_Space);
+    QTest::qWait(150);
+    check(window->property("activeId") == "QA-001" && workspace.taskChanges("QA-001").isEmpty()
+          && draft->property("text") == "Local draft", "keyboard badge lost draft or missed pinned card");
+    press(needItem(scene, "brandButton"));
     act(window, "showTask", "QA-005");
     for (int width : {1360, 1024, 810}) {
         window->resize(width, width == 810 ? 550 : 850);
@@ -743,6 +852,32 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
     previous->forceActiveFocus(Qt::TabFocusReason);
     QTest::keyClick(window, Qt::Key_Tab);
     check(!button->hasActiveFocus(), "Tab focused disabled action");
+    const auto indexPath = root.absoluteFilePath("../other/ergasis.yaml");
+    const auto originalIndex = contents(indexPath);
+    auto dense = QByteArray(originalIndex).replace("Oddsund", "A very long project name for the sidebar");
+    const auto fifth = root.absoluteFilePath("../other/ergasis/QA-005.yaml");
+    const auto reviewData = contents(fifth);
+    replace(fifth, QByteArray(reviewData).replace("in_review", "in_progress"));
+    for (int i = 7; i <= 15; ++i) {
+        const auto key = QString("QA-%1").arg(i, 3, 10, QChar('0')).toUtf8();
+        dense += "  " + key + ": ergasis/" + key + ".yaml\n";
+        replace(root.absoluteFilePath("../other/ergasis/" + key + ".yaml"),
+                "id: " + key + "\ncaption: Active\nstatus: in_progress\n");
+    }
+    replace(indexPath, dense.replace("next_number: 7", "next_number: 16"));
+    workspace.refresh();
+    press(needItem(scene, "brandButton"));
+    auto *longRow = needItem(scene, "project-A very long project name for the sidebar");
+    check(needItem(longRow, "projectAvatar-A very long project name for the sidebar")->property("text") == "AV",
+          "avatar included whitespace");
+    checkProjectCounts(longRow);
+    auto *accessibleRow = QAccessible::queryAccessibleInterface(longRow);
+    check(accessibleRow && accessibleRow->text(QAccessible::Name).contains("In Progress 11, In Review 0"),
+          "incorrect project counts or accessible labels");
+    capture("long");
+    replace(indexPath, originalIndex);
+    replace(fifth, reviewData);
+    workspace.refresh();
     qInfo("PASS board read in five lanes, search, split, mouse, history, new event and keyboard");
 }
 
@@ -1143,9 +1278,14 @@ int main(int argc, char **argv)
               && needItem(scene, "tableButton")->property("text").toString() == "Table"
               && needItem(scene, "timelineButton")->property("text").toString() == "Timeline",
               "view switcher is not English");
-        const auto *projectPicker = window->findChild<QObject *>("projectPicker");
+        auto *projectPicker = window->findChild<QObject *>("projectPicker");
         check(projectPicker && projectPicker->property("title").toString() == "Open project folder"
               && projectPicker->property("rejectLabel").toString() == "Cancel", "folder picker is not English");
+        if (QGuiApplication::platformName() == "offscreen") {
+            press(needItem(scene, "addProject"));
+            check(projectPicker->property("visible").toBool(), "Add project did not open folder picker");
+            check(QMetaObject::invokeMethod(projectPicker, "reject"), "could not cancel folder picker");
+        }
         check(item(scene, "boardTask-TX-001") && item(scene, "boardTask-OS-005"), "old tasks not rendered in board");
         const auto fontOf = [](const QQuickItem *label) { return label->property("font").value<QFont>(); };
         check(QFontInfo(fontOf(needItem(scene, "boardHeading"))).family() == "JetBrains Mono",
@@ -1555,18 +1695,49 @@ int main(int argc, char **argv)
         replace(secondIndex, "schema_version: 1\nproject: {name: Second, prefix: SP}\nnext_number: 1\ntasks: {}\n");
         const auto secondFolder = QUrl::fromLocalFile(secondProject.path());
         check(workspace.openProject(secondFolder) && workspace.tasks().isEmpty(), "tasks leaked across project switch");
+        press(brand);
+        auto *empty = needItem(scene, "emptyBoardTitle");
+        check(empty->isVisible() && empty->property("text") == "No tasks yet", "empty project guidance");
+        check(window->grabWindow().save(shots.filePath("empty-board.png")), "empty board capture");
+        auto *selected = needItem(scene, "project-Second");
+        selected->forceActiveFocus();
+        QTest::keyClick(window, Qt::Key_F10, Qt::ShiftModifier);
+        QTest::qWait(150);
+        check(!needItem(scene, "deleteProject-Second")->isEnabled(), "active project deletion enabled");
+        QTest::keyClick(window, Qt::Key_Escape);
+        const auto emptyIndex = contents(secondIndex);
+        check(QDir(secondProject.path()).mkdir("ergasis"), "empty fixture directory");
+        replace(secondProject.filePath("ergasis/SP-001.yaml"), "id: SP-001\ncaption: First task\nstatus: backlog\n");
+        replace(secondIndex, QByteArray(emptyIndex).replace("next_number: 1", "next_number: 2")
+                .replace("tasks: {}", "tasks: {SP-001: ergasis/SP-001.yaml}"));
+        check(QTest::qWaitFor([&] { return item(scene, "boardTask-SP-001"); }, 3500),
+              "first external task did not appear on the empty board");
+        replace(secondIndex, emptyIndex);
         check(workspace.openProject(QUrl::fromLocalFile(root.absolutePath())), "could not return to first project");
-        auto *projectMenuButton = needItem(scene, "projectMenuButton");
-        press(projectMenuButton);
-        check(QFontInfo(fontOf(needItem(scene, "projectsHeading"))).family() == "JetBrains Mono",
-              "project menu heading did not resolve to the bundled mono font");
+        check(!item(scene, "projectMenuButton") && !item(scene, "newTaskGuide") && !item(scene, "firstTaskGuide"),
+              "obsolete board actions are still present");
+        const auto secondData = contents(secondIndex);
+        const auto contextMenu = [&] {
+            QTest::qWait(250);
+            auto *row = needItem(scene, "project-Second");
+            QTest::mouseClick(window, Qt::RightButton, Qt::NoModifier,
+                              row->mapToScene(row->boundingRect().center()).toPoint());
+            QTest::qWait(160);
+            return needItem(scene, "deleteProject-Second");
+        };
+        check(contextMenu()->isEnabled() && workspace.current() == root.absolutePath(), "right click switched projects");
         check(window->grabWindow().save(shots.filePath("projects.png")), "project menu capture");
-        press(projectMenuButton);
+        QTest::keyClick(window, Qt::Key_Escape);
         check(QFile::remove(secondIndex), "could not simulate invalid project");
         check(!workspace.openProject(secondFolder) && workspace.current() == root.absolutePath()
               && workspace.message().contains(secondProject.path()), "failed project replaced the active board or omitted its path");
         replace(secondIndex, "schema_version: 1\nproject: {name: Second, prefix: SP}\nnext_number: 1\ntasks: {}\n");
-        workspace.disconnectProject(secondFolder);
+        workspace.refresh();
+        auto *removeProject = contextMenu();
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
+                          removeProject->mapToScene(removeProject->boundingRect().center()).toPoint());
+        QTest::qWait(150);
+        check(contents(secondIndex) == secondData, "Delete changed project data");
         check(workspace.projects().size() == 1 && QFileInfo::exists(secondIndex), "disconnect modified project files");
         QTemporaryDir settingsRoot;
         check(settingsRoot.isValid(), "could not isolate settings");

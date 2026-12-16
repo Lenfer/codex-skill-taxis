@@ -114,6 +114,9 @@ def board_read(binary, scratch, captures):
             "meta: {history: [{action: created, actor: Test}]}\n", encoding="utf-8")
     (sample / "ergasis.yaml").write_text(index, encoding="utf-8")
     shutil.copytree(sample, scratch / "other")
+    (scratch / "other" / "ergasis.yaml").write_text(index.replace("name: Board", "name: Oddsund"))
+    shutil.copyfile(Path(__file__).resolve().parents[3] / "design/assets/taxis-phalanx-mark.svg", sample / "logo.svg")
+    (sample / "ergasis.yaml").write_text(index.replace("name: Board", "name: Taxis, logo: logo.svg"))
     env = dict(os.environ, QT_QUICK_BACKEND="software")
     for mode in ("--board-read", "--board-restart"):
         subprocess.run([str(binary), str(sample), str(captures), mode], env=env, check=True, timeout=60)
