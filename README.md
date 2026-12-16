@@ -27,7 +27,7 @@ Every change starts with updated documentation and an independent EGM Goldfish r
 | [src/](src/) | Skill source, Ergasis, tests and deployment scripts |
 | [AGENTS.md](AGENTS.md) | Project rules for contributors and agents |
 
-Create `design/` and `src/` when you have the first design or code to store. Keep local commands in `.bin/`. Use `_outputs/` for exports, `_reports/` for reports, `_research/` for experiments and `_work/` for intermediate files. Git ignores these local directories.
+Create `design/` and `src/` when you have the first design or code to store. Keep local commands in `.bin/`. Use `_outputs/` for exports, `_reports/` for reports, `_research/` for experiments and `_work/` for intermediate files. Git ignores these local directories except for the root `.bin/beacon` launcher.
 
 ## Ergasis task board
 
@@ -73,6 +73,8 @@ The installed macOS bundle is at `src/ergasis/_dist/package/ergasis.app`. To bui
 The [pre-commit hook](src/ergasis/hooks/pre-commit) checks the staged snapshot. Run it manually with `python3 src/ergasis/hooks/pre-commit`. Put `ergasis-cli` on `PATH` or set `ERGASIS_CLI` to its absolute path. CI checks the committed project and runs the [CLI integration tests](src/ergasis/test_cli.py).
 
 ## Organize a new project
+
+Initialize Git locally, including for research projects. In `.gitignore`, put `.bin/`, `!/.bin/`, `/.bin/*` and `!/.bin/beacon` on consecutive lines. From the project root run `python3 .agents/skills/project-structure/scripts/setup_beacon.py PROJECT_ID` with the installed Taxis package. On another machine pass `--installer /path/to/memory-beacon/install.py`. This activates Memory Beacon with incoming files in `eisodos/` and decisions in `memory/decisions/`. Repeat after cloning. Review the SessionStart hook in Codex before trusting it.
 
 Group code under `src/` by component, such as `api/`, `backend/`, `crawlers/`, `frontend/`, `admin/`, `backoffice/`, `site/` or `landing/`. Keep component tests alongside the code and cross-component tests in `src/tests/`. Keep stack configuration, dependencies, local builds (`_dist/`) and temporary files (`_tmp/`) under `src/`. Put deployment scripts in `src/deploy/` and CI configuration where the provider expects it.
 

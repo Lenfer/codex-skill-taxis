@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec \"$(git rev-parse --show-toplevel)/.bin/beacon\" session-start"
+          }
+        ]
+      }
+    ]
+  }
+}

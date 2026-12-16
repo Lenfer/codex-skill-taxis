@@ -1,4 +1,7 @@
 .bin/
+!/.bin/
+/.bin/*
+!/.bin/beacon
 /_outputs/
 /_reports/
 /_research/
