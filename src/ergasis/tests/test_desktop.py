@@ -267,9 +267,21 @@ def links_preview(binary, sample, captures):
     index = ["schema_version: 1", "project: {name: Север, prefix: СВ}", "next_number: 39", "tasks:"]
     for key, title, status, links in tasks:
         index.append(f"  {key}: ergasis/{key}.yaml")
-        tag = "ОченьДлинноеНазваниеТега" if key.endswith("37") else "Отчёты"
+        tag = "ОченьДлинноеНазваниеТегаБезПробелов" if key.endswith("37") else "Отчёты"
+        extra = ""
+        if key == "СВ-32":
+            tag = "Финансы, Отчёты, Май"
+            extra = "due_date: 2026-12-16\nlevel: normal\nattachments:\n"
+            (cards / key).mkdir()
+            for i in range(12):
+                attachment = cards / key / f"file-{i}.txt"
+                attachment.write_text(str(i), encoding="utf-8")
+                extra += f"  - ergasis/{key}/{attachment.name}\n"
+            extra += "comments:\n" + "".join(f"  - body: Комментарий {i}\n" for i in range(4))
+        elif key == "СВ-35":
+            tag = ""
         (cards / f"{key}.yaml").write_text(
-            f"id: {key}\ncaption: {title}\nstatus: {status}\ntags: [{tag}]\nlinks: {{{links}}}\n",
+            f"id: {key}\ncaption: {title}\nstatus: {status}\ntags: [{tag}]\nlinks: {{{links}}}\n{extra}",
             encoding="utf-8")
     (sample / "ergasis.yaml").write_text("\n".join(index) + "\n", encoding="utf-8")
     env = dict(os.environ, QT_QUICK_BACKEND="software")
