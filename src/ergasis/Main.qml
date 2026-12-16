@@ -702,17 +702,64 @@ ApplicationWindow {
             id: board
             objectName: "board"
             readonly property bool wideSplit: window.boardSplit && window.splitLaneCount === 2
+            readonly property bool narrowSplit: window.boardSplit && !wideSplit
             spacing: 10
-            RowLayout {
+            GridLayout {
+                columns: 6
+                rowSpacing: 10
                 Layout.fillWidth: true
                 Heading { Layout.leftMargin: board.wideSplit ? 2 : 0; objectName: "boardHeading"; text: window.searching ? "Search" : "Board"; font.pixelSize: 20 }
-                Label { Layout.topMargin: window.boardSplit ? 2 : 0; text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"; color: window.muted; font.pixelSize: 11 }
+                Label {
+                    Layout.topMargin: window.boardSplit ? 2 : 0
+                    Layout.minimumWidth: 0
+                    elide: Text.ElideRight
+                    text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"
+                    color: window.muted; font.pixelSize: 11
+                }
                 Item { Layout.fillWidth: true }
+                ToolButton {
+                    id: readAll
+                    objectName: "markAllAsRead"
+                    Layout.row: board.narrowSplit ? 1 : 0
+                    Layout.column: board.narrowSplit ? 0 : 3
+                    Layout.columnSpan: board.narrowSplit ? 6 : 1
+                    Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
+                    Layout.preferredWidth: 116
+                    Layout.preferredHeight: 28
+                    Layout.leftMargin: board.narrowSplit ? -1 : 0
+                    Layout.topMargin: board.wideSplit ? 1 : 0
+                    Layout.rightMargin: board.wideSplit ? 8 : 0
+                    visible: !window.searching && workspace.current !== ""
+                    enabled: workspace.tasks.some(task => task.status !== "completed" && task.unread)
+                    text: "Mark all as read"
+                    Accessible.name: text
+                    Accessible.description: "Mark changes in all columns of this project as read"
+                    focusPolicy: Qt.StrongFocus
+                    activeFocusOnTab: true
+                    hoverEnabled: true
+                    padding: 0
+                    contentItem: Label {
+                        text: readAll.text
+                        font.pixelSize: 12
+                        horizontalAlignment: Text.AlignHCenter
+                        color: !readAll.enabled ? "#858585" : readAll.hovered && !readAll.down ? "#a9e9df" : window.mint
+                    }
+                    background: Rectangle {
+                        radius: 5
+                        color: !readAll.enabled ? window.panel : readAll.down ? "#16302e" : readAll.hovered ? "#233937" : window.surface
+                        border.color: readAll.visualFocus ? window.mint : "transparent"
+                    }
+                    Keys.onReturnPressed: click()
+                    Keys.onEnterPressed: click()
+                    onClicked: workspace.markBoardChangesRead()
+                }
                 Repeater {
                     model: window.boardSplit && !window.searching ? [-1, 1] : []
                     ToolButton {
                         id: laneArrow
                         required property int modelData
+                        Layout.row: 0
+                        Layout.column: modelData < 0 ? 4 : 5
                         background: Rectangle { radius: 4; color: laneArrow.hovered ? window.surface : "transparent"; border.color: laneArrow.activeFocus ? window.mint : "transparent" }
                         objectName: modelData < 0 ? "previousBoardLane" : "nextBoardLane"
                         contentItem: Item {

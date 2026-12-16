@@ -32,6 +32,7 @@ public:
     Q_INVOKABLE void closeCard(QObject *card);
     Q_INVOKABLE QVariantList taskChanges(const QString &id) const;
     Q_INVOKABLE void markChangesRead(const QString &id, const QStringList &eventIds);
+    Q_INVOKABLE void markBoardChangesRead();
     Q_INVOKABLE void refresh();
 
 signals:
@@ -50,6 +51,6 @@ private:
     void watch();
     void storeProjects();
     void captureChanges(const Project &fresh);
-    void storeChanges(const QString &path) const;
+    bool storeChanges(const QString &path, bool sync = false) const;
     QVariantMap projectItem(const QString &path, const QString &name, const QString &logo = {}) const;
 };

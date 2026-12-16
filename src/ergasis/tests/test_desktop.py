@@ -101,6 +101,24 @@ reviews:
     subprocess.run([str(binary), *args], env=env, check=True, timeout=90)
 
 
+def board_read(binary, scratch, captures):
+    sample = scratch / "board"
+    cards = sample / "ergasis"
+    cards.mkdir(parents=True)
+    index = "schema_version: 1\nproject: {name: Board, prefix: QA}\nnext_number: 7\ntasks:\n"
+    for number, status in enumerate(("backlog", "planned", "in_progress", "blocked", "in_review", "completed"), 1):
+        key = f"QA-{number:03}"
+        index += f"  {key}: ergasis/{key}.yaml\n"
+        (cards / f"{key}.yaml").write_text(
+            f"id: {key}\ncaption: Initial {number}\nstatus: {status}\n"
+            "meta: {history: [{action: created, actor: Test}]}\n", encoding="utf-8")
+    (sample / "ergasis.yaml").write_text(index, encoding="utf-8")
+    shutil.copytree(sample, scratch / "other")
+    env = dict(os.environ, QT_QUICK_BACKEND="software")
+    for mode in ("--board-read", "--board-restart"):
+        subprocess.run([str(binary), str(sample), str(captures), mode], env=env, check=True, timeout=60)
+
+
 def diff_preview(binary, sample, captures, review=False, export_project=False):
     cards = sample / "ergasis"
     files = cards / "СВ-24"
@@ -298,4 +316,5 @@ if __name__ == "__main__":
         else:
             run(binary, scratch / "legacy", captures, startup)
             if not startup:
+                board_read(binary, scratch, captures)
                 links_preview(binary, scratch / "links", captures)

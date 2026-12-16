@@ -19,6 +19,7 @@
 #include <QQuickWindow>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QStyleHints>
 #include <QTest>
 #include <QTemporaryDir>
 #include <QTextDocument>
@@ -564,6 +565,93 @@ esac
           "interrupted deletion was not recovered");
 }
 
+void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots, bool restart)
+{
+    check(QTest::qWaitForWindowExposed(window), "board window");
+    auto *scene = window->contentItem();
+    auto *button = needItem(scene, "markAllAsRead");
+    const auto other = QUrl::fromLocalFile(root.absoluteFilePath("../other"));
+    const QStringList ids{"QA-001", "QA-002", "QA-003", "QA-004", "QA-005", "QA-006"};
+    const auto edit = [&](const QString &id, const QByteArray &title) {
+        const auto path = workspace.current() + "/ergasis/" + id + ".yaml";
+        replace(path, contents(path).replace("Initial", title));
+    };
+    const auto verifyRead = [&] {
+        check(!button->isEnabled(), "read button still enabled");
+        for (const auto &id : ids)
+            check(workspace.taskChanges(id).size() == (id == "QA-006" ? 1 : 0), "wrong board scope");
+    };
+    check(button->isVisible() && !button->isEnabled(), "initial board action");
+    if (restart) {
+        verifyRead();
+        check(workspace.openProject(other) && workspace.taskChanges("QA-001").size() == 1,
+              "other project lost its events");
+        qInfo("PASS board checkpoint across process restart and project isolation");
+        return;
+    }
+    check(workspace.openProject(other), "other project");
+    edit("QA-001", "Other");
+    workspace.refresh();
+    check(workspace.openProject(QUrl::fromLocalFile(root.absolutePath())), "original project");
+    for (const auto &id : ids)
+        edit(id, "Updated");
+    workspace.refresh();
+    for (const auto &id : ids)
+        check(workspace.taskChanges(id).size() == 1, "initial event not counted");
+    const auto path = root.filePath("ergasis/QA-005.yaml");
+    replace(path, contents(path) + "description: Added later\n");
+    workspace.refresh();
+    check(workspace.taskChanges("QA-005").size() == 2, "second event lost");
+    auto *search = needItem(scene, "search");
+    search->setProperty("text", "Updated");
+    check(!button->isVisible(), "board action visible in search");
+    search->setProperty("text", "");
+    const auto capture = [&](const QString &name) {
+        QTest::qWait(180);
+        check(window->grabWindow().save(shots.filePath("board-read-" + name + ".png")), "board read capture");
+    };
+    capture("full");
+    act(window, "showTask", "QA-005");
+    for (int width : {1360, 1024, 810}) {
+        window->resize(width, width == 810 ? 550 : 850);
+        capture(QString::number(width));
+        const auto pos = button->mapToScene(QPointF());
+        const auto expected = width == 1360 ? QPointF(222, 22) : QPointF(20, 58);
+        const auto offset = pos - QPointF(0, 64) - expected;
+        check(qAbs(offset.x()) <= 1 && qAbs(offset.y()) <= 1,
+              qPrintable(QString("board action at %1, %2").arg(pos.x()).arg(pos.y())));
+        const auto arrow = needItem(scene, "previousBoardLane")->mapToScene(QPointF());
+        check(button->isEnabled() && button->size() == QSizeF(116, 28)
+              && (width == 1360 ? pos.x() + 116 <= arrow.x() : pos.y() >= arrow.y() + 27),
+              "board action geometry");
+    }
+    const auto history = contents(path);
+    // A regular file cannot be used as the parent directory of the settings file.
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, root.filePath("ergasis.yaml"));
+    workspace.markBoardChangesRead();
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, root.filePath("../settings"));
+    check(button->isEnabled() && workspace.taskChanges("QA-005").size() == 2
+          && workspace.message().contains("Try again"), "failed write did not allow retry");
+    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
+                      button->mapToScene(button->boundingRect().center()).toPoint());
+    capture("after");
+    verifyRead();
+    check(workspace.message().isEmpty() && contents(path) == history, "retry failed or modified history");
+    replace(path, QByteArray(history).replace("Updated", "Later"));
+    check(QTest::qWaitFor([&] { return button->isEnabled(); }, 3000)
+          && workspace.taskChanges("QA-005").size() == 1, "new event lost or old events returned");
+    auto *previous = button->nextItemInFocusChain(false);
+    previous->forceActiveFocus(Qt::TabFocusReason);
+    QTest::keyClick(window, Qt::Key_Tab);
+    check(button->hasActiveFocus(), "Tab missed board action");
+    QTest::keyClick(window, Qt::Key_Space);
+    verifyRead();
+    previous->forceActiveFocus(Qt::TabFocusReason);
+    QTest::keyClick(window, Qt::Key_Tab);
+    check(!button->hasActiveFocus(), "Tab focused disabled action");
+    qInfo("PASS board read in five lanes, search, split, mouse, history, new event and keyboard");
+}
+
 void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
 {
     check(QTest::qWaitForWindowExposed(window), "links fixture window");
@@ -684,12 +772,22 @@ int main(int argc, char **argv)
     QGuiApplication app(argc, argv);
     try {
         const auto args = app.arguments();
+        const bool boardRead = args.value(3) == "--board-read" || args.value(3) == "--board-restart";
+        // Exercise keyboard navigation independently of the Mac user's text-fields-only setting.
+        if (boardRead)
+            app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
         check(args.size() == 3 || (args.size() == 4
-            && (args[3] == "--diff-preview" || args[3] == "--properties-preview"
+            && (boardRead || args[3] == "--diff-preview" || args[3] == "--properties-preview"
                 || args[3] == "--links-preview" || args[3] == "--review-preview")), "test usage");
         const QDir root(args[1]);
         const QDir shots(args[2]);
-        Workspace workspace(false);
+        if (boardRead) {
+            QCoreApplication::setOrganizationName("TaxisTest");
+            QCoreApplication::setApplicationName("BoardRead");
+            QSettings::setDefaultFormat(QSettings::IniFormat);
+            QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, root.filePath("../settings"));
+        }
+        Workspace workspace(boardRead);
         check(workspace.openProject(QUrl::fromLocalFile(root.absolutePath())), "opening legacy index");
         QQmlApplicationEngine engine;
         engine.rootContext()->setContextProperty("workspace", &workspace);
@@ -697,6 +795,10 @@ int main(int argc, char **argv)
         check(!engine.rootObjects().isEmpty(), "can't load production QML");
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().front());
         check(window, "no production window");
+        if (boardRead) {
+            testBoardRead(window, workspace, root, shots, args[3] == "--board-restart");
+            return 0;
+        }
         if (args.value(3) == "--links-preview") {
             testBoardLinks(window, workspace, root, shots);
             return 0;

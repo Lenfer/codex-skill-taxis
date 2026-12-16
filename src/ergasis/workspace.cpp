@@ -320,10 +320,35 @@ void Workspace::markChangesRead(const QString &id, const QStringList &eventIds)
     }
 }
 
-void Workspace::storeChanges(const QString &path) const
+void Workspace::markBoardChangesRead()
+{
+    if (!project)
+        return;
+    const auto path = current();
+    auto &pending = changes[path];
+    const auto previous = pending;
+    for (const auto &task : project->tasks) {
+        if (task.status != "completed")
+            pending.remove(task.id);
+    }
+    if (pending.size() == previous.size())
+        return;
+    const QString failure = QStringLiteral("Could not save read status. Try again.");
+    if (!storeChanges(path, true)) {
+        pending = previous;
+        // Restore the shared QSettings cache too, in case a delayed write succeeds.
+        storeChanges(path);
+        feedback = failure;
+    } else if (feedback == failure) {
+        feedback.clear();
+    }
+    emit changed();
+}
+
+bool Workspace::storeChanges(const QString &path, bool sync) const
 {
     if (!remember)
-        return;
+        return true;
     QVariantMap unread;
     const auto &projectChanges = changes.value(path);
     for (auto it = projectChanges.cbegin(); it != projectChanges.cend(); ++it)
@@ -331,7 +356,11 @@ void Workspace::storeChanges(const QString &path) const
             unread.insert(it.key(), it.value());
     // One value keeps acknowledgments and the comparison baseline in the same checkpoint.
     const QVariantMap checkpoint{{"tasks", baselines.value(path)}, {"unread", unread}};
-    QSettings().setValue(cacheKey(path), QJsonDocument::fromVariant(checkpoint).toJson(QJsonDocument::Compact));
+    QSettings settings;
+    settings.setValue(cacheKey(path), QJsonDocument::fromVariant(checkpoint).toJson(QJsonDocument::Compact));
+    if (sync)
+        settings.sync();
+    return settings.status() == QSettings::NoError;
 }
 
 void Workspace::captureChanges(const Project &fresh)
