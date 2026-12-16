@@ -1327,6 +1327,7 @@ Item {
                 Line { visible: !shell.embeddedReview }
                 Flickable {
                     id: cardScroll
+                    objectName: "cardScroll"
                     visible: !deletionDialog.visible
                     Layout.fillWidth: true; Layout.fillHeight: true
                     contentHeight: cardBody.implicitHeight + 42
@@ -1956,19 +1957,46 @@ Item {
                                         font.weight: Font.Medium
                                         Layout.topMargin: 8
                                     }
-                                    Caption {
-                                        text: shell.currentRound ? shell.currentRound.summary : ""
-                                        Layout.rightMargin: shell.embeddedReview ? 20 : 0
-                                        Layout.topMargin: shell.embeddedReview ? 2 : 0
-                                        textFormat: Text.PlainText
-                                        wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                                        lineHeightMode: Text.FixedHeight
-                                        lineHeight: 19
+                                    ReviewReport {
+                                        id: gallery
+                                        round: shell.pending ? shell.currentRound : null
+                                        controller: shell.controller
+                                        monoFamily: shell.monoFontFamily
+                                        family: shell.bodyFontFamily
+                                        stale: shell.reviewStale
+                                        scroll: cardScroll
+                                    }
+                                    Button {
+                                        id: fileToggle
+                                        implicitHeight: 34
+                                        padding: 0
+                                        background: Rectangle {
+                                            color: fileToggle.hovered ? "#282828" : "transparent"
+                                            border.color: fileToggle.visualFocus ? "#c8c0ff" : "transparent"
+                                            Rectangle { width: parent.width; height: 1; color: "#343434" }
+                                        }
+                                        contentItem: Caption {
+                                            text: fileToggle.text
+                                            font.weight: Font.DemiBold
+                                            verticalAlignment: Text.AlignVCenter
+                                            Image {
+                                                anchors.right: parent.right
+                                                anchors.verticalCenter: parent.verticalCenter
+                                                source: fileToggle.checked ? "qrc:/ergasis/review-down.svg" : "qrc:/ergasis/review-right.svg"
+                                            }
+                                        }
+                                        objectName: "reviewFilesToggle"
+                                        visible: !!shell.currentRound?.checksums
                                         Layout.fillWidth: true
-                                        Layout.bottomMargin: shell.embeddedReview ? 9 : 11
+                                        checkable: true
+                                        property string roundKey: gallery.roundKey
+                                        property bool defaultOpen: !gallery.illustrated && !(shell.currentRound?.screenshots.length)
+                                        onRoundKeyChanged: Qt.callLater(() => checked = defaultOpen)
+                                        Component.onCompleted: checked = defaultOpen
+                                        text: "Files (" + (shell.currentRound?.files.length ?? 0) + ")"
                                     }
                                     Repeater {
-                                        model: shell.pending ? shell.currentRound.files : []
+                                        model: shell.pending && fileToggle.checked ? shell.currentRound.files : []
                                         Action {
                                             required property var modelData
                                             required property int index
@@ -2039,6 +2067,16 @@ Item {
                                             ToolTip.text: modelData.path
                                             onClicked: shell.controller.openReviewFile(shell.currentRound.number, modelData.path)
                                         }
+                                    }
+                                    Caption {
+                                        visible: fileToggle.checked && !!shell.currentRound?.checksums
+                                        Layout.fillWidth: true
+                                        Layout.minimumWidth: 0
+                                        text: visible ? shell.currentRound.checksums : ""
+                                        color: shell.muted
+                                        font.pixelSize: 12
+                                        textFormat: Text.PlainText
+                                        wrapMode: Text.WrapAnywhere
                                     }
                                     RowLayout {
                                         Layout.fillWidth: true
@@ -2257,11 +2295,13 @@ Item {
                                             color: shell.muted
                                         }
                                         Caption { text: modelData.note; color: shell.muted; Layout.fillWidth: true; visible: modelData.note !== "" }
-                                        Caption {
-                                            text: modelData.summary
-                                            textFormat: Text.PlainText
-                                            visible: text !== ""
-                                            Layout.fillWidth: true
+                                        ReviewReport {
+                                            round: modelData
+                                            controller: shell.controller
+                                            monoFamily: shell.monoFontFamily
+                                            family: shell.bodyFontFamily
+                                            scroll: cardScroll
+                                            history: true
                                         }
                                     }
                                     Caption { text: modelData.decision; color: shell.muted }

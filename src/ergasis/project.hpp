@@ -5,6 +5,8 @@
 #include <QDir>
 #include <QList>
 #include <QMap>
+#include <QVariant>
+#include <QSet>
 #include <QStringList>
 #include <yaml-cpp/yaml.h>
 
@@ -13,6 +15,15 @@ QString value(const YAML::Node &node);
 QStringList values(const YAML::Node &node);
 const QStringList &taskTypes();
 QString taskTypeError(const YAML::Node &task);
+
+struct ReviewReport {
+    QVariantList blocks;
+    QSet<int> embedded;
+    QStringList images;
+    QString version;
+    bool legacy = true;
+};
+ReviewReport parseReport(const YAML::Node &round);
 
 struct Task {
     QString id;
@@ -59,7 +70,9 @@ struct Project {
                     const QStringList &tags, const QString &actor) const;
     Task changeStatus(const Task &before, const QString &target, const QString &branch, const QString &actor) const;
     Task setBlockedReason(const Task &before, const QString &reason, const QString &actor) const;
-    Task requestReview(const Task &before, const QString &summary, const QStringList &paths, const QString &actor) const;
+    Task requestReview(const Task &before, const QString &summary, const QStringList &paths, const QString &actor,
+                       const QStringList &screenshots = {}, const QStringList &captions = {}) const;
+    QByteArray reviewImage(const YAML::Node &review, const QString &path) const;
     Task decideReview(const Task &before, const QString &round, bool accept, const QString &note,
                       const QString &actor = QStringLiteral("Владелец")) const;
     void syncIndex(const QMap<QString, QString> &missing) const;

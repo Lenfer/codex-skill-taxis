@@ -61,13 +61,13 @@ qt_add_qml_module(ergasis
     URI Ergasis
     RESOURCE_PREFIX /ergasis
     NO_RESOURCE_TARGET_PATH
-    QML_FILES Main.qml Card.qml LinkMenu.qml
+    QML_FILES Main.qml Card.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
 )
 target_compile_features(ergasis PRIVATE cxx_std_20)
 target_link_libraries(ergasis PRIVATE Qt6::Quick Qt6::QuickControls2 yaml-cpp::yaml-cpp)
 add_executable(ergasis-cli cli.cpp project.cpp)
 target_compile_features(ergasis-cli PRIVATE cxx_std_20)
-target_link_libraries(ergasis-cli PRIVATE Qt6::Core yaml-cpp::yaml-cpp)
+target_link_libraries(ergasis-cli PRIVATE Qt6::Core Qt6::Gui yaml-cpp::yaml-cpp)
 if(APPLE)
     set_target_properties(ergasis-cli PROPERTIES INSTALL_RPATH "@executable_path/../ergasis.app/Contents/Frameworks")
 elseif(UNIX)
@@ -86,7 +86,7 @@ if(ERGASIS_BUILD_DESKTOP_TESTS)
     endif()
     qt_add_resources(ergasis-smoke "desktop_test_qml"
         PREFIX "/ergasis"
-        FILES Main.qml Card.qml LinkMenu.qml
+        FILES Main.qml Card.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
     )
 endif()
 

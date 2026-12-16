@@ -8,6 +8,8 @@
 #include <QCryptographicHash>
 #include <QGuiApplication>
 #include <QLocale>
+#include <QJsonDocument>
+#include <QSet>
 #include <QMimeData>
 #include <QProcess>
 #include <QQuickTextDocument>
@@ -279,6 +281,45 @@ QUrl CardController::attachmentUrl(const QString &path) const
     }
 }
 
+QVariantMap CardController::illustration(const QString &number, const QString &path) const
+{
+    const auto reviews = task.data["reviews"];
+    for (size_t i = 0; i < items(reviews); ++i) {
+        const auto round = reviews[i];
+        if (value(round["round"]) != number)
+            continue;
+        try {
+            const auto bytes = project->reviewImage(round, path);
+            return {{"source", "data:image/png;base64," + QString::fromLatin1(bytes.toBase64())}};
+        } catch (const std::exception &error) {
+            return {{"error", QString::fromUtf8(error.what())}};
+        }
+    }
+    return {{"error", "Image unavailable"}};
+}
+
+QVariantMap CardController::screenshot(const QString &number, int index) const
+{
+    const auto reviews = task.data["reviews"];
+    for (size_t i = 0; i < items(reviews); ++i) {
+        const auto round = reviews[i];
+        if (value(round["round"]) != number)
+            continue;
+        const auto shots = round["screenshots"];
+        if (index < 0 || size_t(index) >= items(shots) || !shots[index].IsMap())
+            break;
+        try {
+            const auto bytes = project->reviewImage(round, value(shots[index]["path"]));
+            return {{"source", "data:image/png;base64," + QString::fromLatin1(bytes.toBase64())}};
+        } catch (const std::exception &error) {
+            if (QString::fromUtf8(error.what()) == "Screenshot changed")
+                return {{"error", "Screenshot changed"}};
+            break;
+        }
+    }
+    return {{"error", "Screenshot unavailable"}};
+}
+
 QVariantMap CardController::card() const
 {
     const QMap<QString, QString> decisions{{"pending", "Pending"}, {"accepted", "Approved"},
@@ -289,12 +330,23 @@ QVariantMap CardController::card() const
         const auto round = reviews[i - 1];
         const auto state = value(round["state"]);
         const auto files = round["files"];
-        QVariantList resultFiles;
+        QVariantList resultFiles, screenshots;
+        QSet<QString> capturePaths;
+        const auto shots = round["screenshots"];
+        for (size_t j = 0; j < items(shots); ++j) {
+            const auto shot = shots[j];
+            const auto path = shot.IsMap() ? value(shot["path"]) : QString();
+            capturePaths.insert(path);
+            screenshots.append(QVariantMap{{"path", path},
+                {"caption", shot.IsMap() ? value(shot["caption"]) : QString()}});
+        }
         QMap<QString, QString> manifest;
         if (files.IsDefined() && files.IsMap()) {
             for (const auto &file : files) {
                 const auto path = value(file.first);
                 manifest.insert(path, value(file.second));
+                if (capturePaths.contains(path))
+                    continue;
                 const auto url = attachmentUrl(path);
                 const QFileInfo info(url.toLocalFile());
                 resultFiles.append(QVariantMap{{"path", path}, {"name", QFileInfo(path).fileName()},
@@ -309,13 +361,44 @@ QVariantMap CardController::card() const
                 hash.addData(QByteArrayView("\0", 1));
                 hash.addData(it.value().toUtf8());
             }
+            if (!screenshots.isEmpty())
+                hash.addData(QJsonDocument::fromVariant(screenshots).toJson(QJsonDocument::Compact));
             version = QString::fromLatin1(hash.result().toHex().left(12));
+        }
+        QVariantList blocks, remaining;
+        QStringList checksums;
+        for (auto it = manifest.cbegin(); it != manifest.cend(); ++it)
+            checksums << it.key() + "\n" + it.value();
+        try {
+            const auto report = parseReport(round);
+            if (!report.legacy)
+                version = report.version.left(12);
+            if (!report.legacy && report.version != value(round["report_sha256"]))
+                throw std::runtime_error("Report changed");
+            blocks = report.blocks;
+            for (int j = 0; j < screenshots.size(); ++j) {
+                if (report.embedded.contains(j))
+                    continue;
+                auto frame = screenshots[j].toMap();
+                frame.insert("shot", j);
+                remaining.append(frame);
+            }
+        } catch (const std::exception &) {
+            blocks.append(QVariantMap{{"kind", "plain"}, {"text", value(round["summary"])}});
+            blocks.append(QVariantMap{{"kind", "error"}, {"text", "Report changed. Captions are unverified."}});
+            for (int j = 0; j < screenshots.size(); ++j) {
+                auto frame = screenshots[j].toMap();
+                frame.insert("shot", j);
+                frame.insert("caption", QString("Screenshot %1").arg(j + 1));
+                remaining.append(frame);
+            }
         }
         const auto stamp = QDateTime::fromString(value(round["decision_at"]), Qt::ISODate);
         const auto requestStamp = QDateTime::fromString(value(round["requested_at"]), Qt::ISODate);
         rounds.append(QVariantMap{{"number", value(round["round"])}, {"state", state},
             {"decision", decisions.value(state, state)}, {"summary", value(round["summary"])},
-            {"note", value(round["note"])}, {"files", resultFiles}, {"author", actorLabel(value(round["decision_by"]))},
+            {"note", value(round["note"])}, {"files", resultFiles}, {"screenshots", remaining},
+            {"blocks", blocks}, {"checksums", checksums.join("\n\n")}, {"author", actorLabel(value(round["decision_by"]))},
             {"time", stamp.isValid() ? stamp.toLocalTime().toString("dd.MM · HH:mm") : QString()},
             {"requestAuthor", actorLabel(value(round["requested_by"]))},
             {"requestTime", requestStamp.isValid() ? requestStamp.toLocalTime().toString("dd.MM, HH:mm") : QString()},
