@@ -15,12 +15,12 @@ def check_ignore(path: str, *, expected: bool) -> None:
 
 def main() -> None:
     ignored_paths = (
-        ".bin/probe", "src/api/.bin/probe", "_outputs/probe", "_reports/probe",
+        ".bin/probe", ".bin/beacon.tmp", "src/.bin/beacon", "src/api/.bin/probe", "_outputs/probe", "_reports/probe",
         "_research/probe", "_work/probe", "src/_dist/probe", "src/api/_tmp/probe",
         "src/api/node_modules/probe", "src/api/.env", "src/api/.env.local",
     )
     visible_paths = (
-        "README.md", "AGENTS.md", "eisodos/project-brief.md", "memory/README.md",
+        ".bin/beacon", "README.md", "AGENTS.md", "eisodos/project-brief.md", "memory/README.md",
         "src/api/.env.example", "src/api/.env.local.example", "src/deploy/check.py",
     )
     for path in ignored_paths:

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "d01",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d01-beacon.md",
+    "fact": "Используем Маяк в Таксисе и автоматически подключаем его в новых проектах."
+  },
+  {
+    "id": "f01",
+    "category": "fact",
+    "status": "active",
+    "source": "eisodos/project-brief.md",
+    "quote": "Оформить согласованный порядок организации проектных материалов",
+    "fact": "Оформить согласованный порядок организации проектных материалов"
+  },
+  {
+    "id": "f04",
+    "category": "fact",
+    "status": "active",
+    "source": ".gitignore",
+    "quote": "!/.bin/beacon",
+    "fact": "Исключение для корневой команды Маяка."
+  }
+]

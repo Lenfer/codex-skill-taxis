@@ -1,0 +1,17 @@
+{
+  "project": "taxis",
+  "title": "Таксис",
+  "root_files": [
+    ".gitattributes",
+    ".gitignore",
+    "AGENTS.md",
+    "README.md",
+    "ergasis.yaml"
+  ],
+  "directories": null,
+  "source_dirs": [
+    "eisodos"
+  ],
+  "decision_dir": "memory/decisions",
+  "language": "ru"
+}
