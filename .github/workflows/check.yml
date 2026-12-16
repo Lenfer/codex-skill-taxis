@@ -3,6 +3,7 @@ name: Check Taxis
 on:
   push:
     branches: [dev, master]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
     branches: [dev, master]
 
@@ -14,7 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - run: python3 src/deploy/check.py
+      - run: python3 src/tests/test_release.py
+      - run: python3 src/tests/test_cleanup.py
+      - run: python3 -m unittest discover -s src/ergasis/tests -p 'test_compare*.py'
 
   ergasis:
     runs-on: ${{ matrix.runner }}
@@ -55,6 +61,11 @@ jobs:
         run: python3 src/ergasis/tests/test_desktop.py ./build/bin/ergasis-smoke
       - name: Prepare desktop distribution
         run: cmake --install build --config Release --prefix "${{ github.workspace }}/package"
+      - name: Verify the macOS bundle and SVG decoder
+        if: runner.os == 'macOS'
+        run: |
+          env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH -u QML_IMPORT_PATH \
+            python3 src/ergasis/tests/test_desktop.py ./package/ergasis.app/Contents/MacOS/ergasis --startup
       - name: Verify the packaged CLI
         if: runner.os != 'Windows'
         shell: bash
@@ -121,3 +132,23 @@ jobs:
           name: ergasis-linux-x64
           path: package/*.deb
           if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    needs: [check, ergasis, ergasis-linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ergasis-*
+          path: artifacts
+      - name: Publish tested packages and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash src/deploy/publish_ergasis.sh
