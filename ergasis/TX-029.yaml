@@ -1,0 +1,150 @@
+type: task
+tags:
+  - Эргазис
+  - Доска
+  - UI
+id: TX-029
+caption: Упростить шапку и кнопки доски, добавить бейдж событий и счётчики проектов
+description: "Упростить доску Эргазиса и показать загрузку проектов без переключения между ними.\n\nКритерии приёмки\n- Вместо строки New events на плитке задачи показывать на верхнем правом углу (примерно четверть круга внутри плитки, с учётом отступов, без обрезки и перекрытия соседей) круглый бейдж с количеством непросмотренных событий по образцу Telegram. По нажатию открывать изменения этой задачи. Проверить 0 (бейдж скрыт), 1 и многозначное число. Увеличить внутренние поля. Диаметр 16 px для одной и двух цифр, 20 px для трёх, дальше по содержимому с полем от 3 px с каждой стороны. Шрифт JetBrains Mono как у ID, сохранить удобную область нажатия. Сохранить правила прочтения и массовый сброс из TX-022.\n- Убрать кнопку New task под доской. Убрать Create first task. В пустом проекте только иконка над No tasks yet. Создание задач через чат.\n- В Add project заменить текстовый плюс отдельной иконкой слева от подписи. Кнопка по-прежнему открывает выбор папки.\n- Справа в каждой строке проекта в левой панели показывать ровно два счётчика в порядке In Progress и In Review. Не показывать Planned. Выровнять SVG часов и ромба 12 × 12 с числами по общей горизонтальной оси. Сохранить зазоры у чисел, прочерки при ошибке укоротить вдвое. Отличать статусы визуально и в доступных подписях. Проверить два проекта с разными числами, нули, длинные названия и смену статуса.\n- Убрать из шапки справа от логотипа выпадающий список проектов и Project board. Сохранить доступ к переключению и отключению проектов и возврату на доску, из разделённого режима через логотип с сохранением черновика во вкладке. Без кнопки слева и всплывающего списка. Mark all as read — кнопка с заливкой и контуром. Правый клик по проекту открывает меню без заголовка с единственным пунктом Delete и двухцветной иконкой. Только отключение без удаления данных. Слева круг с project.logo либо буквами в обоих списках.\n\nПеред реализацией обновить требования, проверить влияние через EGM и согласовать макет в Penpot. Проверить обычный и разделённый режимы в нативном клиенте.\nИсходники и требования — src/ergasis/Main.qml, src/ergasis/workspace.cpp, docs/designs/ergasis-business.md."
+status: in_progress
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-16T12:49:31Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-16T12:53:07Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T12:53:17Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T12:59:20Z
+    - actor: ИИ
+      action: updated
+      at: 2026-12-16T13:02:00Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:06:11Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:08:38Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T13:13:19Z
+    - actor: ИИ
+      action: updated
+      at: 2026-12-16T13:18:27Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T13:20:01Z
+    - actor: ИИ
+      action: updated
+      at: 2026-12-16T13:25:30Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T13:27:16Z
+    - actor: ИИ
+      action: updated
+      at: 2026-12-16T13:40:54Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T13:42:09Z
+    - actor: ИИ
+      action: updated
+      at: 2026-12-16T13:48:00Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T13:49:26Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T14:05:35Z
+      detail: 1
+    - actor: Владелец
+      action: review_returned
+      at: 2026-12-16T14:11:32Z
+      detail: Владелец вернул в чате. Выровнять значки In Progress и In Review с числами по горизонтали и по размеру. Увеличить внутренние отступы круглых бейджей примерно вдвое. Записал Codex.
+    - actor: ИИ
+      action: updated
+      at: 2026-12-16T14:13:49Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T14:15:20Z
+git:
+  branch: codex/task/TX-029
+comments:
+  - id: 3c2041d9-ee12-42a2-b874-51f0e0183e36
+    actor: ИИ
+    at: 2026-12-16T12:53:17Z
+    body: В работе. Ветка codex/task/TX-029 от dev (0c806f4), отдельная копия tx029. До реализации — требования, Goldfish и согласование Penpot.
+  - id: a7921d7a-4f64-4948-a778-bf8dbaea555f
+    actor: ИИ
+    at: 2026-12-16T12:59:20Z
+    body: "16.12.2026. Требования docs/designs/ergasis-business.md SHA1 40d021c6a3938e0403f0a8987ff4f9abb0d2cd9d. Две независимые проверки Goldfish по охвату, влиянию и тестам дали LGTM. BrowserOS Neo и Penpot MCP, UX 01, проверен экспорт design/ergasis-tx029-ux-01.png. Ожидается согласование навигации и расположения элементов до финального UI и реализации. https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=e3d21916-f4fd-8091-8009-1aff9220cca3"
+  - id: a4ff0852-6c4d-4a61-b416-61a1573efbc6
+    actor: ИИ
+    at: 2026-12-16T13:06:11Z
+    body: "16.12.2026. UX 02 заменяет UX 01 по замечанию владельца. Бейдж 24 px по центру верхнего правого угла, зазор до верхней плитки 4 px. Требования SHA1 91a8ccf5a9726601e798a0c481902290d1484440, обе повторные проверки Goldfish LGTM. BrowserOS Neo и Penpot MCP, проверен экспорт design/ergasis-tx029-ux-02.png. На согласовании эскиза. https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=19debc6c-f692-80c5-8009-1b0122ac8c9f"
+  - id: 3b782c78-8734-4e8a-94ea-a4f171bdf6b1
+    actor: ИИ
+    at: 2026-12-16T13:08:38Z
+    body: Владелец принял второй эскиз UX 02 в чате. Следующий этап — согласование финального UI в Penpot.
+  - id: 74fc8e81-b9de-4044-9f16-441b02297df4
+    actor: Codex
+    at: 2026-12-16T13:13:19Z
+    body: "16.12.2026. На согласовании UI 03, фрагменты двух режимов и плотные данные, 0/1/12/24/128. Проверен экспорт Penpot design/ergasis-tx029-ui-03.png, исправлен контраст значка. Нативные проверки после согласования и реализации. https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=ac36e680-99ec-80c4-8009-1b027be90c38"
+  - id: 22e63773-a50d-4872-80c3-60f4f4740e9f
+    actor: Codex
+    at: 2026-12-16T13:20:01Z
+    body: "16.12.2026. UI 04 вместо UI 03. Диаметры 12/16, JetBrains Mono, прочерки 6 px. Goldfish повторно LGTM после уточнений интервалов, доступности и переходов 99/100 и 999/1000. Требования SHA256 d61552d3da852fe538cfda11ea9d6a3edd9852a47fb151a0279e838f1365479f. BrowserOS Neo, Penpot MCP, проверен design/ergasis-tx029-ui-04.png. Ожидается приёмка макета. https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=21c9ab42-cb64-80cd-8009-1b043ad8a83e"
+  - id: 690e41ff-1124-461c-86df-be56e23f7c7e
+    actor: Codex
+    at: 2026-12-16T13:27:16Z
+    body: "16.12.2026. Для TX-030 оставляю ID, чипы, счётчики tileBody и longTag. В TX-029 меняются обрамление плитки, нижняя строка событий и навигация. Макет UI 05 на приёмке, реализации пока нет. Две проверки Goldfish LGTM по требованиям SHA1 5d6e6def55df6aac7a09865e868ea133767c48fc. Проверен экспорт design/ergasis-tx029-ui-05.png, BrowserOS Neo и Penpot MCP. https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=d2a4529b-a906-8086-8009-1b0622836f7e"
+  - id: b25c2686-01a4-4f7c-9c52-e0a2d98e08e0
+    actor: Codex
+    at: 2026-12-16T13:42:09Z
+    body: "16.12.2026. UI 06 на согласовании. В меню только Delete, без удаления данных. В обоих списках Фаланга Таксиса и OD. Проверен экспорт design/ergasis-tx029-ui-06.png через BrowserOS Neo и Penpot MCP. Goldfish проверили docs/designs/ergasis-business.md bfd09af5 и design/README.md 744d2a01 (SHA1). При реализации проверить оба меню, сохранность файлов и черновика, одинаковые имена, активный проект и повреждённое лого. https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=f6839c0f-ea61-80d9-8009-1b09525f6919"
+  - id: a29f976d-2653-4efd-9aaf-d2a31d6f88d6
+    actor: Codex
+    at: 2026-12-16T13:49:26Z
+    body: "16.12.2026. UI 07. Проверен экспорт design/ergasis-tx029-ui-07.png через BrowserOS Neo и Penpot MCP. Нет кнопки проектов и popup. Delete без черты, отдельный образец разделителя UI kit f5d12d23-8bf9-80f7-8009-1b0b47e80143. Mark all as read с фоном и контуром. Goldfish LGTM после уточнения фокуса TX-022. SHA1 требований 4dc8d903, дизайн 414b1a2f. На согласовании https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=f5d12d23-8bf9-80f7-8009-1b0b42cb35e8"
+  - id: e4396882-18bb-4868-bba7-de00c7eca322
+    actor: Codex
+    at: 2026-12-16T14:15:20Z
+    body: "После возврата раунда 1 проверены требования 4365242f и дизайн 396c0577 (SHA1), повторная вычитка Goldfish LGTM. 16.12.2026 BrowserOS Neo, Penpot UI 08. В PNG замерены 10 пар, отклонение центров до 0,5 px. Бейджи 16/20 px. На приёмке https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=a4497d02-b222-80b0-8009-1b11194cef25"
+reviews:
+  - round: 1
+    state: changes_requested
+    summary: "Проверьте бейджи событий, меню Delete и возврат на доску через логотип. Кнопка Mark all as read сохраняет массовое прочтение TX-022. Чипы и счётчики TX-030 сохранены.\n\n![Угловые бейджи, логотип и счётчики проектов](screenshot:1)\n\n![Разделённый режим при ширине 810 пикселей](screenshot:2)\n\n![Контекстное меню неактивного проекта](screenshot:3)\n\n![Пустой проект](screenshot:4)\n\n![Длинное имя и счётчики 11 и 0](screenshot:5)\n\n![Открытие изменений по бейджу](screenshot:6)\n\n**Техническая приёмка Codex**. Версия 1, codex/task/TX-029 → dev, база 6219f8e. Патч включает требования, дизайн, SVG, QML, подсчёт задач и тесты. Чистое применение и SHA-256 всех 20 файлов проверены. Goldfish повторно проверил исправления. Владелец принял [UI 07](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=f5d12d23-8bf9-80f7-8009-1b0b42cb35e8).\n\nСборка CMake и Qt 6.8.3 на macOS, test_cli.py и test_desktop.py прошли. На тестовых данных проверены обычный и разделённый режимы, ширины 810, 1024 и 1360, бейджи при 1× и 2×, мышь и клавиатура, черновик, обновление неактивного проекта и восстановление после ошибки YAML. Delete отключил папку с сохранением файлов. Проверены пустая доска и появление первой задачи.\n\nОграничения. Снимки получены в Qt offscreen. Доступные имена проверены через QAccessible без прослушивания VoiceOver. Диалог выбора проверен до отмены. Windows и Linux не запускались."
+    requested_by: Codex
+    requested_at: 2026-12-16T14:05:35Z
+    files:
+      ergasis/TX-029/TX-029-v1.patch: 4455f42938bf86f428aa3e127bbc450d032d41a32e53eda90e5b556468204601
+      ergasis/TX-029/TX-029-v1.sha256: 8cf8653f713620477e3e9b5cc7f96c284f4950e5ea1dadf81b2fbcbf2bd06e13
+      ergasis/TX-029/TX-029-round-1-1.png: d7a7abf9c90106c48484d364e2bfe42300eb17b953bce2e4fa5c74b457b09e6b
+      ergasis/TX-029/TX-029-round-1-2.png: 7fec2c797c93f855f405061647f2a5e2c3cf763c23dd26612d1cac21c3a9a507
+      ergasis/TX-029/TX-029-round-1-3.png: 525893c16fcbca8858cc17d6e24d94663c02b7681e65588e8444dc22ea7f8fe2
+      ergasis/TX-029/TX-029-round-1-4.png: b208cec8283c78a068390d7442786cd5bec5227b77dc863c5865815c5c36b154
+      ergasis/TX-029/TX-029-round-1-5.png: 08e9090611def6d0e427fd387aff4b002f18820f682c60278ab8c33b3a09054b
+      ergasis/TX-029/TX-029-round-1-6.png: 15ccbbc5d240466a8e508b556b3529925adcb3d0a140218d1dbde41c69c51af2
+    screenshots:
+      - path: ergasis/TX-029/TX-029-round-1-1.png
+        caption: Угловые бейджи, логотип и счётчики проектов
+      - path: ergasis/TX-029/TX-029-round-1-2.png
+        caption: Разделённый режим при ширине 810 пикселей
+      - path: ergasis/TX-029/TX-029-round-1-3.png
+        caption: Контекстное меню неактивного проекта
+      - path: ergasis/TX-029/TX-029-round-1-4.png
+        caption: Пустой проект
+      - path: ergasis/TX-029/TX-029-round-1-5.png
+        caption: Длинное имя и счётчики 11 и 0
+      - path: ergasis/TX-029/TX-029-round-1-6.png
+        caption: Открытие изменений по бейджу
+    report_format: markdown-v1
+    report_sha256: e4c5e6e5a3acbf2edd3824f8a90919a1617d3faf82e306eafabb19b4150a606d
+    decision_by: Владелец
+    decision_at: 2026-12-16T14:11:32Z
+    note: Владелец вернул в чате. Выровнять значки In Progress и In Review с числами по горизонтали и по размеру. Увеличить внутренние отступы круглых бейджей примерно вдвое. Записал Codex.

@@ -1,0 +1,65 @@
+type: task
+tags:
+  - Таксис
+  - Эргазис
+  - CLI
+id: TX-028
+caption: Синхронизировать приёмку в чате и Эргазисе через CLI
+description: Закрывать задачу по явной приёмке конкретного результата в чате через проверенный раунд. Принимать уже записанное решение из Эргазиса без повторного запроса, учитывать возврат, смену версии и блокировки. Сохранить условия завершения Goal и Git Flow.
+status: completed
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-16T12:43:46Z
+    - actor: Codex
+      action: updated
+      at: 2026-12-16T12:43:57Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-16T12:43:57Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T12:43:57Z
+    - actor: Codex
+      action: updated
+      at: 2026-12-16T12:48:50Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T12:49:06Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T12:50:18Z
+      detail: Владелец принял раунд 1 в чате TX-028 «Принимаю, коммит и локальный dev». Записал Codex. Без публикации.
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T12:51:29Z
+assignment:
+  executor: Codex
+  result: Codex. Правила приёмки в чате и в Эргазисе установлены. Goldfish проверил ТЗ и инструкции, замечания по версии результата, удалению и блокировке устранены. На временной доске пройдены семь сценариев CLI, возврат при блокировке, перенос патча с перечнем файлов между разными деревьями и проверка удалений. Проверены ссылки, check.py, test_cleanup.py, quick_validate и git diff --check. Сверка активным агентом, без фоновой службы. codex/task/TX-028 → dev.
+git:
+  branch: codex/task/TX-028
+comments:
+  - id: a9842446-2299-4127-b31d-08901fd3ed5e
+    actor: Codex
+    at: 2026-12-16T12:43:57Z
+    body: Главная доска в общей рабочей папке. Рабочая ветка codex/task/TX-028 от непосредственного родителя dev.
+  - id: 5590d849-87a8-44fb-a094-b63c5fa90597
+    actor: Codex
+    at: 2026-12-16T12:51:29Z
+    body: Раунд 1 принят владельцем в чате. Проверено локальное слияние fast-forward codex/task/TX-028 → dev. Обе ветки на 0c806f4770ec4bcaa22db3cfb855f37fba1e1822. На dev прошли check.py, test_cleanup.py, обе проверки навыка, проверка ссылок и git diff --check. Без публикации.
+reviews:
+  - round: 1
+    state: accepted
+    summary: TX-028. Приёмка из чата через CLI и из карточки в активном чате. Три файла проверены, codex/task/TX-028 → локальная dev. Без публикации.
+    requested_by: Codex
+    requested_at: 2026-12-16T12:49:06Z
+    files:
+      AGENTS.md: d8ba1e1b0758b64039e08a5105dadd372727deb5ef8f45edf3a36974e39b8b03
+      docs/designs/taxis.md: 982032c522c8c3d5c55df4bcc58df1f07fe2d03558c6a7a10f4f9043c8326a72
+      src/project-structure/SKILL.md: 18ea631fcdaf70544bbd2c59070b40f91211dbd444a3f3efc15bf463dc88f91f
+    decision_by: Владелец
+    decision_at: 2026-12-16T12:50:18Z
+    note: Владелец принял раунд 1 в чате TX-028 «Принимаю, коммит и локальный dev». Записал Codex. Без публикации.

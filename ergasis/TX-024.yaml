@@ -1,0 +1,97 @@
+type: feature
+tags:
+  - Эргазис
+  - Ревью
+id: TX-024
+caption: Показывать галерею скриншотов приложения под Work summary
+description: "В первом раунде TX-020 среди исходников лежал экспорт Penpot ergasis-tx020-10-main.png. Снимки работающего приложения были видны только в чате. Владелец должен видеть результат сразу при открытии раунда.\n\nИсполнитель при отправке раунда выбирает и упорядочивает снимки работающей сборки, добавляет подписи. Сохранять их вместе с раундом, независимо от временной папки сборки. Под Work summary до списка файлов показать один снимок или галерею. Отделить макеты Penpot и исходники от результата. Без снимков скрывать блок.\n\nПо нажатию открывать крупный просмотр с переключением кадров. При возврате сохранять позицию и доступ к Approve round. В истории показывать снимки соответствующего раунда с проверкой версии. На тестовой карточке по примеру TX-020 проверить левое и правое меню, один кадр, несколько кадров и отсутствие снимков. Закрытую TX-020 не изменять."
+status: completed
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-16T11:27:27Z
+    - actor: Codex
+      action: relations_changed
+      at: 2026-12-16T11:27:37Z
+      detail: TX-021 · TX-024
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-16T11:31:50Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T12:06:53Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T12:33:22Z
+      detail: 1
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T12:34:47Z
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T12:36:20Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T12:42:41Z
+links:
+  parent: TX-021
+git:
+  branch: codex/feature/ergasis-pixel-pilot
+comments:
+  - id: d59e5b27-7896-4c8e-9afe-c472100ff044
+    actor: Codex
+    at: 2026-12-16T12:06:53Z
+    body: По TX-025 создана codex/feature/TX-024 от непосредственного родителя codex/task/TX-021 (обе от 2853788). Общая папка остаётся на codex/feature/ergasis-pixel-pilot. Владелец принял UX 01, UI kit 02 и экраны 03, см. design/ergasis-tx024.md. Успех Goal требует проверки слияния в codex/task/TX-021. Коммиты не разрешены.
+  - id: 72c73523-14a3-44ca-b2fe-d8e06bad3d8f
+    actor: Codex
+    at: 2026-12-16T12:34:47Z
+    body: Техническая приёмка Codex · 16 декабря 2026. Принимаю локальный код TX-024, раунд 1, база 60d7db6, отпечаток исходников 8e3225b28192. Все 24 хеша и 4 снимка сверены. macOS arm64 Release, CLI, полный нативный test_desktop.py, проверка упакованного приложения и повтор галереи на links-*.png прошли. Оба окна, 0/1/2/3/12 кадров, увеличение, клавиатура, заметка, смена раунда, потеря и подмена, история и удаление проверены. Спецификация docs/designs/ergasis-tx024.md, принятый Penpot в design/ergasis-tx024.md, Goldfish и отчёт _reports/tx024-acceptance.md. Локальный пакет дополнен yaml-cpp и переподписан, Windows и Linux не проверялись. Ожидается решение владельца. По запрету коммитов слияние codex/feature/TX-024 в codex/task/TX-021 не выполнялось.
+  - id: 0d93ed88-7f2c-4573-bd82-bafb297e9eeb
+    actor: Codex
+    at: 2026-12-16T12:42:41Z
+    body: TX-024 завершена. Владелец принял раунд 1. Codex проверил единственный разрешённый коммит 6223a9fc97ca42f895c1a95b610bf00af1fd184b в codex/feature/TX-024 и fast-forward codex/task/TX-021 с 60d7db6 до того же SHA. git merge-base --is-ancestor прошёл. На итоговом SHA прошли чистая сборка Release, CLI, полный Qt offscreen, оконные тесты macOS в чистом каталоге, галерея на исходных кадрах TX-020, подпись и запуск пакета. В двух предыдущих оконных прогонах тест связей падал на Escape, причина не подтверждена. Публикации не было. Отчёт _reports/tx024-acceptance.md.
+reviews:
+  - round: 1
+    state: accepted
+    summary: Снимки сборки можно листать и увеличивать. Проверьте возврат к решению и одиночный кадр. Проверено на macOS.
+    requested_by: Codex
+    requested_at: 2026-12-16T12:33:22Z
+    files:
+      src/ergasis/CMakeLists.txt: a648e4e3ddb9f505ed14892dd0f4ea13a82152029c6a2540b77f9bc08ed1f296
+      src/ergasis/Card.qml: 9b05702819e16163f7106ebaf9bf8a697ce694735d3f032b582eff44afc5b598
+      src/ergasis/ReviewGallery.qml: 01cbccc618575ad61a25a67a418d189be7bf9cdb0b0fd5460e29355298823916
+      src/ergasis/card.cpp: 9353aced71c82ca788acddd6d8998f4f0a02e6599743e70bef9dad868d8fbf46
+      src/ergasis/card.hpp: e7af94a423521ccaa904c05ac20ce3ba04792753ec27dfc6962d6c0126d3c231
+      src/ergasis/cli.cpp: 5c0ecab2ed36e98c1b1cffc4cc203fd4b947dd76f361b7a170b7541e029e5e26
+      src/ergasis/project.cpp: 20c2323149d4ad4a13b445cced000109ea6593c42b0dc8e1d03ca0efff9ae21d
+      src/ergasis/project.hpp: f33e3bc7b36a6c8093c3e8bc8fa4bd8414b0aeed76b9d57fb91cdc0458599488
+      src/ergasis/tests/desktop_smoke.cpp: e295effff3d3f96000a0d2a21a25e0d0c3da964ad5ba0fda686086a384463b81
+      src/ergasis/tests/test_desktop.py: 64a29d8adad9f4b4141801da4d6d6cd794778d00c269c4e5e4241c7486aa7c21
+      src/ergasis/tests/test_gallery.py: 5cd6f432f81d99331c0a26b9a79dc047c0f64a7ac67e7e4b0a7b81f9cbb9b416
+      docs/designs/ergasis-tx024.md: b05da28083e0f01c13daf7453bcd03e0dd6c0c8a5a724de781e9f9aab6a4a3fa
+      docs/designs/ergasis-card.md: 4589b6680afd646fddb6ccc97db1892b09f6837946263612c8e780511088614d
+      design/ergasis-tx024.md: 61b70c5eb3bb7e9c944139e2ae3e4c7ad5b2ec2930c284d3f80450eccee35e50
+      design/ergasis-tx024-ux-01.png: c6f4d2f21f851b8f0afac1542252193c7df3bc2f71a4db5561e3c6eea31a59d5
+      design/ergasis-tx024-ui-02.png: 87698820815a8686089f958a2d3b8670bd059725018714857d4306d66797d91c
+      design/ergasis-tx024-03-1024.png: e99ee2ad17f8d1c6c554446d6952ec65a7d7de74a162c0ceaa95f52b8c353a88
+      design/ergasis-tx024-03-1360.png: 8ede04270c2b9711c7cf5e24f232d489cb9dde080627062cb7df84afe5418f0d
+      design/ergasis-tx024-03-zoom1024.png: e48c3cb198d6cbb96c6e7a4f224dec71fde835f33927aa4b49ed718d3e21decd
+      design/ergasis-tx024-03-zoom1360.png: ecc8a92e2b7f1862142a591f225d83b2dc68829ad926ba672262c716567e230f
+      ergasis/TX-024/TX-024-round-1-1.png: 90f21754075aeef22001b59481e44bf27350a4af79483167bc1ee254ae634421
+      ergasis/TX-024/TX-024-round-1-2.png: 97df4505a3c20ac22377098bda96092e83f2b596d7ef2eaeb94021262ec22081
+      ergasis/TX-024/TX-024-round-1-3.png: 99f3bdfaaa6abad45a81b39a6062be85eec5888e64fc9ae4e2dbfdf2491fe999
+      ergasis/TX-024/TX-024-round-1-4.png: 4f63fba10b2e45d3e91ee5eefa3818244396cb99a01faedd2c31fcf845764140
+    screenshots:
+      - path: ergasis/TX-024/TX-024-round-1-1.png
+        caption: Галерея под Work summary · 1024 × 850
+      - path: ergasis/TX-024/TX-024-round-1-2.png
+        caption: Увеличение · правое меню, кадр 2 из 2
+      - path: ergasis/TX-024/TX-024-round-1-3.png
+        caption: Один снимок без стрелок · 1360 × 850
+      - path: ergasis/TX-024/TX-024-round-1-4.png
+        caption: Подменённый снимок · принятие заблокировано
+    decision_by: Владелец
+    decision_at: 2026-12-16T12:36:20Z
+    note: ""

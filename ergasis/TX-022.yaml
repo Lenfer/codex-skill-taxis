@@ -6,7 +6,7 @@ tags:
 id: TX-022
 caption: Добавить на доску кнопку «Просмотреть все» для сброса счётчиков изменений под карточками
 description: "Сейчас для очистки счётчиков приходится открывать изменения по каждой карточке отдельно. Нужна одна кнопка «Просмотреть все» на доске текущего проекта.\n\nКритерии приёмки\n- Одно нажатие отмечает просмотренными все накопившиеся к этому моменту изменения на доске текущего проекта, включая карточки во всех колонках. Открывать карточки по очереди не требуется.\n- Счётчики под карточками сразу исчезают и не возвращаются после перезапуска. История изменений сохраняется.\n- Новые события после нажатия снова отображаются в счётчиках. Другие проекты не затрагиваются.\n- Проверить на нескольких карточках в разных колонках, на доске без новых изменений и при поступлении нового события после нажатия."
-status: in_progress
+status: completed
 meta:
   history:
     - actor: Codex
@@ -21,10 +21,21 @@ meta:
       at: 2026-12-16T12:06:04Z
     - actor: Codex
       action: updated
-      at: 2026-12-16T12:10:23Z
+      at: 2026-12-16T12:10:21Z
     - actor: Codex
       action: updated
-      at: 2026-12-16T12:14:56Z
+      at: 2026-12-16T12:14:54Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T12:16:06Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T12:18:09Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T12:18:23Z
+      detail: Владелец 16.12.2026 в чате принял работающую TX-022 на 60d7db6 и поручил зафиксировать решение и закрыть карточку. Включение в dev проверено.
 git:
   branch: codex/feature/ergasis-pixel-pilot
 comments:
@@ -32,6 +43,30 @@ comments:
     actor: Codex
     at: 2026-12-16T12:06:04Z
     body: TX-025. Исходная проверка в общем дереве codex/feature/ergasis-pixel-pilot. Для изолированной поставки создана ветка codex/feature/TX-022 от непосредственного родителя dev (2853788). Успех Goal требует проверенного слияния в dev. Коммиты пока не разрешены.
+  - id: 7d5a154d-9f45-48bb-b6ef-f9b50505942f
+    actor: Codex
+    at: 2026-12-16T12:16:06Z
+    body: TX-022. Техническая приёмка Codex подтверждена в dev. Ветка codex/feature/TX-022, принятый SHA 60d7db6414e344d78c41a7e561de0ae7100920c3. Родитель dev, итоговый SHA 60d7db6414e344d78c41a7e561de0ae7100920c3 после fast-forward от 2ec3f62. git merge-base --is-ancestor вернул 0. Повторно прошли Release, Cocoa TX-022 с перезапуском, открытие ergasis.app, полный tests/test_desktop.py offscreen, ergasis-cli check. Снимки в /Users/lenfer/.codex/worktrees/tx022/codex-skill-taxis/src/ergasis/_dist/_tx022/cocoa/. Push не выполнялся.
 assignment:
   executor: Codex
   result: Техническая приёмка Codex 16.12.2026 пройдена. Эргазис 0.4.2, codex/feature/TX-022 от dev 2853788, обновлена до dev 2ec3f62. SHA-256 списка сумм 11 файлов реализации, тестов, дизайна и спецификации 740c7a028713558c2fa3f2d74a7b8bb8186741d9414e7a5fb6c8b2aa0f605eef. В Penpot приняты 01–03. Release, целевой тест Cocoa, полный tests/test_desktop.py offscreen, запуск ergasis.app --startup, ergasis-cli check и git diff --check прошли. Проверены 5 колонок, 0/1/2 события, 1360/1024/810 px, мышь, Tab и пробел с полным клавиатурным доступом, сохранность YAML, отказ и повтор записи, новое событие, второй процесс, завершённая задача и другой проект. Свидетельства в design/README.md и src/ergasis/_dist/_tx022/cocoa. В полном прогоне Cocoa на общей экспериментальной версии был сбой фокуса меню связей TX-020. На базе 2ec3f62 сценарий связей пройден offscreen. Коммит TX-022 разрешён, завершение Goal после проверки в dev.
+reviews:
+  - round: 1
+    state: accepted
+    summary: Техническая приёмка Codex пройдена. Локальный dev содержит 60d7db6414e344d78c41a7e561de0ae7100920c3. Принятый вариант Mark all as read проверен в пяти колонках и двух проектах с перезапуском. Файлы совпадают с проверенным коммитом.
+    requested_by: Codex
+    requested_at: 2026-12-16T12:18:09Z
+    files:
+      src/ergasis/Main.qml: e41401b1875ad792d963b0a88ddc5f9d15415dea2763abde02cd576ee457dfa3
+      src/ergasis/workspace.cpp: 13b6c2f7510a5ae33ca4a439f1c64bc41622686ca38fe122f1ecde3f52599da4
+      src/ergasis/workspace.hpp: f52ea23f41a196883c0f5dfc08305f061f5721fc00f7c1595317e54ccd7bcdda
+      src/ergasis/tests/desktop_smoke.cpp: 0061ddfab594242792884532d1df92b4307dfef0e555bd06ad79a2fb0424e3b9
+      src/ergasis/tests/test_desktop.py: 677c6c70f48fb43217ab656989ea10958bb7b9177cc2543baa1b818def31fb0c
+      design/ergasis-tx022-01.png: 767fa8de89b8f9d4b86ceb342757f2be5d62d274d427311ced34365a3a1e76b8
+      design/ergasis-tx022-02.png: 54e9993890d0244917367b0d23d7dc6f12e2b8622c44386efd8e49f17f299334
+      design/ergasis-tx022-03.png: cc9ce595c4f718277c19511b0e0252e8335e26f61e1f4163d8b5aae54e204382
+      design/ergasis-tx022-03-stress.png: c8a630b04eeb17b01380a8b5f741f71b8ba7fdb399d121b0de7274ec8b136770
+      docs/designs/ergasis.md: d567d5c1bbbf6bca16c2bae8c999a59e0dcf0697c15301370fb6bab1ad717306
+    decision_by: Владелец
+    decision_at: 2026-12-16T12:18:23Z
+    note: Владелец 16.12.2026 в чате принял работающую TX-022 на 60d7db6 и поручил зафиксировать решение и закрыть карточку. Включение в dev проверено.

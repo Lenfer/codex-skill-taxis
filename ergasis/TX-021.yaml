@@ -1,0 +1,115 @@
+type: task
+tags:
+  - Эргазис
+  - Ревью
+  - Таксис
+id: TX-021
+caption: Показывать в ревью отчёт исполнителя с иллюстрациями и предпросмотром результата
+description: "На примере TX-018 «Фаланга» во втором раунде владелец получил 13 файлов и техническую сводку. Чтобы оценить результат, приходится самостоятельно искать и открывать изображения. В карточке ревью выводятся простой текст и строки файлов без предпросмотра.\n\nРазобрать путь от отправки результата до решения владельца. Воспроизвести и зафиксировать дополнительные сбои при просмотре, обсуждении и принятии решения. В Таксисе закрепить требования к отчёту исполнителя.\n\nКритерии приёмки\n- При открытии раунда виден отчёт с форматированием Markdown. Понятно, что изменилось, что проверено, какие есть ограничения и что предлагается оценить.\n- Для визуальных изменений исполнитель прикладывает иллюстрации с подписями по месту в тексте. Их можно увеличить и вернуться к отчёту без потери позиции.\n- Исходники и контрольные суммы доступны в отдельном сворачиваемом разделе. Проверка версии результата сохраняется.\n- В нативном клиенте на примере TX-018 можно оценить оба логотипа и их применение без открытия исходников. На тестовой карточке проверить обсуждение, возврат на доработку, повторное ревью, принятие и просмотр истории. Закрытую TX-018 не менять."
+status: completed
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-15T18:13:11Z
+    - actor: Codex
+      action: relations_changed
+      at: 2026-12-16T11:27:37Z
+      detail: TX-021 · TX-024
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T12:49:40Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-16T12:52:45Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T12:53:11Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T12:54:35Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:08:36Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:21:44Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:27:07Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T13:40:53Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T13:44:32Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T13:52:10Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T13:54:35Z
+links:
+  children:
+    - TX-024
+comments:
+  - id: 281641ef-7350-4e99-b307-03a6a0ae1a85
+    actor: ИИ
+    at: 2026-12-16T12:49:40Z
+    body: Сверка 16.12.2026. Принятая TX-024 закрыла галерею снимков с подписями, увеличением и возвратом. В docs/designs/ergasis-tx024.md Markdown явно оставлен за TX-021. В src/ergasis/Card.qml у Work summary стоит Text.PlainText, а ReviewGallery идёт отдельным блоком. Остались Markdown-отчёт с иллюстрациями по месту, требования к отчёту в Таксисе и подтверждение сценариев приёмки из описания на примере TX-018 и тестовой карточке. TX-018 не меняли.
+  - id: ed6a3d13-6b29-488d-b6d8-ae44fe984261
+    actor: ИИ
+    at: 2026-12-16T12:53:11Z
+    body: Взял в работу. codex/task/TX-021 создана от dev, включает TX-024 (6223a9f). Родитель для слияния — dev. TX-018 только для чтения.
+  - id: c4162be7-74aa-402e-9705-a769dea01b61
+    actor: ИИ
+    at: 2026-12-16T12:54:35Z
+    body: Черновик docs/designs/ergasis-tx021.md в /Users/lenfer/.codex/worktrees/tx021/codex-skill-taxis. TX-018 совпадает с общей карточкой побайтно. SHA-256 обоих основных PNG подтверждены, снимки применения в раунд 2 не включены. До Goldfish и Penpot ожидаю решение владельца о показе старых раундов. Предложил отдельные превью проверенных PNG и демонстрацию применения на тестовой копии.
+  - id: 7baf73c2-ddd5-4aa1-92d6-defabe0c90c9
+    actor: ИИ
+    at: 2026-12-16T13:08:36Z
+    body: "16.12.2026. Владелец принял отдельные превью старых PNG и демонстрацию применения на тестовой копии. EGM проверил docs/designs/ergasis-tx021.md, SHA-256 884e507aa1f4aeb0f086292c71e182f58364134149373ca46b7444a306e5d512. Повторная проверка исправлений пройдена. UX 01 на согласовании: https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=19debc6c-f692-80c5-8009-1b0170f19c33 . BrowserOS Neo и Penpot MCP, 48 слоёв в границах, экспорт design/ergasis-tx021-ux-01.png 944 × 746. Схематичные изображения, код не изменён."
+  - id: 7387a4f4-8866-4c24-b63d-e4c4129aa15e
+    actor: ИИ
+    at: 2026-12-16T13:21:44Z
+    body: "UX 01 принят. UI 02 передан на согласование 16.12.2026. Penpot https://penpot.nykhord.tech/?screen=viewer&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&section=interactions&frame-id=ac36e680-99ec-80c4-8009-1b02c274e56d . ID бордов (отчёт, история, стресс по 1024 и 1360): ac36e680-99ec-80c4-8009-1b02c274e56d, ac36e680-99ec-80c4-8009-1b02c7b7e365, ac36e680-99ec-80c4-8009-1b02cb7aec6e, ac36e680-99ec-80c4-8009-1b02d125791c, ac36e680-99ec-80c4-8009-1b02d6a3bc79, ac36e680-99ec-80c4-8009-1b02dac9f768. Все 178 верхних слоёв в границах, 12 экземпляров Enlarge. Контрольные PNG отчётов в design/. Историю и подписи проверил в BrowserOS Neo через viewer после тайм-аута экспорта и HTTP 500 Target crashed. Иллюстрации условные, нативная проверка впереди."
+  - id: e92aa022-b3a2-4914-9cf3-020bd112cf1e
+    actor: ИИ
+    at: 2026-12-16T13:27:07Z
+    body: Для интеграции TX-030. Дерево /Users/lenfer/.codex/worktrees/tx021/codex-skill-taxis. Main.qml и longTag не меняю. В tests/desktop_smoke.cpp затронута testGallery. Добавлен ReviewReport.qml, учесть новый файл вместе с CMakeLists.txt. UI 02 принят. Первый нативный тест отчёта прошёл, дорабатываю размер старых PNG. Отдельно отмечу готовность.
+  - id: dc7713c0-4d93-4461-a6d6-fb974506d24e
+    actor: Codex
+    at: 2026-12-16T13:40:53Z
+    body: "TX-030: можно брать TX-021 в общую проверку из /Users/lenfer/.codex/worktrees/tx021/codex-skill-taxis. Патч 0f73ddd37f0d проверен на 6223a9f, 17 файлов. В desktop_smoke.cpp правки testGallery и include QPainter. Новые ReviewReport.qml, tests/test_report.py. Полный Qt offscreen прошёл до усиления тестов. Идёт контрольный нативный прогон."
+  - id: c09595da-031b-4ff8-a2f7-da47d35dfd89
+    actor: Codex
+    at: 2026-12-16T13:54:35Z
+    body: Итог принят владельцем в Эргазисе и чате. codex/task/TX-021 cfafe22184559fe08107f38fb43e0eb2cd711bdc → dev 3b616d61868860a323ca62c3200bed823fa559ae. Включение TX-021 и TX-024 подтверждено git merge-base --is-ancestor. На этом SHA прошли Release, test_cli.py, полный tests/test_desktop.py Qt offscreen с TX-018 и смешанными кадрами, проверки навыка и git diff --check. На macOS отдельные оконные проверки галереи и отчёта прошли, при общем запуске наблюдалась потеря фокуса. TX-018 совпадает побайтно. dev освобождена для TX-030. Публикации нет.
+git:
+  branch: codex/task/TX-021
+reviews:
+  - round: 1
+    state: accepted
+    summary: "# Отчёт в ревью\nОцените расположение иллюстраций рядом с текстом и возврат из увеличения. Доступны сворачиваемые файлы и SHA-256.\n![Отчёт и иллюстрации, 1024 px](screenshot:1)\nВ старой карточке исходные PNG отделены от снимков. TX-018 осталась без изменений.\n![История TX-018 на копии, 1024 px](screenshot:2)\nРешение владельца остаётся справа.\n![Отчёт и решение, 1360 px](screenshot:3)\n## Техническая приёмка Codex\n- Патч 30a266270cc9 от 6223a9f воспроизведён, 17 файлов совпали. Ветка codex/task/TX-021 → dev вместе с ранее принятой TX-024.\n- Проверены CLI, нативные отчёты и галерея macOS, Qt offscreen полностью, возврат, обсуждение, повторное ревью, история, подмена и лимиты. Проверки навыка прошли.\n- Поддержано подмножество Markdown и локальные PNG. В обычных окнах встречалась потеря фокуса, раздельные прогоны отчёта и галереи прошли. Windows и Linux не запускались."
+    requested_by: Codex
+    requested_at: 2026-12-16T13:44:32Z
+    files:
+      ergasis/TX-021/TX-021-30a266270cc9.sha256: 4bfc72a9a7ae9fdd5fa2046ebc74438b0e6427bb874574f6100d7d39b9e96357
+      ergasis/TX-021/TX-021-30a266270cc9.patch: 30a266270cc96e756d99402db05e855db7343bf959da72a166f1b70dd0633d15
+      ergasis/TX-021/TX-021-round-1-1.png: c55f7bae982ecd7b7a3187320506148e9fb76f9b27e8a2d2efd5d401ebe1adaf
+      ergasis/TX-021/TX-021-round-1-2.png: 0490ea2099269befee4a816d64db31bb09294814598efe0375f68beaa08870b9
+      ergasis/TX-021/TX-021-round-1-3.png: 7a8e57a0bcd6e9cd62d3c261d6f0e352a6377c5e9f37f6c034142db5547fec94
+    screenshots:
+      - path: ergasis/TX-021/TX-021-round-1-1.png
+        caption: Отчёт и иллюстрации, 1024 px
+      - path: ergasis/TX-021/TX-021-round-1-2.png
+        caption: История TX-018 на копии, 1024 px
+      - path: ergasis/TX-021/TX-021-round-1-3.png
+        caption: Отчёт и решение, 1360 px
+    report_format: markdown-v1
+    report_sha256: a6981e3297054308c31b70392fa6cd96310b1d043d079ac83ed7747d1b35a74d
+    decision_by: Владелец
+    decision_at: 2026-12-16T13:52:10Z
+    note: ""

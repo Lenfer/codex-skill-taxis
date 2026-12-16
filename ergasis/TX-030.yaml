@@ -1,0 +1,103 @@
+type: task
+tags:
+  - Эргазис
+  - Доска
+  - UI
+id: TX-030
+caption: Показать теги отдельными чипами внизу плитки и унифицировать счётчики файлов и комментариев
+description: Проверить одну задачу в Backlog и In Progress с открытой и закрытой боковой панелью. Во всех колонках перенести теги из шапки вниз, каждому дать отдельный чип своего цвета. В обоих режимах показывать иконки файлов и комментариев с числами и доступными названиями. Проверить пустые, длинные и многочисленные теги, узкую плитку, нулевые и многозначные счётчики, совместимость с индикатором TX-029. Согласовать макет в Penpot до реализации.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-16T12:59:36Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-16T12:59:49Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T12:59:49Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:02:13Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:04:19Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:16:45Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:20:26Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:25:59Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T13:45:17Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T13:53:20Z
+      detail: Владелец принял в чате TX-030 v1 и поручил влить в dev. Решение записал Codex.
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T13:56:28Z
+git:
+  branch: codex/task/TX-030
+comments:
+  - id: 8a39c163-d0e9-4670-baf0-c0481b998cf2
+    actor: ИИ
+    at: 2026-12-16T12:59:49Z
+    body: Ветка codex/task/TX-030 создана от dev (0c806f4). В Main.qml:954 теги объединены через join, цвет берётся от первого. На строках 991–1016 иконки зависят от boardSplit (открыта боковая панель), не от статуса. Проверим матрицу 2 × 2 и место под бейдж TX-029.
+  - id: 4b6d3e9b-5117-43e1-9efe-1f767cfd04af
+    actor: ИИ
+    at: 2026-12-16T13:02:13Z
+    body: "16.12.2026. Проект docs/designs/ergasis-ui.md, blob 2b443c890ec61452f679447d238bb805bac7aba6. Две независимые проверки Goldfish по компоновке и доступности пройдены после уточнений. Сохраняем уровень, нули, отдельную строку событий до TX-029. В план тестов внесены перенос вместо усечения, подсказки, связи, клавиатура и озвучивание. git diff --check пройден. Следующий этап — макет Penpot. Исходник https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b"
+  - id: ab42aeac-b925-40f8-a179-8b788834f136
+    actor: ИИ
+    at: 2026-12-16T13:04:19Z
+    body: "16.12.2026. Через BrowserOS Neo открыт исходник «Эргазис · Design Pilot», подтверждён слой 10.11 · TX-022 · 03 · Доска · Принято. При подключении MCP: Multiple (2) Penpot MCP Plugin instances are connected. Своё подключение отключил, чужое оставил. Продолжить макет после освобождения общего MCP. Изменений в Penpot нет."
+  - id: 5caef000-f633-4660-ac1a-93b35c8a14cc
+    actor: ИИ
+    at: 2026-12-16T13:16:45Z
+    body: "Макет 01 ожидает приёмки дизайна. https://penpot.nykhord.tech/?screen=viewer&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&section=interactions&frame-id=79d4bdf0-d014-80b9-8009-1b01a871e701 Проверено в BrowserOS Neo при 100% 16.12.2026, 371 и 184 px, обе колонки, перенос, нули, без тегов. Снимок просмотрщика design/ergasis-tx030-01.png в ветке задачи. Это промежуточное согласование, реализация ещё не начата."
+  - id: 42133191-efe4-4863-bdf5-483514e5cf05
+    actor: ИИ
+    at: 2026-12-16T13:20:26Z
+    body: "Макет 02 заменяет 01 на согласовании. https://penpot.nykhord.tech/?screen=viewer&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&section=interactions&frame-id=21c9ab42-cb64-80cd-8009-1b045fa94cbc Индикатор перенесён в верхний правый угол по TX-029 UI 04, реализация в TX-029. Два Goldfish подтвердили согласованность спецификации 35d03796. Проверил в Neo при 100% 16.12.2026. Снимок design/ergasis-tx030-02.png. До реализации требуется приёмка макета 02."
+  - id: 5ff536c0-9ee9-4b3d-bb90-168ea623ef56
+    actor: ИИ
+    at: 2026-12-16T13:25:59Z
+    body: Владелец в чате принял второй макет TX-030 и поручил скоординировать общую реализацию визуальных исправлений. Приёмка дизайна, реализация в работе.
+  - id: dd734757-4272-4fa0-9b67-a3b0c0ccdc6a
+    actor: Codex
+    at: 2026-12-16T13:56:28Z
+    body: Codex · TX-030 v1. Принятый коммит codex/task/TX-030 83edc62c783685a9ebc35ee97d51465656afe26c включён в dev 6219f8e0c5f2d1fd4f38f620b6c9ad716860a812. merge-base --is-ancestor и git diff --check прошли, patch-id совпадает. На dev собраны ergasis, ergasis-cli и ergasis-smoke. test_desktop.py прошёл, включая галерею TX-024 и отчёт TX-021, отдельно повторены плитки и связи при 2×. В 10 кадрах до и после слияния различается только пульсация 8×8 индикатора событий. Ветка TX-029 уже включает 83edc62, её дальнейшие изменения проверяются отдельно. Публикации нет.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "TX-030 v1 · Макет 02. Под сроком и блокировкой каждый тег получил отдельный цветной чип. Значки файлов и комментариев с числами сохраняются во всех колонках при открытии и закрытии панели.\n\nТехническая приёмка Codex пройдена. Qt на macOS, offscreen, пять статусов, 810/1024/1360 px, 1× и 2×, нули, 12 вложений, 9 тегов, длинные слова, доступные имена, клавиатура и связи. test_desktop.py и git diff --check прошли. Сборка с текущей TX-021 на базе TX-024 прошла проверки отчёта и галереи. Озвучивание VoiceOver вручную не проверялось. До интеграции TX-029 остаётся строка New events.\n\nНа приёмку только TX-030 из codex/task/TX-030 в dev. Патч от 0c806f4 содержит Main.qml, два теста, спецификацию, описание дизайна и два снимка макетов. Применение и SHA-256 всех семи файлов проверены."
+    requested_by: Codex
+    requested_at: 2026-12-16T13:45:17Z
+    files:
+      ergasis/TX-030/TX-030-v1.patch: 1fba7b3bbf8e312edf29b2a846987f41365162c8c94b37c1bd553be7c14be9a1
+      ergasis/TX-030/TX-030-v1.sha256: 40d08b69aa667835351def2fa06aabb3e0c8b5840cecb531544296369d0b2fb1
+      ergasis/TX-030/TX-030-round-1-1.png: b0492fa35bd030f4650dd8da095ae973e528e37001c797473971c44d6a7589d6
+      ergasis/TX-030/TX-030-round-1-2.png: f49bb94320a46fcb5bd40fd9a049681d468cc330509dec7e48c74faea2afe77c
+      ergasis/TX-030/TX-030-round-1-3.png: 0e272451f2bb60080d04ae1915525b7b27211c049077105b098d38d4398c7d9b
+      ergasis/TX-030/TX-030-round-1-4.png: e72eb72982fad09af8f2314d773f7934deeb2736108d0bda391a8982377a7c6e
+    screenshots:
+      - path: ergasis/TX-030/TX-030-round-1-1.png
+        caption: Backlog · 12 файлов и 4 комментария
+      - path: ergasis/TX-030/TX-030-round-1-2.png
+        caption: In Progress · те же счётчики при открытой панели
+      - path: ergasis/TX-030/TX-030-round-1-3.png
+        caption: Blocked · причина и девять тегов
+      - path: ergasis/TX-030/TX-030-round-1-4.png
+        caption: Planned · окно 810 × 550, перенос и нули
+    decision_by: Владелец
+    decision_at: 2026-12-16T13:53:20Z
+    note: Владелец принял в чате TX-030 v1 и поручил влить в dev. Решение записал Codex.

@@ -1,0 +1,56 @@
+type: task
+tags:
+  - Таксис
+  - Эргазис
+id: TX-031
+caption: Создавать карточку по поручению и сразу переименовывать чат
+description: Вопрос без карточки, прямое поручение с карточкой, при сомнении интерактивный выбор. Сразу после получения ID собственной задачи переименовать текущий чат. Исключить дубли.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-16T13:04:55Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-16T13:05:22Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T13:05:22Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T13:08:02Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T13:08:58Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T14:16:38Z
+git:
+  branch: codex/task/TX-031
+comments:
+  - id: c8ec1db9-ea5f-4ed6-984a-edd9b9feb808
+    actor: ИИ
+    at: 2026-12-16T13:05:22Z
+    body: Ветка codex/task/TX-031 создана от dev (0c806f4). Codex подтвердил переименование сразу после create.
+  - id: 74360c7c-5b52-4c2c-8827-71f66d276936
+    actor: Codex
+    at: 2026-12-16T14:16:38Z
+    body: Принятые пять файлов совпали по SHA-256. codex/task/TX-031 f0fbc51da236425c5d387c0d4a093f7e65f06e81 включена в dev 8d7929286d1873e005df3cf60a9b8a2ff37c6611. Проверены git merge-base --is-ancestor, src/deploy/check.py, src/tests/test_cleanup.py, quick_validate.py. Локальная ветка подлежит удалению по поручению владельца.
+reviews:
+  - round: 1
+    state: accepted
+    summary: TX-031 v1. Codex технически принял изменения пяти файлов от 0c806f4. Вопрос без карточки, поручение с карточкой, при сомнении промпт. Название сразу после ID. Оба Goldfish подтвердили исключение Git для работы без карточки после повторной проверки. check.py, test_cleanup.py, quick_validate.py, diff --check прошли. Реально проверены create и set_thread_title на TX-031. Другие сценарии проверены по тексту. codex/task/TX-031 → dev. Глобальная копия не обновлялась.
+    requested_by: Codex
+    requested_at: 2026-12-16T13:08:02Z
+    files:
+      AGENTS.md: ab0bd8a1ec282181140b72afbcd3202f4fc4e77c95611b5b44e8964fd58c2953
+      README.md: 86efb110312afc061d984d1788053543eda4b54592c4c3f1c8eb2f9fdff2303a
+      docs/designs/taxis.md: ef2a9898ebfd2945c2ce701a1aa50c4b99ee5bd7024432a7f3a032bbde2914be
+      src/project-structure/SKILL.md: e8db2747e04b347ff5e2d56b686448f580400bb32e1193c654d3fd68a94d7290
+      src/project-structure/references/planning.md: 919a9416daf3d0a80d5c04b3f0af169a95d1ab4925bb20c1e0998ec41f12956c
+    decision_by: Владелец
+    decision_at: 2026-12-16T13:08:58Z
+    note: ""

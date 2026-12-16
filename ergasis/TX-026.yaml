@@ -1,0 +1,66 @@
+type: task
+tags:
+  - Таксис
+  - EGM
+id: TX-026
+caption: Убрать лишние согласования этапов Таксиса
+description: Самостоятельно выбирать режим, исправлять оба замечания Goldfish и повторять проверку без вопросов о переходах. Сохранить решения владельца, финальную приёмку и обязательные разрешения, включая Git. Проверить пакет и сценарии.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-16T12:18:46Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-16T12:18:59Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T12:18:59Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T12:22:27Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T12:33:39Z
+      detail: 1
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T12:33:48Z
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T12:36:15Z
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T12:41:26Z
+git:
+  branch: codex/task/TX-026
+comments:
+  - id: d83d3dc2-e77e-477c-b3fe-af1a6c06a1b6
+    actor: ИИ
+    at: 2026-12-16T12:18:59Z
+    body: Родитель codex/task/TX-026 — dev, база 60d7db6.
+  - id: 8c10050a-51c8-4dca-a8f0-e4614144df8c
+    actor: ИИ
+    at: 2026-12-16T12:22:27Z
+    body: Codex, 16.12.2026. Локальная техническая проверка пройдена. codex/task/TX-026 от dev 60d7db6, diff SHA-256 0f316354f9cf99861fa1dad3f09617f93545920249527425917af031d1b0e9d6. docs/designs/taxis.md (1722aa3a2c2d → f05d27ec9012), два раунда Goldfish по плану, отчёт в рабочем дереве tx026 _reports/implementation_readiness_report.md. Уточнены путь и приёмка, отдельная повторная полная вычитка в src/project-structure/references/planning.md и границы решений в SKILL.md. Независимая симуляция 8 сценариев без блокеров, включая два исправимых замечания без вопросов. check.py, test_cleanup.py, quick_validate (3 пути), git diff --check прошли. Изменены инструкции, UI не затронут. Глобальная установка не обновлялась. Коммиты исключены поручением, Goal открыт до разрешённой интеграции и проверки dev.
+  - id: cf37e698-064a-43bc-a184-06f780747e36
+    actor: Codex
+    at: 2026-12-16T12:33:48Z
+    body: Проверена интеграция codex/task/TX-026 → dev, обе ветки 6700deea4beaf16f6695e0c7a83a68d0142c7ac1. Дифф идентичен принятому, merge-base, check.py, test_cleanup.py, quick_validate и diff --check прошли. Удалённая публикация отклонена автоматической проверкой.
+  - id: cc496ebb-8de6-4019-bc3e-89128980af2d
+    actor: Codex
+    at: 2026-12-16T12:41:26Z
+    body: 16 декабря 2026 владелец явно разрешил публикацию TX-022 и TX-026 в GitHub origin/dev. Push выполнен, git ls-remote подтвердил 6700deea4beaf16f6695e0c7a83a68d0142c7ac1, обе версии достижимы. TX-019 в отправку не вошла.
+reviews:
+  - round: 1
+    state: accepted
+    summary: Владелец принял TX-026 в чате. Техническая проверка пройдена на dev 6700dee. Интеграция локальная, публикация в GitHub не выполнена.
+    requested_by: Codex
+    requested_at: 2026-12-16T12:33:39Z
+    files:
+      _reports/tx026-integration.md: 1615ec42e43deb10752ff741a6611a64ed52d24a9d8e5560df91c6017b61fd83
+    decision_by: Владелец
+    decision_at: 2026-12-16T12:36:15Z
+    note: ""
