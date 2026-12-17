@@ -1,5 +1,9 @@
 <RCC>
     <qresource prefix="/ergasis">
+        <file alias="robot.svg">../../design/assets/ergasis/robot.svg</file>
+        <file alias="owner.svg">../../design/assets/ergasis/owner.svg</file>
+        <file alias="undo.svg">../../design/assets/ergasis/undo.svg</file>
+        <file alias="redo.svg">../../design/assets/ergasis/redo.svg</file>
         <file alias="project-progress.svg">../../design/assets/ergasis/project-progress.svg</file>
         <file alias="project-review.svg">../../design/assets/ergasis/project-review.svg</file>
         <file alias="add-project.svg">../../design/assets/ergasis/add-project.svg</file>

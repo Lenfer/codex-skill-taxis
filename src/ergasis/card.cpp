@@ -7,7 +7,6 @@
 #include <QFile>
 #include <QCryptographicHash>
 #include <QGuiApplication>
-#include <QLocale>
 #include <QJsonDocument>
 #include <QSet>
 #include <QMimeData>
@@ -203,9 +202,171 @@ QString commentHtml(const QString &markdown)
 }
 }
 
-CardController::CardController(std::shared_ptr<Project> project, const Task &task, QObject *parent)
-    : QObject(parent), project(std::move(project)), task(task)
+struct Stamp {
+    QString path;
+    QByteArray revision, prefix;
+    size_t count = 0;
+    bool created = false;
+
+    static Stamp read(const Task &t, size_t limit = SIZE_MAX)
+    {
+        Stamp stamp;
+        stamp.path = t.relativePath;
+        stamp.revision = t.revision;
+        const auto meta = t.data["meta"];
+        if (!meta || !meta.IsMap())
+            return stamp;
+        const auto events = meta["history"];
+        stamp.count = std::min(items(events), limit);
+        QCryptographicHash hash(QCryptographicHash::Sha256);
+        for (size_t i = 0; i < stamp.count; ++i) {
+            const auto event = events[i];
+            hash.addData(QByteArray::fromStdString(YAML::Dump(event)));
+            stamp.created |= event.IsMap() && value(event["action"]) == "created";
+        }
+        stamp.prefix = hash.result();
+        return stamp;
+    }
+
+    bool matches(const Task &t) const
+    {
+        if (path != t.relativePath)
+            return false;
+        if (revision == t.revision)
+            return true;
+        const auto current = read(t, count);
+        return created && count == current.count && prefix == current.prefix;
+    }
+};
+
+using Fields = QMap<QString, QString>; // Null means an absent key. Values are YAML fragments.
+struct Edit {
+    Fields before, after;
+    QString comment, operation, target, inverse, previous;
+    QMap<QString, Stamp> endpoints;
+    QMap<QString, QByteArray> images;
+    bool planning = false;
+};
+
+struct EditHistory {
+    QList<Edit> undo, redo;
+    Stamp stamp;
+    LinkReceipt receipt;
+    Edit pending;
+    int direction = 0;
+
+    void reserve(int move)
+    {
+        auto &to = move < 0 ? redo : undo;
+        to.reserve(to.size() + 1);
+    }
+    void publish(Edit edit, int move = 0)
+    {
+        if (move < 0)
+            undo.removeLast();
+        else if (move > 0)
+            redo.removeLast();
+        else
+            redo.clear();
+        (move < 0 ? redo : undo).append(std::move(edit));
+    }
+};
+
+// A blocker lives inside links. Preserve unrelated link fields on replay.
+static QString fragment(const YAML::Node &data, const QString &key)
 {
+    const auto fields = key == "blocked_reason" ? data["links"] : data;
+    if (!fields || !fields.IsMap())
+        return {};
+    const auto node = fields[key.toStdString()];
+    return node.IsDefined() ? QString::fromStdString(YAML::Dump(node)) : QString();
+}
+
+static void assignField(YAML::Node data, const QString &key, const QString &text)
+{
+    auto fields = key == "blocked_reason" ? data["links"] : data;
+    if (text.isNull())
+        fields.remove(key.toStdString());
+    else
+        fields[key.toStdString()] = YAML::Load(text.toStdString());
+}
+
+static Edit difference(const YAML::Node &before, const YAML::Node &after, const QStringList &keys)
+{
+    Edit edit;
+    for (const auto &key : keys) {
+        const auto a = fragment(before, key), b = fragment(after, key);
+        if (a != b || key == "status") {
+            edit.before[key] = a;
+            edit.after[key] = b;
+        }
+    }
+    return edit;
+}
+
+static int locate(const YAML::Node &notes, const QString &id, const QString &legacy = {})
+{
+    int found = -1;
+    for (size_t i = 0; i < items(notes); ++i) {
+        const auto note = notes[i];
+        if (!note.IsMap() || (id.isEmpty() ? commentReference(note, 0) != legacy : value(note["id"]) != id))
+            continue;
+        require(found < 0, "Ambiguous comment. Compare the saved discussion before editing.");
+        found = int(i);
+    }
+    return found;
+}
+
+std::shared_ptr<EditHistory> CardController::makeHistory()
+{
+    return std::make_shared<EditHistory>();
+}
+
+static void settleLink(EditHistory &history, const Project &fresh);
+
+void CardController::syncHistory(const Task &current)
+{
+    auto &h = *history;
+    if (h.receipt.published) {
+        settleLink(h, Project::load(projectPath()));
+    } else if (!h.stamp.path.isEmpty() && !h.stamp.matches(current)) {
+        h = {};
+        captionConflict.clear();
+    }
+    h.stamp = Stamp::read(current);
+}
+
+void CardController::copyDraft(const QString &text)
+{
+    QGuiApplication::clipboard()->setText(text);
+}
+
+bool CardController::discardEdit()
+{
+    return perform([&] {
+        *project = Project::load(projectPath());
+        captionConflict.clear();
+        fieldChoices.clear();
+        const auto current = project->find(task.id);
+        if (!current) {
+            missing = true;
+            *history = {};
+            return;
+        }
+        task = *current;
+        syncHistory(task);
+        emit reloadRequested();
+    });
+}
+
+CardController::CardController(std::shared_ptr<Project> project, const Task &task, QObject *parent, std::shared_ptr<EditHistory> session)
+    : QObject(parent), project(std::move(project)), task(task), history(session ? session : makeHistory())
+{
+    try {
+        syncHistory(task);
+    } catch (const std::exception &error) {
+        feedback = QString::fromUtf8(error.what());
+    }
     verifyVersion();
 }
 
@@ -231,6 +392,7 @@ bool CardController::refresh()
 {
     const auto *latest = project->find(task.id);
     if (!latest) {
+        *history = {};
         missing = true;
         feedback = "This task was removed from the project index.";
         emit changed();
@@ -244,6 +406,7 @@ bool CardController::refresh()
             verifyVersion();
             return false;
         }
+        syncHistory(*latest);
         task = *latest;
         staleReview = false;
         feedback.clear();
@@ -255,14 +418,45 @@ bool CardController::refresh()
     return true;
 }
 
-void CardController::commit(YAML::Node data, const Task &before)
+void CardController::commit(YAML::Node data, const Task &before, const QStringList &keys,
+                            const QString &commentId, const QString &previousBody)
 {
     require(!missing, "This task was removed from the project index.");
-    adopt(project->save(before, std::move(data)));
+    require(!history->receipt.published, "Retry the interrupted link change first.");
+    require(history->stamp.matches(before), "Task replaced. Copy or discard your input.");
+    auto edit = difference(before.data, data, keys);
+    if (!commentId.isEmpty()) {
+        edit.comment = commentId;
+        edit.before["body"] = previousBody;
+        edit.after["body"] = value(data["comments"][locate(data["comments"], commentId)]["body"]);
+    }
+    const bool record = !edit.before.isEmpty();
+    if (!record && !keys.isEmpty()) {
+        syncHistory(before);
+        adopt(before);
+        return;
+    }
+    if (record) {
+        for (const auto &path : staged) {
+            if (values(before.data["attachments"]).contains(path) || !values(data["attachments"]).contains(path))
+                continue;
+            QFile file(project->localFile(path));
+            require(file.open(QIODevice::ReadOnly), "Cannot read inserted image.");
+            edit.images[path] = QCryptographicHash::hash(file.readAll(), QCryptographicHash::Sha256).toHex();
+        }
+        history->reserve(0);
+    }
+    auto result = project->save(before, std::move(data));
+    if (record)
+        history->publish(std::move(edit));
+    else
+        history->redo.clear();
+    adopt(std::move(result));
 }
 
 void CardController::adopt(Task updated)
 {
+    history->stamp = Stamp::read(updated);
     task = std::move(updated);
     for (auto &stored : project->tasks)
         if (stored.id == task.id) {
@@ -399,9 +593,9 @@ QVariantMap CardController::card() const
             {"decision", decisions.value(state, state)}, {"summary", value(round["summary"])},
             {"note", value(round["note"])}, {"files", resultFiles}, {"screenshots", remaining},
             {"blocks", blocks}, {"checksums", checksums.join("\n\n")}, {"author", actorLabel(value(round["decision_by"]))},
-            {"time", stamp.isValid() ? stamp.toLocalTime().toString("dd.MM · HH:mm") : QString()},
+            {"time", stamp.isValid() ? stamp.toLocalTime().toString("dd.MM.yyyy · HH:mm") : QString()},
             {"requestAuthor", actorLabel(value(round["requested_by"]))},
-            {"requestTime", requestStamp.isValid() ? requestStamp.toLocalTime().toString("dd.MM, HH:mm") : QString()},
+            {"requestTime", requestStamp.isValid() ? requestStamp.toLocalTime().toString("dd.MM.yyyy, HH:mm") : QString()},
             {"version", version}});
     }
     for (const auto &relative : values(task.data["attachments"]) + staged) {
@@ -423,8 +617,8 @@ QVariantMap CardController::card() const
             const auto actor = value(note["actor"]);
             const auto body = value(note["body"]);
             const auto at = QDateTime::fromString(value(note["at"]), Qt::ISODate).toLocalTime();
-            comments.append(QVariantMap{{"actor", actorLabel(actor)}, {"body", body}, {"html", commentHtml(body)},
-                {"time", at.toString("dd.MM · HH:mm")}, {"ai", actor != "Владелец"},
+            comments.append(QVariantMap{{"actor", actor.isEmpty() ? "Unknown" : actorLabel(actor)}, {"owner", actor == "Владелец"}, {"body", body}, {"html", commentHtml(body)},
+                {"time", at.toString("dd.MM.yyyy · HH:mm")}, {"ai", actor == "ИИ" || actor == "AI" || actor == "Codex"},
                 {"reference", commentReference(note, index)}, {"id", value(note["id"])}, {"replyTo", value(note["reply_to"])}});
         }
     const auto meta = task.data["meta"];
@@ -440,7 +634,7 @@ QVariantMap CardController::card() const
             const auto entry = entries[i - 1];
             const auto at = QDateTime::fromString(value(entry["at"]), Qt::ISODate).toLocalTime();
             const auto action = value(entry["action"]);
-            history.append(QVariantMap{{"event", eventNames.value(action, action)}, {"time", at.toString("dd.MM · HH:mm")},
+            history.append(QVariantMap{{"event", eventNames.value(action, action)}, {"time", at.toString("dd.MM.yyyy · HH:mm")},
                 {"actor", actorLabel(value(entry["actor"]))}});
         }
     }
@@ -468,8 +662,8 @@ QVariantMap CardController::card() const
     for (const auto &candidate : project->tasks)
         if (candidate.id != task.id)
             relationChoices.append(QVariantMap{{"id", candidate.id}, {"label", candidate.id + " · " + candidate.caption}});
-    const auto date = QLocale(QLocale::English, QLocale::UnitedKingdom).toString(task.due, "d MMMM yyyy");
-    return {{"id", task.id}, {"project", project->name}, {"caption", task.caption},
+    const auto date = task.due.toString("dd.MM.yyyy");
+    return {{"canUndo", !this->history->undo.isEmpty()}, {"canRedo", !this->history->redo.isEmpty()}, {"id", task.id}, {"project", project->name}, {"caption", task.caption},
         {"status", statusLabel(project->visibleStatus(task))}, {"statusId", project->visibleStatus(task)},
         {"savedStatus", task.status}, {"staleReview", staleReview}, {"captionConflict", captionConflict},
         {"due", task.due.toString(Qt::ISODate)},
@@ -482,14 +676,214 @@ QVariantMap CardController::card() const
         {"root", QUrl::fromLocalFile(project->root.absolutePath() + '/')}, {"invalidVersion", invalidVersion}};
 }
 
+static QString membership(const Project &project, const QString &id, const QString &op, const QString &other)
+{
+    const auto links = project.linkIndex();
+    if (op == "parent" || op.endsWith("_child")) {
+        const auto parents = links.value(op == "parent" ? id : other).parents;
+        if (parents.size() > 1)
+            throw std::runtime_error(("Resolve conflicting parents via CLI parent: " + parents.join(", ")).toStdString());
+        return parents.value(0);
+    }
+    const auto row = links.value(id);
+    return (op.endsWith("_block") ? row.blocks : row.dependsOn).contains(other) ? other : QString();
+}
+
+static void settleLink(EditHistory &h, const Project &fresh)
+{
+    if (!h.receipt.published)
+        return;
+    for (auto it = h.pending.endpoints.begin(); it != h.pending.endpoints.end(); ++it) {
+        const auto endpoint = fresh.find(it.key());
+        require(endpoint && endpoint->revision == h.receipt.written.value(it->path, it->revision),
+                "Link recovery is uncertain. Compare the affected tasks before continuing.");
+        it.value() = Stamp::read(*endpoint);
+    }
+    h.publish(std::move(h.pending), h.direction);
+    h.receipt = {};
+}
+
+static void writeLink(EditHistory &h, Project &project, const QString &id, Edit edit, int move)
+{
+    LinkReceipt receipt;
+    const auto op = move < 0 ? edit.inverse : edit.operation;
+    const auto target = move < 0 ? edit.previous : edit.target;
+    for (auto it = edit.endpoints.cbegin(); it != edit.endpoints.cend(); ++it)
+        receipt.expected[it.key()] = it->revision;
+    h.reserve(move);
+    h.pending = std::move(edit);
+    h.direction = move;
+    h.receipt = receipt;
+    project.editRelation(id, receipt.expected.value(id), op, target, "Владелец", &h.receipt);
+    project = Project::load(project.root.absolutePath());
+    settleLink(h, project);
+}
+
 bool CardController::editRelation(const QString &operation, const QString &other)
 {
     return perform([&] {
-        project->editRelation(task.id, task.revision, operation, other);
-        *project = Project::load(projectPath());
-        refresh();
-        emit committed();
+        auto fresh = Project::load(projectPath());
+        if (history->receipt.published) {
+            settleLink(*history, fresh);
+        } else {
+            Edit edit;
+            edit.operation = operation;
+            edit.target = other;
+            const auto old = membership(*project, task.id, operation, other);
+            const bool parent = operation == "parent";
+            const bool add = operation.startsWith("add_");
+            const auto next = parent ? other : add ? (operation.endsWith("_child") ? task.id : other) : QString();
+            const auto current = membership(fresh, task.id, operation, other);
+            if (current != next) {
+                if (current != old)
+                    throw std::runtime_error(("Link changed. Saved: " + current + " · Proposed: " + next).toStdString());
+                edit.before["link"] = old;
+                edit.after["link"] = next;
+                edit.inverse = parent ? operation : (add ? "remove_" : "add_") + operation.section('_', 1);
+                edit.previous = parent ? old : other;
+                for (const auto &id : {task.id, other, old}) {
+                    if (id.isEmpty())
+                        continue;
+                    const auto prior = project->find(id);
+                    const auto now = fresh.find(id);
+                    require(prior && now && Stamp::read(*prior).matches(*now), "Link endpoint changed. Reload first.");
+                    edit.endpoints[id] = Stamp::read(*now);
+                }
+                writeLink(*history, fresh, task.id, edit, 0);
+            }
+        }
+        require(fresh.find(task.id), "Task no longer available.");
+        *project = std::move(fresh);
+        adopt(*project->find(task.id));
+        emit reloadRequested();
     }, "Links saved");
+}
+
+bool CardController::resolveReplay(const QString &choice)
+{
+    if (!captionConflict.value("replay").toBool())
+        return false;
+    const bool redo = captionConflict.value("redo").toBool();
+    auto &stack = redo ? history->redo : history->undo;
+    if (stack.isEmpty())
+        return false;
+    if (choice == "disk") {
+        stack.removeLast();
+        captionConflict.clear();
+        return discardEdit();
+    }
+    acceptingReplay = true;
+    const bool ok = replay(redo);
+    acceptingReplay = false;
+    return ok;
+}
+
+bool CardController::replay(bool redo)
+{
+    return perform([&] {
+        auto &h = *history;
+        auto fresh = Project::load(projectPath());
+        if (h.receipt.published) {
+            settleLink(h, fresh);
+            *project = std::move(fresh);
+            adopt(*project->find(task.id));
+            emit reloadRequested();
+            return;
+        }
+        const auto current = fresh.find(task.id);
+        if (!current || !h.stamp.matches(*current)) {
+            h = {};
+            require(false, "Task removed or replaced. History cleared.");
+        }
+        auto &stack = redo ? h.redo : h.undo;
+        require(!stack.isEmpty(), "No more edits.");
+        auto edit = stack.last();
+        const int move = redo ? 1 : -1;
+        auto &from = redo ? edit.before : edit.after;
+        auto &to = redo ? edit.after : edit.before;
+        const auto compare = [&](const QString &key, const QString &actual) {
+            if (actual != from.value(key) && actual != to.value(key)) {
+                if (acceptingReplay && captionConflict.value("field") == key && captionConflict.value("saved") == actual) {
+                    from[key] = actual;
+                } else {
+                    if (key == "link" || key == "status")
+                        throw std::runtime_error((key + " changed. Saved: " + actual + " · Proposed: " + to[key]).toStdString());
+                    captionConflict = {{"field", key}, {"label", key}, {"saved", actual}, {"draft", to[key]},
+                                       {"replay", true}, {"redo", redo}};
+                    require(false, "Compare the saved value with the proposed edit.");
+                }
+            }
+            return actual != to[key];
+        };
+        const auto needed = [&](bool changed) {
+            if (!changed) {
+                captionConflict.clear();
+                stack.removeLast();
+                require(false, "Already changed on disk. Skipped this step.");
+            }
+        };
+        h.reserve(move);
+        if (!edit.operation.isEmpty()) {
+            for (auto it = edit.endpoints.begin(); it != edit.endpoints.end(); ++it) {
+                const auto endpoint = fresh.find(it.key());
+                if (!endpoint || !it->matches(*endpoint)) {
+                    stack.removeLast();
+                    require(false, "Linked task replaced. Skipped this step.");
+                }
+                it.value() = Stamp::read(*endpoint);
+            }
+            needed(compare("link", membership(fresh, task.id, edit.operation, edit.target)));
+            writeLink(h, fresh, task.id, edit, move);
+            *project = std::move(fresh);
+            adopt(*project->find(task.id));
+        } else {
+            Task updated;
+            if (edit.planning) {
+                if (current->status != "planned" && current->status != "backlog") {
+                    for (auto *list : {&h.undo, &h.redo})
+                        list->removeIf([](const Edit &e) { return e.planning; });
+                    require(false, "Task left planning. Planning steps retired.");
+                }
+                needed(compare("status", current->status));
+                updated = fresh.changeStatus(*current, to["status"], {}, "Владелец");
+            } else {
+                auto data = YAML::Clone(current->data);
+                if (!edit.comment.isEmpty()) {
+                    const int index = locate(data["comments"], edit.comment);
+                    if (index < 0) {
+                        for (auto *list : {&h.undo, &h.redo})
+                            list->removeIf([&](const Edit &e) { return e.comment == edit.comment; });
+                        require(false, "Comment removed. Skipped comment edits.");
+                    }
+                    auto entry = data["comments"][index];
+                    require(value(entry["actor"]) == "Владелец", "Comment ownership changed.");
+                    needed(compare("body", value(entry["body"])));
+                    entry["body"] = to["body"].toStdString();
+                    entry["edited_at"] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate).toStdString();
+                    recordEvent(data, "comment_edited", edit.comment);
+                } else {
+                    bool changed = false;
+                    for (const auto &key : to.keys()) {
+                        if (compare(key, fragment(current->data, key))) {
+                            assignField(data, key, to[key]);
+                            changed = true;
+                        } else if (key != "status") {
+                            // An externally satisfied field must not become our inverse.
+                            from.remove(key);
+                            to.remove(key);
+                        }
+                    }
+                    needed(changed);
+                    recordEvent(data, "updated");
+                }
+                updated = fresh.replayFields(*current, data, to.contains("type") && to["type"].isNull(), edit.images, redo);
+            }
+            h.publish(std::move(edit), move);
+            adopt(updated);
+        }
+        captionConflict.clear();
+        emit reloadRequested();
+    }, redo ? "Redone" : "Undone");
 }
 
 QVariantMap CardController::prepareDeletion()
@@ -747,10 +1141,12 @@ bool CardController::save(QQuickTextDocument *editor, const QString &caption, co
         const auto fresh = Project::load(projectPath());
         const auto *latest = fresh.find(task.id);
         require(latest && latest->relativePath == task.relativePath, "The task is no longer available at its previous path.");
+        require(history->stamp.matches(*latest), "Task replaced. Copy or discard your input.");
         const bool editedTitle = title != task.caption;
         const auto previousDue = task.due.toString(Qt::ISODate);
         const auto latestDue = latest->due.toString(Qt::ISODate);
         const bool editedDue = due != previousDue;
+        const auto originalDescription = task.description;
         const bool editedDescription = doc.isModified();
         const auto markdown = editedDescription ? editorMarkdown(doc) : QString();
         const auto applyField = [&](const QString &key, const QString &label, const QString &previous,
@@ -784,14 +1180,16 @@ bool CardController::save(QQuickTextDocument *editor, const QString &caption, co
                 data["due_date"] = due.toStdString();
         }
         recordEvent(data, "updated");
-        commit(data, *latest);
+        commit(data, *latest, {"caption", "due_date", "description"});
+        doc.setModified(false);
         captionConflict.clear();
         fieldChoices.clear();
         staleReview = false;
         forgetSavedImages();
         verifyVersion();
-        emit reloadRequested();
-    }, "Task saved");
+        if (task.description != (editedDescription ? markdown : originalDescription))
+            emit reloadRequested();
+    });
 }
 
 bool CardController::loadComment(QQuickTextDocument *editor, const QString &reference)
@@ -803,24 +1201,46 @@ bool CardController::loadComment(QQuickTextDocument *editor, const QString &refe
         auto &doc = document(editor);
         doc.setBaseUrl(QUrl::fromLocalFile(project->root.absolutePath() + '/'));
         readMarkdown(doc, value(note["body"]));
+        doc.setModified(false);
+        commentRef = reference;
     });
 }
 
-bool CardController::post(QQuickTextDocument *editor, const QString &reference, bool edit)
+bool CardController::post(QQuickTextDocument *editor, const QString &reference, bool edit,
+                          const QString &choice, const QString &compared)
 {
     return perform([&] {
         auto &doc = document(editor);
-        const auto markdown = editorMarkdown(doc);
+        auto markdown = editorMarkdown(doc);
         require(!markdown.trimmed().isEmpty(), "Enter a comment.");
         const auto fresh = Project::load(projectPath());
         const auto *latest = fresh.find(task.id);
-        require(latest && latest->relativePath == task.relativePath, "The task is no longer available at its previous path.");
+        require(latest && history->stamp.matches(*latest), "Task changed identity. Copy or discard your input.");
         auto data = YAML::Clone(latest->data);
         auto notes = data["comments"];
         YAML::Node entry;
         const auto now = QDateTime::currentDateTimeUtc().toString(Qt::ISODate).toStdString();
+        QString previous;
+        int index = -1;
+        require(!edit || !reference.isEmpty(), "Choose a comment to edit.");
         if (!reference.isEmpty()) {
-            auto original = notes[commentIndex(notes, reference)];
+            const auto old = task.data["comments"];
+            const auto base = old[commentIndex(old, reference)];
+            const auto id = value(base["id"]);
+            const auto legacy = commentReference(base, 0);
+            locate(old, id, legacy);
+            index = locate(notes, id, legacy);
+            require(index >= 0, "This comment was removed or changed. Copy or discard your input.");
+            auto original = notes[index];
+            previous = value(original["body"]);
+            if (edit && (previous != value(base["body"]) || !choice.isEmpty()) && previous != markdown) {
+                if (choice.isEmpty() || compared != previous) {
+                    captionConflict = {{"field", "comment"}, {"label", "Comment"}, {"saved", previous}, {"draft", markdown}};
+                    require(false, "Compare the saved comment with your draft.");
+                }
+                if (choice == "disk")
+                    markdown = previous;
+            }
             if (edit)
                 require(value(original["actor"]) == "Владелец", "You can edit only your own comments.");
             if (value(original["id"]).isEmpty())
@@ -842,9 +1262,19 @@ bool CardController::post(QQuickTextDocument *editor, const QString &reference, 
         if (!edit)
             notes.push_back(entry);
         recordEvent(data, edit ? "comment_edited" : "commented", value(entry["id"]));
-        commit(data, *latest);
+        if (edit && previous == markdown)
+            adopt(*latest);
+        else
+            commit(data, *latest, {}, edit ? value(entry["id"]) : QString(), previous);
         forgetSavedImages();
-        doc.clear();
+        if (edit) {
+            captionConflict.clear();
+            commentRef = commentReference(task.data["comments"][index], index);
+            doc.setModified(false);
+        } else {
+            doc.clear();
+            commentRef.clear();
+        }
         emit reloadRequested();
     }, edit ? "Comment saved" : "Comment posted");
 }
@@ -855,7 +1285,10 @@ bool CardController::editMetadata(const QString &type, const QStringList &tags, 
     return perform([&] {
         require(expectedRevision.toLatin1() == task.revision, "This task changed. Reopen its properties to edit the latest version.");
         auto data = YAML::Clone(task.data);
-        data["type"] = type.toStdString();
+        if (type != value(task.data["type"])) {
+            require(taskTypes().contains(type), "Select a valid task type.");
+            data["type"] = type.toStdString();
+        }
         YAML::Node normalized(YAML::NodeType::Sequence);
         QStringList seen;
         for (const auto &entry : tags) {
@@ -865,13 +1298,28 @@ bool CardController::editMetadata(const QString &type, const QStringList &tags, 
                 seen.append(tag);
             }
         }
-        data["tags"] = normalized;
-        if (level.trimmed().isEmpty())
-            data.remove("level");
-        else
-            data["level"] = level.trimmed().toStdString();
-        recordEvent(data, "updated");
-        commit(data, task);
+        if (seen != task.tags)
+            data["tags"] = normalized;
+        if (level != value(task.data["level"])) {
+            if (level.trimmed().isEmpty())
+                data.remove("level");
+            else
+                data["level"] = level.trimmed().toStdString();
+        }
+        const auto fresh = Project::load(projectPath());
+        const auto *latest = fresh.find(task.id);
+        require(latest, "Task removed.");
+        const auto edit = difference(task.data, data, {"level", "tags", "type"});
+        auto merged = YAML::Clone(latest->data);
+        for (const auto &key : edit.before.keys()) {
+            const auto current = fragment(latest->data, key);
+            if (current != edit.before[key] && current != edit.after[key])
+                throw std::runtime_error((key + " changed. Saved: " + current + " · Draft: " + edit.after[key]).toStdString());
+            assignField(merged, key, edit.after[key]);
+        }
+        recordEvent(merged, "updated");
+        commit(merged, *latest, {"level", "tags", "type"});
+        emit reloadRequested();
     }, "Task properties saved");
 }
 
@@ -886,16 +1334,54 @@ bool CardController::changeStatus(const QString &target)
             if (git.waitForFinished(4000) && git.exitCode() == 0)
                 branch = QString::fromUtf8(git.readAllStandardOutput()).trimmed();
         }
-        adopt(project->changeStatus(task, target, branch, "Владелец"));
+        Edit edit;
+        edit.planning = target == "planned" || target == "backlog";
+        edit.before["status"] = task.status;
+        edit.after["status"] = target;
+        history->reserve(0);
+        const auto fresh = Project::load(projectPath());
+        const auto current = fresh.find(task.id);
+        require(current && history->stamp.matches(*current), "Task replaced. Reload first.");
+        if (current->status == target) {
+            adopt(*current);
+            emit reloadRequested();
+            return;
+        }
+        require(current->status == task.status, "Status changed. Check the current task.");
+        auto updated = project->changeStatus(*current, target, branch, "Владелец");
+        if (edit.planning)
+            history->publish(std::move(edit));
+        else {
+            history->undo.removeIf([](const Edit &entry) { return entry.planning; });
+            history->redo.clear();
+        }
+        adopt(updated);
         verifyVersion();
+        emit reloadRequested();
     }, "Status saved");
 }
 
 bool CardController::setBlockedReason(const QString &reason)
 {
     return perform([&] {
-        adopt(project->setBlockedReason(task, reason, "Владелец"));
+        const auto fresh = Project::load(projectPath());
+        const auto current = fresh.find(task.id);
+        require(current && history->stamp.matches(*current), "Task replaced. Check the current task.");
+        const auto saved = fragment(current->data, "blocked_reason");
+        const auto proposed = reason.trimmed();
+        const auto reasonText = saved.isNull() ? QString() : value(YAML::Load(saved.toStdString()));
+        if (reasonText == proposed && (current->status != "blocked" || !proposed.isEmpty())) {
+            adopt(*current);
+            return;
+        }
+        if (current->status != task.status || saved != fragment(task.data, "blocked_reason"))
+            throw std::runtime_error(("Blocker changed. Saved: " + reasonText + " · Draft: " + proposed).toStdString());
+        history->reserve(0);
+        auto updated = project->setBlockedReason(*current, reason, "Владелец");
+        history->publish(difference(current->data, updated.data, {"blocked_reason", "status"}));
+        adopt(updated);
         verifyVersion();
+        emit reloadRequested();
     }, "Blockers updated");
 }
 

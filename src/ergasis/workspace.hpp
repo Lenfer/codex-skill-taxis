@@ -9,6 +9,7 @@
 #include <QVariantList>
 #include <memory>
 
+struct EditHistory;
 class Workspace final : public QObject {
     Q_OBJECT
     Q_PROPERTY(QVariantList projects READ projects NOTIFY changed)
@@ -40,6 +41,7 @@ signals:
 
 private:
     std::shared_ptr<Project> project;
+    QHash<QString, QHash<QString, std::shared_ptr<EditHistory>>> histories;
     QVariantList directories;
     QString feedback;
     QHash<QString, QHash<QString, QVariantList>> changes;

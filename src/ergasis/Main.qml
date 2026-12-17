@@ -103,13 +103,20 @@ ApplicationWindow {
     }
 
     function dateLabel(date, compact = false) {
-        return date ? Qt.locale("en_GB").toString(new Date(date + "T12:00:00"), compact ? "d MMM" : "d MMMM yyyy") : "—"
+        return date ? date.split("-").reverse().join(".") : "—"
     }
     function indexOf(id) {
         for (let i = 0; i < cards.count; ++i)
             if (cards.get(i).taskId === id)
                 return i
         return -1
+    }
+    function flushCards(resume) {
+        for (let i = 0; i < cards.count; ++i) {
+            const view = cardViews.itemAt(i)
+            if (view && (view.deferComposition(resume) || !view.flush())) return false
+        }
+        return true
     }
     function hasDrafts() {
         for (let i = 0; i < cards.count; ++i) {
@@ -125,11 +132,13 @@ ApplicationWindow {
         confirm.open()
     }
     function selectView(index) {
+        if (!flushCards(() => selectView(index))) return
         viewIndex = index
         activeId = ""
     }
     function showTask(id) { openTask(id, false) }
     function openTask(id, disclose) {
+        if (!flushCards(() => openTask(id, disclose))) return
         const reveal = () => {
             const view = cardViews.itemAt(indexOf(id))
             if (view && view.visible && view.waitingChanges.length)
@@ -169,6 +178,7 @@ ApplicationWindow {
             open()
     }
     function pin(id) {
+        if (!flushCards(() => pin(id))) return
         const index = indexOf(id)
         if (index < 0)
             return
@@ -178,6 +188,7 @@ ApplicationWindow {
         activeId = id
     }
     function selectTab(id) {
+        if (!flushCards(() => selectTab(id))) return
         activeId = id
     }
     function removeCard(id) {
@@ -193,6 +204,7 @@ ApplicationWindow {
             selectTab("")
     }
     function closeCard(id) {
+        if (!flushCards(() => closeCard(id))) return
         const index = indexOf(id)
         const view = index < 0 ? null : cardViews.itemAt(index)
         if (view && view.dirty)
@@ -201,6 +213,7 @@ ApplicationWindow {
             removeCard(id)
     }
     function openProject(path) {
+        if (!flushCards(() => openProject(path))) return
         if (workspace.projects.some(project => project.selected && String(project.path) === String(path)))
             return
         const open = () => {
@@ -218,6 +231,7 @@ ApplicationWindow {
             open()
     }
     onClosing: event => {
+        if (!quitConfirmed && !flushCards(() => window.close())) { event.accepted = false; return }
         if (!quitConfirmed && hasDrafts()) {
             event.accepted = false
             confirmDiscard("Quit Ergasis", () => { quitConfirmed = true; window.close() })
@@ -334,10 +348,11 @@ ApplicationWindow {
         required property var entry
         objectName: review ? "projectReviewCount" : "projectProgressCount"
         readonly property string title: review ? "In Review" : "In Progress"
-        readonly property string value: entry.error ? "–" : String(review ? entry.review : entry.progress)
+        readonly property string value: entry.error || count === 0 ? "–" : String(count)
+        readonly property int count: review ? entry.review : entry.progress
         spacing: 3
         Accessible.role: Accessible.StaticText
-        Accessible.name: title + ": " + (entry.error || value)
+        Accessible.name: title + ": " + (entry.error || String(count))
         Image {
             objectName: "projectCountIcon"
             anchors.verticalCenter: parent.verticalCenter
@@ -516,8 +531,8 @@ ApplicationWindow {
                     objectName: "project-" + modelData.name
                     readonly property string details: modelData.name + " · " + decodeURI(String(modelData.path))
                         + (modelData.error ? "\n" + modelData.error : "")
-                    Accessible.name: details + ", " + progress.title + " " + progress.value
-                        + ", " + reviewCount.title + " " + reviewCount.value
+                    Accessible.name: details + ", " + progress.title + " " + progress.count
+                        + ", " + reviewCount.title + " " + reviewCount.count
                     ToolTip.visible: hovered && !projectActions.visible
                     ToolTip.text: details
                     ToolTip.delay: 450
@@ -535,29 +550,14 @@ ApplicationWindow {
                             projectActions.popup(point.position.x, point.position.y)
                         }
                     }
-                    Menu {
+                    ActionMenu {
                         id: projectActions
-                        width: 98; padding: 3
-                        background: Rectangle { radius: 7; color: "#282828"; border.color: "#484848" }
-                        MenuItem {
-                            id: deleteProject
-                            objectName: "deleteProject-" + projectEntry.modelData.name
-                            ToolTip.visible: projectActions.visible && !enabled
-                            ToolTip.text: "Switch projects first"
-                            enabled: !projectEntry.modelData.selected
-                            text: "Delete"
-                            Accessible.name: "Delete " + projectEntry.modelData.name + " from project list"
-                            Accessible.description: enabled ? "Keep files on disk" : "Switch projects first"
-                            implicitHeight: 30
-                            background: Rectangle { radius: 5; color: deleteProject.highlighted ? "#40302f" : "transparent" }
-                            contentItem: Row {
-                                spacing: 9
-                                opacity: deleteProject.enabled ? 1 : 0.45
-                                Image { anchors.verticalCenter: parent.verticalCenter; width: 13; height: 13; source: "qrc:/ergasis/delete-project.svg" }
-                                Label { anchors.verticalCenter: parent.verticalCenter; text: deleteProject.text; color: "#ff8888" }
-                            }
-                            onTriggered: workspace.disconnectProject(projectEntry.modelData.path)
-                        }
+                        actionName: "deleteProject-" + projectEntry.modelData.name
+                        accessibleLabel: "Delete " + projectEntry.modelData.name + " from project list"
+                        description: "Keep files on disk"
+                        available: !projectEntry.modelData.selected
+                        disabledHint: "Switch projects first"
+                        onInvoked: workspace.disconnectProject(projectEntry.modelData.path)
                     }
                     background: Rectangle {
                         radius: 7
