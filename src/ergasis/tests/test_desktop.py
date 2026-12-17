@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 
-def run(binary, sample, captures, startup=False):
+def run(binary, sample, captures, startup=False, model=False):
     repository = Path(__file__).resolve().parents[3]
     attachments = sample / "ergasis" / "OS-005"
     attachments.mkdir(exist_ok=True, parents=True)
@@ -98,6 +98,17 @@ reviews:
     else:
         captures.mkdir(parents=True, exist_ok=True)
         args = [str(sample), str(captures)]
+    if not startup:
+        cli = binary.with_name("ergasis-cli" + binary.suffix)
+        if not cli.is_file():
+            raise FileNotFoundError(cli)
+        env["ERGASIS_TEST_CLI"] = str(cli)
+    if model:
+        target = sample / "ergasis/OS-012.yaml"
+        target.write_text(target.read_text().replace("completed", "backlog"))
+        for flag in ("--model-only", "--model-restart"):
+            subprocess.run([str(binary), *args, flag], env=env, check=True, timeout=60)
+        return
     subprocess.run([str(binary), *args], env=env, check=True, timeout=90)
 
 
@@ -317,6 +328,9 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="ergasis-desktop-test-") as directory:
         scratch = Path(directory).resolve()
         mode = sys.argv[2] if len(sys.argv) > 2 else None
+        if mode == "--model-only":
+            run(Path(sys.argv[1]).resolve(), scratch / "model", scratch / "shots", model=True)
+            sys.exit(0)
         startup = mode == "--startup"
         captures = Path(mode).resolve() if mode and not startup else scratch / "captures"
         binary = Path(sys.argv[1]).resolve()

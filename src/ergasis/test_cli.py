@@ -77,6 +77,9 @@ def main(binary, root):
     note = cli("show", a, "--section", "comments")[0]
     cli("comment", a, "--body", "reply", "--reply-to", note["id"])
     assert cli("show", a, "--section", "comments")[1]["reply_to"] == note["id"]
+    before_links = (card_file.read_bytes(), (project / "ergasis" / f"{b}.yaml").read_bytes())
+    cli("update", a, "--revision", brief["revision"], "--relation", "add_dependency", "--other", b, ok=False)
+    assert before_links == (card_file.read_bytes(), (project / "ergasis" / f"{b}.yaml").read_bytes())
     cli("update", a, "--relation", "add_dependency", "--other", b)
     assert cli("show", a)["visible_status"] == "blocked"
     cli("start", a, "--branch", "feature/work", ok=False)

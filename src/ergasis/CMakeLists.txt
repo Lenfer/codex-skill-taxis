@@ -61,7 +61,7 @@ qt_add_qml_module(ergasis
     URI Ergasis
     RESOURCE_PREFIX /ergasis
     NO_RESOURCE_TARGET_PATH
-    QML_FILES Main.qml Card.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
+    QML_FILES Main.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
 )
 target_compile_features(ergasis PRIVATE cxx_std_20)
 target_link_libraries(ergasis PRIVATE Qt6::Quick Qt6::QuickControls2 yaml-cpp::yaml-cpp)
@@ -78,6 +78,7 @@ option(ERGASIS_BUILD_DESKTOP_TESTS "Build the native desktop regression executab
 if(ERGASIS_BUILD_DESKTOP_TESTS)
     find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
     add_executable(ergasis-smoke tests/desktop_smoke.cpp ${ergasis_desktop_sources})
+    target_compile_definitions(ergasis-smoke PRIVATE ERGASIS_TEST_FAULTS)
     target_include_directories(ergasis-smoke PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_compile_features(ergasis-smoke PRIVATE cxx_std_20)
     target_link_libraries(ergasis-smoke PRIVATE Qt6::Quick Qt6::QuickControls2 Qt6::Test yaml-cpp::yaml-cpp)
@@ -86,7 +87,7 @@ if(ERGASIS_BUILD_DESKTOP_TESTS)
     endif()
     qt_add_resources(ergasis-smoke "desktop_test_qml"
         PREFIX "/ergasis"
-        FILES Main.qml Card.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
+        FILES Main.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
     )
 endif()
 

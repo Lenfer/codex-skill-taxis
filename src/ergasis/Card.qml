@@ -24,13 +24,137 @@ Item {
     property bool pinned: false
     property bool ready: false
     property string due: ""
+    onDueChanged: if (ready && !saving && due !== item.due) flush()
     property string commentReference: ""
     property bool editingComment: false
     property var item: controller.card
     readonly property bool cardDirty: ready && (titleField.text !== item.caption || due !== item.due
         || description.input.textDocument.modified)
-    readonly property bool dirty: cardDirty || (ready && (composer.input.length > 0 || note.text.trim() !== ""))
-    onDirtyChanged: controller.editing = dirty
+    readonly property bool commentDirty: ready && editingComment && composer.input.textDocument.modified
+    readonly property bool dirty: cardDirty || commentDirty || (!editingComment && composer.input.length > 0) || note.text.trim() !== ""
+    readonly property bool narrow: width < 560
+    readonly property string heading: (item.type ? item.type + " / " : "") + item.id
+    readonly property string saveState: cardDirty || commentDirty || saving ? "Saving…" : controller.message || "Saved"
+    property bool saving: false
+    property bool failed: false
+    readonly property bool composing: ready && (titleField.inputMethodComposing || description.input.inputMethodComposing
+        || (editingComment && composer.input.inputMethodComposing) || levelInput.inputMethodComposing || blockerInput.inputMethodComposing)
+    readonly property bool editing: dirty || editingComment || metadataDialog.visible || blockerDialog.visible || composing || !!item.captionConflict.replay
+    onEditingChanged: controller.editing = editing
+    onComposingChanged: if (composing) autosave.stop(); else schedule()
+    function schedule() {
+        if (ready && !saving && !composing) autosave.restart()
+    }
+    Timer { id: autosave; interval: 500; onTriggered: shell.flush() }
+    function flush(choice = "") {
+        if (!ready || saving) return true
+        if (item.captionConflict.replay) {
+            if (!choice) return false
+            failed = !controller.resolveReplay(choice)
+            return !failed
+        }
+        autosave.stop()
+        if (composing) {
+            Qt.inputMethod.commit()
+            if (composing) return false
+            autosave.stop()
+        }
+        saving = true
+        let ok = true
+        if (cardDirty || due !== item.due || (choice && !commentDirty) || (failed && item.captionConflict.field === "caption")) {
+            ok = controller.save(description.input.textDocument, titleField.text, due,
+                                 choice, item.captionConflict.saved || "", item.captionConflict.field || "")
+            if (ok) {
+                if (titleField.text.trim() !== item.caption || choice === "disk" || !titleField.activeFocus)
+                    titleField.text = item.caption
+                due = item.due
+            }
+        }
+        if (ok && commentDirty) {
+            ok = controller.post(composer.input.textDocument, commentReference, true, choice, item.captionConflict.saved || "")
+            if (ok) {
+                commentReference = controller.activeComment()
+                if (choice === "disk") controller.loadComment(composer.input.textDocument, commentReference)
+            }
+        }
+        if (ok && metadataDialog.visible && metadataDialog.pending) ok = metadataDialog.apply()
+        if (ok && blockerDialog.visible && blockerInput.text.trim() !== item.blockedReason)
+            ok = controller.setBlockedReason(blockerInput.text)
+        if (!ok && item.captionConflict.field) {
+            section = 0
+            cardScroll.contentY = 0
+        }
+        if (!ok && !metadataDialog.visible && !blockerDialog.visible) {
+            if (commentDirty) composer.input.forceActiveFocus()
+            else if (titleField.text !== item.caption) titleField.forceActiveFocus()
+            else description.input.forceActiveFocus()
+        }
+        failed = !ok
+        saving = false
+        return ok
+    }
+    property var deferredAction: null
+    function deferComposition(action) {
+        if (deferredAction) return true
+        if (!composing) return false
+        deferredAction = action
+        Qt.inputMethod.commit()
+        Qt.callLater(() => {
+            const pendingAction = deferredAction
+            deferredAction = null
+            if (!composing && pendingAction) pendingAction()
+        })
+        return true
+    }
+    function replay(forward) {
+        if (deferComposition(() => replay(forward)) || !flush()) return
+        if (editingComment) {
+            editingComment = false
+            commentReference = ""
+            composer.input.clear()
+        }
+        if (forward ? item.canRedo : item.canUndo) {
+            controller.replay(forward)
+            if (item.captionConflict.replay) { section = 0; cardScroll.contentY = 0 }
+        }
+    }
+    function historyKey(event) {
+        if (event.matches(StandardKey.Undo) || event.matches(StandardKey.Redo)) {
+            event.accepted = true
+            replay(event.matches(StandardKey.Redo))
+        }
+    }
+    Shortcut {
+        sequences: [StandardKey.Undo]
+        enabled: shell.visible && !note.activeFocus && !composer.input.activeFocus && !description.input.activeFocus && !titleField.activeFocus && !metadataDialog.visible && !blockerDialog.visible
+        onActivated: shell.replay(false)
+    }
+    Shortcut {
+        sequences: [StandardKey.Redo]
+        enabled: shell.visible && !note.activeFocus && !composer.input.activeFocus && !description.input.activeFocus && !titleField.activeFocus && !metadataDialog.visible && !blockerDialog.visible
+        onActivated: shell.replay(true)
+    }
+    Dialog {
+        id: discardEdit
+        title: "Discard unsaved edit?"
+        anchors.centerIn: parent
+        modal: true
+        standardButtons: Dialog.Discard | Dialog.Cancel
+        onDiscarded: {
+            if (shell.controller.discardEdit()) {
+                if (shell.editingComment) {
+                    shell.editingComment = false
+                    shell.commentReference = ""
+                    composer.input.clear()
+                }
+                shell.failed = false
+                if (shell.item.missing) {
+                    shell.ready = false
+                    shell.closeRequested()
+                }
+            }
+        }
+    }
     onVisibleChanged: controller.displayed = visible
     Component.onCompleted: {
         controller.displayed = visible
@@ -48,8 +172,9 @@ Item {
 
     function loadCard() {
         ready = false
-        titleField.text = item.caption
-        due = item.due
+        autosave.stop()
+        titleField.text = controller.card.caption
+        due = controller.card.due
         controller.load(description.input.textDocument)
         ready = true
     }
@@ -754,6 +879,8 @@ Item {
                 ScrollBar.vertical: ScrollBar {}
                 TextEdit {
                     id: edit
+                    onTextChanged: if (edit === description.input || shell.editingComment) shell.schedule()
+                    onActiveFocusChanged: if (!activeFocus && shell.ready && !shell.failed && (shell.cardDirty || shell.commentDirty)) shell.flush()
                     Component.onCompleted: editorFrame.ready()
                     width: parent.width
                     height: Math.max(editorFrame.editorMinimum, contentHeight + 10)
@@ -768,6 +895,7 @@ Item {
                     selectionColor: "#405b57"
                     Keys.priority: Keys.BeforeItem
                     Keys.onPressed: event => {
+                        if (edit === description.input || shell.editingComment) shell.historyKey(event)
                         if (!readOnly && event.matches(StandardKey.Paste)) {
                             event.accepted = true
                             shell.controller.paste(textDocument, cursorPosition)
@@ -812,6 +940,26 @@ Item {
 
     Dialog {
         id: metadataDialog
+        closePolicy: Popup.NoAutoClose
+        property bool pending: false
+        function apply() {
+            if (!pending) return true
+            if (!shell.controller.editMetadata(selectedType, tags, levelInput.text, expectedRevision)) {
+                saveError = shell.controller.message
+                return false
+            }
+            expectedRevision = shell.item.revision
+            selectedType = shell.item.type
+            if (JSON.stringify(tags) !== JSON.stringify(Array.from(shell.item.tags))) tags = Array.from(shell.item.tags)
+            if (!levelInput.activeFocus) levelInput.text = shell.item.level
+            saveError = ""
+            pending = false
+            return true
+        }
+        function change() {
+            pending = true
+            shell.flush()
+        }
         property string selectedType
         property var tags: []
         property string expectedRevision
@@ -821,8 +969,13 @@ Item {
         function combinedTags() {
             return Array.from(new Set(tags.concat(pendingTags)))
         }
+        function removeTag(index) {
+            tags = tags.filter((tag, i) => i !== index)
+            change()
+        }
         function addTags() {
             tags = combinedTags()
+            change()
             tagsInput.clear()
             tagsInput.forceActiveFocus()
             Qt.callLater(() => {
@@ -857,6 +1010,7 @@ Item {
             }
         }
         onAboutToShow: {
+            pending = false
             expectedRevision = shell.item.revision
             saveError = ""
             selectedType = shell.item.taskTypes.indexOf(shell.item.type) >= 0 ? shell.item.type : ""
@@ -897,7 +1051,7 @@ Item {
                             text: shell.typeLabelFor(modelData)
                             Accessible.role: Accessible.RadioButton
                             Accessible.checked: selected
-                            onClicked: metadataDialog.selectedType = modelData
+                            onClicked: { metadataDialog.selectedType = modelData; metadataDialog.change() }
                             contentItem: Caption {
                                 text: typeChoice.text
                                 color: typeChoice.selected ? shell.mint : shell.mainText
@@ -968,7 +1122,7 @@ Item {
                                         Accessible.name: "Remove tag " + tagCell.modelData
                                         ToolTip.visible: hovered
                                         ToolTip.text: Accessible.name
-                                        onClicked: metadataDialog.tags = metadataDialog.tags.filter((tag, i) => i !== tagCell.index)
+                                        onClicked: metadataDialog.removeTag(tagCell.index)
                                         contentItem: Caption {
                                             id: chipLabel
                                             text: tagChip.text
@@ -1036,6 +1190,8 @@ Item {
             }
             TextField {
                 id: levelInput
+                onTextEdited: { metadataDialog.pending = true; shell.schedule() }
+                onEditingFinished: if (metadataDialog.pending) shell.flush()
                 objectName: "metadataPriority"
                 Layout.fillWidth: true
                 Layout.topMargin: 12
@@ -1069,36 +1225,27 @@ Item {
                 Layout.bottomMargin: 8
                 Item { Layout.fillWidth: true }
                 Action {
-                    text: "Cancel"
-                    padding: 0
-                    leftPadding: 6
-                    bottomPadding: 4
-                    quiet: true
-                    Layout.preferredWidth: 72
-                    labelWeight: Font.DemiBold
-                    onClicked: metadataDialog.reject()
+                    visible: metadataDialog.saveError !== ""
+                    text: "Discard"
+                    onClicked: { metadataDialog.pending = false; shell.failed = false; metadataDialog.close() }
                 }
                 Action {
-                    id: saveMetadata
+                    id: doneMetadata
                     labelWeight: Font.DemiBold
                     padding: 0
                     bottomPadding: 2
-                    objectName: "saveMetadata"
-                    text: "Save"
+                    objectName: "doneMetadata"
+                    text: "Done"
                     primary: true
                     Layout.preferredWidth: 97
-                    enabled: metadataDialog.selectedType !== ""
                     background: Rectangle {
                         radius: 6
-                        color: !saveMetadata.enabled ? "#282828" : saveMetadata.hovered ? "#ff7777" : "#ff6363"
-                        border.color: saveMetadata.activeFocus ? shell.mint : "transparent"
+                        color: !doneMetadata.enabled ? "#282828" : doneMetadata.hovered ? "#ff7777" : "#ff6363"
+                        border.color: doneMetadata.activeFocus ? shell.mint : "transparent"
                     }
                     onClicked: {
-                        if (shell.controller.editMetadata(metadataDialog.selectedType, metadataDialog.combinedTags(),
-                                                           levelInput.text, metadataDialog.expectedRevision))
-                            metadataDialog.close()
-                        else
-                            metadataDialog.saveError = shell.controller.message
+                        if (metadataDialog.pendingTags.length) metadataDialog.addTags()
+                        if (shell.flush()) metadataDialog.close()
                     }
                 }
             }
@@ -1111,19 +1258,28 @@ Item {
         title: "Blocker"
         width: Math.min(parent.width - 30, 420)
         modal: true
-        standardButtons: Dialog.Cancel
+        closePolicy: Popup.NoAutoClose
         onAboutToShow: blockerInput.text = shell.item.blockedReason
         contentItem: ColumnLayout {
             TextField {
                 id: blockerInput
+                onTextEdited: shell.schedule()
                 Layout.fillWidth: true
                 placeholderText: "What's blocking this task?"
             }
             Action {
-                text: "Save"
+                text: "Done"
                 primary: true
-                enabled: blockerInput.text.trim() !== ""
-                onClicked: if (shell.controller.setBlockedReason(blockerInput.text)) blockerDialog.close()
+                onClicked: if (shell.flush()) blockerDialog.close()
+            }
+            Action {
+                text: "Discard"
+                visible: shell.failed
+                onClicked: { autosave.stop(); shell.failed = false; blockerDialog.close() }
+            }
+            Caption {
+                visible: shell.failed
+                text: shell.controller.message
             }
         }
     }
@@ -1245,7 +1401,7 @@ Item {
                     Layout.preferredHeight: shell.embeddedReview ? 46 : 53
                     Caption {
                         visible: shell.embeddedReview
-                        text: shell.item.id
+                        text: shell.heading
                         Layout.bottomMargin: shell.embeddedReview ? 2 : 0
                         color: shell.muted
                         font.family: shell.monoFontFamily
@@ -1253,7 +1409,7 @@ Item {
                         Layout.rightMargin: 16
                     }
                     Caption {
-                        visible: shell.embeddedReview
+                        visible: shell.embeddedReview && !shell.narrow
                         text: shell.item.status
                         color: "#eab658"
                         font.pixelSize: 12
@@ -1281,40 +1437,87 @@ Item {
                         ToolTip.text: Accessible.name
                         onClicked: shell.pinRequested()
                     }
-                    Caption { visible: !shell.embeddedReview; text: shell.item.project + "   ›   " + shell.item.id; color: shell.muted }
-                    Chip {
+                    Caption {
+                        visible: !shell.embeddedReview && !shell.narrow
+                        text: shell.item.project + "   ›"
+                        color: shell.muted
+                        Layout.maximumWidth: 96
+                        Layout.minimumWidth: 0
+                        wrapMode: Text.NoWrap
+                        elide: Text.ElideRight
+                        ToolTip.visible: projectHover.hovered && truncated
+                        ToolTip.text: shell.item.project
+                        HoverHandler { id: projectHover }
+                    }
+                    Caption {
                         visible: !shell.embeddedReview
+                        objectName: "cardIndex"
+                        text: shell.heading
+                        color: shell.mainText
+                        Layout.minimumWidth: implicitWidth
+                        wrapMode: Text.NoWrap
+                    }
+                    Chip {
+                        visible: !shell.embeddedReview && !shell.narrow
                         text: shell.item.status
                         ink: shell.item.statusId === "in_review" ? "#dbc8f8" : "#c3ecdb"
                         fill: shell.item.statusId === "in_review" ? "#332c48" : "#283f39"
                     }
                     Item { visible: !shell.embeddedReview; Layout.fillWidth: true }
-                    Caption { text: shell.controller.message; color: shell.muted; elide: Text.ElideRight; Layout.maximumWidth: 250; wrapMode: Text.NoWrap }
-                    Action {
-                        objectName: "saveCard"
-                        text: "Save"
-                        visible: !shell.embeddedReview || shell.cardDirty
-                        enabled: shell.cardDirty && !shell.item.missing
-                        onClicked: {
-                            if (shell.controller.save(description.input.textDocument, titleField.text, shell.due))
-                                titleField.text = shell.item.caption
+                    Caption {
+                        visible: !shell.failed && !shell.narrow
+                        text: shell.saveState
+                        ToolTip.visible: truncated && stateHover.hovered
+                        ToolTip.text: text
+                        HoverHandler { id: stateHover }
+                        color: shell.mint
+                        elide: Text.ElideRight
+                        Layout.maximumWidth: 120
+                        wrapMode: Text.NoWrap
+                    }
+                    Repeater {
+                        model: ["undo", "redo"]
+                        delegate: Action {
+                            required property string modelData
+                            objectName: modelData + "Card"
+                            quiet: true
+                            implicitWidth: 30
+                            Accessible.name: modelData === "undo" ? "Undo" : "Redo"
+                            ToolTip.visible: hovered
+                            ToolTip.text: Accessible.name
+                            enabled: modelData === "undo" ? shell.item.canUndo || shell.cardDirty || shell.commentDirty : shell.item.canRedo
+                            contentItem: Item {
+                                Image {
+                                    anchors.centerIn: parent
+                                    width: 18; height: 18
+                                    source: "qrc:/ergasis/" + modelData + ".svg"
+                                    opacity: parent.parent.enabled ? 1 : 0.35
+                                }
+                            }
+                            onClicked: shell.replay(modelData === "redo")
                         }
                     }
                     Action {
                         objectName: "taskActions"
                         text: "⋯"; quiet: true; labelOffset: 1
                         Accessible.name: "Task actions"
-                        onClicked: taskActions.open()
-                        Menu {
+                        onClicked: if (shell.flush()) taskActions.popup(width - taskActions.width, height + 3)
+                        Keys.onPressed: event => {
+                            if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
+                                clicked()
+                                event.accepted = true
+                            }
+                        }
+                        ActionMenu {
                             id: taskActions
-                            MenuItem {
-                                objectName: "requestDeleteTask"
-                                text: "Delete task"
-                                enabled: !shell.dirty && !shell.item.missing
-                                onTriggered: {
-                                    deletionDialog.plan = shell.controller.prepareDeletion()
-                                    deletionDialog.open()
-                                }
+                            label: "Delete task"
+                            actionName: "requestDeleteTask"
+                            accessibleLabel: "Delete task"
+                            available: !shell.dirty && !shell.item.missing
+                            disabledHint: "Finish editing first"
+                            onInvoked: {
+                                deletionDialog.plan = shell.controller.prepareDeletion()
+                                deletionDialog.open()
                             }
                         }
                     }
@@ -1332,6 +1535,24 @@ Item {
                         onClicked: shell.closeRequested()
                     }
                 }
+                Caption {
+                    visible: shell.narrow || shell.failed
+                    Layout.leftMargin: 20
+                    Layout.rightMargin: 20
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 6
+                    textFormat: Text.PlainText
+                    color: shell.failed ? "#ff8888" : shell.mint
+                    text: shell.failed ? shell.controller.message : shell.saveState
+                }
+                RowLayout {
+                    visible: shell.failed
+                    Layout.leftMargin: 20
+                    Layout.bottomMargin: 8
+                    Action { text: "Retry"; primary: true; onClicked: shell.flush() }
+                    Action { text: "Copy draft"; onClicked: shell.controller.copyDraft(shell.commentDirty ? composer.input.text : titleField.text + "\n" + shell.due + "\n" + description.input.text) }
+                    Action { text: "Discard edit"; onClicked: discardEdit.open() }
+                }
                 Line { visible: !shell.embeddedReview }
                 Flickable {
                     id: cardScroll
@@ -1348,6 +1569,9 @@ Item {
                         spacing: 12
                         TextEdit {
                             id: titleField
+                            onTextChanged: shell.schedule()
+                            onActiveFocusChanged: if (!activeFocus && shell.ready && shell.cardDirty && !shell.failed) shell.flush()
+                            Keys.onPressed: event => shell.historyKey(event)
                             objectName: "caption"
                             Layout.fillWidth: true
                             color: shell.mainText
@@ -1379,7 +1603,7 @@ Item {
                                 Repeater {
                                     model: [
                                         {label:"Current value", value:shell.item.captionConflict.saved, button:"Keep saved version", choice:"disk"},
-                                        {label:"Your draft", value:shell.item.captionConflict.field === "caption" ? titleField.text : shell.item.captionConflict.draft,
+                                        {label:"Your draft", value:shell.item.captionConflict.field === "caption" && !shell.item.captionConflict.replay ? titleField.text : shell.item.captionConflict.draft,
                                          button:"Keep my draft", choice:"draft"}
                                     ]
                                     delegate: ColumnLayout {
@@ -1388,7 +1612,7 @@ Item {
                                         Layout.minimumWidth: 0
                                         Caption { text: modelData.label; font.bold: true }
                                         Caption {
-                                            text: modelData.value || ""
+                                            text: shell.item.captionConflict.field === "due" && modelData.value ? modelData.value.split("-").reverse().join(".") : modelData.value || ""
                                             textFormat: Text.PlainText
                                             Layout.fillWidth: true
                                         }
@@ -1396,9 +1620,7 @@ Item {
                                             objectName: modelData.choice === "draft" ? "resolveCaptionDraft" : "resolveCaptionDisk"
                                             text: modelData.button
                                             primary: modelData.choice === "draft"
-                                            onClicked: shell.controller.save(description.input.textDocument, titleField.text, shell.due,
-                                                                             modelData.choice, shell.item.captionConflict.saved || "",
-                                                                             shell.item.captionConflict.field || "")
+                                            onClicked: shell.flush(modelData.choice)
                                         }
                                     }
                                 }
@@ -1412,8 +1634,8 @@ Item {
                             Action {
                                 text: shell.item.status
                                 quiet: true
-                                enabled: !shell.dirty && !shell.item.missing && shell.item.savedStatus !== "completed"
-                                onClicked: statusActions.open()
+                                enabled: !shell.item.missing && shell.item.savedStatus !== "completed"
+                                onClicked: if (shell.flush()) statusActions.open()
                                 Menu {
                                     id: statusActions
                                     width: 220
@@ -1449,8 +1671,9 @@ Item {
                                 id: dateButton
                                 objectName: "dueDateButton"
                                 quiet: true
-                                text: shell.due ? Qt.locale("en_GB").toString(new Date(shell.due + "T12:00:00"), "d MMMM yyyy") : "Choose date"
+                                text: shell.due ? shell.due.split("-").reverse().join(".") : "Choose date"
                                 onClicked: {
+                                    if (!shell.flush()) return
                                     const current = shell.due ? new Date(shell.due + "T12:00:00") : new Date()
                                     dateGrid.year = current.getFullYear()
                                     dateGrid.month = current.getMonth()
@@ -1537,8 +1760,8 @@ Item {
                                     text: shell.item.level ? "Edit · " + shell.item.level : "Edit"
                                     Accessible.name: "Edit task properties"
                                     quiet: true
-                                    enabled: !shell.dirty && !shell.item.missing
-                                    onClicked: metadataDialog.open()
+                                    enabled: !shell.item.missing
+                                    onClicked: if (shell.flush()) metadataDialog.open()
                                 }
                             }
                         }
@@ -1562,7 +1785,7 @@ Item {
                             RowLayout {
                                 Layout.fillWidth: true
                                 Caption { text: "♧  Attachments"; font.weight: Font.Medium; Layout.fillWidth: true }
-                                Action { quiet: true; text: "+"; Accessible.name: "Add attachment"; onClicked: attachmentPicker.open() }
+                                Action { quiet: true; text: "+"; Accessible.name: "Add attachment"; onClicked: if (shell.flush()) attachmentPicker.open() }
                             }
                             Flow {
                                 Layout.fillWidth: true
@@ -1609,6 +1832,7 @@ Item {
                                         Accessible.role: Accessible.PageTab
                                         Accessible.name: modelData
                                         function activate() {
+                                            if (!shell.flush()) return
                                             shell.section = index
                                             if (index === 4)
                                                 shell.controller.verifyVersion()
@@ -1655,7 +1879,12 @@ Item {
                                             width: 26; height: 26; radius: 13
                                             Layout.alignment: Qt.AlignTop
                                             color: messageBox.modelData.ai ? "#2b4b45" : "#303e59"
-                                            Caption { anchors.centerIn: parent; text: messageBox.modelData.ai ? "AI" : "O"; font.pixelSize: 10; font.bold: true }
+                                            Image {
+                                                anchors.centerIn: parent
+                                                width: 18; height: 18
+                                                source: messageBox.modelData.ai ? "qrc:/ergasis/robot.svg" : messageBox.modelData.owner ? "qrc:/ergasis/owner.svg" : ""
+                                            }
+                                            Caption { anchors.centerIn: parent; visible: !messageBox.modelData.ai && !messageBox.modelData.owner; text: "?" }
                                         }
                                         ColumnLayout {
                                             Layout.fillWidth: true
@@ -1676,7 +1905,8 @@ Item {
                                                 }
                                                 Action {
                                                     quiet: true
-                                                    visible: !messageBox.modelData.ai
+                                                    visible: messageBox.modelData.owner
+                                                    objectName: "editComment-" + messageBox.modelData.id
                                                     text: "Edit"
                                                     enabled: !shell.cardDirty && composer.input.length === 0
                                                     onClicked: {
@@ -1710,16 +1940,17 @@ Item {
                                 id: composer
                                 input.objectName: "commentEditor"
                                 placeholder: shell.commentReference ? "Write a reply…" : "Write a comment…"
-                                submitText: shell.editingComment ? "Save" : "Post"
+                                submitText: shell.editingComment ? "Done" : "Post"
                                 onSubmit: {
-                                    if (!shell.cardDirty && shell.controller.post(input.textDocument, shell.commentReference, shell.editingComment)) {
+                                    if (shell.flush() && (shell.editingComment || shell.controller.post(input.textDocument, shell.commentReference, false))) {
+                                        input.clear()
                                         shell.commentReference = ""
                                         shell.editingComment = false
                                     }
                                 }
                             }
                             Action {
-                                visible: shell.commentReference !== ""
+                                visible: shell.commentReference !== "" && !shell.editingComment
                                 text: "Cancel"
                                 onClicked: {
                                     composer.input.clear()
@@ -1783,7 +2014,7 @@ Item {
                                                     quiet: true
                                                     enabled: !shell.dirty
                                                     Accessible.name: "Remove link to " + modelData.id
-                                                    onClicked: shell.controller.editRelation(relationGroup.modelData.remove,
+                                                    onClicked: if (shell.flush()) shell.controller.editRelation(relationGroup.modelData.remove,
                                                         relationGroup.modelData.remove === "parent" ? "" : modelData.id)
                                                 }
                                             }
@@ -1793,13 +2024,15 @@ Item {
                                             text: relationGroup.modelData.label + "…"
                                             visible: !relationGroup.selecting
                                             enabled: !shell.dirty && shell.item.relationChoices.length > 0
-                                            onClicked: relationGroup.selecting = true
+                                            onClicked: if (shell.flush()) relationGroup.selecting = true
                                         }
                                         RowLayout {
                                             visible: relationGroup.selecting
                                             Layout.fillWidth: true
                                             ComboBox {
                                                 id: relationTarget
+                                                onActivated: if (shell.flush() && shell.controller.editRelation(relationGroup.modelData.add, currentValue))
+                                                    relationGroup.selecting = false
                                                 objectName: relationGroup.modelData.add + "Target"
                                                 Layout.fillWidth: true
                                                 Layout.minimumWidth: 0
@@ -1865,15 +2098,6 @@ Item {
                                                         currentIndex: relationTarget.highlightedIndex
                                                         ScrollBar.vertical: ScrollBar {}
                                                     }
-                                                }
-                                            }
-                                            Action {
-                                                objectName: relationGroup.modelData.add + "Save"
-                                                text: "Save"
-                                                enabled: !shell.dirty && relationTarget.currentIndex >= 0
-                                                onClicked: {
-                                                    if (shell.controller.editRelation(relationGroup.modelData.add, relationTarget.currentValue))
-                                                        relationGroup.selecting = false
                                                 }
                                             }
                                             Action { text: "Cancel"; onClicked: relationGroup.selecting = false }

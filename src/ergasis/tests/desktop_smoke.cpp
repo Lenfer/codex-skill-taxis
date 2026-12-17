@@ -11,6 +11,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMimeData>
+#include <QLockFile>
 #include <QPointer>
 #include <QPainter>
 #include <QProcess>
@@ -79,7 +80,7 @@ void captureTaskProperties(QQuickWindow *window, const QDir &shots)
         && needItem(scene, "removeMetadataTag-0")->property("text").toString() == "Onboarding  ×"
         && needItem(scene, "removeMetadataTag-1")->property("text").toString() == "UI  ×"
         && !item(scene, "removeMetadataTag-2")
-        && needItem(scene, "saveMetadata")->isEnabled(), "Penpot fixture did not render its saved properties");
+        && needItem(scene, "doneMetadata")->isEnabled(), "Penpot fixture did not render its saved properties");
     const auto *priority = needItem(scene, "metadataPriority");
     check(priority->property("text").toString() == "High", "wrong priority in the Penpot fixture");
     const auto verifyFont = [](const QQuickItem *label, int size, QFont::Weight weight) {
@@ -98,7 +99,7 @@ void captureTaskProperties(QQuickWindow *window, const QDir &shots)
     }
     verifyFont(needItem(scene, "metadataType-feature")->property("contentItem").value<QQuickItem *>(),
                13, QFont::DemiBold);
-    verifyFont(needItem(scene, "saveMetadata")->property("contentItem").value<QQuickItem *>(),
+    verifyFont(needItem(scene, "doneMetadata")->property("contentItem").value<QQuickItem *>(),
                13, QFont::DemiBold);
     const auto *panel = needItem(scene, "metadataPanel");
     const auto topLeft = panel->mapToScene(QPointF(0, 0)).toPoint();
@@ -478,7 +479,7 @@ void exerciseMaintenance(QQuickWindow *window, const QDir &shots)
     press(needItem(card, "add_dependency"));
     auto *target = needItem(card, "add_dependencyTarget");
     check(target->property("currentValue").toString() == "QA-001", "relation chooser did not select local task");
-    press(needItem(card, "add_dependencySave"));
+    check(QMetaObject::invokeMethod(target, "activated", Q_ARG(int, 0)), "choose dependency");
     auto loaded = Project::load(root.absolutePath());
     check(values(loaded.find("QA-002")->data["links"]["depends_on"]) == QStringList{"QA-001"}
           && values(loaded.find("QA-001")->data["links"]["blocks"]) == QStringList{"QA-002"}, "dependency was not mirrored");
@@ -527,6 +528,7 @@ esac
     replace(privateFile, contents(backup.filePath("ergasis/QA-001/private.txt")));
     press(needItem(card, "taskActions"));
     QQuickItem *remove = needItem(scene, "requestDeleteTask");
+    check(window->grabWindow().save(shots.filePath("task-menu.png")), "task menu capture");
     check(QMetaObject::invokeMethod(remove, "triggered"), "delete menu did not open confirmation");
     QTest::qWait(160);
     check(QFile::exists(parent), "opening confirmation deleted card");
@@ -733,6 +735,8 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
             auto *counter = needItem(row, name);
             auto *icon = needItem(counter, "projectCountIcon");
             auto *digits = needItem(counter, "projectCountValue");
+            const auto count = counter->property("count").toInt();
+            check(digits->property("text").toString() == (count ? QString::number(count) : QString("–")), "wrong empty count");
             check(icon->size() == QSizeF(12, 12) && icon->property("paintedWidth").toReal() == 12
                   && qAbs(center(icon) - center(digits)) <= 0.5
                   && qAbs(center(icon) - row->height() / 2) <= 0.5
@@ -793,6 +797,7 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
           "protruding badge did not disclose just this task");
     auto *draft = needItem(needItem(scene, "card-QA-001"), "caption");
     draft->setProperty("text", "Local draft");
+    needItem(needItem(scene, "card-QA-001"), "commentEditor")->setProperty("text", "Private draft");
     press(needItem(scene, "brandButton"));
     check(needItem(scene, "sidebar")->isVisible() && needItem(scene, "card-QA-001")->property("pinned").toBool(),
           "brand failed to preserve the drawer as a tab");
@@ -1219,6 +1224,58 @@ void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root
 }
 }
 
+static void testSession(Workspace &workspace, const QDir &root, bool restarted)
+{
+    const auto open = [&] { return qobject_cast<CardController *>(workspace.openCard("OS-012")); };
+    auto *card = open();
+    const auto saved = [&] { return *Project::load(root.absolutePath()).find("OS-012"); };
+    const auto available = [&](const char *key) { return card->card()[key].toBool(); };
+    check(card && !available("canUndo") && !available("canRedo"), "history leaked across sessions");
+    if (restarted) {
+        check(value(saved().data["type"]) == "epic", "restart lost classification");
+        return;
+    }
+    const auto classify = [&](QString type) {
+        return card->editMetadata(type, {}, {}, card->card()["revision"].toString());
+    };
+    check(classify("bug"), "first legacy type");
+    workspace.closeCard(card);
+    card = open();
+    check(available("canUndo") && card->replay(false) && !saved().data["type"].IsDefined(), "legacy undo");
+    check(card->replay(true) && value(saved().data["type"]) == "bug", "legacy redo");
+    check(card->replay(false) && classify("epic") && !available("canRedo"), "new edit retained redo");
+    check(card->setBlockedReason("Review") && card->replay(false) && card->replay(true), "manual blocker replay");
+    check(card->replay(false), "clear blocker before link tests");
+    auto data = Project::load(root.absolutePath());
+    const auto a = data.createTask("First", "Session", "task", {}, "Test").id;
+    const auto b = data.createTask("Second", "Session", "task", {}, "Test").id;
+    workspace.refresh();
+    auto *initiator = qobject_cast<CardController *>(workspace.openCard(a));
+    check(initiator && initiator->changeStatus("planned") && initiator->replay(false)
+          && initiator->replay(true), "planning replay");
+    const auto links = [&] { return Project::load(root.absolutePath()).linkIndex(); };
+    failLinkAt = 1;
+    check(!initiator->editRelation("add_dependency", b) && !links()[a].dependsOn.contains(b),
+          "unpublished link reached disk");
+    failLinkAt = 2;
+    check(!initiator->editRelation("add_dependency", b), "fault not triggered");
+    const auto recovered = links();
+    workspace.refresh();
+    check(recovered[a].dependsOn.contains(b) && recovered[b].blocks.contains(a), "recovery did not complete both endpoints");
+    for (int attempt = 0; attempt < 2; ++attempt)
+        check(initiator->editRelation("add_dependency", b), "recovery retry");
+    check(initiator->replay(false) && !links()[a].dependsOn.contains(b) && !links()[b].blocks.contains(a), "inverse link");
+    check(initiator->replay(false) && Project::load(root.absolutePath()).find(a)->status == "backlog", "duplicate recovery command");
+    check(initiator->replay(true) && initiator->replay(true) && links()[a].dependsOn.contains(b), "redo link");
+    check(initiator->editRelation("parent", b) && initiator->replay(false) && links()[a].parents.isEmpty(), "parent undo");
+    check(initiator->replay(true) && links()[b].children.contains(a), "parent redo");
+    check(initiator->editRelation("parent", "OS-012"), "parent change");
+    const auto oldParent = root.filePath("ergasis/" + b + ".yaml");
+    replace(oldParent, ("id: " + b + "\ncaption: Replacement\nstatus: backlog\n").toUtf8());
+    check(!initiator->replay(false) && links()[a].parents == QStringList{"OS-012"}, "undo retargeted a replacement");
+    qInfo("PASS session, legacy, planning, mirrored links and journal recovery");
+}
+
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
@@ -1230,7 +1287,7 @@ int main(int argc, char **argv)
         if (boardRead || gallery || args.value(3) == "--links-preview")
             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
         check(args.size() == 3 || (args.size() == 4
-            && (boardRead || gallery || args[3] == "--diff-preview" || args[3] == "--properties-preview"
+            && (boardRead || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
                 || args[3] == "--links-preview" || args[3] == "--review-preview")), "test usage");
         const QDir root(args[1]);
         const QDir shots(args[2]);
@@ -1242,6 +1299,10 @@ int main(int argc, char **argv)
         }
         Workspace workspace(boardRead);
         check(workspace.openProject(QUrl::fromLocalFile(root.absolutePath())), "opening legacy index");
+        if (args.value(3).startsWith("--model-")) {
+            testSession(workspace, root, args[3] == "--model-restart");
+            return 0;
+        }
         QQmlApplicationEngine engine;
         engine.rootContext()->setContextProperty("workspace", &workspace);
         engine.load(QUrl("qrc:/ergasis/Main.qml"));
@@ -1353,7 +1414,7 @@ int main(int argc, char **argv)
               "task status or actor label was not translated, or comment content changed");
         reviewCard->setProperty("section", 0);
         auto *dueDateButton = needItem(reviewCard, "dueDateButton");
-        check(dueDateButton->property("text").toString() == "18 December 2026", "due date is not English");
+        check(dueDateButton->property("text").toString() == "18.12.2026", "due date missing full numeric year");
         check(QTest::qWaitFor([&] { return dueDateButton->isVisible(); }, 1000), "due date is hidden in task details");
         press(dueDateButton);
         check(needItem(scene, "calendarMonth")->property("text").toString() == "December 2026", "calendar month is not English");
@@ -1385,10 +1446,11 @@ int main(int argc, char **argv)
         QTest::qWait(100);
         const auto *typeLabel = needItem(reviewCard, "taskType");
         check(typeLabel->isVisible() && typeLabel->property("text").toString() == "Feature", "task type is missing");
+        check(needItem(reviewCard, "cardIndex")->property("text").toString().endsWith("feature / OS-005"), "typed header");
         check(window->grabWindow().save(shots.filePath("card.png")), "card capture");
         press(needItem(reviewCard, "editMetadata"));
         auto *tagsInput = needItem(scene, "metadataTags");
-        auto *saveProperties = needItem(scene, "saveMetadata");
+        auto *saveProperties = needItem(scene, "doneMetadata");
         check(needItem(scene, "metadataType-feature")->property("selected").toBool(), "properties did not load the saved type");
         press(needItem(scene, "metadataType-bug"));
         press(needItem(scene, "removeMetadataTag-1"));
@@ -1413,6 +1475,17 @@ int main(int argc, char **argv)
         act(window, "selectTab", "OS-005");
         check(needItem(reviewCard, "caption")->property("text").toString() == "Черновик намеренно сохранён", "switching tabs lost draft");
 
+        check(Project::load(root.absolutePath()).find("OS-005")->caption == "Черновик намеренно сохранён", "tab switch did not flush");
+        press(needItem(reviewCard, "undoCard"));
+        check(Project::load(root.absolutePath()).find("OS-005")->caption == caption.toString(), "undo did not persist");
+        press(needItem(reviewCard, "redoCard"));
+        check(Project::load(root.absolutePath()).find("OS-005")->caption == "Черновик намеренно сохранён", "redo did not persist");
+        needItem(reviewCard, "caption")->setProperty("text", "Локальная версия");
+        const auto cli = [&](QStringList arguments) {
+            QProcess process;
+            process.start(qEnvironmentVariable("ERGASIS_TEST_CLI"), QStringList{"--project", root.absolutePath()} + arguments);
+            check(process.waitForFinished(8000) && process.exitCode() == 0, process.readAllStandardError().constData());
+        };
         const auto legacyFile = root.filePath("ergasis/OS-005.yaml");
         auto external = Project::load(root.absolutePath());
         auto editingTask = external.find("OS-005");
@@ -1428,8 +1501,8 @@ int main(int argc, char **argv)
             }
             return false;
         }, 3000), "external write did not update the board and unread marker automatically");
-        check(needItem(reviewCard, "caption")->property("text").toString() == "Черновик намеренно сохранён", "watcher lost draft");
-        press(needItem(reviewCard, "saveCard"));
+        check(needItem(reviewCard, "caption")->property("text").toString() == "Локальная версия", "watcher lost draft");
+        QTest::qWait(650);
         check(contents(legacyFile) == remote, "stale draft overwrote external YAML");
         check(needItem(reviewCard, "resolveCaptionDisk")->isVisible(), "title conflict cannot be resolved in the card");
         press(needItem(reviewCard, "resolveCaptionDisk"));
@@ -1438,10 +1511,9 @@ int main(int argc, char **argv)
         external = Project::load(root.absolutePath());
         editingTask = external.find("OS-005");
         editedExternally = YAML::Clone(editingTask->data);
-        editedExternally["caption"] = "Вторая правка с диска";
-        external.save(*editingTask, editedExternally);
+        cli({"update", "OS-005", "--caption", "Вторая правка с диска"});
         workspace.refresh();
-        press(needItem(reviewCard, "saveCard"));
+        QTest::qWait(650);
         external = Project::load(root.absolutePath());
         editingTask = external.find("OS-005");
         editedExternally = YAML::Clone(editingTask->data);
@@ -1455,14 +1527,13 @@ int main(int argc, char **argv)
         press(needItem(reviewCard, "resolveCaptionDraft"));
         external = Project::load(root.absolutePath());
         check(external.find("OS-005")->caption == "Мой заголовок", "reconfirmed title draft was not saved");
+        check(controller->replay(false) && Project::load(root.absolutePath()).find("OS-005")->caption == "Третья правка с диска",
+              "undo did not restore real pre-write value");
+        check(controller->replay(true), "could not redo accepted local value");
         needItem(reviewCard, "caption")->setProperty("text", caption);
-        external = Project::load(root.absolutePath());
-        editingTask = external.find("OS-005");
-        editedExternally = YAML::Clone(editingTask->data);
-        editedExternally["comments"].push_back(YAML::Load("{actor: ИИ, body: Параллельный комментарий}"));
-        external.save(*editingTask, editedExternally);
+        cli({"comment", "OS-005", "--body", "Параллельный комментарий", "--actor", "ИИ"});
         workspace.refresh();
-        press(needItem(reviewCard, "saveCard"));
+        QTest::qWait(650);
         external = Project::load(root.absolutePath());
         check(external.find("OS-005")->caption == caption.toString() && external.find("OS-005")->data["comments"].size() == 3,
               "independent external update was not preserved");
@@ -1472,9 +1543,8 @@ int main(int argc, char **argv)
         cursor.insertBlock();
         cursor.insertText("Сохранено в Qt Quick.");
         QTest::qWait(120);
-        auto *saveButton = needItem(reviewCard, "saveCard");
-        check(saveButton->isEnabled(), "rich editor change did not enable Save");
-        press(saveButton);
+        check(reviewCard->property("cardDirty").toBool(), "rich edit did not mark card dirty");
+        QTest::qWait(650);
         const auto edited = Project::load(root.absolutePath());
         const auto *editedTask = edited.find("OS-005");
         check(editedTask && editedTask->description.contains("Сохранено в Qt Quick.")
@@ -1606,7 +1676,7 @@ int main(int argc, char **argv)
         rich.insertText("Проверить разметку");
         check(controller->format(editorDocument, rich.position(), rich.position(), "checklist"), "checklist failed");
         QTest::qWait(100);
-        press(needItem(reviewCard, "saveCard"));
+        QTest::qWait(650);
         const auto richTask = Project::load(root.absolutePath());
         const auto markdown = richTask.find("OS-005")->description;
         check(markdown.contains("Подчёркивание") && markdown.contains("<u>") && markdown.contains("</u>") && markdown.contains("width=\"120\"")
@@ -1625,6 +1695,29 @@ int main(int argc, char **argv)
             }
         check(imageWidths.contains(120) && imageWidths.contains(240), "sized images did not reopen at 120 and 240 px");
         check(reopenedUnderline, "underline did not reopen with original formatting");
+        const auto originalAttachments = values(richTask.find("OS-005")->data["attachments"]);
+        check(controller->addImage(editorDocument, doc->characterCount() - 1, QUrl::fromLocalFile(root.filePath(imagePath))),
+              "insert new image");
+        QTest::qWait(650);
+        const auto registered = [&] { return values(Project::load(root.absolutePath()).find("OS-005")->data["attachments"]); };
+        const auto inserted = registered().last();
+        const auto file = root.filePath(inserted);
+        const auto bytes = contents(file);
+        check(!originalAttachments.contains(inserted) && controller->replay(false) && contents(file) == bytes
+              && registered() == originalAttachments, "image undo lost data or retained exclusive registration");
+        replace(file, "changed");
+        check(!controller->replay(true) && registered() == originalAttachments, "redo accepted modified image");
+        replace(file, bytes);
+        check(controller->replay(true) && registered().count(inserted) == 1 && contents(file) == bytes, "image redo failed");
+        auto sharedProject = Project::load(root.absolutePath());
+        const auto *neighbor = sharedProject.find("OS-001");
+        auto sharedData = YAML::Clone(neighbor->data);
+        sharedData["description"] = ("![Shared](" + inserted + ")").toStdString();
+        sharedProject.save(*neighbor, sharedData);
+        check(controller->replay(false) && registered().count(inserted) == 1 && contents(file) == bytes,
+              "undo removed shared image registration");
+        check(controller->replay(true) && registered().count(inserted) == 1, "redo duplicated shared registration");
+        check(controller->replay(false), "restore original Markdown");
         check(controller->attachFile(QUrl::fromLocalFile(root.filePath("design/assets/taxis-symbol.svg"))),
               "could not link existing project file");
         auto attached = Project::load(root.absolutePath());
@@ -1632,6 +1725,9 @@ int main(int argc, char **argv)
               "project original was copied instead of linked");
         auto *composer = needItem(reviewCard, "commentEditor")->property("textDocument").value<QQuickTextDocument *>();
         auto comments = controller->card().value("comments").toList();
+        check(comments[0].toMap()["owner"].toBool() && !comments[1].toMap()["ai"].toBool()
+              && !comments[1].toMap()["owner"].toBool() && comments[2].toMap()["ai"].toBool(), "avatar mapping");
+        check(comments[0].toMap()["time"].toString().contains(".2026"), "comment year missing");
         const auto originalRef = comments.first().toMap().value("reference").toString();
         composer->textDocument()->setPlainText("Ответ старому сообщению");
         check(controller->post(composer, originalRef), "reply to legacy message failed");
@@ -1642,12 +1738,69 @@ int main(int argc, char **argv)
         check(controller->loadComment(composer, reply.value("reference").toString()), "reply could not be edited");
         composer->textDocument()->setPlainText("Правка ответа");
         check(controller->post(composer, reply.value("reference").toString(), true), "editing reply failed");
+        composer->textDocument()->clear(); // Done closes the existing-comment editor.
+        check(controller->replay(false), "undo comment edit");
+        check(controller->card()["comments"].toList().last().toMap()["body"].toString().contains("Ответ старому"), "undo lost original comment");
+        check(controller->replay(true), "redo comment edit");
         const auto editedReply = controller->card().value("comments").toList().last().toMap();
         check(editedReply.value("id") == reply.value("id") && editedReply.value("replyTo") == originalId,
               "editing changed comment or reply IDs");
 
+        auto *scroll = needItem(reviewCard, "cardScroll");
+        scroll->setProperty("contentY", scroll->property("contentHeight").toReal() - scroll->height());
+        QTest::qWait(150);
+        check(window->grabWindow().save(shots.filePath("comments.png")), "comment capture");
+        press(needItem(reviewCard, "editComment-" + reply.value("id").toString()));
+        for (const auto &body : {"First update", "Second update"}) {
+            QTextCursor input(composer->textDocument());
+            input.select(QTextCursor::Document);
+            input.insertText(body);
+            QTest::qWait(650);
+            const auto latest = Project::load(root.absolutePath());
+            check(value(latest.find("OS-005")->data["comments"][3]["body"]).contains(body)
+                  && composer->textDocument()->toPlainText().contains(body), "timed edit lost comment or composer");
+        }
+        press(needItem(reviewCard, "undoCard"));
+        check(controller->card()["comments"].toList().last().toMap()["body"].toString().contains("First update"),
+              "timed comment undo");
         act(window, "showTask", "OS-012");
         auto *minimal = needItem(scene, "card-OS-012");
+        auto *minimalTitle = needItem(minimal, "caption");
+        const auto minimalCaption = minimalTitle->property("text");
+        minimalTitle->setProperty("text", "  ");
+        act(window, "closeCard", "OS-012");
+        check(minimal->property("failed").toBool() && minimalTitle->property("text") == "  ", "invalid input lost on close");
+        QLockFile busy(root.filePath("ergasis/OS-012.yaml.lock"));
+        check(busy.tryLock(), "test lock unavailable");
+        minimalTitle->setProperty("text", "Waiting for lock");
+        act(window, "closeCard", "OS-012");
+        check(minimal->property("failed").toBool() && minimalTitle->property("text") == "Waiting for lock",
+              "lock failure discarded draft");
+        busy.unlock();
+        minimalTitle->setProperty("text", "First burst");
+        minimalTitle->setProperty("text", "Final burst");
+        act(window, "closeCard", "OS-012");
+        check(Project::load(root.absolutePath()).find("OS-012")->caption == "Final burst", "immediate close lost changes");
+        act(window, "showTask", "OS-012");
+        minimal = needItem(scene, "card-OS-012");
+        press(needItem(minimal, "undoCard"));
+        check(needItem(minimal, "caption")->property("text") == minimalCaption, "typing did not coalesce");
+        minimal->setProperty("due", "2027-01-01");
+        check(needItem(minimal, "dueDateButton")->property("text") == "01.01.2027", "calendar rollover");
+        check(Project::load(root.absolutePath()).find("OS-012")->due == QDate(2027, 1, 1), "due not persisted immediately");
+        check(!needItem(minimal, "redoCard")->isEnabled(), "redo invalidation");
+        press(needItem(minimal, "undoCard"));
+        check(!Project::load(root.absolutePath()).find("OS-012")->due.isValid(), "undo did not clear date");
+        auto *captionInput = needItem(minimal, "caption");
+        captionInput->forceActiveFocus();
+        captionInput->setProperty("text", "Shortcut burst");
+        QTest::keySequence(window, QKeySequence(QKeySequence::Undo));
+        QTest::qWait(100);
+        check(Project::load(root.absolutePath()).find("OS-012")->caption == minimalCaption.toString() && needItem(minimal, "redoCard")->isEnabled(), "shortcut undo");
+        QTest::keySequence(window, QKeySequence(QKeySequence::Redo));
+        QTest::qWait(100);
+        check(Project::load(root.absolutePath()).find("OS-012")->caption == "Shortcut burst", "shortcut redo");
+        press(needItem(minimal, "undoCard"));
         check(minimal->property("ready").toBool(), "minimal old task failed to load");
         const auto minimalData = minimal->property("controller").value<CardController *>()->card();
         check(minimalData["attachments"].toList().isEmpty() && minimalData["rounds"].toList().isEmpty(), "optional fields assumed required");
@@ -1679,10 +1832,10 @@ int main(int argc, char **argv)
         check(workspace.taskChanges("OS-012").size() == 1, "later comment was not counted separately");
         check(minimal->property("disclosedChanges").toList().size() == 6, "later comment changed disclosed set");
         press(needItem(minimal, "editMetadata"));
-        auto *legacySave = needItem(scene, "saveMetadata");
-        check(!legacySave->isEnabled(), "legacy properties allowed saving without a type");
+        auto *legacySave = needItem(scene, "doneMetadata");
+        check(value(Project::load(root.absolutePath()).find("OS-012")->data["type"]).isEmpty(), "opening dialog assigned type");
         press(needItem(scene, "metadataType-task"));
-        check(legacySave->isEnabled(), "a type alone did not enable Save");
+        check(value(Project::load(root.absolutePath()).find("OS-012")->data["type"]) == "task", "type did not save immediately");
         check(window->grabWindow().save(shots.filePath("task-properties-no-tags.png")), "untagged properties capture");
         press(legacySave);
         const auto classifiedLegacy = Project::load(root.absolutePath());

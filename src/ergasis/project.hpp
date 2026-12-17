@@ -53,6 +53,15 @@ struct TaskLinks {
     QStringList parents, children, dependsOn, blocks;
 };
 
+struct LinkReceipt {
+    QMap<QString, QByteArray> expected;
+    QMap<QString, QByteArray> written;
+    bool published = false;
+};
+#ifdef ERGASIS_TEST_FAULTS
+extern int failLinkAt;
+#endif
+
 struct Project {
     QDir root;
     QString name;
@@ -78,14 +87,17 @@ struct Project {
                       const QString &actor = QStringLiteral("Владелец")) const;
     void syncIndex(const QMap<QString, QString> &missing) const;
     void editRelation(const QString &id, const QByteArray &revision, const QString &operation, const QString &other,
-                      const QString &actor = QStringLiteral("Владелец")) const;
+                      const QString &actor = QStringLiteral("Владелец"), LinkReceipt *receipt = nullptr) const;
     TaskDeletion planDeletion(const QString &id, const QByteArray &revision) const;
     void deleteTask(const QString &id, const QByteArray &revision, const QString &confirmation) const;
     QString checkReview(const YAML::Node &review, const QString &requestedFile = {}) const;
 
 private:
     static Project loadUnlocked(const QString &directory);
-    Task saveUnlocked(const Task &before, YAML::Node updated) const;
+    friend class CardController;
+    Task replayFields(const Task &before, YAML::Node updated, bool legacyType,
+                      const QMap<QString, QByteArray> &images, bool redo) const;
+    Task saveUnlocked(const Task &before, YAML::Node updated, bool legacyType = false) const;
 };
 
 void recordEvent(YAML::Node &task, const QString &action, const QString &detail = {}, const QString &actor = QStringLiteral("Владелец"));

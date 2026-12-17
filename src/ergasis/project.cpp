@@ -24,6 +24,17 @@
 
 #include <stdexcept>
 
+#ifdef ERGASIS_TEST_FAULTS
+int failLinkAt = 0;
+static void linkFault(int point)
+{
+    if (failLinkAt == point) {
+        failLinkAt = 0;
+        throw std::runtime_error("Interrupted link transaction");
+    }
+}
+#endif
+
 namespace {
 
 [[noreturn]] void fail(const QString &message)
@@ -116,7 +127,7 @@ bool needsChange(const QDir &root, const Change &change, bool recovery)
     fail("File contents differ from the transaction log: " + path);
 }
 
-void completeTransaction(const QDir &root, const QString &journal, const QList<Change> &changes)
+void completeTransaction(const QDir &root, const QString &journal, const QList<Change> &changes, LinkReceipt *receipt = nullptr)
 {
     for (const auto &change : changes)
         needsChange(root, change, true);
@@ -128,6 +139,10 @@ void completeTransaction(const QDir &root, const QString &journal, const QList<C
             writeAtomically(file, *change.after);
         else if (!QFile::remove(file))
             fail("Could not delete: " + file);
+#ifdef ERGASIS_TEST_FAULTS
+        if (receipt)
+            linkFault(2);
+#endif
     }
     if (!QFile::remove(journal))
         fail("Could not close the transaction log: " + journal);
@@ -158,7 +173,7 @@ void recover(const QDir &root, const QString &journal)
     completeTransaction(root, journal, changes);
 }
 
-void transact(const QDir &root, const QString &journal, const QList<Change> &changes)
+void transact(const QDir &root, const QString &journal, const QList<Change> &changes, LinkReceipt *receipt = nullptr)
 {
     if (changes.isEmpty())
         return;
@@ -170,8 +185,18 @@ void transact(const QDir &root, const QString &journal, const QList<Change> &cha
             {"after", change.after ? QJsonValue(QString::fromLatin1(change.after->toBase64())) : QJsonValue::Null},
             {"guard", change.guard}});
     }
+    if (receipt) {
+        for (const auto &change : changes)
+            if (change.after)
+                receipt->written.insert(change.path, digest(*change.after));
+#ifdef ERGASIS_TEST_FAULTS
+        linkFault(1);
+#endif
+    }
     writeAtomically(journal, QJsonDocument(entries).toJson(QJsonDocument::Compact));
-    completeTransaction(root, journal, changes);
+    if (receipt)
+        receipt->published = true;
+    completeTransaction(root, journal, changes, receipt);
 }
 
 void takeLock(QLockFile &lock)
@@ -385,7 +410,7 @@ Task Project::save(const Task &before, YAML::Node updated) const
     return saveUnlocked(before, std::move(updated));
 }
 
-Task Project::saveUnlocked(const Task &before, YAML::Node updated) const
+Task Project::saveUnlocked(const Task &before, YAML::Node updated, bool legacyType) const
 {
     const auto path = localFile(before.relativePath);
     QLockFile lock(path + ".lock");
@@ -395,7 +420,7 @@ Task Project::saveUnlocked(const Task &before, YAML::Node updated) const
         fail("This task changed on disk. Copy your edits before reopening it.");
     const auto bytes = serialize(updated);
     const auto after = taskFrom(before.relativePath, bytes);
-    if (before.data["type"].IsDefined() || after.data["type"].IsDefined())
+    if (after.data["type"].IsDefined() || (before.data["type"].IsDefined() && !legacyType))
         if (const auto error = taskTypeError(after.data); !error.isEmpty())
             fail(error);
     writeAtomically(path, bytes);
@@ -658,6 +683,39 @@ Deletion prepareDeletion(const Project &project, const Task &task)
 }
 
 } // namespace
+
+Task Project::replayFields(const Task &before, YAML::Node data, bool legacyType,
+                           const QMap<QString, QByteArray> &images, bool redo) const
+{
+    const auto journal = transactionPath(root);
+    QLockFile lock(journal + ".lock");
+    takeLock(lock);
+    recover(root, journal);
+    const auto fresh = loadUnlocked(root.absolutePath());
+    confirmedTask(fresh, before.id, before.revision);
+    for (auto it = images.cbegin(); it != images.cend(); ++it) {
+        const auto path = it.key();
+        const auto file = targetPath(root, path);
+        const bool intact = QFileInfo(file).isFile() && digest(read(file)) == it.value();
+        const auto list = values(data["attachments"]);
+        if (redo) {
+            if (!intact)
+                fail("The image was removed or changed. Restore it before retrying.");
+            if (!list.contains(path))
+                data["attachments"].push_back(path.toStdString());
+        } else if (intact && list.count(path) == 1) {
+            auto candidate = YAML::Clone(data);
+            candidate["attachments"].remove(size_t(list.indexOf(path)));
+            bool used = referencesFile(candidate, path);
+            for (const auto &neighbor : fresh.tasks)
+                if (neighbor.id != before.id && referencesFile(neighbor.data, path))
+                    used = true;
+            if (!used)
+                data.reset(candidate);
+        }
+    }
+    return saveUnlocked(before, data, legacyType);
+}
 
 Task Project::createTask(const QString &caption, const QString &description, const QString &type,
                          const QStringList &tags, const QString &actor) const
@@ -1098,7 +1156,7 @@ Task Project::decideReview(const Task &before, const QString &round, bool accept
 }
 
 void Project::editRelation(const QString &id, const QByteArray &revision, const QString &operation, const QString &other,
-                           const QString &actor) const
+                           const QString &actor, LinkReceipt *receipt) const
 {
     const auto journal = transactionPath(root);
     QLockFile lock(journal + ".lock");
@@ -1106,6 +1164,9 @@ void Project::editRelation(const QString &id, const QByteArray &revision, const 
     recover(root, journal);
     const auto fresh = loadUnlocked(root.absolutePath());
     const auto &current = confirmedTask(fresh, id, revision);
+    if (receipt)
+        for (auto it = receipt->expected.cbegin(); it != receipt->expected.cend(); ++it)
+            confirmedTask(fresh, it.key(), it.value());
     QMap<QString, YAML::Node> modified;
     const auto linksFor = [&](const Task &target) {
         if (!modified.contains(target.id)) {
@@ -1124,7 +1185,7 @@ void Project::editRelation(const QString &id, const QByteArray &revision, const 
         const auto &child = childOperation ? existingTask(fresh, other) : current;
         const auto parent = operation == "add_child" ? id : operation == "remove_child" ? QString() : other;
         const auto parents = parentClaims(fresh, child);
-        if (parents.size() > 1 && operation != "parent")
+        if (parents.size() > 1 && (receipt || operation != "parent"))
             fail("Task " + child.id + " has conflicting parents: " + parents.join(", "));
         if (operation == "add_child" && !parents.isEmpty() && !parents.contains(id))
             fail("Task " + child.id + " already has a parent. Change it from the subtask.");
@@ -1169,7 +1230,7 @@ void Project::editRelation(const QString &id, const QByteArray &revision, const 
     } else {
         fail("Unknown link operation.");
     }
-    transact(root, journal, relationChanges(fresh, modified, "relations_changed", id + " · " + other, actor));
+    transact(root, journal, relationChanges(fresh, modified, "relations_changed", id + " · " + other, actor), receipt);
 }
 
 TaskDeletion Project::planDeletion(const QString &id, const QByteArray &revision) const

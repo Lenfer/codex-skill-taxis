@@ -12,6 +12,7 @@
 class QQuickTextDocument;
 class QImage;
 
+struct EditHistory;
 class CardController final : public QObject {
     Q_OBJECT
     Q_PROPERTY(QVariantMap card READ card NOTIFY changed)
@@ -20,7 +21,13 @@ class CardController final : public QObject {
     Q_PROPERTY(bool displayed READ isVisible WRITE setVisible)
 
 public:
-    CardController(std::shared_ptr<Project> project, const Task &task, QObject *parent);
+    CardController(std::shared_ptr<Project> project, const Task &task, QObject *parent, std::shared_ptr<EditHistory> history = {});
+    static std::shared_ptr<EditHistory> makeHistory();
+    Q_INVOKABLE bool replay(bool redo);
+    Q_INVOKABLE bool resolveReplay(const QString &choice);
+    Q_INVOKABLE void copyDraft(const QString &text);
+    Q_INVOKABLE bool discardEdit();
+    Q_INVOKABLE QString activeComment() const { return commentRef; }
     QString projectPath() const { return project->root.absolutePath(); }
     QString id() const { return task.id; }
     bool refresh();
@@ -38,7 +45,8 @@ public:
     Q_INVOKABLE bool format(QQuickTextDocument *editor, int start, int end, const QString &style);
     Q_INVOKABLE bool save(QQuickTextDocument *editor, const QString &caption, const QString &due,
                           const QString &resolution = {}, const QString &comparedValue = {}, const QString &field = {});
-    Q_INVOKABLE bool post(QQuickTextDocument *editor, const QString &reference = {}, bool edit = false);
+    Q_INVOKABLE bool post(QQuickTextDocument *editor, const QString &reference = {}, bool edit = false,
+                          const QString &choice = {}, const QString &compared = {});
     Q_INVOKABLE bool loadComment(QQuickTextDocument *editor, const QString &reference);
     Q_INVOKABLE bool editMetadata(const QString &type, const QStringList &tags, const QString &level,
                                   const QString &expectedRevision);
@@ -67,11 +75,14 @@ signals:
 private:
     std::shared_ptr<Project> project;
     Task task;
+    std::shared_ptr<EditHistory> history;
+    QString commentRef;
     QString feedback;
     QString invalidVersion;
     QVariantMap captionConflict;
     QMap<QString, QPair<QString, QString>> fieldChoices;
     QStringList staged;
+    bool acceptingReplay = false;
     bool editing = false;
     bool displayed = false;
     bool missing = false;
@@ -81,7 +92,9 @@ private:
     void insertImage(QQuickTextDocument *editor, int position, const QImage &image);
     void includeImages(YAML::Node &data, const QString &markdown) const;
     void forgetSavedImages();
-    void commit(YAML::Node data, const Task &before);
+    void commit(YAML::Node data, const Task &before, const QStringList &keys = {},
+                const QString &commentId = {}, const QString &previousBody = {});
+    void syncHistory(const Task &current);
     void adopt(Task updated);
     YAML::Node pendingReview(const Task &candidate, const QString &expectedRound) const;
     void requireCurrentReview(const Project &fresh);

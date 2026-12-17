@@ -276,7 +276,12 @@ QObject *Workspace::openCard(const QString &id)
 {
     if (!project || !project->find(id))
         return nullptr;
-    auto *card = new CardController(project, *project->find(id), this);
+    const auto key = project->root.canonicalPath();
+    auto &stack = histories[key][id];
+    if (!stack)
+        stack = CardController::makeHistory();
+    auto *card = new CardController(project, *project->find(id), this, stack);
+    connect(card, &CardController::removed, this, [this, key, id] { histories[key].remove(id); });
     connect(card, &CardController::committed, this, [this, card] {
         if (card->projectPath() == current()) {
             if (const auto *saved = project->find(card->id())) {
