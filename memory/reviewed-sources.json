@@ -4,7 +4,10 @@
     "eisodos/project-brief.md": "96f906de12b8c1ee317f34d3071fabe5cbd724c3",
     ".gitignore": "7d6d0f128b15bcb31ac269fd86b322b64e05b44a",
     "memory/decisions/d02-lplan.md": "d11815f1ca4b8aaafdcafc87ca96f70cfc61af70",
-    "docs/designs/taxis.md": "69706925b046ec05756bcf3f3962834b524d4411"
+    "docs/designs/taxis.md": "7009ef99c55ee041be3e49ae001e243f3e7ac0c5",
+    "memory/decisions/d054-code-directives.md": "c6bc881a59b46808d3b75829897ffeac93e3f8f0",
+    "src/project-structure/references/code-directives.md": "8bf6333a562b986138bae20c69438fe3456b3c4d",
+    "memory/decisions/d054b-graphify.md": "1731b4da3344f47fff77642185ced291334f7be0"
   },
   "decision_inputs": {
     "taxis/d01": [
@@ -12,6 +15,14 @@
     ],
     "taxis/d02": [
       "docs/designs/taxis.md"
+    ],
+    "taxis/d054": [
+      "docs/designs/taxis.md",
+      "src/project-structure/references/code-directives.md"
+    ],
+    "taxis/d054b": [
+      "docs/designs/taxis.md",
+      "src/project-structure/references/code-directives.md"
     ]
   }
 }

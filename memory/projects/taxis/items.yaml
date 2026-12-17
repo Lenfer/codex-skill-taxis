@@ -1,5 +1,20 @@
 [
   {
+    "id": "d054b",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d054b-graphify.md",
+    "fact": "В проектах с Таксисом используй Graphify для поиска связей кода. Максимум 200 строк на файл с кодом."
+  },
+  {
+    "id": "d054",
+    "category": "milestone",
+    "status": "superseded",
+    "source": "memory/decisions/d054-code-directives.md",
+    "fact": "Директивы для проектов с Таксисом хранятся в пакете навыка. Использовать GraphQL, ограничить каждый файл с кодом 200 строками.",
+    "superseded_by": "d054b"
+  },
+  {
     "id": "d02",
     "category": "milestone",
     "status": "active",
@@ -36,5 +51,13 @@
     "source": "docs/designs/taxis.md",
     "quote": "Памятка первого раунда находится внутри визуализации.",
     "fact": "Памятка первого раунда находится внутри визуализации."
+  },
+  {
+    "id": "f054",
+    "category": "fact",
+    "status": "active",
+    "source": "src/project-structure/references/code-directives.md",
+    "quote": "Считай все строки, включая комментарии и пустые строки.",
+    "fact": "Считай все строки, включая комментарии и пустые строки."
   }
 ]
