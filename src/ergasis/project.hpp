@@ -79,6 +79,7 @@ struct Project {
     Task createTask(const QString &caption, const QString &description, const QString &type,
                     const QStringList &tags, const QString &actor) const;
     Task changeStatus(const Task &before, const QString &target, const QString &branch, const QString &actor) const;
+    Task planBacklog(const Task &before) const;
     Task setBlockedReason(const Task &before, const QString &reason, const QString &actor) const;
     Task requestReview(const Task &before, const QString &summary, const QStringList &paths, const QString &actor,
                        const QStringList &screenshots = {}, const QStringList &captions = {}) const;
@@ -94,6 +95,8 @@ struct Project {
 
 private:
     static Project loadUnlocked(const QString &directory);
+    Task changeStatusChecked(const Task &before, const QString &target, const QString &branch,
+                             const QString &actor, bool boardPlanning) const;
     friend class CardController;
     Task replayFields(const Task &before, YAML::Node updated, bool legacyType,
                       const QMap<QString, QByteArray> &images, bool redo) const;

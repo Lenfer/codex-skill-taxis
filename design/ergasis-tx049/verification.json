@@ -1,0 +1,657 @@
+{
+  "sessionDate": "2026-12-18",
+  "system": "BrowserOS Neo MCP",
+  "url": "file:///private/tmp/tx049-astradesign/index.html?frame=wide-hover",
+  "mode": "One local page, named scenes switched with show(frame). Window 1020×746, CSS px at device scale 2, full-page exports. No native Qt or disk operation in this HTML interaction study.",
+  "headers": [
+    "frame",
+    "cssWidth",
+    "cssHeight",
+    "viewportWidth",
+    "viewportHeight",
+    "targetOutlineBounds",
+    "editorContentBounds",
+    "tile49Bounds",
+    "temporaryPanel",
+    "cursor",
+    "preview",
+    "fontStatus",
+    "plannedBaseline"
+  ],
+  "metrics": [
+    [
+      "wide-control",
+      1440,
+      900,
+      1020,
+      746,
+      null,
+      null,
+      [
+        262.5,
+        343.5,
+        210,
+        124
+      ],
+      null,
+      null,
+      null,
+      "loaded",
+      "184"
+    ],
+    [
+      "wide-hover",
+      1440,
+      900,
+      1020,
+      746,
+      [
+        492,
+        193,
+        233,
+        696
+      ],
+      null,
+      [
+        262.5,
+        343.5,
+        210,
+        124
+      ],
+      null,
+      [
+        505,
+        360,
+        32,
+        32
+      ],
+      [
+        548.5,
+        392.5,
+        183,
+        61
+      ],
+      "loaded",
+      "184"
+    ],
+    [
+      "wide-invalid",
+      1440,
+      900,
+      1020,
+      746,
+      [
+        491.5,
+        192.5,
+        234,
+        697
+      ],
+      null,
+      [
+        262.5,
+        343.5,
+        210,
+        124
+      ],
+      null,
+      [
+        785,
+        455,
+        28,
+        40
+      ],
+      [
+        818.5,
+        476.5,
+        183,
+        61
+      ],
+      "loaded",
+      "184"
+    ],
+    [
+      "wide-occupied",
+      1440,
+      900,
+      1020,
+      746,
+      [
+        492,
+        193,
+        233,
+        696
+      ],
+      null,
+      [
+        262.5,
+        343.5,
+        210,
+        124
+      ],
+      null,
+      [
+        505,
+        482,
+        32,
+        32
+      ],
+      [
+        548.5,
+        514.5,
+        183,
+        61
+      ],
+      "loaded",
+      "184"
+    ],
+    [
+      "split-control",
+      1360,
+      850,
+      1020,
+      746,
+      null,
+      [
+        411,
+        64,
+        949,
+        786
+      ],
+      [
+        16.5,
+        232.5,
+        171,
+        153
+      ],
+      null,
+      null,
+      null,
+      "loaded",
+      null
+    ],
+    [
+      "split-eligible",
+      1360,
+      850,
+      1020,
+      746,
+      [
+        207.5,
+        195.5,
+        195,
+        635
+      ],
+      [
+        411,
+        64,
+        949,
+        786
+      ],
+      [
+        16.5,
+        232.5,
+        171,
+        153
+      ],
+      null,
+      [
+        74,
+        281,
+        32,
+        32
+      ],
+      [
+        117.5,
+        313.5,
+        183,
+        61
+      ],
+      "loaded",
+      "187"
+    ],
+    [
+      "split-412",
+      1360,
+      850,
+      1020,
+      746,
+      [
+        208,
+        196,
+        194,
+        634
+      ],
+      [
+        411,
+        64,
+        949,
+        786
+      ],
+      [
+        16.5,
+        232.5,
+        171,
+        153
+      ],
+      null,
+      [
+        229,
+        284,
+        32,
+        32
+      ],
+      [
+        272.5,
+        316.5,
+        183,
+        61
+      ],
+      "loaded",
+      "187"
+    ],
+    [
+      "narrow-control",
+      1024,
+      850,
+      1020,
+      746,
+      null,
+      [
+        227,
+        64,
+        797,
+        786
+      ],
+      [
+        21.5,
+        262.5,
+        171,
+        153
+      ],
+      null,
+      null,
+      null,
+      "loaded",
+      null
+    ],
+    [
+      "narrow-eligible",
+      1024,
+      850,
+      1020,
+      746,
+      [
+        212.5,
+        226.5,
+        195,
+        604
+      ],
+      [
+        227,
+        64,
+        797,
+        786
+      ],
+      [
+        21.5,
+        262.5,
+        171,
+        153
+      ],
+      [
+        206,
+        184,
+        212,
+        666
+      ],
+      [
+        79,
+        312,
+        32,
+        32
+      ],
+      [
+        122.5,
+        344.5,
+        183,
+        61
+      ],
+      "loaded",
+      "218"
+    ],
+    [
+      "narrow-228",
+      1024,
+      850,
+      1020,
+      746,
+      [
+        213,
+        227,
+        194,
+        603
+      ],
+      [
+        227,
+        64,
+        797,
+        786
+      ],
+      [
+        21.5,
+        262.5,
+        171,
+        153
+      ],
+      [
+        206,
+        184,
+        212,
+        666
+      ],
+      [
+        234,
+        315,
+        32,
+        32
+      ],
+      [
+        277.5,
+        347.5,
+        183,
+        61
+      ],
+      "loaded",
+      "218"
+    ],
+    [
+      "narrow-occupied",
+      1024,
+      850,
+      1020,
+      746,
+      [
+        213,
+        253,
+        194,
+        577
+      ],
+      [
+        227,
+        64,
+        797,
+        786
+      ],
+      [
+        21.5,
+        288.5,
+        171,
+        153
+      ],
+      [
+        206,
+        210,
+        212,
+        640
+      ],
+      [
+        234,
+        445,
+        32,
+        32
+      ],
+      [
+        277.5,
+        477.5,
+        183,
+        61
+      ],
+      "loaded",
+      "244"
+    ],
+    [
+      "minimum-control",
+      810,
+      550,
+      1020,
+      746,
+      null,
+      [
+        227,
+        64,
+        583,
+        578.5
+      ],
+      [
+        21.5,
+        262.5,
+        171,
+        153
+      ],
+      null,
+      null,
+      null,
+      "loaded",
+      null
+    ],
+    [
+      "minimum-228",
+      810,
+      550,
+      1020,
+      746,
+      [
+        213,
+        227,
+        194,
+        303
+      ],
+      [
+        227,
+        64,
+        583,
+        578.5
+      ],
+      [
+        21.5,
+        262.5,
+        171,
+        153
+      ],
+      [
+        206,
+        184,
+        212,
+        366
+      ],
+      [
+        234,
+        315,
+        32,
+        32
+      ],
+      [
+        277.5,
+        347.5,
+        183,
+        61
+      ],
+      "loaded",
+      "218"
+    ]
+  ],
+  "gestures": [
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 403,
+      "endX": 596,
+      "endY": 357,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 403,
+      "endX": 610,
+      "endY": 179,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 403,
+      "endX": 805,
+      "endY": 335,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 403,
+      "endX": 488,
+      "endY": 338,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 403,
+      "endX": 398,
+      "endY": 470,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "split-control",
+      "startX": 60,
+      "startY": 318,
+      "endX": 283,
+      "endY": 358,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "split-control",
+      "startX": 60,
+      "startY": 318,
+      "endX": 580,
+      "endY": 383,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "narrow-control",
+      "startX": 65,
+      "startY": 306,
+      "endX": 284,
+      "endY": 363,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "narrow-control",
+      "startX": 65,
+      "startY": 306,
+      "endX": 382,
+      "endY": 210,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "narrow-control",
+      "startX": 65,
+      "startY": 306,
+      "endX": 182,
+      "endY": 353,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "narrow-control",
+      "startX": 65,
+      "startY": 306,
+      "endX": 455,
+      "endY": 323,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "minimum-control",
+      "startX": 65,
+      "startY": 306,
+      "endX": 244,
+      "endY": 332,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "minimum-control",
+      "startX": 65,
+      "startY": 306,
+      "endX": 430,
+      "endY": 332,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    }
+  ],
+  "additionalChecks": [
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 403,
+      "endX": 596,
+      "endY": 357,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 403,
+      "endX": 805,
+      "endY": 335,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "narrow-control",
+      "startX": 65,
+      "startY": 306,
+      "endX": 90,
+      "endY": 323,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "minimum-control",
+      "startX": 65,
+      "startY": 306,
+      "endX": 244,
+      "endY": 332,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    }
+  ]
+}

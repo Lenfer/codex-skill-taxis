@@ -8,6 +8,7 @@ ListView {
     required property string laneId
     required property var anchorStore
     readonly property string anchorKey: JSON.stringify([projectPath, laneId])
+    readonly property alias scrollbar: verticalBar
     property bool ready: false
     property bool restoring: false
     property bool manualScroll: false

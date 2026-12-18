@@ -89,6 +89,8 @@ ApplicationWindow {
     readonly property var activeLanes: lanes.filter(lane => workspace.tasks.some(task => task.status === lane.id))
     readonly property int splitLaneCount: boardPaneWidth === 412 ? 2 : 1
     readonly property var splitLanes: {
+        if (planning.dragging && boardSplit && splitLaneCount === 2)
+            return lanes.slice(0, 2)
         if (activeLanes.length !== 1 || splitLaneCount === 1)
             return activeLanes
         const index = lanes.findIndex(lane => lane.id === activeLanes[0].id)
@@ -150,6 +152,19 @@ ApplicationWindow {
         activeId = ""
     }
     function showTask(id) { openTask(id, false) }
+    function focusBoard() {
+        if (viewIndex === 0 && surfaceView.item)
+            surfaceView.item.focusHeading()
+    }
+
+    BoardPlanningDrag {
+        id: planning
+        anchors.fill: parent
+        workspaceModel: workspace
+        hostWindow: window
+        plannedLane: surfaceView.item && window.viewIndex === 0 ? surfaceView.item.plannedLane : null
+        viewport: surfaceView.item && window.viewIndex === 0 ? surfaceView.item.planningViewport : null
+    }
     function openTask(id, disclose) {
         if (!flushCards(() => openTask(id, disclose))) return
         const reveal = () => {
@@ -646,9 +661,9 @@ ApplicationWindow {
                 Item { Layout.fillWidth: true }
             }
             Label {
-                visible: workspace.message !== ""
+                visible: workspace.message !== "" || workspace.planningMessage !== ""
                 Layout.fillWidth: true; color: "#f0cc9a"
-                text: workspace.message; wrapMode: Text.Wrap
+                text: [workspace.message, workspace.planningMessage].filter(Boolean).join("\n"); wrapMode: Text.Wrap
             }
             Loader {
                 id: surfaceView
@@ -664,6 +679,10 @@ ApplicationWindow {
         ColumnLayout {
             id: board
             objectName: "board"
+            property Item plannedLane
+            readonly property alias planningViewport: columns
+            function focusHeading() { boardTitle.forceActiveFocus() }
+            Component.onDestruction: planning.cancel(false)
             readonly property bool wideSplit: window.boardSplit && window.splitLaneCount === 2
             readonly property bool narrowSplit: window.boardSplit && !wideSplit
             spacing: 10
@@ -671,7 +690,24 @@ ApplicationWindow {
                 columns: 6
                 rowSpacing: 10
                 Layout.fillWidth: true
-                Heading { Layout.leftMargin: board.wideSplit ? 2 : 0; objectName: "boardHeading"; text: window.searching ? "Search" : "Board"; font.pixelSize: 20 }
+                Heading {
+                    id: boardTitle
+                    Layout.leftMargin: board.wideSplit ? 2 : 0
+                    objectName: "boardHeading"
+                    text: window.searching ? "Search" : "Board"
+                    font.pixelSize: 20
+                    Accessible.name: text
+                    Accessible.role: Accessible.Heading
+                    activeFocusOnTab: true
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.margins: -2
+                        z: -1
+                        color: "transparent"
+                        radius: 3
+                        border.color: boardTitle.activeFocus ? window.mint : "transparent"
+                    }
+                }
                 Label {
                     Layout.topMargin: window.boardSplit ? 2 : 0
                     Layout.minimumWidth: 0
@@ -824,27 +860,79 @@ ApplicationWindow {
                 clip: true; flickableDirection: Flickable.HorizontalFlick
                 ScrollBar.horizontal: ScrollBar { policy: window.boardSplit ? ScrollBar.AlwaysOff : ScrollBar.AsNeeded }
                 onContentWidthChanged: if (window.boardSplit) contentX = 0
+                onContentXChanged: planning.geometryRevision++
+                onYChanged: planning.geometryRevision++
+                onWidthChanged: planning.geometryRevision++
+                onHeightChanged: planning.geometryRevision++
                 RowLayout {
                     width: columns.contentWidth; height: columns.height; spacing: window.boardSplit ? 13 : 12
                     Repeater {
                         model: window.lanes
-                        ColumnLayout {
+                        Item {
                             id: lane
                             required property var modelData
                             required property int index
                             readonly property int splitIndex: window.splitLanes.findIndex(status => status.id === modelData.id)
-                            visible: !window.boardSplit || (splitIndex >= window.firstSplitLane
+                            readonly property bool planned: modelData.id === "planned"
+                            readonly property bool planningTarget: planning.dragging && planned
+                            readonly property bool narrowTarget: planningTarget && planning.narrow
+                            visible: narrowTarget || !window.boardSplit || (splitIndex >= window.firstSplitLane
                                 && splitIndex < window.firstSplitLane + window.splitLaneCount)
+                            readonly property real titleBaseline: titleRow.y + laneTitle.y + laneTitle.baselineOffset
+                            readonly property real targetTop: titleBaseline - 12
+                            readonly property real targetBottom: cardsInLane.y + cardsInLane.height + 4
+                            readonly property Item targetScrollbar: cardsInLane.scrollbar
+                            readonly property Item taskViewport: cardsInLane
+                            Component.onCompleted: if (planned) board.plannedLane = lane
+                            onVisibleChanged: planning.geometryRevision++
+                            onWidthChanged: planning.geometryRevision++
+                            onHeightChanged: planning.geometryRevision++
+                            onXChanged: planning.geometryRevision++
+                            onYChanged: planning.geometryRevision++
+                            states: State {
+                                name: "narrowPlanning"
+                                when: lane.narrowTarget
+                                ParentChange {
+                                    target: lane
+                                    parent: planning.narrowHost
+                                    x: 12; y: 12
+                                    width: planning.sourceLane ? planning.sourceLane.width : 184
+                                    height: planning.sourceLane ? planning.sourceLane.height : 0
+                                }
+                            }
+                            function focusVisibleNeighbor(index) {
+                                const candidates = [cardsInLane.itemAtIndex(index), cardsInLane.itemAtIndex(index - 1)]
+                                for (const item of candidates) {
+                                    if (item && item.y + item.height > cardsInLane.contentY &&
+                                            item.y < cardsInLane.contentY + cardsInLane.height) {
+                                        item.forceActiveFocus()
+                                        return
+                                    }
+                                }
+                                window.focusBoard()
+                            }
                             readonly property bool insetFirstLane: board.wideSplit && splitIndex === window.firstSplitLane
                             readonly property var rows: workspace.tasks.filter(task => task.status === modelData.id)
                             Layout.fillHeight: true; Layout.fillWidth: true; Layout.preferredWidth: 170
+                            Rectangle {
+                                visible: lane.planningTarget
+                                x: -6; y: lane.titleBaseline + 8
+                                width: lane.width + 12
+                                height: Math.max(0, lane.targetBottom - y)
+                                radius: 10
+                                color: planning.eligible ? "#161c1c" : "transparent"
+                                border.width: 0
+                            }
+                            ColumnLayout {
+                            anchors.fill: parent
                             spacing: window.boardSplit ? 14 : 7
                             RowLayout {
+                                id: titleRow
                                 Layout.fillWidth: true
-                                Label { Layout.leftMargin: lane.insetFirstLane ? 2 : 0; text: lane.modelData.name; font.weight: Font.Medium; font.pixelSize: 12; Layout.fillWidth: true; elide: Text.ElideRight }
+                                Label { id: laneTitle; Layout.leftMargin: lane.insetFirstLane ? 2 : 0; text: lane.modelData.name; color: lane.planningTarget ? window.mint : window.textColor; font.weight: Font.Medium; font.pixelSize: 12; Layout.fillWidth: true; elide: Text.ElideRight }
                                 Label {
                                     text: lane.rows.length
-                                    color: window.muted; font.pixelSize: 11
+                                    color: lane.planningTarget ? window.mint : window.muted; font.pixelSize: 11
                                     transform: Translate {
                                         x: lane.insetFirstLane ? 2 : 0
                                         y: window.boardSplit ? 1 : 0
@@ -870,7 +958,42 @@ ApplicationWindow {
                                     required property int index
                                     required property var modelData
                                     readonly property bool boardRow: true
+                                    opacity: planning.dragging && planning.taskId === modelData.id ? 0.69 : 1
                                     objectName: "boardTask-" + modelData.id
+                                    DragHandler {
+                                        id: planner
+                                        target: null
+                                        acceptedDevices: PointerDevice.Mouse
+                                        acceptedButtons: Qt.LeftButton
+                                        grabPermissions: PointerHandler.CanTakeOverFromItems | PointerHandler.ApprovesCancellation
+                                        cursorShape: active ? (planning.dragging ? planning.cursor : Qt.ForbiddenCursor) : Qt.ArrowCursor
+                                        function beganOnControl(position) {
+                                            for (const button of [badge, leftLinks, rightLinks]) {
+                                                if (!button.visible) continue
+                                                const point = button.mapFromItem(null, position.x, position.y)
+                                                if (point.x >= 0 && point.x < button.width &&
+                                                        point.y >= 0 && point.y < button.height) return true
+                                            }
+                                            return false
+                                        }
+                                        onGrabChanged: (transition, point) => {
+                                            if (transition === PointerDevice.GrabExclusive && lane.modelData.id === "backlog" &&
+                                                    !beganOnControl(point.scenePressPosition)) {
+                                                planning.begin(tile, lane, point.scenePosition)
+                                            } else if (transition === PointerDevice.UngrabExclusive &&
+                                                    planning.sourceTile === tile) {
+                                                // QEventPoint::Released is the only ordinary release state.
+                                                if (point.state === 8)
+                                                    planning.release(point.scenePosition)
+                                                else
+                                                    planning.cancel()
+                                            } else if (transition === PointerDevice.CancelGrabExclusive &&
+                                                    planning.sourceTile === tile) {
+                                                planning.cancel()
+                                            }
+                                        }
+                                        onTranslationChanged: if (planning.sourceTile === tile) planning.move(centroid.scenePosition)
+                                    }
                                     width: cardsInLane.width
                                     topInset: badge.height / 2; rightInset: badge.width / 2
                                     rightPadding: padding + rightInset
@@ -1056,6 +1179,7 @@ ApplicationWindow {
                                         Item { visible: window.boardSplit; Layout.fillHeight: true }
                                     }
                                 }
+                            }
                             }
                         }
                     }
