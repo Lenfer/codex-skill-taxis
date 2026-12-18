@@ -1,0 +1,212 @@
+{
+  "board-1360-closed.svg": {
+    "total": 80,
+    "missing": [],
+    "extra": []
+  },
+  "board-1360-open.svg": {
+    "total": 83,
+    "missing": [],
+    "extra": []
+  },
+  "table-1360-closed.svg": {
+    "total": 56,
+    "missing": [],
+    "extra": []
+  },
+  "table-1360-open.svg": {
+    "total": 92,
+    "missing": [],
+    "extra": []
+  },
+  "board-1024-closed.svg": {
+    "total": 72,
+    "missing": [],
+    "extra": []
+  },
+  "board-1024-open.svg": {
+    "total": 74,
+    "missing": [],
+    "extra": []
+  },
+  "table-1024-closed.svg": {
+    "total": 56,
+    "missing": [],
+    "extra": []
+  },
+  "table-1024-open.svg": {
+    "total": 92,
+    "missing": [],
+    "extra": []
+  },
+  "board-810-closed.svg": {
+    "total": 63,
+    "missing": [],
+    "extra": []
+  },
+  "board-810-open.svg": {
+    "total": 86,
+    "missing": [],
+    "extra": []
+  },
+  "table-810-closed.svg": {
+    "total": 56,
+    "missing": [],
+    "extra": []
+  },
+  "table-810-open.svg": {
+    "total": 92,
+    "missing": [],
+    "extra": []
+  },
+  "due-desc.svg": {
+    "total": 56,
+    "missing": [],
+    "extra": []
+  },
+  "due-menu.svg": {
+    "total": 59,
+    "missing": [],
+    "extra": []
+  },
+  "due-none.svg": {
+    "total": 36,
+    "missing": [],
+    "extra": []
+  },
+  "empty.svg": {
+    "total": 24,
+    "missing": [],
+    "extra": []
+  },
+  "expand.svg": {
+    "total": 56,
+    "missing": [],
+    "extra": []
+  },
+  "load-1024.svg": {
+    "total": 152,
+    "missing": [],
+    "extra": []
+  },
+  "load-1360.svg": {
+    "total": 176,
+    "missing": [],
+    "extra": []
+  },
+  "load-810.svg": {
+    "total": 91,
+    "missing": [],
+    "extra": []
+  },
+  "narrow-overlay-focus.svg": {
+    "total": 86,
+    "missing": [],
+    "extra": []
+  },
+  "narrow-return.svg": {
+    "total": 56,
+    "missing": [],
+    "extra": []
+  },
+  "narrow-scroll.svg": {
+    "total": 92,
+    "missing": [],
+    "extra": []
+  },
+  "ordinary-b.svg": {
+    "total": 95,
+    "missing": [],
+    "extra": []
+  },
+  "ordinary-c.svg": {
+    "total": 83,
+    "missing": [],
+    "extra": []
+  },
+  "pin-menu.svg": {
+    "total": 83,
+    "missing": [],
+    "extra": []
+  },
+  "project-reset.svg": {
+    "total": 36,
+    "missing": [],
+    "extra": []
+  },
+  "query-1024.svg": {
+    "total": 28,
+    "missing": [],
+    "extra": []
+  },
+  "query-1360.svg": {
+    "total": 28,
+    "missing": [],
+    "extra": []
+  },
+  "query-810.svg": {
+    "total": 28,
+    "missing": [],
+    "extra": []
+  },
+  "search-board.svg": {
+    "total": 32,
+    "missing": [],
+    "extra": []
+  },
+  "search-none.svg": {
+    "total": 28,
+    "missing": [],
+    "extra": []
+  },
+  "search-table.svg": {
+    "total": 47,
+    "missing": [],
+    "extra": []
+  },
+  "single-1024.svg": {
+    "total": 31,
+    "missing": [],
+    "extra": []
+  },
+  "single-1360.svg": {
+    "total": 31,
+    "missing": [],
+    "extra": []
+  },
+  "single-810.svg": {
+    "total": 31,
+    "missing": [],
+    "extra": []
+  },
+  "stress-1024.svg": {
+    "total": 95,
+    "missing": [],
+    "extra": []
+  },
+  "stress-1360.svg": {
+    "total": 128,
+    "missing": [],
+    "extra": []
+  },
+  "stress-810.svg": {
+    "total": 130,
+    "missing": [],
+    "extra": []
+  },
+  "tab-focus.svg": {
+    "total": 80,
+    "missing": [],
+    "extra": []
+  },
+  "tab-hover.svg": {
+    "total": 56,
+    "missing": [],
+    "extra": []
+  },
+  "task-menu.svg": {
+    "total": 84,
+    "missing": [],
+    "extra": []
+  }
+}
