@@ -22,6 +22,7 @@ public:
     explicit Workspace(bool rememberProjects = true);
     QVariantList projects() const { return directories; }
     QVariantList tasks() const;
+    qint64 totalUnreadCount() const;
     QString current() const;
     QString message() const { return feedback; }
     bool reducedMotion() const { return qEnvironmentVariableIsSet("ERGASIS_REDUCED_MOTION"); }
@@ -48,11 +49,20 @@ private:
     QHash<QString, QVariantMap> baselines;
     QFileSystemWatcher watcher;
     QTimer refreshTimer;
+    QTimer retryTimer;
     bool remember;
 
     void watch();
+    void loadCheckpoint(const QString &path);
+    qint64 unreadCount(const QString &path) const;
+    void updateUnreadCounts();
+    static QVariantMap baseline(const Task &task);
+    static QString cacheKey(const QString &path);
+    static QVariantList yamlDiff(const QString &before, const QString &after, const QString &path);
     void storeProjects();
     void captureChanges(const Project &fresh);
+    bool captureTask(const QString &path, const Task &task, bool firstOpen);
+    void recordLocalWrite(const QString &path, const Task &before, const Task *after);
     bool storeChanges(const QString &path, bool sync = false) const;
     QVariantMap projectItem(const QString &path, const QString &name, const QString &logo = {}) const;
 };

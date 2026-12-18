@@ -726,6 +726,8 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
     };
     check(!needItem(scene, "projectAvatar-Taxis")->isVisible()
           && needItem(scene, "projectAvatar-Oddsund")->property("text") == "OD", "project avatars");
+    check(needItem(scene, "projectUnread-Taxis")->isVisible()
+          && needItem(scene, "projectUnread-Oddsund")->isVisible(), "project badge with logo and fallback");
     capture("aligned");
     const auto checkProjectCounts = [&](QQuickItem *row) {
         const auto center = [row](QQuickItem *part) {
@@ -879,6 +881,9 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
     auto *accessibleRow = QAccessible::queryAccessibleInterface(longRow);
     check(accessibleRow && accessibleRow->text(QAccessible::Name).contains("In Progress 11, In Review 0"),
           "incorrect project counts or accessible labels");
+    check(accessibleRow->text(QAccessible::Name).contains("Unread events")
+          && needItem(longRow, "projectUnread-A very long project name for the sidebar")->isVisible(),
+          "unread count missing from project accessible name or long row");
     capture("long");
     replace(indexPath, originalIndex);
     replace(fifth, reviewData);
@@ -1276,11 +1281,19 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
     qInfo("PASS session, legacy, planning, mirrored links and journal recovery");
 }
 
+void testProjectUnread(QGuiApplication &app);
+void testLocalUnread();
+
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
     try {
         const auto args = app.arguments();
+        if (args.value(1) == "--project-unread") {
+            testProjectUnread(app);
+            testLocalUnread();
+            return 0;
+        }
         const bool boardRead = args.value(3) == "--board-read" || args.value(3) == "--board-restart";
         const bool gallery = args.value(3).startsWith("--gallery");
         // Exercise keyboard navigation independently of the Mac user's text-fields-only setting.

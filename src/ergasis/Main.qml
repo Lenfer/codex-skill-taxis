@@ -533,6 +533,7 @@ ApplicationWindow {
                         + (modelData.error ? "\n" + modelData.error : "")
                     Accessible.name: details + ", " + progress.title + " " + progress.count
                         + ", " + reviewCount.title + " " + reviewCount.count
+                        + ", Unread events " + (modelData.unreadCount || 0)
                     ToolTip.visible: hovered && !projectActions.visible
                     ToolTip.text: details
                     ToolTip.delay: 450
@@ -568,6 +569,8 @@ ApplicationWindow {
                         spacing: 7
                         Rectangle {
                             width: 25; height: 25; radius: 13
+                            Layout.leftMargin: projectUnread.visible
+                                ? Math.max(0, projectUnread.width / 2 - projectEntry.leftPadding) : 0
                             color: projectLogo.status === Image.Ready ? "#15242c" : "#32495c"
                             Image {
                                 id: projectLogo
@@ -582,6 +585,27 @@ ApplicationWindow {
                                 visible: projectLogo.status !== Image.Ready
                                 text: projectEntry.modelData.avatar
                                 font.pixelSize: 10; font.bold: true
+                            }
+                            Rectangle {
+                                id: projectUnread
+                                objectName: "projectUnread-" + projectEntry.modelData.name
+                                readonly property string count: String(projectEntry.modelData.unreadCount || 0)
+                                visible: projectEntry.modelData.unreadCount > 0
+                                x: -width / 2; y: -height / 2; z: 1
+                                width: count.length < 3 ? 16 : count.length === 3 ? 20
+                                    : Math.ceil(unreadNumber.implicitWidth / 2) * 2 + 6
+                                height: 16; radius: 8
+                                color: window.accent
+                                Label {
+                                    id: unreadNumber
+                                    objectName: "projectUnreadNumber"
+                                    anchors.centerIn: parent
+                                    text: projectUnread.count
+                                    color: "#101010"
+                                    font.family: window.monoFontFamily
+                                    font.weight: Font.DemiBold
+                                    font.pixelSize: text.length === 1 ? 10 : 8
+                                }
                             }
                         }
                         Label { text: projectEntry.modelData.name; Layout.fillWidth: true; Layout.minimumWidth: 0; elide: Text.ElideRight }
