@@ -52,6 +52,19 @@ ApplicationWindow {
     readonly property bool boardSplit: viewIndex === 0 && activeId === "" && drawerId !== ""
     readonly property int boardPaneWidth: width >= 1200 ? 412 : 228
     property string boardLaneId: "backlog"
+    property var boardScrollAnchors: ({})
+    Connections {
+        target: workspace
+        function onChanged() {
+            const current = String(workspace.current)
+            const occupied = new Set(workspace.tasks.map(task => task.status))
+            for (const key in window.boardScrollAnchors) {
+                const [project, status] = JSON.parse(key)
+                if (project === current && !occupied.has(status))
+                    delete window.boardScrollAnchors[key]
+            }
+        }
+    }
     readonly property var lanes: [
         {id:"backlog",name:"Backlog"}, {id:"planned",name:"Planned"},
         {id:"in_progress",name:"In Progress"}, {id:"blocked",name:"Blocked"},
@@ -814,15 +827,16 @@ ApplicationWindow {
                 RowLayout {
                     width: columns.contentWidth; height: columns.height; spacing: window.boardSplit ? 13 : 12
                     Repeater {
-                        model: window.boardSplit
-                            ? window.splitLanes.slice(window.firstSplitLane, window.firstSplitLane + window.splitLaneCount)
-                            : window.lanes
+                        model: window.lanes
                         ColumnLayout {
                             id: lane
                             required property var modelData
                             required property int index
-                            readonly property bool insetFirstLane: board.wideSplit && index === 0
-                            readonly property var rows: window.visibleTasks.filter(task => task.status === modelData.id)
+                            readonly property int splitIndex: window.splitLanes.findIndex(status => status.id === modelData.id)
+                            visible: !window.boardSplit || (splitIndex >= window.firstSplitLane
+                                && splitIndex < window.firstSplitLane + window.splitLaneCount)
+                            readonly property bool insetFirstLane: board.wideSplit && splitIndex === window.firstSplitLane
+                            readonly property var rows: workspace.tasks.filter(task => task.status === modelData.id)
                             Layout.fillHeight: true; Layout.fillWidth: true; Layout.preferredWidth: 170
                             spacing: window.boardSplit ? 14 : 7
                             RowLayout {
@@ -837,17 +851,25 @@ ApplicationWindow {
                                     }
                                 }
                             }
-                            ListView {
+                            BoardLaneList {
                                 id: cardsInLane
+                                projectPath: workspace.current
+                                laneId: lane.modelData.id
+                                anchorStore: window.boardScrollAnchors
                                 Layout.topMargin: board.wideSplit ? 16 : window.boardSplit ? 14 : 0
                                 objectName: "boardLane-" + lane.modelData.id
                                 Layout.fillWidth: true; Layout.fillHeight: true
-                                clip: true; spacing: 0; model: lane.rows
-                                ScrollBar.vertical: ScrollBar { width: 4 }
+                                model: lane.rows
+                                Connections {
+                                    target: window
+                                    function onDrawerIdChanged() { cardsInLane.requestRestore() }
+                                    function onBoardSplitChanged() { cardsInLane.requestRestore() }
+                                }
                                 delegate: ItemDelegate {
                                     id: tile
                                     required property int index
                                     required property var modelData
+                                    readonly property bool boardRow: true
                                     objectName: "boardTask-" + modelData.id
                                     width: cardsInLane.width
                                     topInset: badge.height / 2; rightInset: badge.width / 2
@@ -866,10 +888,12 @@ ApplicationWindow {
                                     Keys.onReturnPressed: window.showTask(modelData.id)
                                     Keys.onEnterPressed: window.showTask(modelData.id)
                                     function focusRow(target) {
+                                        cardsInLane.beginManualScroll()
                                         cardsInLane.currentIndex = Math.max(0, Math.min(cardsInLane.count - 1, target))
                                         cardsInLane.positionViewAtIndex(cardsInLane.currentIndex, ListView.Contain)
                                         if (cardsInLane.currentItem)
                                             cardsInLane.currentItem.forceActiveFocus()
+                                        cardsInLane.rememberManualPosition()
                                     }
                                     Keys.onUpPressed: focusRow(index - 1)
                                     Keys.onDownPressed: focusRow(index + 1)
