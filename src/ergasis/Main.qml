@@ -52,12 +52,16 @@ ApplicationWindow {
     readonly property bool boardSplit: viewIndex === 0 && activeId === "" && drawerId !== ""
     readonly property int boardPaneWidth: width >= 1200 ? 412 : 228
     property string boardLaneId: "backlog"
+    // Read a detached task snapshot on Workspace.changed rather than recomputing
+    // a QML reference sequence for every indexed row.
+    readonly property var taskRows: workspace.tasksForProject(workspace.current)
     property var boardScrollAnchors: ({})
     Connections {
         target: workspace
         function onChanged() {
             const current = String(workspace.current)
-            const occupied = new Set(workspace.tasks.map(task => task.status))
+            // This signal handler can run before taskRows reevaluates.
+            const occupied = new Set(workspace.tasksForProject(workspace.current).map(task => task.status))
             for (const key in window.boardScrollAnchors) {
                 const [project, status] = JSON.parse(key)
                 if (project === current && !occupied.has(status))
@@ -71,7 +75,7 @@ ApplicationWindow {
         {id:"in_review",name:"In Review"}
     ]
     onDrawerIdChanged: {
-        const selected = workspace.tasks.find(task => task.id === drawerId)
+        const selected = window.taskRows.find(task => task.id === drawerId)
         if (selected && selected.status !== "completed")
             boardLaneId = selected.status
     }
@@ -80,13 +84,13 @@ ApplicationWindow {
     property bool quitConfirmed: false
     readonly property var visibleTasks: {
         const query = search.text.trim().toLocaleLowerCase()
-        return workspace.tasks.filter(row => !query || [row.id, row.caption, ...row.tags, row.description]
+        return window.taskRows.filter(row => !query || [row.id, row.caption, ...row.tags, row.description]
             .some(field => field.toLocaleLowerCase().includes(query)))
     }
-    readonly property int finished: workspace.tasks.filter(row => row.status === "completed").length
-    readonly property int activeCount: workspace.tasks.length - finished
+    readonly property int finished: window.taskRows.filter(row => row.status === "completed").length
+    readonly property int activeCount: window.taskRows.length - finished
     readonly property bool searching: search.text.trim().length > 0
-    readonly property var activeLanes: lanes.filter(lane => workspace.tasks.some(task => task.status === lane.id))
+    readonly property var activeLanes: lanes.filter(lane => window.taskRows.some(task => task.status === lane.id))
     readonly property int splitLaneCount: boardPaneWidth === 412 ? 2 : 1
     readonly property var splitLanes: {
         if (planning.dragging && boardSplit && splitLaneCount === 2)
@@ -627,7 +631,7 @@ ApplicationWindow {
                     Label { anchors.verticalCenter: parent.verticalCenter; text: "Add project" }
                 }
             }
-            Label { text: "Completed  " + window.finished + "/" + workspace.tasks.length; color: window.muted; leftPadding: 7 }
+            Label { text: "Completed  " + window.finished + "/" + window.taskRows.length; color: window.muted; leftPadding: 7 }
         }
     }
 
@@ -729,7 +733,7 @@ ApplicationWindow {
                     Layout.topMargin: board.wideSplit ? 1 : 0
                     Layout.rightMargin: board.wideSplit ? 8 : 0
                     visible: !window.searching && workspace.current !== ""
-                    enabled: workspace.tasks.some(task => task.status !== "completed" && task.unread)
+                    enabled: window.taskRows.some(task => task.status !== "completed" && task.unread)
                     text: "Mark all as read"
                     Accessible.name: text
                     Accessible.description: "Mark changes in all columns of this project as read"
@@ -793,7 +797,7 @@ ApplicationWindow {
                         id: laneCount
                         required property var modelData
                         background: Rectangle { radius: 4; color: laneCount.hovered ? window.surface : "transparent"; border.color: laneCount.activeFocus ? window.mint : "transparent" }
-                        text: modelData.name + "  " + workspace.tasks.filter(row => row.status === modelData.id).length
+                        text: modelData.name + "  " + window.taskRows.filter(row => row.status === modelData.id).length
                         font.pixelSize: 11
                         palette.buttonText: window.muted
                         topPadding: 4; bottomPadding: 2
@@ -912,7 +916,7 @@ ApplicationWindow {
                                 window.focusBoard()
                             }
                             readonly property bool insetFirstLane: board.wideSplit && splitIndex === window.firstSplitLane
-                            readonly property var rows: workspace.tasks.filter(task => task.status === modelData.id)
+                            readonly property var rows: window.taskRows.filter(task => task.status === modelData.id)
                             Layout.fillHeight: true; Layout.fillWidth: true; Layout.preferredWidth: 170
                             Rectangle {
                                 visible: lane.planningTarget

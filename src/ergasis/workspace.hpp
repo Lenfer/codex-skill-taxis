@@ -28,6 +28,10 @@ public:
     QString planningMessage() const { return planningFeedback; }
     bool reducedMotion() const { return qEnvironmentVariableIsSet("ERGASIS_REDUCED_MOTION"); }
 
+    Q_INVOKABLE QVariantList tasksForProject(const QString &path) const
+    {
+        return path == current() ? tasks() : QVariantList{};
+    }
     Q_INVOKABLE bool openProject(const QUrl &folder);
     Q_INVOKABLE void disconnectProject(const QUrl &folder);
     Q_INVOKABLE bool taskAvailable(const QString &id) const;
