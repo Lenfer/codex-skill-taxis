@@ -1,0 +1,47 @@
+type: task
+tags:
+  - git
+id: TX-061
+caption: Убрать завершённые локальные ветки Таксиса
+description: Проверить включение веток в dev и рабочие копии, удалить ненужные влитые ветки, сохранить локальные файлы. Без push и изменений удалённых веток.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-18T15:35:19Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T15:35:38Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T15:35:38Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-18T15:36:28Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-18T15:37:13Z
+      detail: Владелец принял в чате раунд 1 TX-061. Оставить только dev и master. Решение записал Codex.
+git:
+  branch: codex/task/TX-061
+comments:
+  - id: 50872ac2-a9f0-46cb-8104-b53bc05c9813
+    actor: ИИ
+    at: 2026-12-18T15:35:38Z
+    body: Рабочая ветка codex/task/TX-061 от dev (3cb6c3d). Проверяю достижимость коммитов и чистоту рабочих копий. Удалённые ветки не затрагиваю.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Удалены восемь завершённых локальных веток. Все вершины уже включены в dev 3cb6c3d. Список и SHA приложены.\n\nТехнически принял Codex на macOS. Проверены предки через git merge-base --is-ancestor. git branch --no-merged dev пуст. Три рабочие копии чисты на прежних SHA. ergasis-cli check и git diff --check пройдены. Удалённые ветки сохранены.\n\nПосле приёмки только индекс, карточка и отчёт TX-061 из codex/task/TX-061 в dev, затем удалить служебную ветку. Без push.\n\nЗа текущую цель · 0 мин 57 с · 6419 токенов"
+    requested_by: Codex
+    requested_at: 2026-12-18T15:36:28Z
+    files:
+      ergasis/TX-061/branches.txt: dc13dbbc38196fb148f42a36af151a66a3b4b891d0082f7892cdf25cce878230
+    report_format: markdown-v1
+    report_sha256: e53d25566b8d71cc13517837b50310167587040e68ed19e6a91f7ebd728df826
+    decision_by: Владелец
+    decision_at: 2026-12-18T15:37:13Z
+    note: Владелец принял в чате раунд 1 TX-061. Оставить только dev и master. Решение записал Codex.

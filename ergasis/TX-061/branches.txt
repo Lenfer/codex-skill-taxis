@@ -1,0 +1,11 @@
+TX-061 · Локальные ветки, удалённые через git branch -d
+Каждый коммит проверен через git merge-base --is-ancestor относительно dev 3cb6c3d956e0770c48a9a39f65d1931b58b493f7.
+codex/feature/TX-040 7c019b03cf2382c2105bbbc6ef99362e01ef50d6
+codex/task/TX-042 895136b2fefc873e1f55c7dc399877ed00aef274
+codex/task/TX-043 f823a4d5047f8cd4aa795bb5c5e77f349d541256
+codex/task/TX-054 8d058317f443fdddd1f1359faa6af3629aeb0fc7
+codex/task/TX-055 6ce7ba08c22beced8680da8564371dfda23f9e4c
+codex/task/TX-056 6ce7ba08c22beced8680da8564371dfda23f9e4c
+codex/task/TX-057 3fadbb884666cd4642cd87d8b7bd4fd451559747
+codex/task/TX-060 2be80c56c524c91003fa2b0a40878c4bbfe7671e
+Рабочие копии TX-040, TX-043 и TX-054 сохранены на прежних коммитах. Удалённые ветки не менялись.
