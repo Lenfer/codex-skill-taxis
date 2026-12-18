@@ -1,0 +1,18 @@
+{
+  "page": "d22595d0-5d7b-808b-8009-1dcee3d36353",
+  "screens": [
+    {
+      "name": "TX-046-menu-states",
+      "id": "d22595d0-5d7b-808b-8009-1dcef47c0f3d",
+      "w": 642,
+      "h": 342
+    },
+    {
+      "name": "TX-046-pinned-failure",
+      "id": "d22595d0-5d7b-808b-8009-1dcef7224109",
+      "w": 810,
+      "h": 550
+    }
+  ],
+  "penpotFile": "6dcac7ed-b707-8045-8009-1833612d329c"
+}

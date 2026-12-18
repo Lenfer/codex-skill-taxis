@@ -726,6 +726,8 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
     };
     check(!needItem(scene, "projectAvatar-Taxis")->isVisible()
           && needItem(scene, "projectAvatar-Oddsund")->property("text") == "OD", "project avatars");
+    check(needItem(scene, "projectUnread-Taxis")->isVisible()
+          && needItem(scene, "projectUnread-Oddsund")->isVisible(), "project badge with logo and fallback");
     capture("aligned");
     const auto checkProjectCounts = [&](QQuickItem *row) {
         const auto center = [row](QQuickItem *part) {
@@ -881,6 +883,9 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
     auto *accessibleRow = QAccessible::queryAccessibleInterface(longRow);
     check(accessibleRow && accessibleRow->text(QAccessible::Name).contains("In Progress 11, In Review 0"),
           "incorrect project counts or accessible labels");
+    check(accessibleRow->text(QAccessible::Name).contains("Unread events")
+          && needItem(longRow, "projectUnread-A very long project name for the sidebar")->isVisible(),
+          "unread count missing from project accessible name or long row");
     capture("long");
     replace(indexPath, originalIndex);
     replace(fifth, reviewData);
@@ -1282,11 +1287,32 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
 #include "board_planning.hpp"
 #include "board_planning_edges.hpp"
 
+void testProjectUnread(QGuiApplication &app);
+void testProjectMarkRead(QGuiApplication &app);
+void testProjectRemove(QGuiApplication &app);
+void testProjectRemoveFault(const QString &root, bool restart);
+void testLocalUnread();
+
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
     try {
         const auto args = app.arguments();
+        if (args.value(1) == "--project-remove-fault") {
+            testProjectRemoveFault(args.value(2), args.value(3) == "restart");
+            return 0;
+        }
+        if (args.value(1) == "--project-remove") {
+            testProjectRemove(app);
+            return 0;
+        }
+        if (args.value(1) == "--project-unread") {
+            testProjectUnread(app);
+            testProjectMarkRead(app);
+            testProjectRemove(app);
+            testLocalUnread();
+            return 0;
+        }
         const bool boardRead = args.value(3) == "--board-read" || args.value(3) == "--board-restart";
         const bool boardPlanning = args.value(3).startsWith("--board-planning");
         const bool gallery = args.value(3).startsWith("--gallery");
@@ -1890,7 +1916,7 @@ int main(int argc, char **argv)
         selected->forceActiveFocus();
         QTest::keyClick(window, Qt::Key_F10, Qt::ShiftModifier);
         QTest::qWait(150);
-        check(!needItem(scene, "deleteProject-Second")->isEnabled(), "active project deletion enabled");
+        check(needItem(scene, "deleteProject-Second")->isEnabled(), "active project removal disabled");
         QTest::keyClick(window, Qt::Key_Escape);
         const auto emptyIndex = contents(secondIndex);
         check(QDir(secondProject.path()).mkdir("ergasis"), "empty fixture directory");
@@ -1924,7 +1950,16 @@ int main(int argc, char **argv)
         QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
                           removeProject->mapToScene(removeProject->boundingRect().center()).toPoint());
         QTest::qWait(150);
-        check(contents(secondIndex) == secondData, "Delete changed project data");
+        check(needItem(scene, "cancelProjectRemoval")->hasActiveFocus(), "Cancel not focused");
+        QTest::keyClick(window, Qt::Key_Return); QTest::qWait(150);
+        check(workspace.projects().size() == 2, "default Cancel removed project");
+        removeProject = contextMenu();
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, removeProject->mapToScene(removeProject->boundingRect().center()).toPoint());
+        QTest::qWait(150);
+        auto *confirmRemove = needItem(scene, "confirmProjectRemoval");
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, confirmRemove->mapToScene(confirmRemove->boundingRect().center()).toPoint());
+        QTest::qWait(150);
+        check(contents(secondIndex) == secondData, "Remove changed project data");
         check(workspace.projects().size() == 1 && QFileInfo::exists(secondIndex), "disconnect modified project files");
         QTemporaryDir settingsRoot;
         check(settingsRoot.isValid(), "could not isolate settings");

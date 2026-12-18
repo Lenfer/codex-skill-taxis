@@ -8,6 +8,8 @@
         <file alias="project-review.svg">../../design/assets/ergasis/project-review.svg</file>
         <file alias="add-project.svg">../../design/assets/ergasis/add-project.svg</file>
         <file alias="delete-project.svg">../../design/assets/ergasis/delete-project.svg</file>
+        <file alias="mark-as-read.svg">../../design/ergasis-tx046/mark-as-read.svg</file>
+        <file alias="warning-read.svg">../../design/ergasis-tx046/warning-read.svg</file>
         <file alias="empty-board.svg">../../design/assets/ergasis/empty-board.svg</file>
         <file alias="app-icon.png">../../design/assets/ergasis/helmet-phalanx.png</file>
         <file alias="brand.png">../../design/assets/ergasis/ergasis-phalanx-v2.png</file>

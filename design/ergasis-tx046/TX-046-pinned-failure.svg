@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="550" viewBox="0 0 810 550" font-family="Golos Text,sans-serif">
+  <rect width="810" height="550" fill="#101010"/>
+  <rect width="204" height="550" fill="#191919"/>
+  <rect x="203" width="1" height="550" fill="#2B2B2B"/>
+  <rect x="10" y="10" width="184" height="43" rx="7" fill="#293746"/>
+  <circle cx="30.5" cy="31.5" r="12.5" fill="#32495C"/>
+  <text x="23" y="35" font-size="10" font-weight="600" fill="#FEFEFE">TA</text>
+  <circle cx="18" cy="19" r="8" fill="#FF6363"/>
+  <text x="18" y="22.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#101010">3</text>
+  <text x="49" y="35" font-size="12" fill="#FEFEFE">Taxis</text>
+  <text x="132" y="35" font-size="11" fill="#F2C882">2</text>
+  <text x="165" y="35" font-size="11" fill="#C3A9FA">1</text>
+  <circle cx="30.5" cy="79.5" r="12.5" fill="#32495C"/>
+  <text x="23" y="83" font-size="10" font-weight="600" fill="#FEFEFE">SP</text>
+  <circle cx="18" cy="67" r="8" fill="#FF6363"/>
+  <text x="18" y="70.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#101010">2</text>
+  <text x="49" y="83" font-size="12" fill="#FEFEFE">SpaceTake</text>
+  <text x="132" y="83" font-size="11" fill="#F2C882">1</text>
+  <text x="165" y="83" font-size="11" fill="#C3A9FA">1</text>
+  <rect x="10" y="104" width="184" height="88" rx="6" fill="#30291D" stroke="#625238"/>
+  <path d="M22 116l6 10H16Z" stroke="#F0CC9A" fill="none" stroke-linejoin="round"/>
+  <path d="M22 119v3m0 2v.5" stroke="#F0CC9A" stroke-linecap="round"/>
+  <text x="35" y="124" font-size="12" font-weight="600" fill="#F0CC9A">SpaceTake</text>
+  <text x="18" y="143" font-size="11" fill="#F0CC9A">Could not save read status.</text>
+  <text x="18" y="159" font-size="11" fill="#F0CC9A">Try again.</text>
+  <text x="18" y="177" font-size="11" fill="#B7B7B7">Mark as read in project menu</text>
+  <text x="22" y="500" font-size="12" fill="#FEFEFE">+  Add project</text>
+  <text x="17" y="531" font-size="12" fill="#B7B7B7">Completed  4/16</text>
+  <rect x="204" width="606" height="42" fill="#191919"/>
+  <rect x="218" y="6" width="146" height="30" rx="6" fill="#1E1E1E"/>
+  <text x="228" y="25" font-size="12" fill="#FEFEFE">QA-001 · Local draft</text>
+  <rect x="622" y="6" width="174" height="30" rx="6" fill="#101010" stroke="#2B2B2B"/>
+  <text x="635" y="25" font-size="12" fill="#B7B7B7">Search project</text>
+  <text x="220" y="72" font-size="12" fill="#B7B7B7">QA-001    •    Planned</text>
+  <text x="220" y="103" font-size="23" font-weight="600" fill="#FEFEFE">Local draft</text>
+  <rect x="220" y="123" width="115" height="28" rx="5" fill="#203230" stroke="#41625E"/>
+  <text x="230" y="141" font-size="12" fill="#7DD9D0">Saved</text>
+  <rect x="220" y="167" width="574" height="124" rx="6" fill="#191919" stroke="#2B2B2B"/>
+  <text x="233" y="190" font-size="14" font-weight="600" fill="#FEFEFE">Description</text>
+  <text x="233" y="217" font-size="12" fill="#FEFEFE">Draft text remains available in this tab.</text>
+  <rect x="220" y="307" width="574" height="95" rx="6" fill="#191919" stroke="#2B2B2B"/>
+  <text x="233" y="330" font-size="14" font-weight="600" fill="#FEFEFE">Comments</text>
+  <text x="233" y="356" font-size="12" fill="#FEFEFE">Private draft</text>
+  <rect x="220" y="418" width="574" height="108" rx="6" fill="#191919" stroke="#2B2B2B"/>
+  <text x="233" y="441" font-size="14" font-weight="600" fill="#FEFEFE">Changes</text>
+  <text x="233" y="465" font-size="12" fill="#FEFEFE">Status changed</text>
+</svg>

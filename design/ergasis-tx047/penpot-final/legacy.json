@@ -1,0 +1,474 @@
+{
+  "before": {
+    "version": null,
+    "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+    "current": "aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0",
+    "prior": [],
+    "old": {
+      "none": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+        "name": "Ergasis / Projects / TX-045 / Project unread badge",
+        "kind": "board",
+        "box": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "component": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+        "variant": {
+          "Count": "Zero"
+        },
+        "children": [
+          [
+            "Unread fill",
+            "rectangle",
+            0,
+            0,
+            16,
+            16,
+            true,
+            null,
+            ""
+          ],
+          [
+            "Event count",
+            "text",
+            0,
+            1,
+            16,
+            14,
+            true,
+            null,
+            "0"
+          ]
+        ]
+      },
+      "badge": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+        "name": "Ergasis / Projects / TX-045 / Project unread badge",
+        "kind": "board",
+        "box": [
+          70,
+          0,
+          16,
+          16
+        ],
+        "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+        "variant": {
+          "Count": "One digit"
+        },
+        "children": [
+          [
+            "Unread fill",
+            "rectangle",
+            0,
+            0,
+            16,
+            16,
+            false,
+            null,
+            ""
+          ],
+          [
+            "Event count",
+            "text",
+            0,
+            1,
+            16,
+            14,
+            false,
+            null,
+            "3"
+          ]
+        ]
+      },
+      "enabled": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7ee24235c",
+        "name": "Ergasis / Projects / TX-046 / Project context menu",
+        "kind": "board",
+        "box": [
+          680,
+          172,
+          150,
+          66
+        ],
+        "component": "1b306f7e-85a7-8023-8009-1dd7ee3a37f0",
+        "variant": {
+          "Project": "Selected",
+          "Read": "Enabled",
+          "Focus": "None"
+        },
+        "children": [
+          [
+            "Keyboard focus",
+            "rectangle",
+            3,
+            3,
+            144,
+            30,
+            true,
+            null,
+            ""
+          ],
+          [
+            "Mark · double check",
+            "group",
+            12,
+            11.5,
+            13,
+            13,
+            false,
+            null,
+            ""
+          ],
+          [
+            "Mark as read",
+            "text",
+            34,
+            9,
+            108,
+            18,
+            false,
+            null,
+            "Mark as read"
+          ],
+          [
+            "Delete · basket",
+            "group",
+            12,
+            41.5,
+            13,
+            13,
+            false,
+            0.45,
+            ""
+          ],
+          [
+            "Delete",
+            "text",
+            34,
+            39,
+            108,
+            18,
+            false,
+            0.45,
+            "Delete"
+          ]
+        ]
+      },
+      "disabled": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7ee0e770c",
+        "name": "Ergasis / Projects / TX-046 / Project context menu",
+        "kind": "board",
+        "box": [
+          510,
+          172,
+          150,
+          66
+        ],
+        "component": "1b306f7e-85a7-8023-8009-1dd7ee2331c4",
+        "variant": {
+          "Project": "Background",
+          "Read": "Disabled",
+          "Focus": "None"
+        },
+        "children": [
+          [
+            "Keyboard focus",
+            "rectangle",
+            3,
+            3,
+            144,
+            30,
+            true,
+            null,
+            ""
+          ],
+          [
+            "Mark · double check",
+            "group",
+            12,
+            11.5,
+            13,
+            13,
+            false,
+            0.45,
+            ""
+          ],
+          [
+            "Mark as read",
+            "text",
+            34,
+            9,
+            108,
+            18,
+            false,
+            0.45,
+            "Mark as read"
+          ],
+          [
+            "Delete · basket",
+            "group",
+            12,
+            41.5,
+            13,
+            13,
+            false,
+            null,
+            ""
+          ],
+          [
+            "Delete",
+            "text",
+            34,
+            39,
+            108,
+            18,
+            false,
+            null,
+            "Delete"
+          ]
+        ]
+      }
+    }
+  },
+  "after": {
+    "rev": 348,
+    "version": null,
+    "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+    "current": "aa7e9159-ccb3-80f1-8009-1dfd8f239efd",
+    "prior": [
+      "aa7e9159-ccb3-80f1-8009-1dfd8f239efd"
+    ],
+    "old": {
+      "none": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+        "name": "Ergasis / Projects / TX-045 / Project unread badge",
+        "kind": "board",
+        "box": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "component": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+        "variant": {
+          "Count": "Zero"
+        },
+        "children": [
+          [
+            "Unread fill",
+            "rectangle",
+            0,
+            0,
+            16,
+            16,
+            true,
+            null,
+            ""
+          ],
+          [
+            "Event count",
+            "text",
+            0,
+            1,
+            16,
+            14,
+            true,
+            null,
+            "0"
+          ]
+        ]
+      },
+      "badge": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+        "name": "Ergasis / Projects / TX-045 / Project unread badge",
+        "kind": "board",
+        "box": [
+          70,
+          0,
+          16,
+          16
+        ],
+        "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+        "variant": {
+          "Count": "One digit"
+        },
+        "children": [
+          [
+            "Unread fill",
+            "rectangle",
+            0,
+            0,
+            16,
+            16,
+            false,
+            null,
+            ""
+          ],
+          [
+            "Event count",
+            "text",
+            0,
+            1,
+            16,
+            14,
+            false,
+            null,
+            "3"
+          ]
+        ]
+      },
+      "enabled": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7ee24235c",
+        "name": "Ergasis / Projects / TX-046 / Project context menu",
+        "kind": "board",
+        "box": [
+          680,
+          172,
+          150,
+          66
+        ],
+        "component": "1b306f7e-85a7-8023-8009-1dd7ee3a37f0",
+        "variant": {
+          "Project": "Selected",
+          "Read": "Enabled",
+          "Focus": "None"
+        },
+        "children": [
+          [
+            "Keyboard focus",
+            "rectangle",
+            3,
+            3,
+            144,
+            30,
+            true,
+            null,
+            ""
+          ],
+          [
+            "Mark · double check",
+            "group",
+            12,
+            11.5,
+            13,
+            13,
+            false,
+            null,
+            ""
+          ],
+          [
+            "Mark as read",
+            "text",
+            34,
+            9,
+            108,
+            18,
+            false,
+            null,
+            "Mark as read"
+          ],
+          [
+            "Delete · basket",
+            "group",
+            12,
+            41.5,
+            13,
+            13,
+            false,
+            0.45,
+            ""
+          ],
+          [
+            "Delete",
+            "text",
+            34,
+            39,
+            108,
+            18,
+            false,
+            0.45,
+            "Delete"
+          ]
+        ]
+      },
+      "disabled": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7ee0e770c",
+        "name": "Ergasis / Projects / TX-046 / Project context menu",
+        "kind": "board",
+        "box": [
+          510,
+          172,
+          150,
+          66
+        ],
+        "component": "1b306f7e-85a7-8023-8009-1dd7ee2331c4",
+        "variant": {
+          "Project": "Background",
+          "Read": "Disabled",
+          "Focus": "None"
+        },
+        "children": [
+          [
+            "Keyboard focus",
+            "rectangle",
+            3,
+            3,
+            144,
+            30,
+            true,
+            null,
+            ""
+          ],
+          [
+            "Mark · double check",
+            "group",
+            12,
+            11.5,
+            13,
+            13,
+            false,
+            0.45,
+            ""
+          ],
+          [
+            "Mark as read",
+            "text",
+            34,
+            9,
+            108,
+            18,
+            false,
+            0.45,
+            "Mark as read"
+          ],
+          [
+            "Delete · basket",
+            "group",
+            12,
+            41.5,
+            13,
+            13,
+            false,
+            null,
+            ""
+          ],
+          [
+            "Delete",
+            "text",
+            34,
+            39,
+            108,
+            18,
+            false,
+            null,
+            "Delete"
+          ]
+        ]
+      }
+    }
+  },
+  "unchanged": true
+}

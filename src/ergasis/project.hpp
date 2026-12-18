@@ -9,6 +9,7 @@
 #include <QSet>
 #include <QStringList>
 #include <yaml-cpp/yaml.h>
+#include <functional>
 
 QString statusLabel(const QString &status);
 QString value(const YAML::Node &node);
@@ -63,6 +64,9 @@ extern int failLinkAt;
 #endif
 
 struct Project {
+    // A controller may observe the exact before/after of its own successful writes.
+    using LocalWriteObserver = std::function<void(const Task &, const Task *)>;
+    LocalWriteObserver localWriteObserver;
     QDir root;
     QString name;
     QString logo;
