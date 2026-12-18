@@ -1,0 +1,758 @@
+{
+  "narrow-scroll.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "narrow-overlay-focus.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "table-1024-open.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "tab-hover.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "table-1360-closed.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "stress-810.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "empty.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "search-board.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "search-none.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "single-810.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "expand.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "task-menu.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "single-1360.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "load-1024.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "board-1024-open.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "search-table.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "pin-menu.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "project-reset.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "stress-1360.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "query-1360.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "board-1360-closed.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "table-1360-open.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "load-1360.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "query-1024.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "table-810-closed.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "stress-1024.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "due-menu.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "ordinary-c.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "query-810.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "ordinary-b.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "board-1024-closed.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "single-1024.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "board-810-closed.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "narrow-return.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "tab-focus.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "load-810.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "due-desc.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "board-810-open.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "table-810-open.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "table-1024-closed.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        218,
+        0,
+        108,
+        32
+      ],
+      [
+        330,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "board-1360-open.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  },
+  "due-none.svg": {
+    "backgroundUntouched": true,
+    "tabBoxes": [
+      [
+        262,
+        0,
+        108,
+        32
+      ],
+      [
+        374,
+        0,
+        108,
+        32
+      ]
+    ],
+    "iconCount": 2
+  }
+}

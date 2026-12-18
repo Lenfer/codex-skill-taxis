@@ -1,0 +1,2755 @@
+{
+  "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+  "page": "5aaf6a70-6328-807c-8009-1ddcd49004b1",
+  "name": "TX-059 · Native component kit · working",
+  "revision": 314,
+  "logo": [
+    6,
+    6,
+    138,
+    38
+  ],
+  "masters": [
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd430a0f29",
+      "name": "Ergasis / TX-059 / Working / Phalanx home",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd430a0f29",
+          "name": "Phalanx home",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+          "key": "home",
+          "props": null,
+          "size": [
+            150,
+            50
+          ],
+          "text": [],
+          "sourceLinks": []
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd4b4f3088",
+      "name": "Ergasis / TX-059 / Working / Search project",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4b3ad11c",
+          "name": "Search project",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4b4da0bf",
+          "key": "search204Focus",
+          "props": {
+            "Sidebar": "204",
+            "State": "Focus"
+          },
+          "size": [
+            176,
+            36
+          ],
+          "text": [
+            "TX-059"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4b270526",
+          "name": "Search project",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4b39b56a",
+          "key": "search204Idle",
+          "props": {
+            "Sidebar": "204",
+            "State": "Idle"
+          },
+          "size": [
+            176,
+            36
+          ],
+          "text": [
+            "Search project",
+            "K"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4b14ffa5",
+          "name": "Search project",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4b25cb22",
+          "key": "search248Focus",
+          "props": {
+            "Sidebar": "248",
+            "State": "Focus"
+          },
+          "size": [
+            220,
+            36
+          ],
+          "text": [
+            "TX-059"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4afb6ab9",
+          "name": "Search project",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4b12c291",
+          "key": "search248Idle",
+          "props": {
+            "Sidebar": "248",
+            "State": "Idle"
+          },
+          "size": [
+            220,
+            36
+          ],
+          "text": [
+            "Search project",
+            "K"
+          ],
+          "sourceLinks": []
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd4f2e2d96",
+      "name": "Ergasis / TX-059 / Working / Project row",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4efd02ca",
+          "name": "Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4f2c2764",
+          "key": "row204Stress",
+          "props": {
+            "Sidebar": "204",
+            "State": "Stress"
+          },
+          "size": [
+            204,
+            43
+          ],
+          "text": [
+            "Taxis Navigation a…",
+            "1999",
+            "1199",
+            "9999"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd4f28f7d0",
+              "name": "Ergasis / Projects / TX-045 / Project unread badge",
+              "componentId": "1b306f7e-85a7-8023-8009-1dd7cc56f68e",
+              "master": "1b306f7e-85a7-8023-8009-1dd7cc4dd064",
+              "variant": {
+                "Count": "Four digits"
+              },
+              "xywh": [
+                4,
+                1,
+                30,
+                16
+              ],
+              "parent": "Ergasis / TX-059 / Working / Project row",
+              "count": "9999"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4ed2bd2a",
+          "name": "Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+          "key": "row204Read",
+          "props": {
+            "Sidebar": "204",
+            "State": "Read"
+          },
+          "size": [
+            204,
+            43
+          ],
+          "text": [
+            "FO",
+            "FoodTrack",
+            "1",
+            "–",
+            "0"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd4ef8419b",
+              "name": "Ergasis / Projects / TX-045 / Project unread badge",
+              "componentId": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+              "master": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+              "variant": {
+                "Count": "Zero"
+              },
+              "xywh": [
+                11,
+                1,
+                16,
+                16
+              ],
+              "parent": "Ergasis / TX-059 / Working / Project row",
+              "count": "0"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4eaa7093",
+          "name": "Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+          "key": "row204Background",
+          "props": {
+            "Sidebar": "204",
+            "State": "Background"
+          },
+          "size": [
+            204,
+            43
+          ],
+          "text": [
+            "OD",
+            "Oddssund",
+            "–",
+            "2",
+            "2"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd4ecdac8e",
+              "name": "Ergasis / Projects / TX-045 / Project unread badge",
+              "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+              "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+              "variant": {
+                "Count": "One digit"
+              },
+              "xywh": [
+                11,
+                1,
+                16,
+                16
+              ],
+              "parent": "Ergasis / TX-059 / Working / Project row",
+              "count": "2"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4e7f6608",
+          "name": "Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4ea8bdff",
+          "key": "row204Selected",
+          "props": {
+            "Sidebar": "204",
+            "State": "Selected"
+          },
+          "size": [
+            204,
+            43
+          ],
+          "text": [
+            "Taxis",
+            "1",
+            "1",
+            "6"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd4ea4f99b",
+              "name": "Ergasis / Projects / TX-045 / Project unread badge",
+              "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+              "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+              "variant": {
+                "Count": "One digit"
+              },
+              "xywh": [
+                11,
+                1,
+                16,
+                16
+              ],
+              "parent": "Ergasis / TX-059 / Working / Project row",
+              "count": "6"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4e57ac72",
+          "name": "Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e7d990e",
+          "key": "row248Stress",
+          "props": {
+            "Sidebar": "248",
+            "State": "Stress"
+          },
+          "size": [
+            248,
+            43
+          ],
+          "text": [
+            "Taxis Nav…",
+            "1999",
+            "1199",
+            "9999"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd4e7ac983",
+              "name": "Ergasis / Projects / TX-045 / Project unread badge",
+              "componentId": "1b306f7e-85a7-8023-8009-1dd7cc56f68e",
+              "master": "1b306f7e-85a7-8023-8009-1dd7cc4dd064",
+              "variant": {
+                "Count": "Four digits"
+              },
+              "xywh": [
+                4,
+                1,
+                30,
+                16
+              ],
+              "parent": "Ergasis / TX-059 / Working / Project row",
+              "count": "9999"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4e342986",
+          "name": "Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e561918",
+          "key": "row248Read",
+          "props": {
+            "Sidebar": "248",
+            "State": "Read"
+          },
+          "size": [
+            248,
+            43
+          ],
+          "text": [
+            "FO",
+            "FoodTrack",
+            "1",
+            "–",
+            "0"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd4e53b092",
+              "name": "Ergasis / Projects / TX-045 / Project unread badge",
+              "componentId": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+              "master": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+              "variant": {
+                "Count": "Zero"
+              },
+              "xywh": [
+                11,
+                1,
+                16,
+                16
+              ],
+              "parent": "Ergasis / TX-059 / Working / Project row",
+              "count": "0"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4e102be7",
+          "name": "Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+          "key": "row248Background",
+          "props": {
+            "Sidebar": "248",
+            "State": "Background"
+          },
+          "size": [
+            248,
+            43
+          ],
+          "text": [
+            "OD",
+            "Oddssund",
+            "–",
+            "2",
+            "2"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd4e2fe45b",
+              "name": "Ergasis / Projects / TX-045 / Project unread badge",
+              "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+              "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+              "variant": {
+                "Count": "One digit"
+              },
+              "xywh": [
+                11,
+                1,
+                16,
+                16
+              ],
+              "parent": "Ergasis / TX-059 / Working / Project row",
+              "count": "2"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd4deaaac7",
+          "name": "Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e0e91be",
+          "key": "row248Selected",
+          "props": {
+            "Sidebar": "248",
+            "State": "Selected"
+          },
+          "size": [
+            248,
+            43
+          ],
+          "text": [
+            "Taxis",
+            "1",
+            "1",
+            "6"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd4e0b6621",
+              "name": "Ergasis / Projects / TX-045 / Project unread badge",
+              "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+              "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+              "variant": {
+                "Count": "One digit"
+              },
+              "xywh": [
+                11,
+                1,
+                16,
+                16
+              ],
+              "parent": "Ergasis / TX-059 / Working / Project row",
+              "count": "6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd525682fe",
+      "name": "Ergasis / TX-059 / Working / Due selector",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd52468817",
+          "name": "Due selector",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd52553d7d",
+          "key": "dueNo due",
+          "props": {
+            "Filter": "No due"
+          },
+          "size": [
+            116,
+            28
+          ],
+          "text": [
+            "Due: No due"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd52368cd9",
+          "name": "Due selector",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd52455a62",
+          "key": "dueWith due",
+          "props": {
+            "Filter": "With due"
+          },
+          "size": [
+            116,
+            28
+          ],
+          "text": [
+            "Due: With due"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd522266a1",
+          "name": "Due selector",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd52351982",
+          "key": "dueAll",
+          "props": {
+            "Filter": "All"
+          },
+          "size": [
+            115.99999999999999,
+            28
+          ],
+          "text": [
+            "Due: All"
+          ],
+          "sourceLinks": []
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd55027279",
+      "name": "Ergasis / TX-059 / Working / Due options",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd54e602d6",
+          "name": "Due options",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd550122b3",
+          "key": "optionsNo due",
+          "props": {
+            "Filter": "No due"
+          },
+          "size": [
+            150,
+            104
+          ],
+          "text": [
+            "All",
+            "With due",
+            "No due"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd54cb975f",
+          "name": "Due options",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd54e47a0e",
+          "key": "optionsWith due",
+          "props": {
+            "Filter": "With due"
+          },
+          "size": [
+            150,
+            104
+          ],
+          "text": [
+            "All",
+            "With due",
+            "No due"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd54ad9616",
+          "name": "Due options",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd54ca14c9",
+          "key": "optionsAll",
+          "props": {
+            "Filter": "All"
+          },
+          "size": [
+            150,
+            104
+          ],
+          "text": [
+            "All",
+            "With due",
+            "No due"
+          ],
+          "sourceLinks": []
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd57649237",
+      "name": "Ergasis / TX-059 / Working / Open tasks",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd5753c216",
+          "name": "Open tasks",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5763404b",
+          "key": "openEmpty",
+          "props": {
+            "State": "Empty"
+          },
+          "size": [
+            120,
+            28
+          ],
+          "text": [
+            "Open tasks 0"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+          "name": "Open tasks",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+          "key": "openPinned",
+          "props": {
+            "State": "Pinned"
+          },
+          "size": [
+            120,
+            28
+          ],
+          "text": [
+            "Open tasks 1"
+          ],
+          "sourceLinks": []
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd5a4e58fc",
+      "name": "Ergasis / TX-059 / Working / Mark all as read",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd5a40cdad",
+          "name": "Mark all as read",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5a4d356b",
+          "key": "markEmpty",
+          "props": {
+            "State": "Disabled"
+          },
+          "size": [
+            116,
+            28
+          ],
+          "text": [
+            "Mark all as read"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd5a2f622f",
+          "name": "Mark all as read",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+          "key": "markPinned",
+          "props": {
+            "State": "Enabled"
+          },
+          "size": [
+            116,
+            28
+          ],
+          "text": [
+            "Mark all as read"
+          ],
+          "sourceLinks": []
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd5e90fff8",
+      "name": "Ergasis / TX-059 / Working / Pinned task list",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd5e90fff8",
+          "name": "Pinned task list",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5ead0698",
+          "key": "pins",
+          "props": null,
+          "size": [
+            242,
+            88
+          ],
+          "text": [
+            "Pinned tasks",
+            "TX-059",
+            "Workspace layout"
+          ],
+          "sourceLinks": []
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd612552db",
+      "name": "Ergasis / TX-059 / Working / Card actions",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd612552db",
+          "name": "Card actions",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd61369195",
+          "key": "cardActions",
+          "props": null,
+          "size": [
+            138,
+            40
+          ],
+          "text": [
+            "Delete task"
+          ],
+          "sourceLinks": []
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd66458e10",
+      "name": "Ergasis / TX-059 / Working / Due sort",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd663bc496",
+          "name": "Due sort",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd66449009",
+          "key": "sortDescending",
+          "props": {
+            "Order": "Descending"
+          },
+          "size": [
+            34,
+            28
+          ],
+          "text": [],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd6630c2b0",
+          "name": "Due sort",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd663aa8a2",
+          "key": "sortAscending",
+          "props": {
+            "Order": "Ascending"
+          },
+          "size": [
+            34,
+            28
+          ],
+          "text": [],
+          "sourceLinks": []
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd6af9458e",
+      "name": "Ergasis / TX-059 / Working / Task toolbar",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd6abd90d0",
+          "name": "Task toolbar",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6af755f3",
+          "key": "toolbar700Ordinary",
+          "props": {
+            "Width": "700",
+            "State": "Ordinary"
+          },
+          "size": [
+            700,
+            57
+          ],
+          "text": [
+            "Saved",
+            "Taxis / feature / TX-050",
+            "Backlog"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd6a78c1a4",
+          "name": "Task toolbar",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6abc0ea3",
+          "key": "toolbar620Close focus",
+          "props": {
+            "Width": "620",
+            "State": "Close focus"
+          },
+          "size": [
+            620,
+            57
+          ],
+          "text": [
+            "Hide",
+            "Saved",
+            "Taxis / feature / TX-059",
+            "In Progress"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd6a392c8a",
+          "name": "Task toolbar",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6a7724d4",
+          "key": "toolbar592Pinned",
+          "props": {
+            "Width": "592",
+            "State": "Pinned"
+          },
+          "size": [
+            592,
+            57
+          ],
+          "text": [
+            "Hide",
+            "Saved",
+            "Taxis / feature / TX-059",
+            "In Progress"
+          ],
+          "sourceLinks": []
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd69f85a11",
+          "name": "Task toolbar",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6a379c76",
+          "key": "toolbar700Pinned",
+          "props": {
+            "Width": "700",
+            "State": "Pinned"
+          },
+          "size": [
+            700,
+            57
+          ],
+          "text": [
+            "Hide",
+            "Saved",
+            "Taxis / feature / TX-059",
+            "In Progress"
+          ],
+          "sourceLinks": []
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd6edaa497",
+      "name": "Ergasis / TX-059 / Working / View heading",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd6eae1e53",
+          "name": "View heading",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6ed8f11e",
+          "key": "Table228",
+          "props": {
+            "View": "Table",
+            "Width": "228"
+          },
+          "size": [
+            228,
+            130
+          ],
+          "text": [
+            "Table",
+            "7 active",
+            "Open tasks 1",
+            "Due: All"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd6ec1c9f4",
+              "name": "Ergasis / TX-059 / Working / Open tasks",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+              "master": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+              "variant": {
+                "State": "Pinned"
+              },
+              "xywh": [
+                16,
+                51,
+                120,
+                28
+              ],
+              "parent": "Ergasis / TX-059 / Working / View heading"
+            },
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd6ec9df0a",
+              "name": "Ergasis / TX-059 / Working / Due selector",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd52351982",
+              "master": "5aaf6a70-6328-807c-8009-1ddd522266a1",
+              "variant": {
+                "Filter": "All"
+              },
+              "xywh": [
+                16,
+                87,
+                116,
+                28
+              ],
+              "parent": "Ergasis / TX-059 / Working / View heading"
+            },
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd6ed1bb1a",
+              "name": "Ergasis / TX-059 / Working / Due sort",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd663aa8a2",
+              "master": "5aaf6a70-6328-807c-8009-1ddd6630c2b0",
+              "variant": {
+                "Order": "Ascending"
+              },
+              "xywh": [
+                140,
+                87,
+                34,
+                28
+              ],
+              "parent": "Ergasis / TX-059 / Working / View heading"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd6e8b5b29",
+          "name": "View heading",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6eac5eed",
+          "key": "Table412",
+          "props": {
+            "View": "Table",
+            "Width": "412"
+          },
+          "size": [
+            412,
+            56
+          ],
+          "text": [
+            "Table",
+            "7 active",
+            "Open tasks 1",
+            "Due: All"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd6e9e4ee9",
+              "name": "Ergasis / TX-059 / Working / Open tasks",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+              "master": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+              "variant": {
+                "State": "Pinned"
+              },
+              "xywh": [
+                276,
+                13,
+                120,
+                28
+              ],
+              "parent": "Ergasis / TX-059 / Working / View heading"
+            },
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd6ea54bee",
+              "name": "Ergasis / TX-059 / Working / Due selector",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd52351982",
+              "master": "5aaf6a70-6328-807c-8009-1ddd522266a1",
+              "variant": {
+                "Filter": "All"
+              },
+              "xywh": [
+                152,
+                13,
+                116,
+                28
+              ],
+              "parent": "Ergasis / TX-059 / Working / View heading"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd6e48a498",
+          "name": "View heading",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6e899f62",
+          "key": "Board228",
+          "props": {
+            "View": "Board",
+            "Width": "228"
+          },
+          "size": [
+            228,
+            182
+          ],
+          "text": [
+            "Board",
+            "7 active",
+            "Open tasks 1",
+            "Mark all as read",
+            "Backlog 2",
+            "Planned 2",
+            "In Progress 1",
+            "Blocked 1",
+            "In Review 1"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd6e5a2c9f",
+              "name": "Ergasis / TX-059 / Working / Open tasks",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+              "master": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+              "variant": {
+                "State": "Pinned"
+              },
+              "xywh": [
+                16,
+                51,
+                120,
+                28
+              ],
+              "parent": "Ergasis / TX-059 / Working / View heading"
+            },
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd6e60bce5",
+              "name": "Ergasis / TX-059 / Working / Mark all as read",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+              "master": "5aaf6a70-6328-807c-8009-1ddd5a2f622f",
+              "variant": {
+                "State": "Enabled"
+              },
+              "xywh": [
+                16,
+                87,
+                116,
+                28
+              ],
+              "parent": "Ergasis / TX-059 / Working / View heading"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd6e097279",
+          "name": "View heading",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6e46b928",
+          "key": "Board412",
+          "props": {
+            "View": "Board",
+            "Width": "412"
+          },
+          "size": [
+            412,
+            84
+          ],
+          "text": [
+            "Board",
+            "7 active",
+            "Open tasks 1",
+            "Mark all as read",
+            "Backlog 2",
+            "Planned 2",
+            "In Progress 1",
+            "Blocked 1",
+            "In Review 1"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd6e1b1428",
+              "name": "Ergasis / TX-059 / Working / Open tasks",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+              "master": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+              "variant": {
+                "State": "Pinned"
+              },
+              "xywh": [
+                276,
+                13,
+                120,
+                28
+              ],
+              "parent": "Ergasis / TX-059 / Working / View heading"
+            },
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd6e21d3bb",
+              "name": "Ergasis / TX-059 / Working / Mark all as read",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+              "master": "5aaf6a70-6328-807c-8009-1ddd5a2f622f",
+              "variant": {
+                "State": "Enabled"
+              },
+              "xywh": [
+                152,
+                13,
+                116,
+                28
+              ],
+              "parent": "Ergasis / TX-059 / Working / View heading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd7bf50bfa",
+      "name": "Ergasis / TX-059 / Working / Task drawer",
+      "specs": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd789248b3",
+          "name": "Task drawer",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd7beede24",
+          "key": "drawer620",
+          "props": {
+            "Width": "620"
+          },
+          "size": [
+            620,
+            518
+          ],
+          "text": [
+            "Hide",
+            "Saved",
+            "Taxis / feature / TX-059",
+            "In Progress",
+            "Workspace layout",
+            "New changes · 3",
+            "Show",
+            "Status",
+            "In Progress",
+            "Due date",
+            "18.12.2026",
+            "Type",
+            "Feature",
+            "Tags",
+            "UI",
+            "Edit",
+            "Description",
+            "Move Board and Table to the top edge and keep project search on the left.",
+            "Keep the selected task in view when the details panel opens.",
+            "Attachments",
+            "Comments",
+            "Subtasks",
+            "Dependencies",
+            "Activity",
+            "Review",
+            "AI",
+            "18.12.2026  ·  14:05",
+            "Reply",
+            "The workspace layout is ready for review.",
+            "Owner",
+            "18.12.2026  ·  14:08",
+            "Reply",
+            "Edit",
+            "Keep the project list visible beside the selected task.",
+            "Write a comment…",
+            "Post"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd789ed439",
+              "name": "Ergasis / TX-059 / Working / Task toolbar",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd6abc0ea3",
+              "master": "5aaf6a70-6328-807c-8009-1ddd6a78c1a4",
+              "variant": {
+                "Width": "620",
+                "State": "Close focus"
+              },
+              "xywh": [
+                0,
+                0,
+                620,
+                57
+              ],
+              "parent": "Ergasis / TX-059 / Working / Task drawer"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd76357588",
+          "name": "Task drawer",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd788d1033",
+          "key": "drawer592",
+          "props": {
+            "Width": "592"
+          },
+          "size": [
+            592,
+            818
+          ],
+          "text": [
+            "Hide",
+            "Saved",
+            "Taxis / feature / TX-059",
+            "In Progress",
+            "Workspace layout",
+            "New changes · 3",
+            "Show",
+            "Status",
+            "In Progress",
+            "Due date",
+            "18.12.2026",
+            "Type",
+            "Feature",
+            "Tags",
+            "UI",
+            "Edit",
+            "Description",
+            "Move Board and Table to the top edge and keep project search on the left.",
+            "Keep the selected task in view when the details panel opens.",
+            "Attachments",
+            "Comments",
+            "Subtasks",
+            "Dependencies",
+            "Activity",
+            "Review",
+            "AI",
+            "18.12.2026  ·  14:05",
+            "Reply",
+            "The workspace layout is ready for review.",
+            "Owner",
+            "18.12.2026  ·  14:08",
+            "Reply",
+            "Edit",
+            "Keep the project list visible beside the selected task.",
+            "Write a comment…",
+            "Post"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd763ed401",
+              "name": "Ergasis / TX-059 / Working / Task toolbar",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd6a7724d4",
+              "master": "5aaf6a70-6328-807c-8009-1ddd6a392c8a",
+              "variant": {
+                "Width": "592",
+                "State": "Pinned"
+              },
+              "xywh": [
+                0,
+                0,
+                592,
+                57
+              ],
+              "parent": "Ergasis / TX-059 / Working / Task drawer"
+            }
+          ]
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd744ad7f2",
+          "name": "Task drawer",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd763177de",
+          "key": "drawer700",
+          "props": {
+            "Width": "700"
+          },
+          "size": [
+            700,
+            818
+          ],
+          "text": [
+            "Hide",
+            "Saved",
+            "Taxis / feature / TX-059",
+            "In Progress",
+            "Workspace layout",
+            "New changes · 3",
+            "Show",
+            "Status",
+            "In Progress",
+            "Due date",
+            "18.12.2026",
+            "Type",
+            "Feature",
+            "Tags",
+            "UI",
+            "Edit",
+            "Description",
+            "Move Board and Table to the top edge and keep project search on the left.",
+            "Keep the selected task in view when the details panel opens.",
+            "Attachments",
+            "Comments",
+            "Subtasks",
+            "Dependencies",
+            "Activity",
+            "Review",
+            "AI",
+            "18.12.2026  ·  14:05",
+            "Reply",
+            "The workspace layout is ready for review.",
+            "Owner",
+            "18.12.2026  ·  14:08",
+            "Reply",
+            "Edit",
+            "Keep the project list visible beside the selected task.",
+            "Write a comment…",
+            "Post"
+          ],
+          "sourceLinks": [
+            {
+              "id": "5aaf6a70-6328-807c-8009-1ddd74534c60",
+              "name": "Ergasis / TX-059 / Working / Task toolbar",
+              "componentId": "5aaf6a70-6328-807c-8009-1ddd6a379c76",
+              "master": "5aaf6a70-6328-807c-8009-1ddd69f85a11",
+              "variant": {
+                "Width": "700",
+                "State": "Pinned"
+              },
+              "xywh": [
+                0,
+                0,
+                700,
+                57
+              ],
+              "parent": "Ergasis / TX-059 / Working / Task drawer"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "5aaf6a70-6328-807c-8009-1ddd72265c12",
+      "name": "TX-059 · Demo · Projects and search",
+      "size": [
+        1228,
+        480
+      ],
+      "texts": 96,
+      "paths": 216,
+      "images": 0,
+      "instances": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd724b8b15",
+          "name": "Ergasis / TX-059 / Working / Phalanx home",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+          "master": "5aaf6a70-6328-807c-8009-1ddd430a0f29",
+          "variant": null,
+          "xywh": [
+            49,
+            6,
+            150,
+            50
+          ],
+          "parent": "Sidebar · Default · 248"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd7261c9e2",
+          "name": "Ergasis / TX-059 / Working / Search project",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4b12c291",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4afb6ab9",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Idle"
+          },
+          "xywh": [
+            14,
+            64,
+            220,
+            36
+          ],
+          "parent": "Sidebar · Default · 248"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72768e2c",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e0e91be",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4deaaac7",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Selected"
+          },
+          "xywh": [
+            0,
+            140,
+            248,
+            43
+          ],
+          "parent": "Sidebar · Default · 248"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72770b80",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+          "variant": {
+            "Count": "One digit"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "6"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72819dc9",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e102be7",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Background"
+          },
+          "xywh": [
+            0,
+            188,
+            248,
+            43
+          ],
+          "parent": "Sidebar · Default · 248"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd7281ed39",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+          "variant": {
+            "Count": "One digit"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "2"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd728b0fd0",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e561918",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e342986",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Read"
+          },
+          "xywh": [
+            0,
+            236,
+            248,
+            43
+          ],
+          "parent": "Sidebar · Default · 248"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd728b0fde",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+          "variant": {
+            "Count": "Zero"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "0"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72a30a12",
+          "name": "Ergasis / TX-059 / Working / Phalanx home",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+          "master": "5aaf6a70-6328-807c-8009-1ddd430a0f29",
+          "variant": null,
+          "xywh": [
+            27,
+            6,
+            150,
+            50
+          ],
+          "parent": "Sidebar · Search focus · 204"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72ad7af5",
+          "name": "Ergasis / TX-059 / Working / Search project",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4b4da0bf",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4b3ad11c",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Focus"
+          },
+          "xywh": [
+            14,
+            64,
+            176,
+            36
+          ],
+          "parent": "Sidebar · Search focus · 204"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72b9f8d8",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4ea8bdff",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e7f6608",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Selected"
+          },
+          "xywh": [
+            0,
+            140,
+            204,
+            43
+          ],
+          "parent": "Sidebar · Search focus · 204"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72b9f8f5",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+          "variant": {
+            "Count": "One digit"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "6"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72c5219c",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4eaa7093",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Background"
+          },
+          "xywh": [
+            0,
+            188,
+            204,
+            43
+          ],
+          "parent": "Sidebar · Search focus · 204"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72c521aa",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+          "variant": {
+            "Count": "One digit"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "2"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72ce6cb4",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4ed2bd2a",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Read"
+          },
+          "xywh": [
+            0,
+            236,
+            204,
+            43
+          ],
+          "parent": "Sidebar · Search focus · 204"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72cea7ae",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+          "variant": {
+            "Count": "Zero"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "0"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72e7aeaf",
+          "name": "Ergasis / TX-059 / Working / Phalanx home",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+          "master": "5aaf6a70-6328-807c-8009-1ddd430a0f29",
+          "variant": null,
+          "xywh": [
+            27,
+            6,
+            150,
+            50
+          ],
+          "parent": "Sidebar · Large counts · 204"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd72f2e6a0",
+          "name": "Ergasis / TX-059 / Working / Search project",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4b39b56a",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4b270526",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Idle"
+          },
+          "xywh": [
+            14,
+            64,
+            176,
+            36
+          ],
+          "parent": "Sidebar · Large counts · 204"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd7300d3b5",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4f2c2764",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4efd02ca",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Stress"
+          },
+          "xywh": [
+            0,
+            140,
+            204,
+            43
+          ],
+          "parent": "Sidebar · Large counts · 204"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd730118cd",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc56f68e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc4dd064",
+          "variant": {
+            "Count": "Four digits"
+          },
+          "xywh": [
+            4,
+            1,
+            30,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "9999"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd730b6cb4",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4eaa7093",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Background"
+          },
+          "xywh": [
+            0,
+            188,
+            204,
+            43
+          ],
+          "parent": "Sidebar · Large counts · 204"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd730b6cc2",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+          "variant": {
+            "Count": "One digit"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "2"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd731399b8",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4ed2bd2a",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Read"
+          },
+          "xywh": [
+            0,
+            236,
+            204,
+            43
+          ],
+          "parent": "Sidebar · Large counts · 204"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd731399c6",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+          "variant": {
+            "Count": "Zero"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "0"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd732a60d9",
+          "name": "Ergasis / TX-059 / Working / Phalanx home",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+          "master": "5aaf6a70-6328-807c-8009-1ddd430a0f29",
+          "variant": null,
+          "xywh": [
+            49,
+            6,
+            150,
+            50
+          ],
+          "parent": "Sidebar · Project menu · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd7333ad1a",
+          "name": "Ergasis / TX-059 / Working / Search project",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4b12c291",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4afb6ab9",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Idle"
+          },
+          "xywh": [
+            14,
+            64,
+            220,
+            36
+          ],
+          "parent": "Sidebar · Project menu · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd73417afe",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e0e91be",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4deaaac7",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Selected"
+          },
+          "xywh": [
+            0,
+            140,
+            248,
+            43
+          ],
+          "parent": "Sidebar · Project menu · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd7341b415",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+          "variant": {
+            "Count": "One digit"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "6"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd734b4379",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e102be7",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Background"
+          },
+          "xywh": [
+            0,
+            188,
+            248,
+            43
+          ],
+          "parent": "Sidebar · Project menu · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd734b4387",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+          "variant": {
+            "Count": "One digit"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "2"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd7353ef10",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e561918",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e342986",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Read"
+          },
+          "xywh": [
+            0,
+            236,
+            248,
+            43
+          ],
+          "parent": "Sidebar · Project menu · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd7353ef1e",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+          "variant": {
+            "Count": "Zero"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "0"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd7358e799",
+          "name": "Ergasis / Projects / TX-046 / Project context menu",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7ede281b5",
+          "master": "1b306f7e-85a7-8023-8009-1dd7edc5d7f7",
+          "variant": {
+            "Project": "Selected",
+            "Read": "Enabled",
+            "Focus": "Read"
+          },
+          "xywh": [
+            60,
+            177,
+            150,
+            66
+          ],
+          "parent": "Sidebar · Project menu · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd73702930",
+          "name": "Ergasis / TX-059 / Working / Phalanx home",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+          "master": "5aaf6a70-6328-807c-8009-1ddd430a0f29",
+          "variant": null,
+          "xywh": [
+            27,
+            6,
+            150,
+            50
+          ],
+          "parent": "Sidebar · Read failure · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd737a331f",
+          "name": "Ergasis / TX-059 / Working / Search project",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4b39b56a",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4b270526",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Idle"
+          },
+          "xywh": [
+            14,
+            64,
+            176,
+            36
+          ],
+          "parent": "Sidebar · Read failure · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd7389030d",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4ea8bdff",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e7f6608",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Selected"
+          },
+          "xywh": [
+            0,
+            140,
+            204,
+            43
+          ],
+          "parent": "Sidebar · Read failure · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd7389793e",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+          "variant": {
+            "Count": "One digit"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "6"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd73933619",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4eaa7093",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Background"
+          },
+          "xywh": [
+            0,
+            188,
+            204,
+            43
+          ],
+          "parent": "Sidebar · Read failure · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd73933627",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+          "variant": {
+            "Count": "One digit"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "2"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd739be7ea",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4ed2bd2a",
+          "variant": {
+            "Sidebar": "204",
+            "State": "Read"
+          },
+          "xywh": [
+            0,
+            236,
+            204,
+            43
+          ],
+          "parent": "Sidebar · Read failure · TX-046"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd739be7f8",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+          "variant": {
+            "Count": "Zero"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "0"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1ddd73a149a0",
+          "name": "Ergasis / Projects / TX-046 / Project read error",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7ee533de4",
+          "master": "1b306f7e-85a7-8023-8009-1dd7ee3b6dcf",
+          "variant": null,
+          "xywh": [
+            10,
+            288,
+            184,
+            88
+          ],
+          "parent": "Sidebar · Read failure · TX-046"
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1dddabd40a80",
+      "name": "TX-059 · Demo · View headings and Due",
+      "size": [
+        1404,
+        508
+      ],
+      "texts": 57,
+      "paths": 24,
+      "images": 0,
+      "instances": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddabf1ad63",
+          "name": "Ergasis / TX-059 / Working / View heading",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6e46b928",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6e097279",
+          "variant": {
+            "View": "Board",
+            "Width": "412"
+          },
+          "xywh": [
+            20,
+            77,
+            412,
+            84
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddabf1e735",
+          "name": "Ergasis / TX-059 / Working / Open tasks",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+          "variant": {
+            "State": "Pinned"
+          },
+          "xywh": [
+            276,
+            13,
+            120,
+            28
+          ],
+          "parent": "Ergasis / TX-059 / Working / View heading"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddabf1e73b",
+          "name": "Ergasis / TX-059 / Working / Mark all as read",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5a2f622f",
+          "variant": {
+            "State": "Enabled"
+          },
+          "xywh": [
+            152,
+            13,
+            116,
+            28
+          ],
+          "parent": "Ergasis / TX-059 / Working / View heading"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac04a69a",
+          "name": "Ergasis / TX-059 / Working / View heading",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6eac5eed",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6e8b5b29",
+          "variant": {
+            "View": "Table",
+            "Width": "412"
+          },
+          "xywh": [
+            460,
+            77,
+            412,
+            56
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac04a69d",
+          "name": "Ergasis / TX-059 / Working / Open tasks",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+          "variant": {
+            "State": "Pinned"
+          },
+          "xywh": [
+            276,
+            13,
+            120,
+            28
+          ],
+          "parent": "Ergasis / TX-059 / Working / View heading"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac04a6a3",
+          "name": "Ergasis / TX-059 / Working / Due selector",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd52351982",
+          "master": "5aaf6a70-6328-807c-8009-1ddd522266a1",
+          "variant": {
+            "Filter": "All"
+          },
+          "xywh": [
+            152,
+            13,
+            116,
+            28
+          ],
+          "parent": "Ergasis / TX-059 / Working / View heading"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac14cd90",
+          "name": "Ergasis / TX-059 / Working / View heading",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6e899f62",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6e48a498",
+          "variant": {
+            "View": "Board",
+            "Width": "228"
+          },
+          "xywh": [
+            900,
+            77,
+            228,
+            182
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac14cd93",
+          "name": "Ergasis / TX-059 / Working / Open tasks",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+          "variant": {
+            "State": "Pinned"
+          },
+          "xywh": [
+            16,
+            51,
+            120,
+            28
+          ],
+          "parent": "Ergasis / TX-059 / Working / View heading"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac14cd99",
+          "name": "Ergasis / TX-059 / Working / Mark all as read",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5a2f622f",
+          "variant": {
+            "State": "Enabled"
+          },
+          "xywh": [
+            16,
+            87,
+            116,
+            28
+          ],
+          "parent": "Ergasis / TX-059 / Working / View heading"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac269eb3",
+          "name": "Ergasis / TX-059 / Working / View heading",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6ed8f11e",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6eae1e53",
+          "variant": {
+            "View": "Table",
+            "Width": "228"
+          },
+          "xywh": [
+            1156,
+            77,
+            228,
+            130
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac269eb6",
+          "name": "Ergasis / TX-059 / Working / Open tasks",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+          "variant": {
+            "State": "Pinned"
+          },
+          "xywh": [
+            16,
+            51,
+            120,
+            28
+          ],
+          "parent": "Ergasis / TX-059 / Working / View heading"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac269ebc",
+          "name": "Ergasis / TX-059 / Working / Due selector",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd52351982",
+          "master": "5aaf6a70-6328-807c-8009-1ddd522266a1",
+          "variant": {
+            "Filter": "All"
+          },
+          "xywh": [
+            16,
+            87,
+            116,
+            28
+          ],
+          "parent": "Ergasis / TX-059 / Working / View heading"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac269ec2",
+          "name": "Ergasis / TX-059 / Working / Due sort",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd663aa8a2",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6630c2b0",
+          "variant": {
+            "Order": "Ascending"
+          },
+          "xywh": [
+            140,
+            87,
+            34,
+            28
+          ],
+          "parent": "Ergasis / TX-059 / Working / View heading"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac2ff465",
+          "name": "Ergasis / TX-059 / Working / Due options",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd54ca14c9",
+          "master": "5aaf6a70-6328-807c-8009-1ddd54ad9616",
+          "variant": {
+            "Filter": "All"
+          },
+          "xywh": [
+            612,
+            123,
+            150,
+            104
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac44074a",
+          "name": "Ergasis / TX-059 / Working / Due selector",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd52351982",
+          "master": "5aaf6a70-6328-807c-8009-1ddd522266a1",
+          "variant": {
+            "Filter": "All"
+          },
+          "xywh": [
+            20,
+            346,
+            116,
+            28
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac4d810a",
+          "name": "Ergasis / TX-059 / Working / Due options",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd54ca14c9",
+          "master": "5aaf6a70-6328-807c-8009-1ddd54ad9616",
+          "variant": {
+            "Filter": "All"
+          },
+          "xywh": [
+            20,
+            379,
+            150,
+            104
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac61b3f4",
+          "name": "Ergasis / TX-059 / Working / Due selector",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd52455a62",
+          "master": "5aaf6a70-6328-807c-8009-1ddd52368cd9",
+          "variant": {
+            "Filter": "With due"
+          },
+          "xywh": [
+            214,
+            346,
+            116,
+            28
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac6f7569",
+          "name": "Ergasis / TX-059 / Working / Due options",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd54e47a0e",
+          "master": "5aaf6a70-6328-807c-8009-1ddd54cb975f",
+          "variant": {
+            "Filter": "With due"
+          },
+          "xywh": [
+            214,
+            379,
+            150,
+            104
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac77f0c9",
+          "name": "Ergasis / TX-059 / Working / Due selector",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd52553d7d",
+          "master": "5aaf6a70-6328-807c-8009-1ddd52468817",
+          "variant": {
+            "Filter": "No due"
+          },
+          "xywh": [
+            408,
+            346,
+            116,
+            28
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac801efd",
+          "name": "Ergasis / TX-059 / Working / Due options",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd550122b3",
+          "master": "5aaf6a70-6328-807c-8009-1ddd54e602d6",
+          "variant": {
+            "Filter": "No due"
+          },
+          "xywh": [
+            408,
+            379,
+            150,
+            104
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac92cb8c",
+          "name": "Ergasis / TX-059 / Working / Due sort",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd663aa8a2",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6630c2b0",
+          "variant": {
+            "Order": "Ascending"
+          },
+          "xywh": [
+            632,
+            346,
+            34,
+            28
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddac9a8e5a",
+          "name": "Ergasis / TX-059 / Working / Due sort",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd66449009",
+          "master": "5aaf6a70-6328-807c-8009-1ddd663bc496",
+          "variant": {
+            "Order": "Descending"
+          },
+          "xywh": [
+            682,
+            346,
+            34,
+            28
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddacac74a3",
+          "name": "Ergasis / TX-059 / Working / Open tasks",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+          "variant": {
+            "State": "Pinned"
+          },
+          "xywh": [
+            880,
+            346,
+            120,
+            28
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddacb4d543",
+          "name": "Ergasis / TX-059 / Working / Pinned task list",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5ead0698",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5e90fff8",
+          "variant": null,
+          "xywh": [
+            758,
+            378,
+            242,
+            88
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddacbdf1ea",
+          "name": "Ergasis / TX-059 / Working / Open tasks",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5763404b",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5753c216",
+          "variant": {
+            "State": "Empty"
+          },
+          "xywh": [
+            1014,
+            346,
+            120,
+            28
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddacceaf39",
+          "name": "Ergasis / TX-059 / Working / Mark all as read",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5a2f622f",
+          "variant": {
+            "State": "Enabled"
+          },
+          "xywh": [
+            1200,
+            346,
+            116,
+            28
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddacd67adb",
+          "name": "Ergasis / TX-059 / Working / Mark all as read",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd5a4d356b",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5a40cdad",
+          "variant": {
+            "State": "Disabled"
+          },
+          "xywh": [
+            1200,
+            388,
+            116,
+            28
+          ],
+          "parent": "TX-059 · Demo · View headings and Due"
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1dddafbbf722",
+      "name": "TX-059 · Demo · Task details and actions",
+      "size": [
+        1470,
+        916
+      ],
+      "texts": 85,
+      "paths": 30,
+      "images": 0,
+      "instances": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddafd60d38",
+          "name": "Ergasis / TX-059 / Working / Task drawer",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd763177de",
+          "master": "5aaf6a70-6328-807c-8009-1ddd744ad7f2",
+          "variant": {
+            "Width": "700"
+          },
+          "xywh": [
+            20,
+            78,
+            700,
+            818
+          ],
+          "parent": "TX-059 · Demo · Task details and actions"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddafd60d39",
+          "name": "Ergasis / TX-059 / Working / Task toolbar",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6a379c76",
+          "master": "5aaf6a70-6328-807c-8009-1ddd69f85a11",
+          "variant": {
+            "Width": "700",
+            "State": "Pinned"
+          },
+          "xywh": [
+            0,
+            0,
+            700,
+            57
+          ],
+          "parent": "Ergasis / TX-059 / Working / Task drawer"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddaff225ae",
+          "name": "Ergasis / TX-059 / Working / Task drawer",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd7beede24",
+          "master": "5aaf6a70-6328-807c-8009-1ddd789248b3",
+          "variant": {
+            "Width": "620"
+          },
+          "xywh": [
+            748,
+            78,
+            620,
+            518
+          ],
+          "parent": "TX-059 · Demo · Task details and actions"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddaff225af",
+          "name": "Ergasis / TX-059 / Working / Task toolbar",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6abc0ea3",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6a78c1a4",
+          "variant": {
+            "Width": "620",
+            "State": "Close focus"
+          },
+          "xywh": [
+            0,
+            0,
+            620,
+            57
+          ],
+          "parent": "Ergasis / TX-059 / Working / Task drawer"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddb00ce3ed",
+          "name": "Ergasis / TX-059 / Working / Task toolbar",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6af755f3",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6abd90d0",
+          "variant": {
+            "Width": "700",
+            "State": "Ordinary"
+          },
+          "xywh": [
+            748,
+            650,
+            700,
+            57
+          ],
+          "parent": "TX-059 · Demo · Task details and actions"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddb01e32b5",
+          "name": "Ergasis / TX-059 / Working / Task toolbar",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6a7724d4",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6a392c8a",
+          "variant": {
+            "Width": "592",
+            "State": "Pinned"
+          },
+          "xywh": [
+            748,
+            765,
+            592,
+            57
+          ],
+          "parent": "TX-059 · Demo · Task details and actions"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddb0298c29",
+          "name": "Ergasis / TX-059 / Working / Card actions",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd61369195",
+          "master": "5aaf6a70-6328-807c-8009-1ddd612552db",
+          "variant": null,
+          "xywh": [
+            1028,
+            813,
+            138,
+            40
+          ],
+          "parent": "TX-059 · Demo · Task details and actions"
+        }
+      ]
+    },
+    {
+      "id": "5aaf6a70-6328-807c-8009-1dddc2bc300e",
+      "name": "TX-059 · Demo · Compact drawer and variations",
+      "size": [
+        916,
+        916
+      ],
+      "texts": 61,
+      "paths": 37,
+      "images": 0,
+      "instances": [
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc2d63b56",
+          "name": "Ergasis / TX-059 / Working / Task drawer",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd788d1033",
+          "master": "5aaf6a70-6328-807c-8009-1ddd76357588",
+          "variant": {
+            "Width": "592"
+          },
+          "xywh": [
+            20,
+            78,
+            592,
+            818
+          ],
+          "parent": "TX-059 · Demo · Compact drawer and variations"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc2d63b57",
+          "name": "Ergasis / TX-059 / Working / Task toolbar",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd6a7724d4",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6a392c8a",
+          "variant": {
+            "Width": "592",
+            "State": "Pinned"
+          },
+          "xywh": [
+            0,
+            0,
+            592,
+            57
+          ],
+          "parent": "Ergasis / TX-059 / Working / Task drawer"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc2fad955",
+          "name": "Ergasis / TX-059 / Working / Search project",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4b25cb22",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4b14ffa5",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Focus"
+          },
+          "xywh": [
+            14,
+            16,
+            220,
+            36
+          ],
+          "parent": "Focused project search"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc312557b",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e7d990e",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e57ac72",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Stress"
+          },
+          "xywh": [
+            0,
+            16,
+            248,
+            43
+          ],
+          "parent": "Large counts"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc3129ebf",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc56f68e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc4dd064",
+          "variant": {
+            "Count": "Four digits"
+          },
+          "xywh": [
+            4,
+            1,
+            30,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "9999"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc32e76be",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e102be7",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Background"
+          },
+          "xywh": [
+            0,
+            9,
+            248,
+            43
+          ],
+          "parent": "Background project with activity"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc32e76cc",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+          "variant": {
+            "Count": "One digit"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "2"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc3355db0",
+          "name": "Ergasis / Projects / TX-046 / Project context menu",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7edf71050",
+          "master": "1b306f7e-85a7-8023-8009-1dd7ede3bee6",
+          "variant": {
+            "Project": "Background",
+            "Read": "Enabled",
+            "Focus": "None"
+          },
+          "xywh": [
+            55,
+            48,
+            150,
+            66
+          ],
+          "parent": "Background project with activity"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc34cc933",
+          "name": "Ergasis / TX-059 / Working / Project row",
+          "componentId": "5aaf6a70-6328-807c-8009-1ddd4e561918",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e342986",
+          "variant": {
+            "Sidebar": "248",
+            "State": "Read"
+          },
+          "xywh": [
+            0,
+            9,
+            248,
+            43
+          ],
+          "parent": "Read background project"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc34cc941",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+          "master": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+          "variant": {
+            "Count": "Zero"
+          },
+          "xywh": [
+            11,
+            1,
+            16,
+            16
+          ],
+          "parent": "Ergasis / TX-059 / Working / Project row",
+          "count": "0"
+        },
+        {
+          "id": "5aaf6a70-6328-807c-8009-1dddc353317b",
+          "name": "Ergasis / Projects / TX-046 / Project context menu",
+          "componentId": "1b306f7e-85a7-8023-8009-1dd7ee2331c4",
+          "master": "1b306f7e-85a7-8023-8009-1dd7ee0e770c",
+          "variant": {
+            "Project": "Background",
+            "Read": "Disabled",
+            "Focus": "None"
+          },
+          "xywh": [
+            55,
+            48,
+            150,
+            66
+          ],
+          "parent": "Read background project"
+        }
+      ]
+    }
+  ]
+}

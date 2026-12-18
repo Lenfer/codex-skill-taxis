@@ -1,0 +1,836 @@
+{
+  "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+  "page": "5aaf6a70-6328-807c-8009-1ddcd49004b1",
+  "name": "TX-059 · Native component kit · working",
+  "readbackRevision": 314,
+  "status": "working • components only • no tab width decision",
+  "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1",
+  "svgSha256": {
+    "board-1360-open.svg": "eabe7815f3e7675dce829a6658f60ce2a1e824d2d346784286bd2b81de4c2bee",
+    "single-1360.svg": "8b8f305039800ed31e5540145948eb4ec344027c0fad3ba626e9077115d784e3",
+    "stress-1360.svg": "fdef4f0abf86974d0636bd232f146741a38bdb4ac906282587b2968b2ac1eac8",
+    "board-1024-open.svg": "a7d6df0f1b1667b84aebe3f0b4fd656f508a8cb5dece7065e214b5fe2b0d1bd0",
+    "single-1024.svg": "13236fa4dba82fc52607697114e3bead8099c4f4202c2506c8ff082837ffd7ca",
+    "stress-1024.svg": "d91f66bad28c1f343bb44e4cfe1358bd16aa390e4976165533a073e6d8c21da0",
+    "due-menu.svg": "7316a05099d198963ab05c68b55b81aab8a4fb9e8fb9beb89c11dc37ddf7bb2d",
+    "search-table.svg": "d102779edf79b7ff0b3e15465f51cf004f66e8932cb0dd6f6fd4bc16c90416b0",
+    "due-none.svg": "887948365dc0a2ab0b5c1d90db03abf81c8d9c834b82d6be453dd2c6030e3705",
+    "pin-menu.svg": "2f37d07efc807aa43038c6de900b78ea774bbc981824bf30e36507f94ace3be8",
+    "empty.svg": "0ece78bb4e33ec05448daa01b9faad2c35a890ea9f47e5326a4d0e5bc50378fa",
+    "task-menu.svg": "378c15d383e8f3f65de603461c56ce5d4e23eea5b87a63392bb76e5f68ca8feb",
+    "table-1024-open.svg": "1ab5dad9ea547956eea6962e6f9e0fcdcb62c9020cee2216b738d57c7a8736fc",
+    "due-desc.svg": "c5f0dfa351e0d5d9f28ad988f1faae07fe1c28ea662ddc558158e75d6c1b8155",
+    "narrow-overlay-focus.svg": "8dc22012a86c418c1627a9a0b9d4e3f09a8c4e6f3775350eed4320b50a9ab41e",
+    "ordinary-b.svg": "2f648f1e4561866c72740443deba2e02f2a5d1e87ff517ceb84b14518e17951a",
+    "table-1360-open.svg": "97e731bfff42f59883ccc762959c2a4348251d63001cbfc7a2ff7010070e125a"
+  },
+  "library": [
+    {
+      "name": "Ergasis / TX-059 / Working / Phalanx home",
+      "container": "5aaf6a70-6328-807c-8009-1ddd430a0f29",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd430a0f29",
+      "components": [
+        {
+          "key": "home",
+          "name": "Phalanx home",
+          "id": "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+          "master": "5aaf6a70-6328-807c-8009-1ddd430a0f29",
+          "options": null,
+          "size": [
+            150,
+            50
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Search project",
+      "container": "5aaf6a70-6328-807c-8009-1ddd4b4f3088",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd4b4f3088",
+      "components": [
+        {
+          "key": "search204Focus",
+          "name": "Search project",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4b4da0bf",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4b3ad11c",
+          "options": {
+            "Sidebar": "204",
+            "State": "Focus"
+          },
+          "size": [
+            176,
+            36
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "search204Idle",
+          "name": "Search project",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4b39b56a",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4b270526",
+          "options": {
+            "Sidebar": "204",
+            "State": "Idle"
+          },
+          "size": [
+            176,
+            36
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "search248Focus",
+          "name": "Search project",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4b25cb22",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4b14ffa5",
+          "options": {
+            "Sidebar": "248",
+            "State": "Focus"
+          },
+          "size": [
+            220,
+            36
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "search248Idle",
+          "name": "Search project",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4b12c291",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4afb6ab9",
+          "options": {
+            "Sidebar": "248",
+            "State": "Idle"
+          },
+          "size": [
+            220,
+            36
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Project row",
+      "container": "5aaf6a70-6328-807c-8009-1ddd4f2e2d96",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd4f2e2d96",
+      "components": [
+        {
+          "key": "row204Stress",
+          "name": "Project row",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4f2c2764",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4efd02ca",
+          "options": {
+            "Sidebar": "204",
+            "State": "Stress"
+          },
+          "size": [
+            204,
+            43
+          ],
+          "dependencies": [
+            "1b306f7e-85a7-8023-8009-1dd7cc56f68e"
+          ]
+        },
+        {
+          "key": "row204Read",
+          "name": "Project row",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4ed2bd2a",
+          "options": {
+            "Sidebar": "204",
+            "State": "Read"
+          },
+          "size": [
+            204,
+            43
+          ],
+          "dependencies": [
+            "1b306f7e-85a7-8023-8009-1dd7cc42bdf0"
+          ]
+        },
+        {
+          "key": "row204Background",
+          "name": "Project row",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4eaa7093",
+          "options": {
+            "Sidebar": "204",
+            "State": "Background"
+          },
+          "size": [
+            204,
+            43
+          ],
+          "dependencies": [
+            "1b306f7e-85a7-8023-8009-1dd7cc4d319e"
+          ]
+        },
+        {
+          "key": "row204Selected",
+          "name": "Project row",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4ea8bdff",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e7f6608",
+          "options": {
+            "Sidebar": "204",
+            "State": "Selected"
+          },
+          "size": [
+            204,
+            43
+          ],
+          "dependencies": [
+            "1b306f7e-85a7-8023-8009-1dd7cc4d319e"
+          ]
+        },
+        {
+          "key": "row248Stress",
+          "name": "Project row",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4e7d990e",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e57ac72",
+          "options": {
+            "Sidebar": "248",
+            "State": "Stress"
+          },
+          "size": [
+            248,
+            43
+          ],
+          "dependencies": [
+            "1b306f7e-85a7-8023-8009-1dd7cc56f68e"
+          ]
+        },
+        {
+          "key": "row248Read",
+          "name": "Project row",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4e561918",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e342986",
+          "options": {
+            "Sidebar": "248",
+            "State": "Read"
+          },
+          "size": [
+            248,
+            43
+          ],
+          "dependencies": [
+            "1b306f7e-85a7-8023-8009-1dd7cc42bdf0"
+          ]
+        },
+        {
+          "key": "row248Background",
+          "name": "Project row",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4e102be7",
+          "options": {
+            "Sidebar": "248",
+            "State": "Background"
+          },
+          "size": [
+            248,
+            43
+          ],
+          "dependencies": [
+            "1b306f7e-85a7-8023-8009-1dd7cc4d319e"
+          ]
+        },
+        {
+          "key": "row248Selected",
+          "name": "Project row",
+          "id": "5aaf6a70-6328-807c-8009-1ddd4e0e91be",
+          "master": "5aaf6a70-6328-807c-8009-1ddd4deaaac7",
+          "options": {
+            "Sidebar": "248",
+            "State": "Selected"
+          },
+          "size": [
+            248,
+            43
+          ],
+          "dependencies": [
+            "1b306f7e-85a7-8023-8009-1dd7cc4d319e"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Due selector",
+      "container": "5aaf6a70-6328-807c-8009-1ddd525682fe",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd525682fe",
+      "components": [
+        {
+          "key": "dueNo due",
+          "name": "Due selector",
+          "id": "5aaf6a70-6328-807c-8009-1ddd52553d7d",
+          "master": "5aaf6a70-6328-807c-8009-1ddd52468817",
+          "options": {
+            "Filter": "No due"
+          },
+          "size": [
+            116,
+            28
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "dueWith due",
+          "name": "Due selector",
+          "id": "5aaf6a70-6328-807c-8009-1ddd52455a62",
+          "master": "5aaf6a70-6328-807c-8009-1ddd52368cd9",
+          "options": {
+            "Filter": "With due"
+          },
+          "size": [
+            116,
+            28
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "dueAll",
+          "name": "Due selector",
+          "id": "5aaf6a70-6328-807c-8009-1ddd52351982",
+          "master": "5aaf6a70-6328-807c-8009-1ddd522266a1",
+          "options": {
+            "Filter": "All"
+          },
+          "size": [
+            115.99999999999999,
+            28
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Due options",
+      "container": "5aaf6a70-6328-807c-8009-1ddd55027279",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd55027279",
+      "components": [
+        {
+          "key": "optionsNo due",
+          "name": "Due options",
+          "id": "5aaf6a70-6328-807c-8009-1ddd550122b3",
+          "master": "5aaf6a70-6328-807c-8009-1ddd54e602d6",
+          "options": {
+            "Filter": "No due"
+          },
+          "size": [
+            150,
+            104
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "optionsWith due",
+          "name": "Due options",
+          "id": "5aaf6a70-6328-807c-8009-1ddd54e47a0e",
+          "master": "5aaf6a70-6328-807c-8009-1ddd54cb975f",
+          "options": {
+            "Filter": "With due"
+          },
+          "size": [
+            150,
+            104
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "optionsAll",
+          "name": "Due options",
+          "id": "5aaf6a70-6328-807c-8009-1ddd54ca14c9",
+          "master": "5aaf6a70-6328-807c-8009-1ddd54ad9616",
+          "options": {
+            "Filter": "All"
+          },
+          "size": [
+            150,
+            104
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Open tasks",
+      "container": "5aaf6a70-6328-807c-8009-1ddd57649237",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd57649237",
+      "components": [
+        {
+          "key": "openEmpty",
+          "name": "Open tasks",
+          "id": "5aaf6a70-6328-807c-8009-1ddd5763404b",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5753c216",
+          "options": {
+            "State": "Empty"
+          },
+          "size": [
+            120,
+            28
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "openPinned",
+          "name": "Open tasks",
+          "id": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+          "options": {
+            "State": "Pinned"
+          },
+          "size": [
+            120,
+            28
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Mark all as read",
+      "container": "5aaf6a70-6328-807c-8009-1ddd5a4e58fc",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd5a4e58fc",
+      "components": [
+        {
+          "key": "markEmpty",
+          "name": "Mark all as read",
+          "id": "5aaf6a70-6328-807c-8009-1ddd5a4d356b",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5a40cdad",
+          "options": {
+            "State": "Disabled"
+          },
+          "size": [
+            116,
+            28
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "markPinned",
+          "name": "Mark all as read",
+          "id": "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5a2f622f",
+          "options": {
+            "State": "Enabled"
+          },
+          "size": [
+            116,
+            28
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Pinned task list",
+      "container": "5aaf6a70-6328-807c-8009-1ddd5e90fff8",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd5e90fff8",
+      "components": [
+        {
+          "key": "pins",
+          "name": "Pinned task list",
+          "id": "5aaf6a70-6328-807c-8009-1ddd5ead0698",
+          "master": "5aaf6a70-6328-807c-8009-1ddd5e90fff8",
+          "options": null,
+          "size": [
+            242,
+            88
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Card actions",
+      "container": "5aaf6a70-6328-807c-8009-1ddd612552db",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd612552db",
+      "components": [
+        {
+          "key": "cardActions",
+          "name": "Card actions",
+          "id": "5aaf6a70-6328-807c-8009-1ddd61369195",
+          "master": "5aaf6a70-6328-807c-8009-1ddd612552db",
+          "options": null,
+          "size": [
+            138,
+            40
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Due sort",
+      "container": "5aaf6a70-6328-807c-8009-1ddd66458e10",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd66458e10",
+      "components": [
+        {
+          "key": "sortDescending",
+          "name": "Due sort",
+          "id": "5aaf6a70-6328-807c-8009-1ddd66449009",
+          "master": "5aaf6a70-6328-807c-8009-1ddd663bc496",
+          "options": {
+            "Order": "Descending"
+          },
+          "size": [
+            34,
+            28
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "sortAscending",
+          "name": "Due sort",
+          "id": "5aaf6a70-6328-807c-8009-1ddd663aa8a2",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6630c2b0",
+          "options": {
+            "Order": "Ascending"
+          },
+          "size": [
+            34,
+            28
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Task toolbar",
+      "container": "5aaf6a70-6328-807c-8009-1ddd6af9458e",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd6af9458e",
+      "components": [
+        {
+          "key": "toolbar700Ordinary",
+          "name": "Task toolbar",
+          "id": "5aaf6a70-6328-807c-8009-1ddd6af755f3",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6abd90d0",
+          "options": {
+            "Width": "700",
+            "State": "Ordinary"
+          },
+          "size": [
+            700,
+            57
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "toolbar620Close focus",
+          "name": "Task toolbar",
+          "id": "5aaf6a70-6328-807c-8009-1ddd6abc0ea3",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6a78c1a4",
+          "options": {
+            "Width": "620",
+            "State": "Close focus"
+          },
+          "size": [
+            620,
+            57
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "toolbar592Pinned",
+          "name": "Task toolbar",
+          "id": "5aaf6a70-6328-807c-8009-1ddd6a7724d4",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6a392c8a",
+          "options": {
+            "Width": "592",
+            "State": "Pinned"
+          },
+          "size": [
+            592,
+            57
+          ],
+          "dependencies": []
+        },
+        {
+          "key": "toolbar700Pinned",
+          "name": "Task toolbar",
+          "id": "5aaf6a70-6328-807c-8009-1ddd6a379c76",
+          "master": "5aaf6a70-6328-807c-8009-1ddd69f85a11",
+          "options": {
+            "Width": "700",
+            "State": "Pinned"
+          },
+          "size": [
+            700,
+            57
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / View heading",
+      "container": "5aaf6a70-6328-807c-8009-1ddd6edaa497",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd6edaa497",
+      "components": [
+        {
+          "key": "Table228",
+          "name": "View heading",
+          "id": "5aaf6a70-6328-807c-8009-1ddd6ed8f11e",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6eae1e53",
+          "options": {
+            "View": "Table",
+            "Width": "228"
+          },
+          "size": [
+            228,
+            130
+          ],
+          "dependencies": [
+            "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+            "5aaf6a70-6328-807c-8009-1ddd52351982",
+            "5aaf6a70-6328-807c-8009-1ddd663aa8a2"
+          ]
+        },
+        {
+          "key": "Table412",
+          "name": "View heading",
+          "id": "5aaf6a70-6328-807c-8009-1ddd6eac5eed",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6e8b5b29",
+          "options": {
+            "View": "Table",
+            "Width": "412"
+          },
+          "size": [
+            412,
+            56
+          ],
+          "dependencies": [
+            "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+            "5aaf6a70-6328-807c-8009-1ddd52351982"
+          ]
+        },
+        {
+          "key": "Board228",
+          "name": "View heading",
+          "id": "5aaf6a70-6328-807c-8009-1ddd6e899f62",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6e48a498",
+          "options": {
+            "View": "Board",
+            "Width": "228"
+          },
+          "size": [
+            228,
+            182
+          ],
+          "dependencies": [
+            "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+            "5aaf6a70-6328-807c-8009-1ddd5a3f9c28"
+          ]
+        },
+        {
+          "key": "Board412",
+          "name": "View heading",
+          "id": "5aaf6a70-6328-807c-8009-1ddd6e46b928",
+          "master": "5aaf6a70-6328-807c-8009-1ddd6e097279",
+          "options": {
+            "View": "Board",
+            "Width": "412"
+          },
+          "size": [
+            412,
+            84
+          ],
+          "dependencies": [
+            "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+            "5aaf6a70-6328-807c-8009-1ddd5a3f9c28"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ergasis / TX-059 / Working / Task drawer",
+      "container": "5aaf6a70-6328-807c-8009-1ddd7bf50bfa",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd7bf50bfa",
+      "components": [
+        {
+          "key": "drawer620",
+          "name": "Task drawer",
+          "id": "5aaf6a70-6328-807c-8009-1ddd7beede24",
+          "master": "5aaf6a70-6328-807c-8009-1ddd789248b3",
+          "options": {
+            "Width": "620"
+          },
+          "size": [
+            620,
+            518
+          ],
+          "dependencies": [
+            "5aaf6a70-6328-807c-8009-1ddd6abc0ea3"
+          ]
+        },
+        {
+          "key": "drawer592",
+          "name": "Task drawer",
+          "id": "5aaf6a70-6328-807c-8009-1ddd788d1033",
+          "master": "5aaf6a70-6328-807c-8009-1ddd76357588",
+          "options": {
+            "Width": "592"
+          },
+          "size": [
+            592,
+            818
+          ],
+          "dependencies": [
+            "5aaf6a70-6328-807c-8009-1ddd6a7724d4"
+          ]
+        },
+        {
+          "key": "drawer700",
+          "name": "Task drawer",
+          "id": "5aaf6a70-6328-807c-8009-1ddd763177de",
+          "master": "5aaf6a70-6328-807c-8009-1ddd744ad7f2",
+          "options": {
+            "Width": "700"
+          },
+          "size": [
+            700,
+            818
+          ],
+          "dependencies": [
+            "5aaf6a70-6328-807c-8009-1ddd6a379c76"
+          ]
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "name": "TX-059 · Demo · Projects and search",
+      "id": "5aaf6a70-6328-807c-8009-1ddd72265c12",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1ddd72265c12",
+      "size": [
+        1228,
+        480
+      ],
+      "instances": 42,
+      "texts": 96,
+      "vectors": 216,
+      "export": "projects.png"
+    },
+    {
+      "name": "TX-059 · Demo · View headings and Due",
+      "id": "5aaf6a70-6328-807c-8009-1dddabd40a80",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1dddabd40a80",
+      "size": [
+        1404,
+        508
+      ],
+      "instances": 27,
+      "texts": 57,
+      "vectors": 24,
+      "export": "headings.png"
+    },
+    {
+      "name": "TX-059 · Demo · Task details and actions",
+      "id": "5aaf6a70-6328-807c-8009-1dddafbbf722",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1dddafbbf722",
+      "size": [
+        1470,
+        916
+      ],
+      "instances": 7,
+      "texts": 85,
+      "vectors": 30,
+      "export": "drawers.png"
+    },
+    {
+      "name": "TX-059 · Demo · Compact drawer and variations",
+      "id": "5aaf6a70-6328-807c-8009-1dddc2bc300e",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1&selection=5aaf6a70-6328-807c-8009-1dddc2bc300e",
+      "size": [
+        916,
+        916
+      ],
+      "instances": 11,
+      "texts": 61,
+      "vectors": 37,
+      "export": "compact.png"
+    }
+  ],
+  "externalComponentRefs": [
+    {
+      "name": "Project unread badge",
+      "componentId": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+      "main": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+      "variant": {
+        "Count": "One digit"
+      },
+      "instances": 10
+    },
+    {
+      "name": "Project unread badge",
+      "componentId": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+      "main": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+      "variant": {
+        "Count": "Zero"
+      },
+      "instances": 6
+    },
+    {
+      "name": "Project unread badge",
+      "componentId": "1b306f7e-85a7-8023-8009-1dd7cc56f68e",
+      "main": "1b306f7e-85a7-8023-8009-1dd7cc4dd064",
+      "variant": {
+        "Count": "Four digits"
+      },
+      "instances": 2
+    },
+    {
+      "name": "Project context menu",
+      "componentId": "1b306f7e-85a7-8023-8009-1dd7ede281b5",
+      "main": "1b306f7e-85a7-8023-8009-1dd7edc5d7f7",
+      "variant": {
+        "Project": "Selected",
+        "Read": "Enabled",
+        "Focus": "Read"
+      },
+      "instances": 1
+    },
+    {
+      "name": "Project read error",
+      "componentId": "1b306f7e-85a7-8023-8009-1dd7ee533de4",
+      "main": "1b306f7e-85a7-8023-8009-1dd7ee3b6dcf",
+      "variant": null,
+      "instances": 1
+    },
+    {
+      "name": "Project context menu",
+      "componentId": "1b306f7e-85a7-8023-8009-1dd7edf71050",
+      "main": "1b306f7e-85a7-8023-8009-1dd7ede3bee6",
+      "variant": {
+        "Project": "Background",
+        "Read": "Enabled",
+        "Focus": "None"
+      },
+      "instances": 1
+    },
+    {
+      "name": "Project context menu",
+      "componentId": "1b306f7e-85a7-8023-8009-1dd7ee2331c4",
+      "main": "1b306f7e-85a7-8023-8009-1dd7ee0e770c",
+      "variant": {
+        "Project": "Background",
+        "Read": "Disabled",
+        "Focus": "None"
+      },
+      "instances": 1
+    }
+  ],
+  "stats": {
+    "masters": 38,
+    "families": 13,
+    "linkedInstances": 87,
+    "includingTX045": 18,
+    "includingTX046": 4,
+    "unknownComponents": 0,
+    "editableTexts": 299,
+    "imageFillCount": 0,
+    "missingOrMismatched": [],
+    "dimensionsTolerancePx": 0.000001
+  }
+}
