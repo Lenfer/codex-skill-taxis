@@ -61,7 +61,7 @@ qt_add_qml_module(ergasis
     URI Ergasis
     RESOURCE_PREFIX /ergasis
     NO_RESOURCE_TARGET_PATH
-    QML_FILES Main.qml BoardLaneList.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
+    QML_FILES Main.qml BoardPlanningDrag.qml BoardDraggingPreview.qml BoardLaneList.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
 )
 target_compile_features(ergasis PRIVATE cxx_std_20)
 target_link_libraries(ergasis PRIVATE Qt6::Quick Qt6::QuickControls2 yaml-cpp::yaml-cpp)
@@ -87,7 +87,7 @@ if(ERGASIS_BUILD_DESKTOP_TESTS)
     endif()
     qt_add_resources(ergasis-smoke "desktop_test_qml"
         PREFIX "/ergasis"
-        FILES Main.qml BoardLaneList.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
+        FILES Main.qml BoardPlanningDrag.qml BoardDraggingPreview.qml BoardLaneList.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
     )
 endif()
 

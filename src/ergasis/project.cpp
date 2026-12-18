@@ -820,12 +820,25 @@ void Project::syncIndex(const QMap<QString, QString> &missing) const
 
 Task Project::changeStatus(const Task &before, const QString &target, const QString &branch, const QString &actor) const
 {
+    return changeStatusChecked(before, target, branch, actor, false);
+}
+
+Task Project::planBacklog(const Task &before) const
+{
+    return changeStatusChecked(before, "planned", {}, "Владелец", true);
+}
+
+Task Project::changeStatusChecked(const Task &before, const QString &target, const QString &branch,
+                                  const QString &actor, bool boardPlanning) const
+{
     const auto journal = transactionPath(root);
     QLockFile lock(journal + ".lock");
     takeLock(lock);
     recover(root, journal);
     const auto fresh = loadUnlocked(root.absolutePath());
     const auto &task = confirmedTask(fresh, before.id, before.revision);
+    if (boardPlanning && fresh.visibleStatus(task) != "backlog")
+        fail("Only a visible Backlog task can be planned from the board.");
     if (target == task.status)
         return task;
     const bool planning = task.status == "backlog" || task.status == "planned";
