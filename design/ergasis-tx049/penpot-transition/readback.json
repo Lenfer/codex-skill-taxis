@@ -1,0 +1,1115 @@
+{
+  "page": "d70e983d-3d82-803a-8009-1ddaab266f74",
+  "pageName": "TX-049 · Planned drag · transition design study",
+  "fileId": "6dcac7ed-b707-8045-8009-1833612d329c",
+  "fileName": "Эргазис · Design Pilot · Доска и проверка",
+  "revision": 306,
+  "frames": [
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb6e285205",
+      "name": "TX-049 · 01 · wide-control",
+      "bounds": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "clip": true,
+      "editableTextCount": 68,
+      "vectorPaths": 44,
+      "source": {
+        "bounds": [
+          262,
+          343,
+          211,
+          125
+        ],
+        "opacity": 1
+      },
+      "links": [
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb711a1c2c",
+          "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb02707ead",
+          "variant": {
+            "Layout": "wide",
+            "State": "Rest"
+          },
+          "bounds": [
+            491,
+            172,
+            235,
+            718
+          ]
+        }
+      ],
+      "target": {
+        "id": "d70e983d-3d82-803a-8009-1ddb711a1c2c",
+        "label": "Planned",
+        "count": "0",
+        "bounds": [
+          491,
+          172,
+          235,
+          718
+        ],
+        "outline": [
+          0,
+          20,
+          235,
+          698
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "hidden": true
+      },
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb8237dd6a",
+      "name": "TX-049 · 02 · wide-hover",
+      "bounds": [
+        1540,
+        0,
+        1440,
+        900
+      ],
+      "clip": true,
+      "editableTextCount": 70,
+      "vectorPaths": 44,
+      "source": {
+        "bounds": [
+          262,
+          343,
+          211,
+          125
+        ],
+        "opacity": 0.69
+      },
+      "links": [
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb8573e159",
+          "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb028182b0",
+          "variant": {
+            "Layout": "wide",
+            "State": "Hover"
+          },
+          "bounds": [
+            491,
+            172,
+            235,
+            718
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb87bab264",
+          "name": "Ergasis / Board / TX-049 / Transition / Drag preview",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb031d040c",
+          "variant": null,
+          "bounds": [
+            548,
+            392,
+            184,
+            62
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb87c24a18",
+          "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Closed hand · mock-up only",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb052a40b4",
+          "variant": null,
+          "bounds": [
+            505,
+            360,
+            32,
+            32
+          ]
+        }
+      ],
+      "target": {
+        "id": "d70e983d-3d82-803a-8009-1ddb8573e159",
+        "label": "Planned",
+        "count": "0",
+        "bounds": [
+          491,
+          172,
+          235,
+          718
+        ],
+        "outline": [
+          0,
+          20,
+          235,
+          698
+        ],
+        "stroke": 2,
+        "color": "#7dd9d0",
+        "fill": "#161c1c",
+        "hidden": false
+      },
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb3b0df827",
+      "name": "TX-049 · 03 · wide-invalid",
+      "bounds": [
+        3080,
+        0,
+        1440,
+        900
+      ],
+      "clip": true,
+      "editableTextCount": 70,
+      "vectorPaths": 44,
+      "source": {
+        "bounds": [
+          262,
+          343,
+          211,
+          125
+        ],
+        "opacity": 0.69
+      },
+      "links": [
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb3ca51c2b",
+          "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb029258a8",
+          "variant": {
+            "Layout": "wide",
+            "State": "Eligible"
+          },
+          "bounds": [
+            491,
+            172,
+            235,
+            718
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb3dd538f6",
+          "name": "Ergasis / Board / TX-049 / Transition / Drag preview",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb031d040c",
+          "variant": null,
+          "bounds": [
+            818,
+            476,
+            184,
+            62
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb3dd9f328",
+          "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Forbidden · mock-up only",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb055de5a0",
+          "variant": null,
+          "bounds": [
+            785,
+            455,
+            28,
+            40
+          ]
+        }
+      ],
+      "target": {
+        "id": "d70e983d-3d82-803a-8009-1ddb3ca51c2b",
+        "label": "Planned",
+        "count": "0",
+        "bounds": [
+          491,
+          172,
+          235,
+          718
+        ],
+        "outline": [
+          0,
+          20,
+          235,
+          698
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "hidden": false
+      },
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb6396b90b",
+      "name": "TX-049 · 04 · wide-occupied",
+      "bounds": [
+        4620,
+        0,
+        1440,
+        900
+      ],
+      "clip": true,
+      "editableTextCount": 79,
+      "vectorPaths": 48,
+      "source": {
+        "bounds": [
+          262,
+          343,
+          211,
+          125
+        ],
+        "opacity": 0.69
+      },
+      "links": [
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb659f902a",
+          "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb028182b0",
+          "variant": {
+            "Layout": "wide",
+            "State": "Hover"
+          },
+          "bounds": [
+            491,
+            172,
+            235,
+            718
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb67ce4d0c",
+          "name": "Ergasis / Board / TX-049 / Transition / Drag preview",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb031d040c",
+          "variant": null,
+          "bounds": [
+            548,
+            514,
+            184,
+            62
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb67d41b65",
+          "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Closed hand · mock-up only",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb052a40b4",
+          "variant": null,
+          "bounds": [
+            505,
+            482,
+            32,
+            32
+          ]
+        }
+      ],
+      "target": {
+        "id": "d70e983d-3d82-803a-8009-1ddb659f902a",
+        "label": "Planned",
+        "count": "2",
+        "bounds": [
+          491,
+          172,
+          235,
+          718
+        ],
+        "outline": [
+          0,
+          20,
+          235,
+          698
+        ],
+        "stroke": 2,
+        "color": "#7dd9d0",
+        "fill": "#161c1c",
+        "hidden": false
+      },
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb9d226176",
+      "name": "TX-049 · 05 · split-control",
+      "bounds": [
+        0,
+        1050,
+        1360,
+        850
+      ],
+      "clip": true,
+      "editableTextCount": 62,
+      "vectorPaths": 43,
+      "source": {
+        "bounds": [
+          16,
+          232,
+          172,
+          154
+        ],
+        "opacity": 1
+      },
+      "links": [],
+      "target": null,
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddba5d53e32",
+      "name": "TX-049 · 06 · split-eligible",
+      "bounds": [
+        1540,
+        1050,
+        1360,
+        850
+      ],
+      "clip": true,
+      "editableTextCount": 58,
+      "vectorPaths": 41,
+      "source": {
+        "bounds": [
+          16,
+          232,
+          172,
+          154
+        ],
+        "opacity": 0.69
+      },
+      "links": [
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddbab50b650",
+          "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb02a3edf9",
+          "variant": {
+            "Layout": "split",
+            "State": "Eligible"
+          },
+          "bounds": [
+            207,
+            175,
+            196,
+            656
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddbab58e22f",
+          "name": "Ergasis / Board / TX-049 / Transition / Drag preview",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb031d040c",
+          "variant": null,
+          "bounds": [
+            117,
+            313,
+            184,
+            62
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddbab605ffa",
+          "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Closed hand · mock-up only",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb052a40b4",
+          "variant": null,
+          "bounds": [
+            74,
+            281,
+            32,
+            32
+          ]
+        }
+      ],
+      "target": {
+        "id": "d70e983d-3d82-803a-8009-1ddbab50b650",
+        "label": "Planned",
+        "count": "0",
+        "bounds": [
+          207,
+          175,
+          196,
+          656
+        ],
+        "outline": [
+          0,
+          20,
+          196,
+          636
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "hidden": false
+      },
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb40c9a9b6",
+      "name": "TX-049 · 07 · split-412",
+      "bounds": [
+        3080,
+        1050,
+        1360,
+        850
+      ],
+      "clip": true,
+      "editableTextCount": 58,
+      "vectorPaths": 41,
+      "source": {
+        "bounds": [
+          16,
+          232,
+          172,
+          154
+        ],
+        "opacity": 0.69
+      },
+      "links": [
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb43422690",
+          "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb02b5a578",
+          "variant": {
+            "Layout": "split",
+            "State": "Hover"
+          },
+          "bounds": [
+            207,
+            175,
+            196,
+            656
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb434719af",
+          "name": "Ergasis / Board / TX-049 / Transition / Drag preview",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb031d040c",
+          "variant": null,
+          "bounds": [
+            272,
+            316,
+            184,
+            62
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb434c699a",
+          "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Closed hand · mock-up only",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb052a40b4",
+          "variant": null,
+          "bounds": [
+            229,
+            284,
+            32,
+            32
+          ]
+        }
+      ],
+      "target": {
+        "id": "d70e983d-3d82-803a-8009-1ddb43422690",
+        "label": "Planned",
+        "count": "0",
+        "bounds": [
+          207,
+          175,
+          196,
+          656
+        ],
+        "outline": [
+          0,
+          20,
+          196,
+          636
+        ],
+        "stroke": 2,
+        "color": "#7dd9d0",
+        "fill": "#161c1c",
+        "hidden": false
+      },
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb8d7c86d3",
+      "name": "TX-049 · 08 · narrow-control",
+      "bounds": [
+        0,
+        2040,
+        1024,
+        850
+      ],
+      "clip": true,
+      "editableTextCount": 54,
+      "vectorPaths": 41,
+      "source": {
+        "bounds": [
+          21,
+          262,
+          172,
+          154
+        ],
+        "opacity": 1
+      },
+      "links": [],
+      "target": null,
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb95255eac",
+      "name": "TX-049 · 09 · narrow-eligible",
+      "bounds": [
+        1540,
+        2040,
+        1024,
+        850
+      ],
+      "clip": true,
+      "editableTextCount": 58,
+      "vectorPaths": 41,
+      "source": {
+        "bounds": [
+          21,
+          262,
+          172,
+          154
+        ],
+        "opacity": 0.69
+      },
+      "links": [
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb9a4ba6cd",
+          "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb02c66a31",
+          "variant": {
+            "Layout": "narrow",
+            "State": "Eligible"
+          },
+          "bounds": [
+            212,
+            206,
+            196,
+            625
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb9a53fd96",
+          "name": "Ergasis / Board / TX-049 / Transition / Drag preview",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb031d040c",
+          "variant": null,
+          "bounds": [
+            122,
+            344,
+            184,
+            62
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb9a5ae882",
+          "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Closed hand · mock-up only",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb052a40b4",
+          "variant": null,
+          "bounds": [
+            79,
+            312,
+            32,
+            32
+          ]
+        }
+      ],
+      "target": {
+        "id": "d70e983d-3d82-803a-8009-1ddb9a4ba6cd",
+        "label": "Planned",
+        "count": "0",
+        "bounds": [
+          212,
+          206,
+          196,
+          625
+        ],
+        "outline": [
+          0,
+          20,
+          196,
+          605
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "hidden": false
+      },
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb46a6d7f2",
+      "name": "TX-049 · 10 · narrow-228",
+      "bounds": [
+        3080,
+        2040,
+        1024,
+        850
+      ],
+      "clip": true,
+      "editableTextCount": 58,
+      "vectorPaths": 41,
+      "source": {
+        "bounds": [
+          21,
+          262,
+          172,
+          154
+        ],
+        "opacity": 0.69
+      },
+      "links": [
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb494a7bb9",
+          "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb02d7b727",
+          "variant": {
+            "Layout": "narrow",
+            "State": "Hover"
+          },
+          "bounds": [
+            212,
+            206,
+            196,
+            625
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb494f08db",
+          "name": "Ergasis / Board / TX-049 / Transition / Drag preview",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb031d040c",
+          "variant": null,
+          "bounds": [
+            277,
+            347,
+            184,
+            62
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb4953c9e6",
+          "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Closed hand · mock-up only",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb052a40b4",
+          "variant": null,
+          "bounds": [
+            234,
+            315,
+            32,
+            32
+          ]
+        }
+      ],
+      "target": {
+        "id": "d70e983d-3d82-803a-8009-1ddb494a7bb9",
+        "label": "Planned",
+        "count": "0",
+        "bounds": [
+          212,
+          206,
+          196,
+          625
+        ],
+        "outline": [
+          0,
+          20,
+          196,
+          605
+        ],
+        "stroke": 2,
+        "color": "#7dd9d0",
+        "fill": "#161c1c",
+        "hidden": false
+      },
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb5d131eed",
+      "name": "TX-049 · 11 · narrow-occupied",
+      "bounds": [
+        4620,
+        2040,
+        1024,
+        850
+      ],
+      "clip": true,
+      "editableTextCount": 65,
+      "vectorPaths": 43,
+      "source": {
+        "bounds": [
+          21,
+          288,
+          172,
+          154
+        ],
+        "opacity": 0.69
+      },
+      "links": [
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb5fb9c5f8",
+          "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb02e95788",
+          "variant": {
+            "Layout": "narrow-stacked",
+            "State": "Hover"
+          },
+          "bounds": [
+            212,
+            232,
+            196,
+            599
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb601b2014",
+          "name": "Ergasis / Board / TX-049 / Transition / Drag preview",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb031d040c",
+          "variant": null,
+          "bounds": [
+            277,
+            477,
+            184,
+            62
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb60202389",
+          "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Closed hand · mock-up only",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb052a40b4",
+          "variant": null,
+          "bounds": [
+            234,
+            445,
+            32,
+            32
+          ]
+        }
+      ],
+      "target": {
+        "id": "d70e983d-3d82-803a-8009-1ddb5fb9c5f8",
+        "label": "Planned",
+        "count": "1",
+        "bounds": [
+          212,
+          232,
+          196,
+          599
+        ],
+        "outline": [
+          0,
+          20,
+          196,
+          579
+        ],
+        "stroke": 2,
+        "color": "#7dd9d0",
+        "fill": "#161c1c",
+        "hidden": false
+      },
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddbbcf41fdf",
+      "name": "TX-049 · 12 · minimum-control",
+      "bounds": [
+        0,
+        3030,
+        810,
+        550
+      ],
+      "clip": true,
+      "editableTextCount": 47,
+      "vectorPaths": 39,
+      "source": {
+        "bounds": [
+          21,
+          262,
+          172,
+          154
+        ],
+        "opacity": 1
+      },
+      "links": [],
+      "target": null,
+      "missingShortcut": false
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb2194eb3e",
+      "name": "TX-049 · 13 · minimum-228",
+      "bounds": [
+        1540,
+        3030,
+        810,
+        550
+      ],
+      "clip": true,
+      "editableTextCount": 51,
+      "vectorPaths": 39,
+      "source": {
+        "bounds": [
+          21,
+          262,
+          172,
+          154
+        ],
+        "opacity": 0.69
+      },
+      "links": [
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb235cb622",
+          "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb02fc12d4",
+          "variant": {
+            "Layout": "minimum",
+            "State": "Hover"
+          },
+          "bounds": [
+            212,
+            206,
+            196,
+            325
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb23612ff2",
+          "name": "Ergasis / Board / TX-049 / Transition / Drag preview",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb031d040c",
+          "variant": null,
+          "bounds": [
+            277,
+            347,
+            184,
+            62
+          ]
+        },
+        {
+          "id": "d70e983d-3d82-803a-8009-1ddb23663a24",
+          "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Closed hand · mock-up only",
+          "componentId": "d70e983d-3d82-803a-8009-1ddb052a40b4",
+          "variant": null,
+          "bounds": [
+            234,
+            315,
+            32,
+            32
+          ]
+        }
+      ],
+      "target": {
+        "id": "d70e983d-3d82-803a-8009-1ddb235cb622",
+        "label": "Planned",
+        "count": "0",
+        "bounds": [
+          212,
+          206,
+          196,
+          325
+        ],
+        "outline": [
+          0,
+          20,
+          196,
+          305
+        ],
+        "stroke": 2,
+        "color": "#7dd9d0",
+        "fill": "#161c1c",
+        "hidden": false
+      },
+      "missingShortcut": false
+    }
+  ],
+  "masterContainer": "d70e983d-3d82-803a-8009-1ddb02fd4e77",
+  "variants": [
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb02ea94f5",
+      "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb02fc12d4",
+      "variant": {
+        "Layout": "minimum",
+        "State": "Hover"
+      },
+      "bounds": [
+        2382,
+        30,
+        196,
+        325
+      ]
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb02d8fa34",
+      "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb02e95788",
+      "variant": {
+        "Layout": "narrow-stacked",
+        "State": "Hover"
+      },
+      "bounds": [
+        2088,
+        30,
+        196,
+        599
+      ]
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb02c7b3c5",
+      "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb02d7b727",
+      "variant": {
+        "Layout": "narrow",
+        "State": "Hover"
+      },
+      "bounds": [
+        1794,
+        30,
+        196,
+        625
+      ]
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb02b69fa7",
+      "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb02c66a31",
+      "variant": {
+        "Layout": "narrow",
+        "State": "Eligible"
+      },
+      "bounds": [
+        1500,
+        30,
+        196,
+        625
+      ]
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb02a4ee52",
+      "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb02b5a578",
+      "variant": {
+        "Layout": "split",
+        "State": "Hover"
+      },
+      "bounds": [
+        1206,
+        30,
+        196,
+        656
+      ]
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb02940a23",
+      "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb02a3edf9",
+      "variant": {
+        "Layout": "split",
+        "State": "Eligible"
+      },
+      "bounds": [
+        912,
+        30,
+        196,
+        656
+      ]
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb0282dd12",
+      "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb029258a8",
+      "variant": {
+        "Layout": "wide",
+        "State": "Eligible"
+      },
+      "bounds": [
+        618,
+        30,
+        235,
+        718
+      ]
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb02719e31",
+      "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb028182b0",
+      "variant": {
+        "Layout": "wide",
+        "State": "Hover"
+      },
+      "bounds": [
+        324,
+        30,
+        235,
+        718
+      ]
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb0247ad35",
+      "name": "Ergasis / Board / TX-049 / Transition / Planned highlight",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb02707ead",
+      "variant": {
+        "Layout": "wide",
+        "State": "Rest"
+      },
+      "bounds": [
+        30,
+        30,
+        235,
+        718
+      ]
+    }
+  ],
+  "noteBoard": {
+    "id": "d70e983d-3d82-803a-8009-1ddb8ca3e774",
+    "links": [
+      {
+        "id": "d70e983d-3d82-803a-8009-1ddb8ce8f457",
+        "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Closed hand · mock-up only",
+        "componentId": "d70e983d-3d82-803a-8009-1ddb052a40b4",
+        "variant": null,
+        "bounds": [
+          25,
+          139,
+          32,
+          32
+        ]
+      },
+      {
+        "id": "d70e983d-3d82-803a-8009-1ddb8cee7834",
+        "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Forbidden · mock-up only",
+        "componentId": "d70e983d-3d82-803a-8009-1ddb055de5a0",
+        "variant": null,
+        "bounds": [
+          27,
+          187,
+          28,
+          40
+        ]
+      }
+    ]
+  },
+  "otherMasters": [
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb030e4ecf",
+      "name": "Ergasis / Board / TX-049 / Transition / Drag preview",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb031d040c",
+      "variant": null,
+      "bounds": [
+        2830,
+        -956,
+        184,
+        62
+      ]
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb05256e30",
+      "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Closed hand · mock-up only",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb052a40b4",
+      "variant": null,
+      "bounds": [
+        2830,
+        -784,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "d70e983d-3d82-803a-8009-1ddb0558f410",
+      "name": "Ergasis / Board / TX-049 / Transition / OS cursor references / Forbidden · mock-up only",
+      "componentId": "d70e983d-3d82-803a-8009-1ddb055de5a0",
+      "variant": null,
+      "bounds": [
+        2925,
+        -784,
+        28,
+        40
+      ]
+    }
+  ]
+}

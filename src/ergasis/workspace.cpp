@@ -175,6 +175,7 @@ QVariantList Workspace::tasks() const
         const auto row = links.value(task.id);
         const auto status = project->visibleStatus(task);
         result.append(QVariantMap{{"id", task.id}, {"caption", task.caption}, {"description", task.description}, {"status", status},
+            {"revision", QString::fromLatin1(task.revision)},
             {"parents", row.parents}, {"children", row.children}, {"dependsOn", row.dependsOn}, {"blocks", row.blocks},
             {"statusLabel", statusLabel(status)}, {"due", task.due.toString(Qt::ISODate)},
             {"tags", task.tags}, {"unread", !taskChanges(task.id).isEmpty()},
@@ -193,6 +194,7 @@ bool Workspace::openProject(const QUrl &folder)
     const auto path = canonical.isEmpty() ? QDir::cleanPath(folder.toLocalFile()) : canonical;
     if (project && current() == path)
         return true;
+    clearPlanningMessage();
     try {
         auto loaded = Project::load(path);
         captureChanges(loaded);
@@ -264,6 +266,48 @@ void Workspace::disconnectProject(const QUrl &folder)
     watch();
     storeProjects();
     emit changed();
+}
+
+void Workspace::clearPlanningMessage()
+{
+    if (!planningFeedback.isEmpty()) {
+        planningFeedback.clear();
+        emit planningMessageChanged();
+    }
+}
+
+bool Workspace::planBacklog(const QString &path, const QString &id, const QString &revision)
+{
+    clearPlanningMessage();
+    Task saved;
+    try {
+        if (!project || path != current())
+            throw std::runtime_error("The active project changed.");
+        const auto *task = project->find(id);
+        if (!task || task->revision != revision.toLatin1())
+            throw std::runtime_error("This task changed on disk. Reload it and try again.");
+        saved = project->planBacklog(*task);
+    } catch (const std::exception &error) {
+        planningFeedback = "Could not plan " + id + " — " + QString::fromUtf8(error.what());
+        emit planningMessageChanged();
+        refresh();
+        return false;
+    }
+
+    // A local commit advances only its own baseline, to the exact saved bytes.
+    baselines[path].insert(id, baseline(saved));
+    const bool checkpointSaved = storeChanges(path, true);
+    for (auto &task : project->tasks)
+        if (task.id == id) {
+            task = saved;
+            break;
+        }
+    planningFeedback = id + " moved to Planned";
+    if (!checkpointSaved)
+        planningFeedback += " — Could not save the change-tracking checkpoint.";
+    emit planningMessageChanged();
+    refresh();
+    return true;
 }
 
 bool Workspace::taskAvailable(const QString &id) const

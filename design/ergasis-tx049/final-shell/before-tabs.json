@@ -1,0 +1,75 @@
+{
+  "assets": {
+    "geometry.py": "342758e979aa86dff1d69d96c2f6446aba856194de71c89e18be5583b2a90234",
+    "content.py": "08a08bacd254c1b236154d77a9a888329da4ed20efc532625cb1af1029a705c1",
+    "detail.py": "171c13899f1557e0635e7a92f6893cce614b1a31a4cd48fe0cecf8a097562d87",
+    "assets/tab-board.svg": "880aa294a59949aea7b700327c2e4bf22690a5db276ccdec108ac295f5e425b7",
+    "assets/tab-table.svg": "61cf7219c22081cc7398f765fb41a0d69ab8c53d06fee8c9ba57e41222088fec"
+  },
+  "frames": {
+    "minimum-control": {
+      "chrome": "d9445e9ab4bc61640bead8b2ab97df6bb80bac3973aec5ba89f300c04214b98c",
+      "body": "0f11a432a4cccc887e4a818a4e920bea97d1b1a9fbe75ba456fcda2579da7c43"
+    },
+    "minimum-hover": {
+      "chrome": "d9445e9ab4bc61640bead8b2ab97df6bb80bac3973aec5ba89f300c04214b98c",
+      "body": "4f83f45db3d0693e5722a148a16e1afc33e4c3291e7051c8bf577450589edd43"
+    },
+    "minimum-invalid": {
+      "chrome": "d9445e9ab4bc61640bead8b2ab97df6bb80bac3973aec5ba89f300c04214b98c",
+      "body": "475959e24f9919f48ddc6b1d6c0fc65134e0c778a331ab96482bfa45a494e06e"
+    },
+    "minimum-open": {
+      "chrome": "d9445e9ab4bc61640bead8b2ab97df6bb80bac3973aec5ba89f300c04214b98c",
+      "body": "c6589d49bc85c070dc58adae75d27f4914052f26f9c24898f0d705c6e435aaf1"
+    },
+    "narrow-228": {
+      "chrome": "7f9f36d7d5d8e74cd3fb8ccaff1760f9026542bfd97fef47ae2933db38d73911",
+      "body": "3688d30425812c2a84647600462b7332c834e3b6369e7edcd82a596ceb5bbfae"
+    },
+    "narrow-control": {
+      "chrome": "7f9f36d7d5d8e74cd3fb8ccaff1760f9026542bfd97fef47ae2933db38d73911",
+      "body": "afe490f8110097647b4891e599aa45a514d8f172ad32d2db46d4e943485c80fd"
+    },
+    "narrow-eligible": {
+      "chrome": "7f9f36d7d5d8e74cd3fb8ccaff1760f9026542bfd97fef47ae2933db38d73911",
+      "body": "81186694938905828b7a1c9a1e062390b653c347fce3ce2c6934ffd74f749198"
+    },
+    "narrow-occupied": {
+      "chrome": "7f9f36d7d5d8e74cd3fb8ccaff1760f9026542bfd97fef47ae2933db38d73911",
+      "body": "8caf78cc3f7a813688e4edac37360f051128953bd34a9a5e6b8e0d2c36dd64d2"
+    },
+    "split-412": {
+      "chrome": "6a5570794dac723f65a9714815bd4bf1b2955f2f325738e9a806d286df37a3c3",
+      "body": "16363517866f93d1661e94580916f3e6670593748e84b889e0feac673a347cce"
+    },
+    "split-control": {
+      "chrome": "6a5570794dac723f65a9714815bd4bf1b2955f2f325738e9a806d286df37a3c3",
+      "body": "cd352b0f4c356b99dfca7665a77ea9d308c0501b5e66f74be2bfbb2d5330b662"
+    },
+    "split-eligible": {
+      "chrome": "6a5570794dac723f65a9714815bd4bf1b2955f2f325738e9a806d286df37a3c3",
+      "body": "1494776926867c840d42b7fbad19250e1e73341311546cf69b8bbc77cf749a43"
+    },
+    "split-occupied": {
+      "chrome": "6a5570794dac723f65a9714815bd4bf1b2955f2f325738e9a806d286df37a3c3",
+      "body": "f4ae4bc8880dd5285a510c43fee45b6ad45383c60bcce5f72084c273ae287ab1"
+    },
+    "wide-control": {
+      "chrome": "d41ba2aba6b97f6d35182ba934a3b07d3980b201c6f808523afb927a2509bb7d",
+      "body": "18d9646d1f256b0dec449ef748258c3710d72bc8eac5d0826e812c1e383c3acc"
+    },
+    "wide-hover": {
+      "chrome": "d41ba2aba6b97f6d35182ba934a3b07d3980b201c6f808523afb927a2509bb7d",
+      "body": "4de5d3333770c08c6a8b0baabae02a84f3d9598dbaac9a4c98ce61e79c6eba11"
+    },
+    "wide-invalid": {
+      "chrome": "d41ba2aba6b97f6d35182ba934a3b07d3980b201c6f808523afb927a2509bb7d",
+      "body": "a68bdb6f2612ba2055e05c2cb03e783fbcb97ab03edffa2f1a2affe87e3c6cb9"
+    },
+    "wide-occupied": {
+      "chrome": "d41ba2aba6b97f6d35182ba934a3b07d3980b201c6f808523afb927a2509bb7d",
+      "body": "5e9b05c9edf5f4aae7ca71930208c1b6d5d58857105035329e5e8bebcccf0d40"
+    }
+  }
+}

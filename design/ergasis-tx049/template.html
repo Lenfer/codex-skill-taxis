@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Ergasis · TX-049</title><style>
+@font-face{font-family:'Golos Text';font-weight:400 900;src:url(assets/GolosText.ttf)}
+@font-face{font-family:'JetBrains Mono';font-weight:100 800;src:url(assets/JetBrainsMono.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fefefe;font:13px 'Golos Text'}
+button{font:inherit;border:1px solid #2b2b2b;color:#b7b7b7;border-radius:5px;background:#191919;padding:6px 10px}
+button:hover,button:focus-visible{color:#fefefe}
+button:focus-visible{outline:2px solid #7dd9d0}
+button[aria-pressed=true]{background:#203230;color:#7dd9d0;border-color:#41625e}
+#picker{padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #2b2b2b}
+#picker strong{margin:0 8px}#picker[hidden]{display:none}
+main{width:max-content;overflow:hidden;position:relative}
+svg{display:block} main{user-select:none} #tile-49 {cursor:grab}.in-drag #tile-49{cursor:inherit}
+</style></head><body>
+<nav id="picker" aria-label="Кадры"><strong>TX-049</strong></nav><main></main>
+<script>
+const data=/*SCENES*/
+const label=['Контроль','Planned','In Progress','С задачами','Две колонки','412 px · захват','412 px','Одна колонка','228 px · захват','228 px','228 px · с задачей','Минимум','810 × 550']
+const params=new URLSearchParams(location.search)
+const nav=document.querySelector('#picker'), scene=document.querySelector('main')
+nav.hidden=params.has('frame')
+const names=Object.keys(data)
+function show(k){
+  const [w,h,mode,box,svg]=data[k];scene.innerHTML=svg;scene.style.width=w+'px';scene.style.height=h+'px'
+  document.title='TX-049 · '+k;scene.dataset.frame=k
+  document.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-pressed',names[i]===k))
+}
+names.forEach((k,i)=>{let b=document.createElement('button');b.textContent=label[i];b.onclick=()=>show(k);nav.appendChild(b)})
+show(names.includes(params.get('frame'))?params.get('frame'):'wide-hover')
+</script><script src="demo.js"></script></body></html>

@@ -780,6 +780,8 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
                           && target->y() >= 0 && target->x() + target->width() <= target->parentItem()->width(),
                           "large badge outside hit area");
                 }
+                // Restore the synthetic counter before the next mode; lane delegates now persist.
+                target->setProperty("text", QString::number(count));
             }
             if (split)
                 act(window, "closeCard", "QA-004");
@@ -1276,19 +1278,24 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
     qInfo("PASS session, legacy, planning, mirrored links and journal recovery");
 }
 
+#include "board_scroll.hpp"
+#include "board_planning.hpp"
+#include "board_planning_edges.hpp"
+
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
     try {
         const auto args = app.arguments();
         const bool boardRead = args.value(3) == "--board-read" || args.value(3) == "--board-restart";
+        const bool boardPlanning = args.value(3).startsWith("--board-planning");
         const bool gallery = args.value(3).startsWith("--gallery");
         // Exercise keyboard navigation independently of the Mac user's text-fields-only setting.
-        if (boardRead || gallery || args.value(3) == "--links-preview")
+        if (boardRead || boardPlanning || gallery || args.value(3) == "--links-preview")
             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
         check(args.size() == 3 || (args.size() == 4
-            && (boardRead || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
-                || args[3] == "--links-preview" || args[3] == "--review-preview")), "test usage");
+            && (boardRead || boardPlanning || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
+                || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--board-scroll" || args[3] == "--board-scroll-edges" || args[3] == "--board-planning")), "test usage");
         const QDir root(args[1]);
         const QDir shots(args[2]);
         if (boardRead) {
@@ -1297,7 +1304,13 @@ int main(int argc, char **argv)
             QSettings::setDefaultFormat(QSettings::IniFormat);
             QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, root.filePath("../settings"));
         }
-        Workspace workspace(boardRead);
+        if (boardPlanning) {
+            QCoreApplication::setOrganizationName("TaxisTest");
+            QCoreApplication::setApplicationName("BoardPlanning");
+            QSettings::setDefaultFormat(QSettings::IniFormat);
+            QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, root.filePath("settings"));
+        }
+        Workspace workspace(boardRead || boardPlanning);
         check(workspace.openProject(QUrl::fromLocalFile(root.absolutePath())), "opening legacy index");
         if (args.value(3).startsWith("--model-")) {
             testSession(workspace, root, args[3] == "--model-restart");
@@ -1309,6 +1322,27 @@ int main(int argc, char **argv)
         check(!engine.rootObjects().isEmpty(), "can't load production QML");
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().front());
         check(window, "no production window");
+        if (args.value(3) == "--board-planning") {
+            testPlanningHorizontal(window);
+            testBoardPlanning(window, workspace, root, shots);
+            return 0;
+        }
+        if (args.value(3) == "--board-planning-empty") {
+            testBoardPlanningEmpty(window, workspace, root, shots);
+            return 0;
+        }
+        if (args.value(3) == "--board-planning-scroll") {
+            testBoardPlanningScroll(window, workspace, root, shots);
+            return 0;
+        }
+        if (args.value(3) == "--board-scroll-edges") {
+            testImmediateScrollAndEmptyLanes(window, workspace, root);
+            return 0;
+        }
+        if (args.value(3) == "--board-scroll") {
+            testBoardScroll(window, workspace, root, shots);
+            return 0;
+        }
         if (boardRead) {
             testBoardRead(window, workspace, root, shots, args[3] == "--board-restart");
             return 0;

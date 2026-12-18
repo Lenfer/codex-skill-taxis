@@ -347,6 +347,11 @@ if __name__ == "__main__":
             if not startup:
                 board_read(binary, scratch, captures)
                 links_preview(binary, scratch / "links", captures)
+                from test_board_scroll import run as run_board_scroll
+                run_board_scroll(binary, captures / "board-scroll")
+                run_board_scroll(binary, captures / "board-planning-scroll", "--board-planning-scroll")
+                from test_board_planning import run as run_board_planning
+                run_board_planning(binary, captures / "board-planning")
                 from test_gallery import run as run_gallery
                 cli = binary.with_name("ergasis-cli" + binary.suffix)
                 run_gallery(cli, binary, captures, captures)
