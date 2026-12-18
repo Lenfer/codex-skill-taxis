@@ -84,12 +84,19 @@ bool Workspace::openProject(const QUrl &folder)
         return false;
     const auto canonical = QFileInfo(folder.toLocalFile()).canonicalFilePath();
     const auto path = canonical.isEmpty() ? QDir::cleanPath(folder.toLocalFile()) : canonical;
-    if (project && current() == path)
+    if (project && current() == path) {
+        if (previewRefresh) {
+            previewRefresh = false;
+            refresh();
+            return feedback.isEmpty();
+        }
         return true;
+    }
     try {
         auto loaded = Project::load(path);
         captureChanges(loaded);
         project = std::make_shared<Project>(std::move(loaded));
+        previewRefresh = false;
         const auto item = projectItem(current(), project->name);
         bool known = false;
         for (auto &entry : directories) {
@@ -140,24 +147,6 @@ void Workspace::storeProjects()
     settings.setValue("projects", paths);
     settings.setValue("projectNames", names);
     settings.setValue("currentProject", current());
-}
-
-void Workspace::disconnectProject(const QUrl &folder)
-{
-    // The active project stays attached until the user switches away.
-    if (!folder.isLocalFile() || current() == folder.toLocalFile())
-        return;
-    directories.removeIf([&](const QVariant &entry) { return entry.toMap().value("path").toUrl() == folder; });
-    const auto path = folder.toLocalFile();
-    baselines.remove(path);
-    if (remember)
-        QSettings().remove(cacheKey(path));
-    changes.remove(path);
-    readFailures.remove(path);
-    feedback.clear();
-    watch();
-    storeProjects();
-    emit changed();
 }
 
 bool Workspace::taskAvailable(const QString &id) const

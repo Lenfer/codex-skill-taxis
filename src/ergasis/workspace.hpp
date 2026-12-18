@@ -31,7 +31,8 @@ public:
     bool reducedMotion() const { return qEnvironmentVariableIsSet("ERGASIS_REDUCED_MOTION"); }
 
     Q_INVOKABLE bool openProject(const QUrl &folder);
-    Q_INVOKABLE void disconnectProject(const QUrl &folder);
+    Q_INVOKABLE bool disconnectProject(const QUrl &folder);
+    Q_INVOKABLE void dismissRemoveError(const QUrl &folder);
     Q_INVOKABLE bool taskAvailable(const QString &id) const;
     Q_INVOKABLE QObject *openCard(const QString &id);
     Q_INVOKABLE void closeCard(QObject *card);
@@ -50,6 +51,8 @@ private:
     QVariantList directories;
     QString feedback;
     QSet<QString> readFailures;
+    QHash<QString, QString> removeFailures;
+    bool previewRefresh = false;
     QHash<QString, QHash<QString, QVariantList>> changes;
     QHash<QString, QVariantMap> baselines;
     QFileSystemWatcher watcher;

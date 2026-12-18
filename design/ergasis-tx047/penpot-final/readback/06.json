@@ -1,0 +1,169 @@
+{
+  "id": "aa7e9159-ccb3-80f1-8009-1dfe1554281a",
+  "name": "TX-047 · 06 · Last project removed",
+  "kind": "board",
+  "box": [
+    1500,
+    2580,
+    810,
+    550
+  ],
+  "links": [],
+  "texts": [
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe157685b4",
+      "s": "Search project",
+      "box": [
+        2070,
+        2604,
+        90,
+        18
+      ],
+      "font": "Golos Text",
+      "size": "12",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe158023f5",
+      "s": "K",
+      "box": [
+        2267,
+        2604,
+        14,
+        17
+      ],
+      "font": "Golos Text",
+      "size": "11",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1595d2cc",
+      "s": "Add project",
+      "box": [
+        1542,
+        3069,
+        79,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe159c0924",
+      "s": "Completed  0/0",
+      "box": [
+        1517,
+        3103,
+        104,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe15b687ba",
+      "s": "Board",
+      "box": [
+        1729,
+        2666,
+        44,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe15bf3741",
+      "s": "Table",
+      "box": [
+        1800,
+        2666,
+        42,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe15c5b578",
+      "s": "Timeline",
+      "box": [
+        1866,
+        2666,
+        60,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe15cc9a92",
+      "s": "Board",
+      "box": [
+        1718,
+        2705,
+        66,
+        26
+      ],
+      "font": "JetBrains Mono",
+      "size": "20",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe15d39d78",
+      "s": "0 active",
+      "box": [
+        1786,
+        2711,
+        48,
+        17
+      ],
+      "font": "Golos Text",
+      "size": "11",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe15de9a4d",
+      "s": "Connect a project",
+      "box": [
+        1922.5,
+        2892,
+        169,
+        25
+      ],
+      "font": "Golos Text",
+      "size": "19",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe15e69ce2",
+      "s": "Connect folder…",
+      "box": [
+        1951,
+        2932,
+        112,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    }
+  ],
+  "raster": 0
+}

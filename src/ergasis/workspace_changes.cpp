@@ -146,6 +146,7 @@ void Workspace::updateUnreadCounts()
             readFailures.remove(path);
         item["unreadCount"] = count;
         item["readError"] = readFailures.contains(path) ? readFailure : QString();
+        item["removeError"] = removeFailures.value(path);
         entry = item;
     }
 }

@@ -141,7 +141,9 @@ ApplicationWindow {
     function showTask(id) { openTask(id, false) }
     function openTask(id, disclose) {
         if (!flushCards(() => openTask(id, disclose))) return
+        const projectPath = workspace.current
         const reveal = () => {
+            if (workspace.current !== projectPath) return
             const view = cardViews.itemAt(indexOf(id))
             if (view && view.visible && view.waitingChanges.length)
                 view.showChanges()
@@ -162,12 +164,13 @@ ApplicationWindow {
         const index = indexOf(drawerId)
         const previous = index < 0 ? null : cardViews.itemAt(index)
         const open = () => {
+            if (workspace.current !== projectPath) return
             const card = workspace.openCard(id)
             if (!card)
                 return
             if (!inTab && drawerId)
                 removeCard(drawerId)
-            cards.append({taskId: id, handle: card, pinned: inTab})
+            cards.append({taskId: id, handle: card, pinned: inTab, projectPath: workspace.current})
             if (inTab)
                 activeId = id
             else
@@ -214,10 +217,130 @@ ApplicationWindow {
         else
             removeCard(id)
     }
+    property var removalErrors: ({})
+    function clearRemovalError(path) {
+        const updated = Object.assign({}, removalErrors)
+        delete updated[String(path)]
+        removalErrors = updated
+    }
+    property var pendingRemoveComposition: null
+    Timer {
+        id: removalCompositionTimer
+        interval: 50; repeat: true
+        onTriggered: {
+            const attempt = window.pendingRemoveComposition
+            if (!attempt || !window.targetStillValid() || attempt.path !== String(removal.path)) {
+                stop(); window.pendingRemoveComposition = null
+                return
+            }
+            const view = cardViews.itemAt(window.indexOf(attempt.taskId))
+            if (!view || view.projectPath !== workspace.current) {
+                stop(); window.pendingRemoveComposition = null
+                window.failRemove(null, "Editing context changed. Confirm removal again.")
+                return
+            }
+            if (!view.composing) {
+                stop(); window.pendingRemoveComposition = null
+                window.continueRemove()
+            } else if (Date.now() >= attempt.deadline) {
+                stop(); window.pendingRemoveComposition = null
+                window.failRemove(view, "Finish input and confirm removal again.")
+            } else Qt.inputMethod.commit()
+        }
+    }
+    function requestRemove(entry) {
+        removalCompositionTimer.stop()
+        pendingRemoveComposition = null
+        removal.path = entry.path
+        removal.projectName = entry.name
+        removal.fullPath = workspace.projects.filter(item => item.name === entry.name).length > 1 ? decodeURI(String(entry.path)).replace(/^file:\/\//, "") : ""
+        removal.expectedCurrent = workspace.current
+        removal.drafts = []
+        removal.second = false
+        removal.open()
+    }
+    function targetStillValid() {
+        return workspace.current === removal.expectedCurrent
+            && workspace.projects.some(entry => String(entry.path) === String(removal.path))
+    }
+    function collectRemovalDrafts() {
+        const result = []
+        for (let i = 0; i < cards.count; ++i) {
+            const view = cardViews.itemAt(i)
+            if (view && view.projectPath === workspace.current)
+                for (const draft of view.unsentDrafts)
+                    result.push({id: view.taskId, type: draft.type, text: draft.text})
+        }
+        return result
+    }
+    function revealFailedRemoval(path, task) {
+        const entry = workspace.projects.find(project => String(project.path) === String(path))
+        const index = indexOf(task)
+        const view = index >= 0 ? cardViews.itemAt(index) : null
+        if (!entry || !entry.selected || !view || view.projectPath !== workspace.current) return
+        if (view.pinned) activeId = task
+        else { activeId = ""; drawerId = task }
+        view.forceActiveFocus()
+    }
+    function failRemove(view, reason) {
+        const updated = Object.assign({}, removalErrors)
+        updated[String(removal.path)] = {task: view ? view.taskId : "", message: reason}
+        removalErrors = updated
+        if (view) {
+            if (view.pinned) activeId = view.taskId
+            else { activeId = ""; drawerId = view.taskId }
+        }
+    }
+    function continueRemove() {
+        if (!targetStillValid()) return
+        const entry = workspace.projects.find(item => String(item.path) === String(removal.path))
+        const active = entry.selected
+        if (active) {
+            for (let i = 0; i < cards.count; ++i) {
+                const view = cardViews.itemAt(i)
+                if (!view) { failRemove(null, "Could not save task. Try again."); return }
+                if (view.composing) {
+                    pendingRemoveComposition = {path: String(removal.path), taskId: view.taskId, deadline: Date.now() + 1250}
+                    Qt.inputMethod.commit()
+                    removalCompositionTimer.start()
+                    return
+                }
+                if (!view.ready || view.saving || view.composing || !view.flush() || view.saving || view.cardDirty || view.commentDirty) {
+                    failRemove(view, "Could not save " + view.taskId + ". " + (view.controller.message || "Resolve editing or saving and try again."))
+                    return
+                }
+            }
+            const drafts = collectRemovalDrafts()
+            if (drafts.length && (!removal.second || JSON.stringify(drafts) !== JSON.stringify(removal.drafts))) {
+                removal.second = true
+                removal.drafts = drafts
+                Qt.callLater(() => { if (targetStillValid()) removal.open() })
+                return
+            }
+        }
+        if (!workspace.disconnectProject(removal.path)) return
+        clearRemovalError(removal.path)
+        if (active) {
+            activeId = ""; drawerId = ""
+            while (cards.count) {
+                const handle = cards.get(0).handle
+                cards.remove(0)
+                workspace.closeCard(handle)
+            }
+            search.clear()
+            viewIndex = 0
+        }
+    }
+    ProjectRemovalDialog {
+        id: removal
+        onConfirmed: window.continueRemove()
+    }
     function openProject(path) {
         if (!flushCards(() => openProject(path))) return
-        if (workspace.projects.some(project => project.selected && String(project.path) === String(path)))
+        if (workspace.projects.some(project => project.selected && String(project.path) === String(path))) {
+            workspace.openProject(path)
             return
+        }
         const open = () => {
             const before = workspace.current
             if (workspace.openProject(path) && workspace.current !== before) {
@@ -529,7 +652,7 @@ ApplicationWindow {
                     id: projectRow
                     required property var modelData
                     width: ListView.view.width
-                    height: projectEntry.height + (readError.visible ? readError.height + 5 : 0)
+                    height: projectEntry.height + (readError.visible ? readError.height + 5 : 0) + (removeError.visible ? removeError.height + 5 : 0)
                     ItemDelegate {
                         id: projectEntry
                         readonly property var modelData: projectRow.modelData
@@ -568,11 +691,10 @@ ApplicationWindow {
                             readAccessibleLabel: "Mark " + projectEntry.modelData.name + " as read · " + decodeURI(String(projectEntry.modelData.path))
                             onReadInvoked: workspace.markProjectChangesRead(projectEntry.modelData.path)
                             actionName: "deleteProject-" + projectEntry.modelData.name
-                            accessibleLabel: "Delete " + projectEntry.modelData.name + " from project list"
+                            label: "Remove from list"
+                            accessibleLabel: "Remove " + projectEntry.details + " from list"
                             description: "Keep files on disk"
-                            available: !projectEntry.modelData.selected
-                            disabledHint: "Switch projects first"
-                            onInvoked: workspace.disconnectProject(projectEntry.modelData.path)
+                            onInvoked: window.requestRemove(projectEntry.modelData)
                         }
                         background: Rectangle {
                             radius: 7
@@ -625,6 +747,39 @@ ApplicationWindow {
                             Label { text: projectEntry.modelData.name; Layout.fillWidth: true; Layout.minimumWidth: 0; elide: Text.ElideRight }
                             ProjectCount { id: progress; review: false; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
                             ProjectCount { id: reviewCount; review: true; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
+                        }
+                    }
+                    Rectangle {
+                        id: removeError
+                        objectName: "projectRemoveError-" + projectRow.modelData.name
+                        readonly property var errorState: window.removalErrors[String(projectRow.modelData.path)] || ({})
+                        visible: !!projectRow.modelData.removeError || !!errorState.message
+                        anchors.top: readError.visible ? readError.bottom : projectEntry.bottom
+                        anchors.topMargin: 5
+                        width: parent.width; height: removalErrorText.implicitHeight + 16
+                        color: "#30291d"; border.color: "#625238"; radius: 6
+                        ColumnLayout {
+                            id: removalErrorText
+                            anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
+                            anchors.margins: 8
+                            Label {
+                                Layout.fillWidth: true; wrapMode: Text.Wrap
+                                text: projectRow.modelData.name + "\n" + (projectRow.modelData.removeError || removeError.errorState.message)
+                                color: "#f0cc9a"
+                                Accessible.description: decodeURI(String(projectRow.modelData.path))
+                            }
+                            Button {
+                                text: "Dismiss"
+                                onClicked: {
+                                    window.clearRemovalError(projectRow.modelData.path)
+                                    workspace.dismissRemoveError(projectRow.modelData.path)
+                                }
+                            }
+                            Button {
+                                visible: projectRow.modelData.selected && !!removeError.errorState.task
+                                text: "Show " + removeError.errorState.task
+                                onClicked: window.revealFailedRemoval(projectRow.modelData.path, removeError.errorState.task)
+                            }
                         }
                     }
                     Rectangle {
@@ -1175,6 +1330,48 @@ ApplicationWindow {
         }
     }
 
+    Rectangle {
+        id: removalNotice
+        objectName: "splitProjectRemoveError"
+        readonly property var entry: workspace.projects.find(item => !!item.removeError
+            || !!window.removalErrors[String(item.path)]) || null
+        readonly property var errorState: entry ? (window.removalErrors[String(entry.path)] || ({})) : ({})
+        visible: !!entry && !sidebar.visible
+        z: 20
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        anchors.margins: 12
+        width: Math.min(430, parent.width - 24)
+        height: noticeLayout.implicitHeight + 16
+        radius: 6; color: "#30291d"; border.color: "#625238"
+        ColumnLayout {
+            id: noticeLayout
+            anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
+            anchors.margins: 8
+            Label {
+                Layout.fillWidth: true; wrapMode: Text.Wrap
+                text: removalNotice.entry ? removalNotice.entry.name + " · " + (removalNotice.entry.removeError || removalNotice.errorState.message || "") : ""
+                color: "#f0cc9a"
+                Accessible.description: removalNotice.entry ? decodeURI(String(removalNotice.entry.path)) : ""
+            }
+            RowLayout {
+                Button {
+                    visible: !!removalNotice.entry && removalNotice.entry.selected && !!removalNotice.errorState.task
+                    text: "Show " + (removalNotice.errorState.task || "")
+                    onClicked: window.revealFailedRemoval(removalNotice.entry.path, removalNotice.errorState.task)
+                }
+                Button {
+                    text: "Dismiss"
+                    onClicked: {
+                        const path = removalNotice.entry.path
+                        window.clearRemovalError(path)
+                        workspace.dismissRemoveError(path)
+                    }
+                }
+            }
+        }
+    }
+
     Repeater {
         id: cardViews
         model: cards
@@ -1182,16 +1379,17 @@ ApplicationWindow {
             id: cardView
             required property string taskId
             required property var handle
+            required property string projectPath
             required pinned
             objectName: "card-" + taskId
             controller: handle
             bodyFontFamily: window.font.family
             monoFontFamily: window.monoFontFamily
-            onChangesRequested: eventIds => workspace.markChangesRead(taskId, eventIds)
-            Component.onCompleted: waitingChanges = workspace.taskChanges(taskId)
+            onChangesRequested: eventIds => { if (workspace.current === projectPath) workspace.markChangesRead(taskId, eventIds) }
+            Component.onCompleted: if (workspace.current === projectPath) waitingChanges = workspace.taskChanges(taskId)
             Connections {
                 target: workspace
-                function onChanged() { cardView.waitingChanges = workspace.taskChanges(cardView.taskId) }
+                function onChanged() { if (workspace.current === cardView.projectPath) cardView.waitingChanges = workspace.taskChanges(cardView.taskId) }
             }
             visible: pinned ? window.activeId === taskId : window.activeId === "" && window.drawerId === taskId
             readonly property bool split: window.boardSplit && !pinned && !full
@@ -1203,10 +1401,10 @@ ApplicationWindow {
             width: split ? window.contentItem.width - window.boardPaneWidth
                          : Math.min(cardAreaWidth - 24, full ? 1130 : pinned ? 864 : 620)
             height: window.contentItem.height - y - (split ? 0 : 12)
-            onPinRequested: window.pin(taskId)
-            onCloseRequested: window.closeCard(taskId)
-            onTaskRemoved: window.removeCard(taskId)
-            onTaskRequested: id => window.showTask(id)
+            onPinRequested: if (workspace.current === projectPath) window.pin(taskId)
+            onCloseRequested: if (workspace.current === projectPath) window.closeCard(taskId)
+            onTaskRemoved: if (workspace.current === projectPath) window.removeCard(taskId)
+            onTaskRequested: id => { if (workspace.current === projectPath) window.showTask(id) }
         }
     }
 }
