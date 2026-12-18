@@ -153,6 +153,7 @@ void Workspace::disconnectProject(const QUrl &folder)
     if (remember)
         QSettings().remove(cacheKey(path));
     changes.remove(path);
+    readFailures.remove(path);
     feedback.clear();
     watch();
     storeProjects();

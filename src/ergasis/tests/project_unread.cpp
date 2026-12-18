@@ -123,10 +123,9 @@ void testProjectUnread(QGuiApplication &app)
         ensure(card && card->setBlockedReason("Own edit"), "local save");
         counts(w, 3, 2);
         w.closeCard(card);
-        w.markBoardChangesRead(); counts(w, 0, 2); nativeBadge(2);
-        ensure(w.openProject(QUrl::fromLocalFile(b)), "switch for read");
+        w.markProjectChangesRead(QUrl::fromLocalFile(b)); counts(w, 3, 0); nativeBadge(3);
+        ensure(w.current() == a, "background read switched project");
         w.markBoardChangesRead(); counts(w, 0, 0); nativeBadge(0);
-        ensure(w.openProject(QUrl::fromLocalFile(a)), "switch for repeat");
         write(af, task("planned", 4, "Second title"));
         write(bf, task("planned", 3));
         w.refresh(); counts(w, 3, 2);
@@ -188,6 +187,11 @@ void testProjectUnread(QGuiApplication &app)
                 checkBadge(window, "Taxis", 0);
             }
         }
+        ensure(lock.tryLock(), "hold source during mark");
+        write(bf, task("planned", 10002)); w.refresh(); counts(w, 0, 9999);
+        w.markProjectChangesRead(QUrl::fromLocalFile(b)); counts(w, 0, 0); nativeBadge(0);
+        ensure(w.current() == a && w.projects().last().toMap().contains("error"), "unavailable source opened during mark");
+        lock.unlock(); w.refresh(); counts(w, 0, 1);
         w.disconnectProject(QUrl::fromLocalFile(b));
         ensure(w.projects().size() == 1 && !w.totalUnreadCount() && QFile::exists(bf), "disconnect");
         nativeBadge(0);

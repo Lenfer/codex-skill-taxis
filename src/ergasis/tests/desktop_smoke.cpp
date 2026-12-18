@@ -1282,6 +1282,7 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
 }
 
 void testProjectUnread(QGuiApplication &app);
+void testProjectMarkRead(QGuiApplication &app);
 void testLocalUnread();
 
 int main(int argc, char **argv)
@@ -1291,6 +1292,7 @@ int main(int argc, char **argv)
         const auto args = app.arguments();
         if (args.value(1) == "--project-unread") {
             testProjectUnread(app);
+            testProjectMarkRead(app);
             testLocalUnread();
             return 0;
         }

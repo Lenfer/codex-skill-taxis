@@ -5,6 +5,7 @@
 #include <QFileSystemWatcher>
 #include <QHash>
 #include <QObject>
+#include <QSet>
 #include <QTimer>
 #include <QVariantList>
 #include <memory>
@@ -16,6 +17,7 @@ class Workspace final : public QObject {
     Q_PROPERTY(QVariantList tasks READ tasks NOTIFY changed)
     Q_PROPERTY(QString current READ current NOTIFY changed)
     Q_PROPERTY(QString message READ message NOTIFY changed)
+    Q_PROPERTY(QString sourceMessage READ sourceMessage NOTIFY changed)
     Q_PROPERTY(bool reducedMotion READ reducedMotion CONSTANT)
 
 public:
@@ -24,7 +26,8 @@ public:
     QVariantList tasks() const;
     qint64 totalUnreadCount() const;
     QString current() const;
-    QString message() const { return feedback; }
+    QString message() const;
+    QString sourceMessage() const { return feedback; }
     bool reducedMotion() const { return qEnvironmentVariableIsSet("ERGASIS_REDUCED_MOTION"); }
 
     Q_INVOKABLE bool openProject(const QUrl &folder);
@@ -35,6 +38,7 @@ public:
     Q_INVOKABLE QVariantList taskChanges(const QString &id) const;
     Q_INVOKABLE void markChangesRead(const QString &id, const QStringList &eventIds);
     Q_INVOKABLE void markBoardChangesRead();
+    Q_INVOKABLE void markProjectChangesRead(const QUrl &folder);
     Q_INVOKABLE void refresh();
 
 signals:
@@ -45,6 +49,7 @@ private:
     QHash<QString, QHash<QString, std::shared_ptr<EditHistory>>> histories;
     QVariantList directories;
     QString feedback;
+    QSet<QString> readFailures;
     QHash<QString, QHash<QString, QVariantList>> changes;
     QHash<QString, QVariantMap> baselines;
     QFileSystemWatcher watcher;
