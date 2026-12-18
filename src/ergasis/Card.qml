@@ -38,7 +38,7 @@ Item {
     property bool saving: false
     property bool failed: false
     readonly property bool composing: ready && (titleField.inputMethodComposing || description.input.inputMethodComposing
-        || (editingComment && composer.input.inputMethodComposing) || levelInput.inputMethodComposing || blockerInput.inputMethodComposing)
+        || composer.input.inputMethodComposing || note.inputMethodComposing || levelInput.inputMethodComposing || blockerInput.inputMethodComposing)
     readonly property bool editing: dirty || editingComment || metadataDialog.visible || blockerDialog.visible || composing || !!item.captionConflict.replay
     onEditingChanged: controller.editing = editing
     onComposingChanged: if (composing) autosave.stop(); else schedule()
@@ -92,6 +92,14 @@ Item {
         failed = !ok
         saving = false
         return ok
+    }
+    readonly property var unsentDrafts: {
+        const result = []
+        if (!editingComment && composer.input.length > 0)
+            result.push({type: "Unsent comment", text: composer.input.text})
+        if (note.text.trim() !== "")
+            result.push({type: "Unsent review note", text: note.text})
+        return result
     }
     property var deferredAction: null
     function deferComposition(action) {

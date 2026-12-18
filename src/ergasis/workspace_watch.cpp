@@ -106,7 +106,7 @@ void Workspace::refresh()
         return;
     }
     try {
-        auto fresh = Project::load(current());
+        auto fresh = previewRefresh ? Project::preview(current()) : Project::load(current());
         captureChanges(fresh);
         *project = std::move(fresh);
         for (auto *card : findChildren<CardController *>(QString(), Qt::FindDirectChildrenOnly))
@@ -114,6 +114,10 @@ void Workspace::refresh()
                 card->refresh();
         feedback.clear();
         watch();
+        // A subscription readback may schedule another check for newly watched paths.
+        // Once it settles, ordinary independent watcher refreshes resume their usual behavior.
+        if (previewRefresh && !refreshTimer.isActive())
+            previewRefresh = false;
     } catch (const std::exception &error) {
         feedback = QString::fromUtf8(error.what());
         watch();

@@ -1283,6 +1283,8 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
 
 void testProjectUnread(QGuiApplication &app);
 void testProjectMarkRead(QGuiApplication &app);
+void testProjectRemove(QGuiApplication &app);
+void testProjectRemoveFault(const QString &root, bool restart);
 void testLocalUnread();
 
 int main(int argc, char **argv)
@@ -1290,9 +1292,18 @@ int main(int argc, char **argv)
     QGuiApplication app(argc, argv);
     try {
         const auto args = app.arguments();
+        if (args.value(1) == "--project-remove-fault") {
+            testProjectRemoveFault(args.value(2), args.value(3) == "restart");
+            return 0;
+        }
+        if (args.value(1) == "--project-remove") {
+            testProjectRemove(app);
+            return 0;
+        }
         if (args.value(1) == "--project-unread") {
             testProjectUnread(app);
             testProjectMarkRead(app);
+            testProjectRemove(app);
             testLocalUnread();
             return 0;
         }
@@ -1871,7 +1882,7 @@ int main(int argc, char **argv)
         selected->forceActiveFocus();
         QTest::keyClick(window, Qt::Key_F10, Qt::ShiftModifier);
         QTest::qWait(150);
-        check(!needItem(scene, "deleteProject-Second")->isEnabled(), "active project deletion enabled");
+        check(needItem(scene, "deleteProject-Second")->isEnabled(), "active project removal disabled");
         QTest::keyClick(window, Qt::Key_Escape);
         const auto emptyIndex = contents(secondIndex);
         check(QDir(secondProject.path()).mkdir("ergasis"), "empty fixture directory");
@@ -1905,7 +1916,16 @@ int main(int argc, char **argv)
         QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
                           removeProject->mapToScene(removeProject->boundingRect().center()).toPoint());
         QTest::qWait(150);
-        check(contents(secondIndex) == secondData, "Delete changed project data");
+        check(needItem(scene, "cancelProjectRemoval")->hasActiveFocus(), "Cancel not focused");
+        QTest::keyClick(window, Qt::Key_Return); QTest::qWait(150);
+        check(workspace.projects().size() == 2, "default Cancel removed project");
+        removeProject = contextMenu();
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, removeProject->mapToScene(removeProject->boundingRect().center()).toPoint());
+        QTest::qWait(150);
+        auto *confirmRemove = needItem(scene, "confirmProjectRemoval");
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, confirmRemove->mapToScene(confirmRemove->boundingRect().center()).toPoint());
+        QTest::qWait(150);
+        check(contents(secondIndex) == secondData, "Remove changed project data");
         check(workspace.projects().size() == 1 && QFileInfo::exists(secondIndex), "disconnect modified project files");
         QTemporaryDir settingsRoot;
         check(settingsRoot.isValid(), "could not isolate settings");

@@ -1,0 +1,654 @@
+{
+  "01-menu-active": {
+    "canvas": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "fonts": [
+      [
+        "Golos Text",
+        "loaded"
+      ],
+      [
+        "JetBrains Mono",
+        "loaded"
+      ]
+    ],
+    "overlaps": [],
+    "results": {
+      "Project-context-menu": {
+        "bounds": [
+          45,
+          111,
+          149,
+          65
+        ],
+        "labels": [
+          [
+            "Mark as read",
+            [
+              78,
+              120,
+              74,
+              15
+            ]
+          ],
+          [
+            "Remove from list",
+            [
+              78,
+              150,
+              98,
+              15
+            ]
+          ]
+        ],
+        "rectangles": [
+          [
+            45,
+            111,
+            149,
+            65
+          ],
+          [
+            48,
+            144,
+            143,
+            29
+          ]
+        ]
+      },
+      "Read-action": {
+        "bounds": [
+          57,
+          120,
+          94,
+          15
+        ],
+        "labels": [
+          [
+            "Mark as read",
+            [
+              78,
+              120,
+              74,
+              15
+            ]
+          ]
+        ],
+        "rectangles": []
+      },
+      "Remove-action": {
+        "bounds": [
+          48,
+          144,
+          143,
+          29
+        ],
+        "labels": [
+          [
+            "Remove from list",
+            [
+              78,
+              150,
+              98,
+              15
+            ]
+          ]
+        ],
+        "rectangles": [
+          [
+            48,
+            144,
+            143,
+            29
+          ]
+        ]
+      }
+    }
+  },
+  "02-menu-background": {
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "fonts": [
+      [
+        "Golos Text",
+        "loaded"
+      ],
+      [
+        "JetBrains Mono",
+        "loaded"
+      ]
+    ],
+    "overlaps": [],
+    "results": {
+      "Project-context-menu": {
+        "bounds": [
+          89,
+          159,
+          149,
+          65
+        ],
+        "labels": [
+          [
+            "Mark as read",
+            [
+              122,
+              168,
+              74,
+              15
+            ]
+          ],
+          [
+            "Remove from list",
+            [
+              122,
+              198,
+              98,
+              15
+            ]
+          ]
+        ],
+        "rectangles": [
+          [
+            89,
+            159,
+            149,
+            65
+          ],
+          [
+            91,
+            191,
+            144,
+            30
+          ]
+        ]
+      },
+      "Read-action": {
+        "bounds": [
+          101,
+          168,
+          94,
+          15
+        ],
+        "labels": [
+          [
+            "Mark as read",
+            [
+              122,
+              168,
+              74,
+              15
+            ]
+          ]
+        ],
+        "rectangles": []
+      },
+      "Remove-action": {
+        "bounds": [
+          91,
+          191,
+          144,
+          30
+        ],
+        "labels": [
+          [
+            "Remove from list",
+            [
+              122,
+              198,
+              98,
+              15
+            ]
+          ]
+        ],
+        "rectangles": [
+          [
+            91,
+            191,
+            144,
+            30
+          ]
+        ]
+      }
+    }
+  },
+  "03-confirm-short": {
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "fonts": [
+      [
+        "Golos Text",
+        "loaded"
+      ],
+      [
+        "JetBrains Mono",
+        "loaded"
+      ]
+    ],
+    "overlaps": [],
+    "results": {
+      "Confirm-removal": {
+        "bounds": [
+          0,
+          0,
+          1360,
+          850
+        ],
+        "labels": [
+          [
+            "Remove “Taxis” from list?",
+            [
+              468,
+              357,
+              239,
+              23
+            ]
+          ],
+          [
+            "The project files will stay on disk.",
+            [
+              468,
+              398,
+              209,
+              16
+            ]
+          ],
+          [
+            "Ergasis will clear this project’s local history of unread changes.",
+            [
+              468,
+              420,
+              394,
+              16
+            ]
+          ],
+          [
+            "Cancel",
+            [
+              727,
+              469,
+              43,
+              16
+            ]
+          ],
+          [
+            "Remove",
+            [
+              822,
+              469,
+              51,
+              16
+            ]
+          ]
+        ],
+        "rectangles": [
+          [
+            0,
+            0,
+            1360,
+            850
+          ],
+          [
+            445,
+            334,
+            471,
+            183
+          ],
+          [
+            705,
+            460,
+            88,
+            32
+          ],
+          [
+            803,
+            460,
+            88,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "04-confirm-duplicate": {
+    "canvas": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "fonts": [
+      [
+        "Golos Text",
+        "loaded"
+      ],
+      [
+        "JetBrains Mono",
+        "loaded"
+      ]
+    ],
+    "overlaps": [],
+    "results": {
+      "Confirm-removal": {
+        "bounds": [
+          0,
+          0,
+          810,
+          550
+        ],
+        "labels": [
+          [
+            "Remove “North Terminal — Warehouse",
+            [
+              193,
+              171,
+              354,
+              23
+            ]
+          ],
+          [
+            "Receiving and Stock Control” from list?",
+            [
+              193,
+              196,
+              362,
+              23
+            ]
+          ],
+          [
+            "/Volumes/Archive/Planning/2026/December/Operations/",
+            [
+              193,
+              230,
+              367,
+              16
+            ]
+          ],
+          [
+            "North Terminal — Warehouse Receiving and Stock Control",
+            [
+              193,
+              249,
+              389,
+              16
+            ]
+          ],
+          [
+            "The project files will stay on disk.",
+            [
+              193,
+              284,
+              209,
+              16
+            ]
+          ],
+          [
+            "Ergasis will clear this project’s local history of unread changes.",
+            [
+              193,
+              306,
+              394,
+              16
+            ]
+          ],
+          [
+            "Cancel",
+            [
+              452,
+              355,
+              43,
+              16
+            ]
+          ],
+          [
+            "Remove",
+            [
+              547,
+              355,
+              51,
+              16
+            ]
+          ]
+        ],
+        "rectangles": [
+          [
+            0,
+            0,
+            810,
+            550
+          ],
+          [
+            170,
+            148,
+            471,
+            255
+          ],
+          [
+            430,
+            346,
+            88,
+            32
+          ],
+          [
+            528,
+            346,
+            88,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "05-save-failure": {
+    "canvas": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "fonts": [
+      [
+        "Golos Text",
+        "loaded"
+      ],
+      [
+        "JetBrains Mono",
+        "loaded"
+      ]
+    ],
+    "overlaps": [],
+    "results": {
+      "Save-error": {
+        "bounds": [
+          240,
+          128,
+          292,
+          60
+        ],
+        "labels": [
+          [
+            "Couldn’t save QA-001. Taxis is still in your list.",
+            [
+              240,
+              128,
+              292,
+              16
+            ]
+          ],
+          [
+            "Retry",
+            [
+              256,
+              164,
+              34,
+              16
+            ]
+          ],
+          [
+            "Copy draft",
+            [
+              331,
+              164,
+              66,
+              16
+            ]
+          ],
+          [
+            "Discard edit",
+            [
+              438,
+              164,
+              75,
+              16
+            ]
+          ]
+        ],
+        "rectangles": [
+          [
+            241,
+            155,
+            64,
+            32
+          ],
+          [
+            316,
+            155,
+            97,
+            32
+          ],
+          [
+            424,
+            155,
+            103,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  "06-last-project": {
+    "canvas": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "fonts": [
+      [
+        "Golos Text",
+        "loaded"
+      ],
+      [
+        "JetBrains Mono",
+        "loaded"
+      ]
+    ],
+    "overlaps": [],
+    "results": {
+      "Empty-board": {
+        "bounds": [
+          218,
+          78,
+          578,
+          291
+        ],
+        "labels": [
+          [
+            "Board",
+            [
+              229,
+              88,
+              37,
+              16
+            ]
+          ],
+          [
+            "Table",
+            [
+              300,
+              88,
+              35,
+              16
+            ]
+          ],
+          [
+            "Timeline",
+            [
+              366,
+              88,
+              54,
+              16
+            ]
+          ],
+          [
+            "Board",
+            [
+              218,
+              125,
+              60,
+              27
+            ]
+          ],
+          [
+            "0 active",
+            [
+              286,
+              132,
+              42,
+              14
+            ]
+          ],
+          [
+            "Connect a project",
+            [
+              426,
+              313,
+              162,
+              23
+            ]
+          ],
+          [
+            "Connect folder…",
+            [
+              454,
+              354,
+              106,
+              16
+            ]
+          ]
+        ],
+        "rectangles": [
+          [
+            218,
+            78,
+            62,
+            35
+          ],
+          [
+            218,
+            111,
+            62,
+            2
+          ],
+          [
+            218,
+            162,
+            578,
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

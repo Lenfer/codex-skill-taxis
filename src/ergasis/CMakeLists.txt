@@ -27,7 +27,7 @@ if(MSVC)
     add_compile_options(/utf-8)
 endif()
 
-set(ergasis_desktop_sources card.cpp card.hpp workspace.cpp workspace.hpp workspace_diff.cpp workspace_changes.cpp workspace_capture.cpp workspace_watch.cpp project.cpp ergasis.qrc)
+set(ergasis_desktop_sources card.cpp card.hpp workspace.cpp workspace.hpp workspace_diff.cpp workspace_changes.cpp workspace_capture.cpp workspace_watch.cpp workspace_remove.cpp project.cpp ergasis.qrc)
 set(ergasis_icon_source "${CMAKE_CURRENT_SOURCE_DIR}/../../design/assets/ergasis/helmet-phalanx.png")
 qt_add_executable(ergasis MACOSX_BUNDLE WIN32 main.cpp ${ergasis_desktop_sources})
 if(WIN32)
@@ -61,7 +61,7 @@ qt_add_qml_module(ergasis
     URI Ergasis
     RESOURCE_PREFIX /ergasis
     NO_RESOURCE_TARGET_PATH
-    QML_FILES Main.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
+    QML_FILES Main.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml ProjectRemovalDialog.qml
 )
 target_compile_features(ergasis PRIVATE cxx_std_20)
 target_link_libraries(ergasis PRIVATE Qt6::Quick Qt6::QuickControls2 yaml-cpp::yaml-cpp)
@@ -77,7 +77,7 @@ endif()
 option(ERGASIS_BUILD_DESKTOP_TESTS "Build the native desktop regression executable" OFF)
 if(ERGASIS_BUILD_DESKTOP_TESTS)
     find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
-    add_executable(ergasis-smoke tests/desktop_smoke.cpp tests/project_unread.cpp tests/project_mark_read.cpp tests/local_unread.cpp ${ergasis_desktop_sources})
+    add_executable(ergasis-smoke tests/desktop_smoke.cpp tests/project_unread.cpp tests/project_mark_read.cpp tests/project_remove.cpp tests/local_unread.cpp ${ergasis_desktop_sources})
     target_compile_definitions(ergasis-smoke PRIVATE ERGASIS_TEST_FAULTS)
     target_include_directories(ergasis-smoke PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_compile_features(ergasis-smoke PRIVATE cxx_std_20)
@@ -87,7 +87,7 @@ if(ERGASIS_BUILD_DESKTOP_TESTS)
     endif()
     qt_add_resources(ergasis-smoke "desktop_test_qml"
         PREFIX "/ergasis"
-        FILES Main.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
+        FILES Main.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml ProjectRemovalDialog.qml
     )
 endif()
 
