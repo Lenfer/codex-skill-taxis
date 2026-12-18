@@ -201,7 +201,7 @@ cmake --build src/ergasis/_dist --config Release
 cmake --install src/ergasis/_dist --config Release --prefix src/ergasis/_dist/package
 ```
 
-The installed macOS bundle is at `src/ergasis/_dist/package/ergasis.app`. To build a Debian 13 package, configure with `-DERGASIS_DEPLOY_QT=OFF`, build and run `cpack --config src/ergasis/_dist/CPackConfig.cmake -G DEB -B src/ergasis/_dist/package`.
+The installed macOS bundle is at `src/ergasis/_dist/package/Ergazis.app`. To build a Debian 13 package, configure with `-DERGASIS_DEPLOY_QT=OFF`, build and run `cpack --config src/ergasis/_dist/CPackConfig.cmake -G DEB -B src/ergasis/_dist/package`.
 
 The [pre-commit hook](src/ergasis/hooks/pre-commit) checks the staged snapshot. Run it manually with `python3 src/ergasis/hooks/pre-commit`. Put `ergasis-cli` on `PATH` or set `ERGASIS_CLI` to its absolute path. CI checks the committed project and runs the [CLI integration tests](src/ergasis/test_cli.py).
 
