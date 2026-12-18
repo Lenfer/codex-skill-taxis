@@ -1,5 +1,12 @@
 [
   {
+    "id": "d060",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d060-readme.md",
+    "fact": "Для README принято оформление 09 с Tasks в центре. Названия каталогов раскрываем в таблице под схемой."
+  },
+  {
     "id": "d054b",
     "category": "milestone",
     "status": "active",

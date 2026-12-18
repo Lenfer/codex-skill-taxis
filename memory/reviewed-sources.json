@@ -4,14 +4,15 @@
     "eisodos/project-brief.md": "96f906de12b8c1ee317f34d3071fabe5cbd724c3",
     ".gitignore": "7d6d0f128b15bcb31ac269fd86b322b64e05b44a",
     "memory/decisions/d02-lplan.md": "d11815f1ca4b8aaafdcafc87ca96f70cfc61af70",
-    "docs/designs/taxis.md": "7009ef99c55ee041be3e49ae001e243f3e7ac0c5",
+    "docs/designs/taxis.md": "6fc1724fbc2392735762a6f2f4bd540acef1e77a",
     "memory/decisions/d054-code-directives.md": "c6bc881a59b46808d3b75829897ffeac93e3f8f0",
     "src/project-structure/references/code-directives.md": "8bf6333a562b986138bae20c69438fe3456b3c4d",
     "memory/decisions/d054b-graphify.md": "1731b4da3344f47fff77642185ced291334f7be0",
     "memory/decisions/d02-ergasis-tx040.md": "1cd72a098bc5fbb0aa049fb306e8f54aed729002",
     "ergasis/TX-040.yaml": "50913a92b0b3610e732f8d4897435c8b77fcd26f",
     "memory/decisions/d03-tx040-editing.md": "f08685728d6dd623dc31bde85374bc6635296eef",
-    "memory/decisions/d04-tx040-attachments.md": "7ce58600068269e1162646e6361bec7334477891"
+    "memory/decisions/d04-tx040-attachments.md": "7ce58600068269e1162646e6361bec7334477891",
+    "memory/decisions/d060-readme.md": "40c27932e41e4d2833c32da0bf1dc1a5acc1a176"
   },
   "decision_inputs": {
     "taxis/d01": [
@@ -36,6 +37,9 @@
     ],
     "taxis/d04": [
       "ergasis/TX-040.yaml"
+    ],
+    "taxis/d060": [
+      "docs/designs/taxis.md"
     ]
   }
 }
