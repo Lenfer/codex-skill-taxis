@@ -48,6 +48,8 @@ ApplicationWindow {
         blocked:"#ed9698", in_review:"#c3a9fa", completed:"#a9e9cf"})
     property int viewIndex: 0
     property string activeId: ""
+    property var openedProjectMenu: null
+    readonly property bool projectMenuVisible: !!openedProjectMenu && openedProjectMenu.visible
     property string drawerId: ""
     readonly property bool boardSplit: viewIndex === 0 && activeId === "" && drawerId !== ""
     readonly property int boardPaneWidth: width >= 1200 ? 412 : 228
@@ -523,94 +525,150 @@ ApplicationWindow {
             ListView {
                 Layout.fillWidth: true; Layout.fillHeight: true
                 model: workspace.projects; spacing: 5; clip: true
-                delegate: ItemDelegate {
-                    id: projectEntry
+                delegate: Item {
+                    id: projectRow
                     required property var modelData
-                    width: ListView.view.width; height: 43
-                    verticalPadding: 8
-                    objectName: "project-" + modelData.name
-                    readonly property string details: modelData.name + " · " + decodeURI(String(modelData.path))
-                        + (modelData.error ? "\n" + modelData.error : "")
-                    Accessible.name: details + ", " + progress.title + " " + progress.count
-                        + ", " + reviewCount.title + " " + reviewCount.count
-                        + ", Unread events " + (modelData.unreadCount || 0)
-                    ToolTip.visible: hovered && !projectActions.visible
-                    ToolTip.text: details
-                    ToolTip.delay: 450
-                    onClicked: window.openProject(modelData.path)
-                    Keys.onPressed: event => {
-                        if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
-                            projectActions.popup(12, height)
-                            event.accepted = true
-                        }
-                    }
-                    TapHandler {
-                        acceptedButtons: Qt.RightButton
-                        onTapped: point => {
-                            projectEntry.forceActiveFocus()
-                            projectActions.popup(point.position.x, point.position.y)
-                        }
-                    }
-                    ActionMenu {
-                        id: projectActions
-                        actionName: "deleteProject-" + projectEntry.modelData.name
-                        accessibleLabel: "Delete " + projectEntry.modelData.name + " from project list"
-                        description: "Keep files on disk"
-                        available: !projectEntry.modelData.selected
-                        disabledHint: "Switch projects first"
-                        onInvoked: workspace.disconnectProject(projectEntry.modelData.path)
-                    }
-                    background: Rectangle {
-                        radius: 7
-                        color: projectEntry.hovered || projectEntry.modelData.selected
-                            ? "#293746" : "transparent"
-                    }
-                    contentItem: RowLayout {
-                        spacing: 7
-                        Rectangle {
-                            width: 25; height: 25; radius: 13
-                            Layout.leftMargin: projectUnread.visible
-                                ? Math.max(0, projectUnread.width / 2 - projectEntry.leftPadding) : 0
-                            color: projectLogo.status === Image.Ready ? "#15242c" : "#32495c"
-                            Image {
-                                id: projectLogo
-                                objectName: "projectLogo-" + projectEntry.modelData.name
-                                anchors.fill: parent; anchors.margins: 2
-                                source: projectEntry.modelData.icon
-                                fillMode: Image.PreserveAspectFit
+                    width: ListView.view.width
+                    height: projectEntry.height + (readError.visible ? readError.height + 5 : 0)
+                    ItemDelegate {
+                        id: projectEntry
+                        readonly property var modelData: projectRow.modelData
+                        width: parent.width; height: 43
+                        verticalPadding: 8
+                        objectName: "project-" + modelData.name
+                        readonly property string details: modelData.name + " · " + decodeURI(String(modelData.path))
+                            + (modelData.error ? "\n" + modelData.error : "")
+                        Accessible.name: details + ", " + progress.title + " " + progress.count
+                            + ", " + reviewCount.title + " " + reviewCount.count
+                            + ", Unread events " + (modelData.unreadCount || 0)
+                        ToolTip.visible: hovered && !window.projectMenuVisible
+                        ToolTip.text: details
+                        ToolTip.delay: 450
+                        onClicked: window.openProject(modelData.path)
+                        Keys.onPressed: event => {
+                            if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
+                                projectActions.popup(12, height)
+                                event.accepted = true
                             }
-                            Label {
-                                anchors.centerIn: parent
-                                objectName: "projectAvatar-" + projectEntry.modelData.name
-                                visible: projectLogo.status !== Image.Ready
-                                text: projectEntry.modelData.avatar
-                                font.pixelSize: 10; font.bold: true
+                        }
+                        TapHandler {
+                            acceptedButtons: Qt.RightButton
+                            onTapped: point => {
+                                projectEntry.forceActiveFocus()
+                                projectActions.popup(point.position.x, point.position.y)
                             }
+                        }
+                        ActionMenu {
+                            id: projectActions
+                            onAboutToShow: window.openedProjectMenu = projectActions
+                            onClosed: if (window.openedProjectMenu === projectActions) window.openedProjectMenu = null
+                            showReadAction: true
+                            readAvailable: projectEntry.modelData.unreadCount > 0
+                            readActionName: "markProjectRead-" + projectEntry.modelData.name
+                            readAccessibleLabel: "Mark " + projectEntry.modelData.name + " as read · " + decodeURI(String(projectEntry.modelData.path))
+                            onReadInvoked: workspace.markProjectChangesRead(projectEntry.modelData.path)
+                            actionName: "deleteProject-" + projectEntry.modelData.name
+                            accessibleLabel: "Delete " + projectEntry.modelData.name + " from project list"
+                            description: "Keep files on disk"
+                            available: !projectEntry.modelData.selected
+                            disabledHint: "Switch projects first"
+                            onInvoked: workspace.disconnectProject(projectEntry.modelData.path)
+                        }
+                        background: Rectangle {
+                            radius: 7
+                            color: projectEntry.hovered || projectEntry.modelData.selected
+                                ? "#293746" : "transparent"
+                        }
+                        contentItem: RowLayout {
+                            spacing: 7
                             Rectangle {
-                                id: projectUnread
-                                objectName: "projectUnread-" + projectEntry.modelData.name
-                                readonly property string count: String(projectEntry.modelData.unreadCount || 0)
-                                visible: projectEntry.modelData.unreadCount > 0
-                                x: -width / 2; y: -height / 2; z: 1
-                                width: count.length < 3 ? 16 : count.length === 3 ? 20
-                                    : Math.ceil(unreadNumber.implicitWidth / 2) * 2 + 6
-                                height: 16; radius: 8
-                                color: window.accent
+                                width: 25; height: 25; radius: 13
+                                Layout.leftMargin: projectUnread.visible
+                                    ? Math.max(0, projectUnread.width / 2 - projectEntry.leftPadding) : 0
+                                color: projectLogo.status === Image.Ready ? "#15242c" : "#32495c"
+                                Image {
+                                    id: projectLogo
+                                    objectName: "projectLogo-" + projectEntry.modelData.name
+                                    anchors.fill: parent; anchors.margins: 2
+                                    source: projectEntry.modelData.icon
+                                    fillMode: Image.PreserveAspectFit
+                                }
                                 Label {
-                                    id: unreadNumber
-                                    objectName: "projectUnreadNumber"
                                     anchors.centerIn: parent
-                                    text: projectUnread.count
-                                    color: "#101010"
-                                    font.family: window.monoFontFamily
-                                    font.weight: Font.DemiBold
-                                    font.pixelSize: text.length === 1 ? 10 : 8
+                                    objectName: "projectAvatar-" + projectEntry.modelData.name
+                                    visible: projectLogo.status !== Image.Ready
+                                    text: projectEntry.modelData.avatar
+                                    font.pixelSize: 10; font.bold: true
+                                }
+                                Rectangle {
+                                    id: projectUnread
+                                    objectName: "projectUnread-" + projectEntry.modelData.name
+                                    readonly property string count: String(projectEntry.modelData.unreadCount || 0)
+                                    visible: projectEntry.modelData.unreadCount > 0
+                                    x: -width / 2; y: -height / 2; z: 1
+                                    width: count.length < 3 ? 16 : count.length === 3 ? 20
+                                        : Math.ceil(unreadNumber.implicitWidth / 2) * 2 + 6
+                                    height: 16; radius: 8
+                                    color: window.accent
+                                    Label {
+                                        id: unreadNumber
+                                        objectName: "projectUnreadNumber"
+                                        anchors.centerIn: parent
+                                        text: projectUnread.count
+                                        color: "#101010"
+                                        font.family: window.monoFontFamily
+                                        font.weight: Font.DemiBold
+                                        font.pixelSize: text.length === 1 ? 10 : 8
+                                    }
                                 }
                             }
+                            Label { text: projectEntry.modelData.name; Layout.fillWidth: true; Layout.minimumWidth: 0; elide: Text.ElideRight }
+                            ProjectCount { id: progress; review: false; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
+                            ProjectCount { id: reviewCount; review: true; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
                         }
-                        Label { text: projectEntry.modelData.name; Layout.fillWidth: true; Layout.minimumWidth: 0; elide: Text.ElideRight }
-                        ProjectCount { id: progress; review: false; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
-                        ProjectCount { id: reviewCount; review: true; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
+                    }
+                    Rectangle {
+                        id: readError
+                        objectName: "projectReadError-" + projectRow.modelData.name
+                        visible: !!projectRow.modelData.readError
+                        anchors.top: projectEntry.bottom; anchors.topMargin: 5
+                        width: parent.width; height: Math.max(88, errorText.implicitHeight + 16)
+                        color: "#30291d"; border.color: "#625238"; radius: 6
+                        Accessible.role: Accessible.StaticText
+                        Accessible.name: projectRow.modelData.name + ", " + projectRow.modelData.readError
+                        Accessible.description: decodeURI(String(projectRow.modelData.path)) + " — Mark as read in project menu"
+                        activeFocusOnTab: visible
+                        ToolTip.visible: !window.projectMenuVisible && (errorHover.hovered || activeFocus)
+                        ToolTip.delay: 450
+                        ToolTip.text: projectRow.modelData.name + " · " + decodeURI(String(projectRow.modelData.path))
+                        HoverHandler { id: errorHover }
+                        ColumnLayout {
+                            id: errorText
+                            anchors.left: parent.left; anchors.right: parent.right; anchors.margins: 8
+                            anchors.top: parent.top; spacing: 4
+                            RowLayout {
+                                Layout.fillWidth: true; spacing: 6
+                                Image {
+                                    Layout.preferredWidth: 13; Layout.preferredHeight: 13
+                                    source: "qrc:/ergasis/warning-read.svg"
+                                }
+                                Label {
+                                    Layout.fillWidth: true; elide: Text.ElideRight
+                                    text: projectRow.modelData.name
+                                    color: "#f0cc9a"; font.pixelSize: 12; font.weight: Font.DemiBold
+                                }
+                            }
+                            Label {
+                                Layout.fillWidth: true; wrapMode: Text.Wrap
+                                text: (projectRow.modelData.readError || "").replace(" Try again.", "\nTry again.")
+                                color: "#f0cc9a"; font.pixelSize: 11
+                            }
+                            Label {
+                                Layout.fillWidth: true; wrapMode: Text.Wrap
+                                text: "Mark as read in project menu"
+                                color: window.muted; font.pixelSize: 11
+                            }
+                        }
                     }
                 }
             }
@@ -657,9 +715,10 @@ ApplicationWindow {
                 Item { Layout.fillWidth: true }
             }
             Label {
-                visible: workspace.message !== ""
+                visible: text !== ""
                 Layout.fillWidth: true; color: "#f0cc9a"
-                text: workspace.message; wrapMode: Text.Wrap
+                text: sidebar.visible ? workspace.sourceMessage : workspace.message
+                wrapMode: Text.Wrap
             }
             Loader {
                 id: surfaceView
@@ -1137,10 +1196,12 @@ ApplicationWindow {
             visible: pinned ? window.activeId === taskId : window.activeId === "" && window.drawerId === taskId
             readonly property bool split: window.boardSplit && !pinned && !full
             embedded: split
-            x: split ? window.boardPaneWidth : pinned || full ? (window.contentItem.width - width) / 2 : window.contentItem.width - width - 12
+            readonly property real cardAreaWidth: pinned ? window.contentItem.width - sidebar.width : window.contentItem.width
+            x: split ? window.boardPaneWidth : pinned ? sidebar.width + (cardAreaWidth - width) / 2
+                : full ? (cardAreaWidth - width) / 2 : cardAreaWidth - width - 12
             y: split ? 0 : pinned || full ? 13 : 53
             width: split ? window.contentItem.width - window.boardPaneWidth
-                         : Math.min(window.contentItem.width - 24, full ? 1130 : pinned ? 864 : 620)
+                         : Math.min(cardAreaWidth - 24, full ? 1130 : pinned ? 864 : 620)
             height: window.contentItem.height - y - (split ? 0 : 12)
             onPinRequested: window.pin(taskId)
             onCloseRequested: window.closeCard(taskId)

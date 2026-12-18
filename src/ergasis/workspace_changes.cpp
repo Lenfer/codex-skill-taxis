@@ -2,6 +2,30 @@
 
 #include <QJsonDocument>
 #include <QSettings>
+#include <QUrl>
+#include <algorithm>
+
+namespace {
+const QString readFailure = QStringLiteral("Could not save read status. Try again.");
+
+bool activeTask(const QVariantMap &snapshot, const QString &id)
+{
+    return snapshot.contains(id) && snapshot.value(id).toMap().value("status") != "completed";
+}
+}
+
+QString Workspace::message() const
+{
+    if (!feedback.isEmpty())
+        return feedback;
+    for (const auto &entry : directories) {
+        const auto item = entry.toMap();
+        const auto path = item.value("path").toUrl().toLocalFile();
+        if (readFailures.contains(path))
+            return item.value("name").toString() + " · " + path + " — " + readFailure;
+    }
+    return {};
+}
 
 QVariantList Workspace::taskChanges(const QString &id) const
 {
@@ -27,25 +51,34 @@ void Workspace::markChangesRead(const QString &id, const QStringList &eventIds)
 
 void Workspace::markBoardChangesRead()
 {
-    if (!project)
+    if (project)
+        markProjectChangesRead(QUrl::fromLocalFile(current()));
+}
+
+void Workspace::markProjectChangesRead(const QUrl &folder)
+{
+    const auto path = folder.toLocalFile();
+    const auto connected = std::any_of(directories.cbegin(), directories.cend(), [&](const QVariant &entry) {
+        return entry.toMap().value("path").toUrl() == folder;
+    });
+    if (!folder.isLocalFile() || !connected || !unreadCount(path))
         return;
-    const auto path = current();
     auto &pending = changes[path];
     const auto previous = pending;
-    for (const auto &task : project->tasks) {
-        if (task.status != "completed")
-            pending.remove(task.id);
+    const auto snapshot = baselines.value(path);
+    for (auto it = pending.begin(); it != pending.end();) {
+        if (activeTask(snapshot, it.key()))
+            it = pending.erase(it);
+        else
+            ++it;
     }
-    if (pending.size() == previous.size())
-        return;
-    const QString failure = QStringLiteral("Could not save read status. Try again.");
     if (!storeChanges(path, true)) {
         pending = previous;
         // Restore the shared QSettings cache too, in case a delayed write succeeds.
         storeChanges(path);
-        feedback = failure;
-    } else if (feedback == failure) {
-        feedback.clear();
+        readFailures.insert(path);
+    } else {
+        readFailures.remove(path);
     }
     updateUnreadCounts();
     emit changed();
@@ -90,7 +123,7 @@ qint64 Workspace::unreadCount(const QString &path) const
     const auto snapshot = baselines.value(path);
     const auto pending = changes.value(path);
     for (auto it = pending.cbegin(); it != pending.cend(); ++it)
-        if (snapshot.contains(it.key()) && snapshot.value(it.key()).toMap().value("status") != "completed")
+        if (activeTask(snapshot, it.key()))
             total += it.value().size();
     return total;
 }
@@ -107,7 +140,12 @@ void Workspace::updateUnreadCounts()
 {
     for (auto &entry : directories) {
         auto item = entry.toMap();
-        item["unreadCount"] = unreadCount(item.value("path").toUrl().toLocalFile());
+        const auto path = item.value("path").toUrl().toLocalFile();
+        const auto count = unreadCount(path);
+        if (!count)
+            readFailures.remove(path);
+        item["unreadCount"] = count;
+        item["readError"] = readFailures.contains(path) ? readFailure : QString();
         entry = item;
     }
 }
