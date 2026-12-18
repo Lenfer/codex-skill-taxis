@@ -4,7 +4,7 @@ tags:
 id: TX-057
 caption: Привести рабочую копию Таксиса в порядок, сохранить изменения и опубликовать dev
 description: "Исходное наблюдение владельца — detached HEAD и большой список Changed files, включая дизайн, SVG и README. После отдельного решения о запуске сверить основную папку с dev, другими рабочими деревьями и origin. Отделить уникальные изменения от уже включённых в историю, старых копий и временных файлов. Сохранить доску, память и исходники. Устранить detached HEAD без потери работы.\n\nПредъявить состав уборки и коммитов. Исключить секреты, локальные кэши и чужие изменения. После согласования по Git Flow сохранить проверенные изменения, опубликовать разрешённую историю обычным push в origin/dev и проверить SHA, ветку и состояние рабочей папки. Создание карточки не разрешает удаление, коммиты или публикацию."
-status: in_review
+status: completed
 meta:
   history:
     - actor: ИИ
@@ -25,6 +25,10 @@ meta:
       action: review_requested
       at: 2026-12-18T09:37:08Z
       detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-18T13:01:46Z
+      detail: Владелец поручил закрыть задачу в чате. Решение записал Codex. Все 76 файлов раунда 1 сверены, 9cc3a73 включён в локальную dev. На момент проверки origin/dev остаётся на 895136b.
 comments:
   - id: 8894963a-c4ab-4df6-bdad-8833e245b7d6
     actor: ИИ
@@ -34,7 +38,7 @@ git:
   branch: codex/task/TX-057
 reviews:
   - round: 1
-    state: pending
+    state: accepted
     summary: Техническая приёмка Codex. Основа dev 6ce7ba0, ветка codex/task/TX-057. Сохранены доска, вложения и обе истории Маяка. Старые версии кода и дизайна не возвращены. Проверены ergasis-cli check, src/deploy/check.py, test_beacon.py и Маяк по индексу. Публикация в origin/dev разрешена отдельно. Референс Notion локальный.
     requested_by: Codex
     requested_at: 2026-12-18T09:37:08Z
@@ -115,3 +119,6 @@ reviews:
       memory/versions/9abc9f3981082dda8602313ff5af22a3afec12fc: a0914b13bf25164b36265c45e8e095cd3f6b604dc296cdfd1dabd49194ed0f2a
       memory/versions/9ff7cb4bd2500589819a6152aa72a11237844e39: 39a9a080278f7261b494d64f1b217efa8a5e4da159cdbba9a8e7a9523b702464
       memory/versions/f08685728d6dd623dc31bde85374bc6635296eef: e392ee8b65e0e7be50f2bfdd71631acf6b030a83ec1ca8de3908b1906e9ec75e
+    decision_by: Владелец
+    decision_at: 2026-12-18T13:01:46Z
+    note: Владелец поручил закрыть задачу в чате. Решение записал Codex. Все 76 файлов раунда 1 сверены, 9cc3a73 включён в локальную dev. На момент проверки origin/dev остаётся на 895136b.
