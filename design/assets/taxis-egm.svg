@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 210" width="920" height="210" font-family="Arial, sans-serif" text-anchor="middle">
+  <title>Elephant sends a draft and sources to Goldfish. Findings go back for revision.</title>
+  <rect width="920" height="210" rx="12" fill="#191919"/>
+  <g fill="none" stroke="#A5BDB6" stroke-width="2">
+    <path d="M278 77H642m-10-7 10 7-10 7M642 137H278m10-7-10 7 10 7"/>
+    <rect x="27" y="33" width="237" height="144" rx="8"/><rect x="656" y="33" width="237" height="144" rx="8"/>
+  </g>
+  <g fill="#FFBB69" font-size="23" font-weight="bold">
+    <text x="145" y="91">Elephant</text><text x="774" y="91">Goldfish</text>
+  </g>
+  <g fill="#F5EBD5" font-size="19">
+    <text x="145" y="126">Project context</text><text x="774" y="126">Fresh conversation</text>
+    <text x="460" y="61">Draft and selected sources</text><text x="460" y="168">Findings to resolve</text>
+  </g>
+</svg>

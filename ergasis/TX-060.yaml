@@ -1,0 +1,142 @@
+type: task
+tags:
+  - Таксис
+  - README
+id: TX-060
+caption: Показать ценность Таксиса в README от установки до приёмки в Эргазисе
+description: Переработать README для первого знакомства перед публикацией. Показать, зачем устанавливать Таксис, с чего начать и как пройти один пример от запроса в Codex до проверки результата. Добавить наглядные схемы, реальные снимки работы Таксиса и Эргазиса, объяснить роли и используемые модели EGM по источникам. Проверить установку, ссылки, происхождение иллюстраций, отсутствие личных данных и достоверность обещаний. Провести редактуру с Humanize при доступности. Не публиковать без отдельного разрешения.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-18T13:10:15Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-18T13:21:27Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-18T13:22:56Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-18T13:28:15Z
+      detail: 1
+    - actor: Владелец
+      action: review_returned
+      at: 2026-12-18T13:41:28Z
+      detail: Владелец в чате вернул README на переработку. Начать со структуры проекта, показать исходные знаки четырёх инструментов и пару иллюстраций до и после. Решение записал Codex.
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-18T15:22:02Z
+      detail: 2
+    - actor: Владелец
+      action: review_returned
+      at: 2026-12-18T15:28:22Z
+      detail: Владелец в чате оставил оформление 09 и поручил переработать подачу README с Astra Max и Humanizer. Решение записал Codex.
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-18T15:31:38Z
+      detail: 3
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-18T15:33:16Z
+git:
+  branch: codex/task/TX-060
+comments:
+  - id: ff86485e-09f6-457c-8e9e-b78e610fe8bc
+    actor: Codex
+    at: 2026-12-18T13:22:56Z
+    body: База dev → codex/task/TX-060. Сценарий на отдельной учебной доске Field Notes.
+reviews:
+  - round: 1
+    state: changes_requested
+    summary: "Оцените README от установки до решения по одному файлу.\n\nВыдержка из вывода Таксиса в Qt.\n![Отчёт Таксиса](screenshot:1)\n\nКарточка в работающем Эргазисе.\n![Ревью FN-1](screenshot:2)\n\nТехнически принял Codex. README 47a9e9dc, две схемы, два снимка, критерии и сверка Маяка. codex/task/TX-060 → dev вместе с индексом и карточкой. Без push.\n\nmacOS, Python, Qt. Проверены копирование, сканирование, учебная FN-1 до completed, обе доски, check.py, test_cleanup.py, ссылки и изображения. Goldfish принял исправления. Диалог иллюстративный. Отдельный чат и установка готовых архивов не проверялись.\n\nЗа текущую цель · 7 мин 2 с · 117\xa0993 токенов"
+    requested_by: Codex
+    requested_at: 2026-12-18T13:28:15Z
+    files:
+      README.md: 47a9e9dcae584c68dee66b199d263b7306c097aa58c85afc250f592c79ef9448
+      docs/designs/taxis.md: c5e4afb32b48ee4a4f572cb7fb4f190f6d849216d414aba49acbf97fe51c9e13
+      memory/reviewed-sources.json: 11a74dacf331a17f38f9a4c34cf1bf6643360a38a5e3a8bf59a18171b3e7593b
+      memory/versions/a2860b729a8240d0e1c5b2898549810c392e064e: c5e4afb32b48ee4a4f572cb7fb4f190f6d849216d414aba49acbf97fe51c9e13
+      design/assets/taxis-workflow.svg: b3041d74122c49c949827662b62e500a781e0aed7a1d9ca4fabc972bfa22264c
+      design/assets/taxis-egm.svg: 1ea79091ef824cd513440ea650f719995d32cb2eaea6d8080e14154c3f432a19
+      design/assets/taxis-cleanup.png: b6a1de0d7cb6471ba9168b1203baf05b395b56862b5a91f0a7307f0fea23df4e
+      design/assets/ergasis-review.png: f1f3e6bafa3a3590388b86de04ffb79dff10c9e438401189cb235806887ae96c
+      ergasis/TX-060/TX-060-round-1-1.png: b6a1de0d7cb6471ba9168b1203baf05b395b56862b5a91f0a7307f0fea23df4e
+      ergasis/TX-060/TX-060-round-1-2.png: f1f3e6bafa3a3590388b86de04ffb79dff10c9e438401189cb235806887ae96c
+    screenshots:
+      - path: ergasis/TX-060/TX-060-round-1-1.png
+        caption: Отчёт Таксиса
+      - path: ergasis/TX-060/TX-060-round-1-2.png
+        caption: Ревью FN-1
+    report_format: markdown-v1
+    report_sha256: 9ce8e88c5b80d43ba438d640af4382769b7aa9a48564df8634f204ebbf1f901c
+    decision_by: Владелец
+    decision_at: 2026-12-18T13:41:28Z
+    note: Владелец в чате вернул README на переработку. Начать со структуры проекта, показать исходные знаки четырёх инструментов и пару иллюстраций до и после. Решение записал Codex.
+  - round: 2
+    state: changes_requested
+    summary: "README e9b67f0e открывается принятой схемой 09 и примером проекта. Проверьте, понятен ли путь от установки до приёмки.\n\n![Вступление в Penpot](screenshot:1)\n\nОтчёт о ссылке на CSV в учебном проекте.\n![Вывод Таксиса](screenshot:2)\n\nПроверка отчёта в Эргазисе.\n![Карточка FN-1](screenshot:3)\n\nТехнически принял Codex. macOS, Python и Qt. Проверены вступление, 11 связей SVG, локальные ссылки, пакет, test_cleanup.py, git diff --check и Маяк. Учебная FN-1 пройдена через CLI до completed. Независимая вычитка пройдена. Снимок отчёта показывает выборку в Qt. Диалог примерный, архивы релиза и отдельная сессия установки не проверялись.\n\nСостав — README, баннер и исходник, сведения о графике, схема EGM, два снимка, документация, D060 и записи Маяка, индекс и карточка с галереей. Промежуточные варианты не входят. После итоговой приёмки codex/task/TX-060 → dev, без push.\n\nЗа текущую цель · 8 мин 37 с · 126 838 токенов"
+    requested_by: Codex
+    requested_at: 2026-12-18T15:22:01Z
+    files:
+      README.md: e9b67f0e2db60f2ebfdadae98edb922e752238eb676261f951e81f64aacda9a7
+      design/assets/taxis-structure-09.jpg: 90a045c71a82ed6d2bfa4e4c248b0e80141f8a024639a1c6b4da83d5654dae36
+      design/assets/taxis-structure-09.svg: e1d4acd4da0b5643f4cbefa4e41063b7b4614ddb90200bcc3b9245c0e136373d
+      design/assets/taxis-project-notices.txt: b01af268048f39a66930794110584609757ba363c996a7d5a67c69bd95a97289
+      design/assets/taxis-egm.svg: 1ea79091ef824cd513440ea650f719995d32cb2eaea6d8080e14154c3f432a19
+      design/assets/taxis-cleanup.png: b6a1de0d7cb6471ba9168b1203baf05b395b56862b5a91f0a7307f0fea23df4e
+      design/assets/ergasis-review.png: f1f3e6bafa3a3590388b86de04ffb79dff10c9e438401189cb235806887ae96c
+      docs/designs/taxis.md: 8988908f3018d826a3a8c2bbbc0da9293fb87faf6bb0ff6203608256c8870a0e
+      memory/decisions/d060-readme.md: 3d4d0207fd758e0977fdfcb2a8b4a94312855c2ca447ec6c7d902ef024c33c3c
+      memory/projects/taxis/items.yaml: fe83885c906e22b43df1a53ea7b917f2e44758191c0ffcd7227fb37172411f05
+      memory/reviewed-sources.json: f3c0dc9374ae5e46f9269376b74693de1150045518123ffbe6e02bb5402b0313
+      memory/versions/0a29ee08ce211f17041da444e6d2dabb467c59ac: 8988908f3018d826a3a8c2bbbc0da9293fb87faf6bb0ff6203608256c8870a0e
+      memory/versions/40c27932e41e4d2833c32da0bf1dc1a5acc1a176: 3d4d0207fd758e0977fdfcb2a8b4a94312855c2ca447ec6c7d902ef024c33c3c
+      ergasis/TX-060/TX-060-round-2-1.png: 657deb109afbd784d316aa71fee6f6acaa29437d8f243df5a60102e10c54a7db
+      ergasis/TX-060/TX-060-round-2-2.png: b6a1de0d7cb6471ba9168b1203baf05b395b56862b5a91f0a7307f0fea23df4e
+      ergasis/TX-060/TX-060-round-2-3.png: f1f3e6bafa3a3590388b86de04ffb79dff10c9e438401189cb235806887ae96c
+    screenshots:
+      - path: ergasis/TX-060/TX-060-round-2-1.png
+        caption: Вступление в Penpot
+      - path: ergasis/TX-060/TX-060-round-2-2.png
+        caption: Вывод Таксиса
+      - path: ergasis/TX-060/TX-060-round-2-3.png
+        caption: Карточка FN-1
+    report_format: markdown-v1
+    report_sha256: 6052e7f3a115a0a268cda548667896629f7f1f67e92a43209ac55a08ccec50bd
+    decision_by: Владелец
+    decision_at: 2026-12-18T15:28:22Z
+    note: Владелец в чате оставил оформление 09 и поручил переработать подачу README с Astra Max и Humanizer. Решение записал Codex.
+  - round: 3
+    state: accepted
+    summary: "README 42c7b828. История Field Notes связывает исходное поручение, структуру, установку, проверку файла и приёмку FN-1. Сохранён коллаж 09. Текст подготовлен с Astra Max и Humanizer, использованы приёмы Landing Page Builder из подборки владельца.\n\nОтчёт о ссылке на CSV в учебном проекте.\n![Вывод Таксиса](screenshot:1)\n\nПроверка отчёта в Эргазисе.\n![Карточка FN-1](screenshot:2)\n\nТехнически принял Codex. macOS, Python и Qt. Проверены вступление, 11 связей SVG, 37 ссылок и изображений по разметке, локальные пути и якоря, пакет, test_cleanup.py, git diff --check и Маяк. Учебная FN-1 пройдена через CLI до completed. Независимая вычитка пройдена. Снимок отчёта показывает выборку в Qt. Диалог примерный, архивы релиза и отдельная сессия установки не проверялись.\n\nСостав — README, баннер и исходник, сведения о графике, схема EGM, два снимка, документация, D060 и записи Маяка, индекс и карточка с галереей. Промежуточные варианты не входят. После итоговой приёмки codex/task/TX-060 → dev, без push.\n\nЗа текущую цель · 8 мин 37 с · 126 838 токенов"
+    requested_by: Codex
+    requested_at: 2026-12-18T15:31:38Z
+    files:
+      README.md: 42c7b8287915960541cdf1c1885d0584e106df98fef9285966b2ce5df4f06170
+      design/assets/taxis-structure-09.jpg: 90a045c71a82ed6d2bfa4e4c248b0e80141f8a024639a1c6b4da83d5654dae36
+      design/assets/taxis-structure-09.svg: e1d4acd4da0b5643f4cbefa4e41063b7b4614ddb90200bcc3b9245c0e136373d
+      design/assets/taxis-project-notices.txt: b01af268048f39a66930794110584609757ba363c996a7d5a67c69bd95a97289
+      design/assets/taxis-egm.svg: 1ea79091ef824cd513440ea650f719995d32cb2eaea6d8080e14154c3f432a19
+      design/assets/taxis-cleanup.png: b6a1de0d7cb6471ba9168b1203baf05b395b56862b5a91f0a7307f0fea23df4e
+      design/assets/ergasis-review.png: f1f3e6bafa3a3590388b86de04ffb79dff10c9e438401189cb235806887ae96c
+      docs/designs/taxis.md: 46b82387d910cd4c3ebbfe5c5d77f369f6620f7460d372356009d59021fdbfc4
+      memory/decisions/d060-readme.md: 3d4d0207fd758e0977fdfcb2a8b4a94312855c2ca447ec6c7d902ef024c33c3c
+      memory/projects/taxis/items.yaml: fe83885c906e22b43df1a53ea7b917f2e44758191c0ffcd7227fb37172411f05
+      memory/reviewed-sources.json: efea01c8d43dbbaaafa8ed5af85bd33a83004b16d4bb5c59d98b31e27013f15f
+      memory/versions/6fc1724fbc2392735762a6f2f4bd540acef1e77a: 46b82387d910cd4c3ebbfe5c5d77f369f6620f7460d372356009d59021fdbfc4
+      memory/versions/40c27932e41e4d2833c32da0bf1dc1a5acc1a176: 3d4d0207fd758e0977fdfcb2a8b4a94312855c2ca447ec6c7d902ef024c33c3c
+      ergasis/TX-060/TX-060-round-3-1.png: b6a1de0d7cb6471ba9168b1203baf05b395b56862b5a91f0a7307f0fea23df4e
+      ergasis/TX-060/TX-060-round-3-2.png: f1f3e6bafa3a3590388b86de04ffb79dff10c9e438401189cb235806887ae96c
+    screenshots:
+      - path: ergasis/TX-060/TX-060-round-3-1.png
+        caption: Вывод Таксиса
+      - path: ergasis/TX-060/TX-060-round-3-2.png
+        caption: Карточка FN-1
+    report_format: markdown-v1
+    report_sha256: 4a1c069e593bac3417fafe15fa9bfe51b49f1c6d8873310d2b6176fb619f6cc8
+    decision_by: Владелец
+    decision_at: 2026-12-18T15:33:16Z
+    note: ""
