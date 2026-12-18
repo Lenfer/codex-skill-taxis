@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 158" width="920" height="158" font-family="Arial, sans-serif">
+  <title>From a Codex request to an Ergasis decision</title>
+  <rect width="920" height="158" rx="12" fill="#191919"/>
+  <path d="M36 73H877m-10-7 10 7-10 7" stroke="#A5BDB6" stroke-width="2" fill="none"/>
+  <g fill="#FFBB69" font-size="18" font-weight="bold">
+    <text x="32" y="42">Ask in Codex</text><text x="328" y="42">Inspect the report</text><text x="630" y="42">Decide in Ergasis</text>
+    <circle cx="40" cy="73" r="7"/><circle cx="336" cy="73" r="7"/><circle cx="638" cy="73" r="7"/>
+  </g>
+  <g font-size="20" fill="#F5EBD5">
+    <text x="32" y="119">Can we drop this CSV?</text><text x="328" y="119">README still links to it.</text><text x="630" y="119">Approve or send back.</text>
+  </g>
+</svg>
