@@ -1,7 +1,11 @@
 #!/bin/sh
 set -eu
 
-bundle=${ERGASIS_APP:-"$HOME/.codex/skills/project-structure/.bin/ergasis.app"}
+install_dir="$HOME/.codex/skills/project-structure/.bin"
+bundle=${ERGASIS_APP:-"$install_dir/Ergazis.app"}
+if [ -z "${ERGASIS_APP:-}" ] && [ ! -d "$bundle" ] && [ -d "$install_dir/ergasis.app" ]; then
+    bundle="$install_dir/ergasis.app"
+fi
 if [ ! -d "$bundle" ]; then
     printf 'Ergasis is not installed at %s\n' "$bundle" >&2
     exit 1

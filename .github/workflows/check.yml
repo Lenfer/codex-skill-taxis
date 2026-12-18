@@ -61,11 +61,14 @@ jobs:
         run: python3 src/ergasis/tests/test_desktop.py ./build/bin/ergasis-smoke
       - name: Prepare desktop distribution
         run: cmake --install build --config Release --prefix "${{ github.workspace }}/package"
+      - name: Verify macOS installation rollback and legacy opener
+        if: runner.os == 'macOS'
+        run: python3 src/ergasis/tests/test_macos_install.py
       - name: Verify the macOS bundle and SVG decoder
         if: runner.os == 'macOS'
         run: |
           env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH -u QML_IMPORT_PATH \
-            python3 src/ergasis/tests/test_desktop.py ./package/ergasis.app/Contents/MacOS/ergasis --startup
+            python3 src/ergasis/tests/test_desktop.py ./package/Ergazis.app/Contents/MacOS/ergasis --startup
       - name: Verify the packaged CLI
         if: runner.os != 'Windows'
         shell: bash
