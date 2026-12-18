@@ -393,6 +393,23 @@ ApplicationWindow {
         font.family: window.monoFontFamily
         font.weight: Font.DemiBold
     }
+    component WorkspaceSummary: Row {
+        required property string viewName
+        required property int resultCount
+        height: 28; spacing: 9
+        Heading {
+            objectName: parent.viewName.toLowerCase() + "Heading"
+            text: window.searching ? "Search" : parent.viewName
+            font.pixelSize: 20
+            anchors.verticalCenter: parent.verticalCenter
+        }
+        Label {
+            objectName: parent.viewName.toLowerCase() + "SummaryCount"
+            text: window.searching ? "Results: " + parent.resultCount : window.activeCount + " active"
+            color: window.muted; font.pixelSize: 12
+            anchors.verticalCenter: parent.verticalCenter
+        }
+    }
     component Action: Button {
         id: control
         property bool selected: false
@@ -733,18 +750,17 @@ ApplicationWindow {
             objectName: "board"
             readonly property bool wideSplit: window.boardSplit && window.splitLaneCount === 2
             readonly property bool narrowSplit: window.boardSplit && !wideSplit
-            spacing: 10
+            spacing: 12
             Flow {
                 id: boardToolbar
                 Layout.fillWidth: true
                 Layout.preferredHeight: implicitHeight
+                Layout.bottomMargin: 2
                 spacing: 8
-                Row {
+                WorkspaceSummary {
                     id: boardTitleGroup
-                    height: 28; spacing: 9
-                    Heading { objectName: "boardHeading"; text: window.searching ? "Search" : "Board"; font.pixelSize: 20; anchors.verticalCenter: parent.verticalCenter }
-                    Label { text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"
-                        anchors.verticalCenter: parent.verticalCenter; color: window.muted; font.pixelSize: 12 }
+                    viewName: "Board"
+                    resultCount: window.visibleTasks.length
                 }
                 Item {
                     readonly property real availableSpace: boardToolbar.width - boardTitleGroup.width - 120 - (readAll.visible ? 116 : 0) - (readAll.visible ? 24 : 16)
@@ -828,7 +844,7 @@ ApplicationWindow {
                     }
                 }
             }
-            Rectangle { Layout.fillWidth: true; height: 1; color: window.edge }
+            Rectangle { objectName: "boardHeaderDivider"; Layout.fillWidth: true; height: 1; color: window.edge }
             ListView {
                 id: matches
                 visible: window.searching
@@ -1122,10 +1138,24 @@ ApplicationWindow {
         ColumnLayout {
             id: table
             objectName: "table"
-            spacing: 8
+            spacing: 12
             readonly property bool compact: width < 380
             Flow {
-                Layout.fillWidth: true; spacing: 8
+                id: tableToolbar
+                Layout.fillWidth: true
+                Layout.preferredHeight: implicitHeight
+                Layout.bottomMargin: 2
+                spacing: 8
+                WorkspaceSummary {
+                    id: tableTitleGroup
+                    viewName: "Table"
+                    resultCount: window.tableRows.length
+                }
+                Item {
+                    readonly property real availableSpace: tableToolbar.width - tableTitleGroup.width
+                        - dueControl.width - tableOpenTasks.width - (table.compact ? 34 + 32 : 24)
+                    visible: availableSpace >= 0; width: Math.max(0, availableSpace); height: 28
+                }
                 ComboBox {
                     id: dueControl
                     objectName: "dueFilter"; width: 116; height: 28
@@ -1145,8 +1175,9 @@ ApplicationWindow {
                     background: Rectangle { radius: 5; color: window.surface; border.color: parent.visualFocus ? window.mint : window.edge }
                     onClicked: window.toggleDueSort()
                 }
-                OpenTasks { objectName: "tableOpenTasks"; width: 120; height: 28 }
+                OpenTasks { id: tableOpenTasks; objectName: "tableOpenTasks"; width: 120; height: 28 }
             }
+            Rectangle { objectName: "tableHeaderDivider"; Layout.fillWidth: true; height: 1; color: window.edge }
             Flickable {
                 id: tableScroll
                 objectName: "tableScroll"
