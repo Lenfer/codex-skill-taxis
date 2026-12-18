@@ -346,6 +346,7 @@ if __name__ == "__main__":
             run(binary, scratch / "legacy", captures, startup)
             if not startup:
                 board_read(binary, scratch, captures)
+                subprocess.run([str(binary), "--project-unread"], env=dict(os.environ, QT_QUICK_BACKEND="software"), check=True, timeout=90)
                 links_preview(binary, scratch / "links", captures)
                 from test_gallery import run as run_gallery
                 cli = binary.with_name("ergasis-cli" + binary.suffix)
