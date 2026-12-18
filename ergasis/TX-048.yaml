@@ -1,0 +1,18 @@
+type: task
+tags:
+  - Эргазис
+  - UI
+  - macOS
+id: TX-048
+caption: Показывать Ergazis при наведении на значок в Dock macOS
+description: "При наведении указателя на значок приложения в Dock macOS показывать ровно Ergazis с заглавной E и буквой z, без других слов, версии или суффиксов.\n\nПроверить подпись установленного приложения в Dock после запуска и повторного открытия. Объём ограничен подписью в Dock. Имена CLI, проекта и прочие тексты интерфейса оставить прежними."
+status: planned
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-17T08:50:56Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-17T08:51:11Z
+      detail: Planned

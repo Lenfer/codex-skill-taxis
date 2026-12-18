@@ -1,0 +1,46 @@
+type: task
+tags:
+  - taxis
+  - installation
+id: TX-055
+caption: Обновить Таксис в трёх проектах
+description: Локально установить принятый пакет из dev 6ce7ba0 в Таксисе, Oddsund и глобальной установке SpaceTake. Проверить совпадение всех файлов и подключение. Без релиза и публикации.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-17T11:55:46Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-17T11:56:00Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-17T11:56:20Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-17T11:57:06Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-17T12:08:04Z
+      detail: Владелец принял локальную установку 6ce7ba0 в чате без новых коммитов и публикации. Решение записал Codex.
+git:
+  branch: codex/task/TX-055
+comments:
+  - id: 540816a9-9371-47f2-a051-371c93d16415
+    actor: Codex
+    at: 2026-12-17T11:56:20Z
+    body: codex/task/TX-055 от dev 6ce7ba0. Локальная установка готовой версии TX-054, документация и Goldfish приняты в раунде 2. Проверяем 8 файлов по Git, точки входа и сохранность локальных дополнений. Исходная версия уже включена в dev.
+reviews:
+  - round: 1
+    state: accepted
+    summary: Codex технически принял локальную установку dev 6ce7ba0 для Таксиса, Oddsund и SpaceTake (глобальный пакет). 8/8 файлов каждой копии равны Git, quick_validate, check.py, test_cleanup.py, test_beacon.py пройдены. В Oddsund те же 273 предупреждения Маяка. Без изменений самого навыка относительно dev, без коммитов и публикации. Ветки codex/task/TX-055 и dev совпадают.
+    requested_by: Codex
+    requested_at: 2026-12-17T11:57:06Z
+    files:
+      ergasis/TX-055/installation.md: 9239d2c1190fa1350fcc4e1ee0e2365aa51be54fd6760af0f56b912c791e8d37
+    decision_by: Владелец
+    decision_at: 2026-12-17T12:08:04Z
+    note: Владелец принял локальную установку 6ce7ba0 в чате без новых коммитов и публикации. Решение записал Codex.

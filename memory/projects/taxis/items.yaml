@@ -59,5 +59,34 @@
     "source": "src/project-structure/references/code-directives.md",
     "quote": "Считай все строки, включая комментарии и пустые строки.",
     "fact": "Считай все строки, включая комментарии и пустые строки."
+  },
+  {
+    "id": "f040",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-040.yaml",
+    "fact": "TX-040 собирает дополнения до закрытия.",
+    "quote": "Пока TX-040 открыта, новые дополнения владельца к этой работе записывать сюда. После закрытия заводить новые карточки."
+  },
+  {
+    "id": "d040",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d02-ergasis-tx040.md",
+    "fact": "Дополняем TX-040 до закрытия, затем создаём новые карточки. TX-036–039 перенесены в TX-040. TX-041 остаётся отдельно."
+  },
+  {
+    "id": "d03",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d03-tx040-editing.md",
+    "fact": "TX-040. Согласованы автосохранение после 500 мс, история отмен по задачам до выхода и границы обратимых действий."
+  },
+  {
+    "id": "d04",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d04-tx040-attachments.md",
+    "fact": "TX-040. Для Owner пока силуэт. Undo убирает только новую неиспользуемую запись вложения и сохраняет сам файл."
   }
 ]

@@ -1,0 +1,53 @@
+type: feature
+tags:
+  - memory
+id: TX-033
+caption: Автоподключение Маяка памяти
+description: Устранить конфликт .bin/ с Beacon, подключить Таксис и F Game, проверить создание нового проекта.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-16T15:03:44Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-16T15:04:10Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-16T15:05:17Z
+      detail: In Progress
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T15:10:37Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T15:20:38Z
+      detail: Владелец принял в чате TX-033 v1 и поручил коммит и слияние в dev. Решение записал Codex.
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T15:21:24Z
+comments:
+  - id: 4ad58c52-8293-4188-bbfd-99d32a5e09d4
+    actor: ИИ
+    at: 2026-12-16T15:04:10Z
+    body: Ветка codex/feature/TX-033 создана от dev (091e4c9). F Game — исходная dev без коммитов.
+  - id: 4cfd34e7-7f6e-4d00-bc02-12b7f688bcf6
+    actor: Codex
+    at: 2026-12-16T15:21:24Z
+    body: Принятый патч v1, 22 файла. codex/feature/TX-033 cda66787708115368fdcd7344cf68880938e11d7 влит в локальную dev 0ec6a113ea4e7ed760fa084b2c3dae6f4715ef2e. На этом SHA прошли merge-base --is-ancestor, обратная проверка патча, diff --check, check.py, test_cleanup.py, test_beacon.py, pre-commit, start и session-start. Ошибок и предупреждений Маяка нет. F Game и общие навыки остаются локальными. Без push.
+git:
+  branch: codex/feature/TX-033
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Маяк подключён к Таксису и F Game. Проверьте автоматическое подключение при создании проектов, входящие eisodos/ и решения memory/decisions/.\n\nТехническая приёмка Codex, v1. Патч 22 файлов Таксиса от 091e4c9, codex/feature/TX-033 → dev. Внешние локальные изменения F Game, общего шаблона и навыков перечислены в v1.sha256, без коммита в F Game. Goldfish проверил спецификацию и результат. Исправлены изоляция хуков и справочник create-project.\n\nmacOS, Git 2.54.0. Проверены повторная установка, конфликт pre-push, start, session-start, проверки пакетов, очистки, правил Git и применение патча. Полный индекс в одноразовых копиях прошёл pre-commit. До включения файлов Маяка в индекс реальный pre-commit сообщает об отсутствии конфигурации. Доверие SessionStart в Codex отдельно не подтверждено.\n\nЗа текущую цель · 6 мин 42 с · 109 266 токенов"
+    requested_by: Codex
+    requested_at: 2026-12-16T15:10:37Z
+    files:
+      ergasis/TX-033/v1.patch: eb32c2cdbaa2152803a89ccbc941fd04c7adf3bd0a40d300593d9ed7cada000f
+      ergasis/TX-033/v1.sha256: 23c3b8b3ef14c176d111d4a854beef169b68e288ba014de2e5b852b0db155cd9
+    decision_by: Владелец
+    decision_at: 2026-12-16T15:20:38Z
+    note: Владелец принял в чате TX-033 v1 и поручил коммит и слияние в dev. Решение записал Codex.

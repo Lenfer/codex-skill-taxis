@@ -1,0 +1,54 @@
+type: bug
+tags:
+  - CI/CD
+  - Эргазис
+id: TX-032
+caption: Исправить публикацию релиза Эргазиса в CI/CD
+description: Устранить несовместимость --repo и --notes-from-tag. Проверить на локальном теге, сохранить заметки и контрольные суммы, не публиковать. Влить проверенную версию в dev.
+status: completed
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-16T14:47:11Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-16T14:47:30Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T14:47:30Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T14:54:45Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T14:56:42Z
+      detail: Владелец принял в чате версию 9993e5bda300. Решение записал Codex.
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T14:57:20Z
+git:
+  branch: codex/bug/TX-032
+comments:
+  - id: 3fa54ca6-7565-4ca2-b6d3-40eb46cc3fc1
+    actor: Codex
+    at: 2026-12-16T14:47:30Z
+    body: Ветка codex/bug/TX-032 от dev 6f4a4b1. Проверка без push и выпуска. Владелец прямо поручил исправить, проверить и влить в dev.
+  - id: 29b35f63-eb18-4089-a1b7-4537a93b6fef
+    actor: Codex
+    at: 2026-12-16T14:57:20Z
+    body: Принятая TX-032 влита. codex/bug/TX-032 08544df3487846031fe9a1d9c88bfe6e08026d3a → dev 091e4c93b76b498f4404415f1767c2549f48e4e4. Проверены достижимость, идентичность деревьев, git diff --check, actionlint, bash -n, структура, 18 тестов, CLI, запуск пакета macOS и gh 2.107.0 через локальный сокет для двух видов тегов. Реального запуска GitHub Actions, push и публикации не было.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "TX-032 · 9993e5bda300 от 6f4a4b1 · codex/bug/TX-032 → dev\nИсправлена публикация с заметками из тега, проверкой master, SHA и трёх пакетов. Workflow, скрипт, тесты, спецификация.\nТехническая приёмка Codex. actionlint 1.7.12, bash -n, 4 теста релиза в полной и короткой истории, 13 проверок сравнения, очистка и структура, сборка с yaml-cpp 0.8.0 и запуск пакета macOS прошли. Настоящий gh 2.107.0 передал локальному имитатору API текст обоих видов тегов и 4 файла. Патч восстановлен на чистой базе.\nБез публикации. GitHub Actions, реальные Windows и Debian не запускались. Между последней сверкой тега и созданием релиза остаётся короткое окно."
+    requested_by: Codex
+    requested_at: 2026-12-16T14:54:45Z
+    files:
+      ergasis/TX-032/TX-032-9993e5bda300.patch: 9993e5bda300ef99fabb7c0b12092fbb0813151084cb9f2f5c1c45c30ea69f66
+      ergasis/TX-032/TX-032-9993e5bda300.sha256: 4dbbb65a417ed06e57f283b105874a838a33544e421944a69dff5b7868e63653
+    decision_by: Владелец
+    decision_at: 2026-12-16T14:56:42Z
+    note: Владелец принял в чате версию 9993e5bda300. Решение записал Codex.

@@ -1,0 +1,861 @@
+diff --git a/.gitignore b/.gitignore
+index 14c4555..7d6d0f1 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,4 +1,7 @@
+ .bin/
++!/.bin/
++/.bin/*
++!/.bin/beacon
+ /_outputs/
+ /_reports/
+ /_research/
+diff --git a/AGENTS.md b/AGENTS.md
+index 6260927..cd4feff 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -14,7 +14,7 @@
+ - Если для нового типа материала в Таксисе место ещё не определено или нужна папка вне согласованной структуры, сразу спроси оператора, где хранить материал и можно ли создать новую папку. Предложи подходящий существующий или предусмотренный путь, если он есть, и назови путь новой папки, если она нужна. Дождись ответа перед размещением материала или созданием папки. Согласованное место зафиксируй в правилах этого проекта.
+ - Используй [Git Flow](#git-flow) для работы с ветками. Добавляй это правило в `AGENTS.md` каждого нового проекта. Учитывай явную приёмку итогового результата как разрешение на коммит этой версии.
+ - Для проектной памяти используй только Memory Beacon (`memory-beacon`, «Маяк памяти»). Статус подключения и точка входа описаны в [memory/README.md](memory/README.md).
+-- Добавляй `.bin/` в `.gitignore` без начального `/`, чтобы правило действовало на любой глубине. Имена локальных временных каталогов начинай с `_`. Для `_research/`, `_work/`, `_outputs/` и `_reports/` используй правила игнорирования от корня, для новых временных каталогов добавляй правило по их пути. Создавай каталоги по мере необходимости.
++- Добавляй `.bin/` в `.gitignore` без начального `/`, чтобы правило действовало на любой глубине. Следом укажи `!/.bin/`, `/.bin/*`, `!/.bin/beacon` для штатной команды Маяка. Имена локальных временных каталогов начинай с `_`. Для `_research/`, `_work/`, `_outputs/` и `_reports/` используй правила игнорирования от корня, для новых временных каталогов добавляй правило по их пути. Создавай каталоги по мере необходимости.
+ - Держи код, конфигурацию стека и зависимости в `src/`, разделяя реализацию по компонентам. Тесты компонента храни вместе с ним, межкомпонентные тесты — в `src/tests/`. Скрипты развёртывания держи в `src/deploy/`, локальные сборки и временные файлы — в `_dist/` и `_tmp/` внутри `src/` или компонента. Конфигурацию CI храни по пути, который требует провайдер.
+ - Редактируй исходник навыка в `src/project-structure/`. Для изменений навыка применяй `skill-creator` и проверяй пакет по [инструкции](README.md#validate-the-skill).
+ - Для проверки структуры используй локальный `$project-structure`. Установку навыка и реорганизацию за пределами этого проекта выполняй по отдельному поручению для явно названного проекта.
+@@ -38,3 +38,9 @@
+ | `hotfix/*` | `master` | После проверки кандидата — `master` и `dev`. Если открыта ветка релиза, включаем исправление и в неё. |
+ 
+ Пайплайн GitHub Actions проверяет обновления `dev` и `master` и PR в эти ветки. При наличии среды успешное обновление `dev` автоматически развёртывается на dev-сервере, а успешное обновление `master` — на продакшене. Привязку сред и шаги развёртывания определяем для конкретного проекта.
++
++<!-- memory-beacon:start -->
++## Project memory
++
++Use Memory Beacon in every chat in this project. Read the SessionStart handoff or run `./.bin/beacon start` at the start of a new chat. Use the [project memory workflow](.agents/skills/memory-beacon/SKILL.md) when answering from project history, recording a decision or reviewing changed evidence. Before recording an owner choice, check for conflicts and for ambiguous procedures. Ask the owner to resolve them. Keep execution blockers separate from an accepted decision. Use the source paths named by the register, preserve superseded records, and check touched evidence before relying on it later in the same chat.
++<!-- memory-beacon:end -->
+diff --git a/README.md b/README.md
+index 7edb23f..d66cd49 100644
+--- a/README.md
++++ b/README.md
+@@ -27,7 +27,7 @@ Every change starts with updated documentation and an independent EGM Goldfish r
+ | [src/](src/) | Skill source, Ergasis, tests and deployment scripts |
+ | [AGENTS.md](AGENTS.md) | Project rules for contributors and agents |
+ 
+-Create `design/` and `src/` when you have the first design or code to store. Keep local commands in `.bin/`. Use `_outputs/` for exports, `_reports/` for reports, `_research/` for experiments and `_work/` for intermediate files. Git ignores these local directories.
++Create `design/` and `src/` when you have the first design or code to store. Keep local commands in `.bin/`. Use `_outputs/` for exports, `_reports/` for reports, `_research/` for experiments and `_work/` for intermediate files. Git ignores these local directories except for the root `.bin/beacon` launcher.
+ 
+ ## Ergasis task board
+ 
+@@ -74,6 +74,8 @@ The [pre-commit hook](src/ergasis/hooks/pre-commit) checks the staged snapshot.
+ 
+ ## Organize a new project
+ 
++Initialize Git locally, including for research projects. In `.gitignore`, put `.bin/`, `!/.bin/`, `/.bin/*` and `!/.bin/beacon` on consecutive lines. From the project root run `python3 .agents/skills/project-structure/scripts/setup_beacon.py PROJECT_ID` with the installed Taxis package. On another machine pass `--installer /path/to/memory-beacon/install.py`. This activates Memory Beacon with incoming files in `eisodos/` and decisions in `memory/decisions/`. Repeat after cloning. Review the SessionStart hook in Codex before trusting it.
++
+ Group code under `src/` by component, such as `api/`, `backend/`, `crawlers/`, `frontend/`, `admin/`, `backoffice/`, `site/` or `landing/`. Keep component tests alongside the code and cross-component tests in `src/tests/`. Keep stack configuration, dependencies, local builds (`_dist/`) and temporary files (`_tmp/`) under `src/`. Put deployment scripts in `src/deploy/` and CI configuration where the provider expects it.
+ 
+ ## Branches and releases
+diff --git a/docs/designs/taxis.md b/docs/designs/taxis.md
+index 08a975d..71c05aa 100644
+--- a/docs/designs/taxis.md
++++ b/docs/designs/taxis.md
+@@ -22,7 +22,13 @@
+ 
+ ## Открытые вопросы
+ 
+-Для подключения Memory Beacon к самому Таксису нужна версия установщика, совместимая с правилом игнорирования `.bin/`. Точный блокер и состояние подключения описаны в точке входа памяти. Проверка структуры и пакета навыка выполняется независимо. [Память проекта](../../memory/README.md)
++### Автоматическое подключение Memory Beacon (TX-033)
++
++В каждом новом проекте Таксиса, включая исследовательский, после локального git init и подготовки шаблона запускаем scripts/setup_beacon.py из установленного навыка с ID проекта. Без дополнительного опроса используем eisodos/ для оригиналов и memory/decisions/ для решений. Общее поручение распространяется на новые проекты, текущий Таксис и F Game. Остальные существующие проекты подключаем отдельно. Порядок правил Git — `.bin/`, `!/.bin/`, `/.bin/*`, `!/.bin/beacon`. Только штатный корневой файл попадает под исключение.
++
++Сценарий проверяет корень и правила Git, вызывает штатный установщик с --scan и --apply, готовит отдельное окружение Git, устанавливает зависимости, выполняет setup и start. До активации проверяем все исполняемые хуки и core.hooksPath. При нескольких деревьях вместо общего setup задаём core.hooksPath=.githooks через git config --worktree только при включённом extensions.worktreeConfig, иначе останавливаемся. Сравниваем настройки остальных деревьев до и после. Игнорирование проверяем с --no-index. Повторный --apply использует сохранённые каталоги. При повторном запуске сохраняет память и настройки. Не заменяет чужие команды или хуки. Ошибка останавливает подключение с диагностикой, запуск можно повторить после исправления. Отмечаем в memory/README.md подтверждённый статус, команду и источник контекста. Доверие SessionStart в Codex остаётся за владельцем. Индексация и коммиты в установку не входят. После клонирования повторяем настройку окружения и хуков.
++
++Проверяем Таксис, F Game и новый проект без коммитов, повторный запуск, сохранность записей, ошибку конфликта, доступность команды в Git и исключение соседних и вложенных файлов. Проверяем pre-commit и запуск вручную. [Память проекта](../../memory/README.md)
+ 
+ ## Сквозные сценарии
+ 
+@@ -90,7 +96,7 @@
+ | `src/` | Код и конфигурация по фактическим компонентам. Тесты компонента лежат рядом с ним, межкомпонентные — в `src/tests/`, скрипты развёртывания — в `src/deploy/`. |
+ | `ergasis.yaml`, `ergasis/` | Индекс задач Эргазиса, карточки и собственные вложения задач. Ссылки на документы и дизайн ведут к исходным файлам. |
+ | `_research/`, `_work/`, `_outputs/`, `_reports/` | Корневые временные каталоги, создаваемые по мере надобности. Сборки и временные файлы компонентов лежат в `_dist/` и `_tmp/` внутри `src/`. |
+-| `.gitignore` | Правило `.bin/` действует на любой глубине. Корневые временные каталоги, локальные сборки и рабочие файлы окружения исключены из Git. Шаблоны окружения используют заглушки. |
++| `.gitignore` | Правило `.bin/` действует на любой глубине с исключением для корневого `.bin/beacon`. Корневые временные каталоги, локальные сборки и рабочие файлы окружения исключены из Git. Шаблоны окружения используют заглушки. |
+ 
+ Если тип материала или место хранения не определены, агент называет предполагаемый путь и согласует его до размещения. Секреты хранятся в предназначенном локальном или управляемом хранилище.
+ 
+@@ -162,7 +168,7 @@
+ 1. Из корня репозитория Таксиса `python3 src/deploy/check.py` завершается успешно. Скрипт проверяет имя в заголовке пакета, локальную точку входа и правила `.gitignore`. В новом проекте отдельно открыть чат из его корня и проверить, что Codex обнаруживает и запускает локальный `$project-structure`.
+ 2. Для существующего проекта проверка возвращает пути и причины расхождений. При запросе только на проверку файлы остаются на своих местах.
+ 3. При передаче проверить ссылки из `README.md` и `docs/README.md`, происхождение входящих материалов и открытие редактируемого дизайна, если он есть. Для каждого подтверждённого результата проверить доступность исходных данных, запись версий, параметров и команды воспроизведения, ожидаемый контрольный результат и возможность повторить его после исключения временных материалов.
+-4. В подключённом проекте проверить запуск `./.bin/beacon start`. Для текущего Таксиса зафиксирован блокер установщика, поэтому этот пункт остаётся открытым.
++4. В подключённом проекте проверить запуск `./.bin/beacon start`. Проверить также повторное подключение по TX-033.
+ 
+ *Черновик подготовлен по EGM.*
+ 
+diff --git a/memory/README.md b/memory/README.md
+index fa82ce2..cfb0882 100644
+--- a/memory/README.md
++++ b/memory/README.md
+@@ -1,9 +1,5 @@
+-# Память проекта
++# Память проекта «Таксис»
+ 
+-7 декабря 2026 года владелец утвердил бриф Voice Task в SpaceTake. Решение зафиксировано в [правилах проекта](../AGENTS.md). Поручение задаёт новый проект и навык. Оно не назначает проекты для установки или миграции.
++16 декабря 2026 года подключён Memory Beacon. В начале чата прочитай SessionStart или выполни `./.bin/beacon start` из корня. [Сводка](projects/taxis/summary.md) и [реестр](projects/taxis/items.yaml) содержат текущий контекст. Входящие оригиналы хранятся в `eisodos/`, решения — в `memory/decisions/`.
+ 
+-Исходник ведётся в [src/project-structure/](../src/project-structure/SKILL.md) и обнаруживается из рабочей папки через `.agents/skills/`.
+-
+-Для проектной памяти используем Memory Beacon (`memory-beacon`, «Маяк памяти»). В подключённом проекте точка входа — `./.bin/beacon start`, а конфигурация хранится в `memory/beacon.json`.
+-
+-В Таксисе активация пока заблокирована: текущий установщик Маяка требует отслеживать `.bin/beacon` в Git, а правило проекта исключает `.bin/` целиком. Подключение требует совместимой версии установщика.
++После клонирования выполни `python3 .agents/skills/project-structure/scripts/setup_beacon.py taxis`. Если установщик находится вне общего каталога, добавь `--installer /путь/к/install.py`. Проверь доверие к SessionStart в Codex. Для первой проверки индекса в него должны входить все файлы установки, включая `.bin/beacon`, настройки, хуки и память.
+diff --git a/src/deploy/check.py b/src/deploy/check.py
+index 2ac2410..f4e81a8 100644
+--- a/src/deploy/check.py
++++ b/src/deploy/check.py
+@@ -15,12 +15,12 @@ def check_ignore(path: str, *, expected: bool) -> None:
+ 
+ def main() -> None:
+     ignored_paths = (
+-        ".bin/probe", "src/api/.bin/probe", "_outputs/probe", "_reports/probe",
++        ".bin/probe", ".bin/beacon.tmp", "src/.bin/beacon", "src/api/.bin/probe", "_outputs/probe", "_reports/probe",
+         "_research/probe", "_work/probe", "src/_dist/probe", "src/api/_tmp/probe",
+         "src/api/node_modules/probe", "src/api/.env", "src/api/.env.local",
+     )
+     visible_paths = (
+-        "README.md", "AGENTS.md", "eisodos/project-brief.md", "memory/README.md",
++        ".bin/beacon", "README.md", "AGENTS.md", "eisodos/project-brief.md", "memory/README.md",
+         "src/api/.env.example", "src/api/.env.local.example", "src/deploy/check.py",
+     )
+     for path in ignored_paths:
+diff --git a/src/project-structure/SKILL.md b/src/project-structure/SKILL.md
+index ce7a42b..734f208 100644
+--- a/src/project-structure/SKILL.md
++++ b/src/project-structure/SKILL.md
+@@ -115,8 +115,8 @@ description: "Таксис. Любые изменения системы, док
+ 
+ ## Исследования и память
+ 
+-- При создании проекта используй для проектной памяти только Memory Beacon (`memory-beacon`, «Маяк памяти»). Следуй его процедуре подключения и проверь запуск. В `memory/README.md` укажи рабочую команду и источник контекста. Если установленная версия Маяка несовместима с правилами проекта, зафиксируй точную причину и продолжай независимую подготовку проекта.
+-- В базовый `.gitignore` добавляй `.bin/` без начального `/`, чтобы исключить такие каталоги на любой глубине. Добавляй правила `/_outputs/`, `/_reports/`, `/_research/` и `/_work/` для корневых временных каталогов. Создавай сами каталоги по мере необходимости: `_outputs/` для локальных выгрузок, `_reports/` для временных отчётов, `_research/` для исследований и экспериментов, `_work/` для промежуточных материалов. Другие локальные временные каталоги называй с начальным `_` и добавляй правило игнорирования по их пути. Если файлы уже отслеживаются Git, сообщи об этом и согласуй изменение отслеживания.
++- При создании проекта используй для проектной памяти только Memory Beacon (`memory-beacon`, «Маяк памяти»). Для каждого нового проекта, включая исследования, подготовь локальный Git и правила ниже. Автоматически выполни из корня `python3 .agents/skills/project-structure/scripts/setup_beacon.py PROJECT_ID` с ID проекта (строчные латинские буквы, цифры, дефис). Установка уже поручена, пути согласованы — `eisodos/` и `memory/decisions/`. На другой машине укажи `--installer /путь/к/install.py` из Memory Beacon. После клонирования повтори команду. Проверь сводку start и pre-commit, сообщи владельцу о доверии SessionStart в Codex. В `memory/README.md` укажи рабочую команду и источник контекста. Если установленная версия Маяка несовместима с правилами проекта, зафиксируй точную причину и продолжай независимую подготовку проекта.
++- В базовый `.gitignore` добавляй `.bin/` без начального `/`, чтобы исключить такие каталоги на любой глубине. Сразу после этой строки добавь по порядку отдельными строками `!/.bin/`, `/.bin/*`, `!/.bin/beacon`. Исключение открывает для Git только штатную команду в корне. Добавляй правила `/_outputs/`, `/_reports/`, `/_research/` и `/_work/` для корневых временных каталогов. Создавай сами каталоги по мере необходимости: `_outputs/` для локальных выгрузок, `_reports/` для временных отчётов, `_research/` для исследований и экспериментов, `_work/` для промежуточных материалов. Другие локальные временные каталоги называй с начальным `_` и добавляй правило игнорирования по их пути. Если файлы уже отслеживаются Git, сообщи об этом и согласуй изменение отслеживания.
+ - Сохраняй через Маяк памяти выводы, подтверждённые результаты и сведения, достаточные для воспроизведения. По смыслу это могут быть ссылки на доступные исходные данные, версии, параметры, команды и контрольный результат. Проверь, что воспроизведение возможно после удаления временных материалов.
+ - Для передачи проекта проверь актуальность согласованных документов, их ссылки и открываемость редактируемого дизайна, если он есть. Исключи из комплекта локальные эксперименты и разовые вложения.
+ 
+diff --git a/.agents/skills/memory-beacon/SKILL.md b/.agents/skills/memory-beacon/SKILL.md
+new file mode 100644
+index 0000000..52adb86
+--- /dev/null
++++ b/.agents/skills/memory-beacon/SKILL.md
+@@ -0,0 +1,24 @@
++---
++name: memory-beacon
++description: Maintain a project's file-based PARA memory across chats. Find active decisions and their evidence, record owner choices, and reconcile changed sources.
++---
++
++# Memory Beacon
++
++Use the project selected in `memory/beacon.json`. Answer in the user's language. Start with the SessionStart handoff, or run `./.bin/beacon start` when it is missing. Read the active register and follow its source links for details. Other projects have their own registers and budgets. Use the approved review as evidence for a visual, and follow its code and test references when discussing implementation.
++
++## Before recording a decision
++
++Identify the owner's choice and its effect on the current specification. When it conflicts with an existing requirement, keep the active decision. Save the proposal, the conflict and the exact specification path in the daily note, and ask the owner to resolve it. A draft stays a proposal. Reconfirmation of the same choice keeps its existing ID.
++
++When an instruction supports two procedures with different results, name both procedures and ask which the owner intends. For example, comparing a reading after reopening could mean reading the saved value or making a new measurement. Wait for the answer before creating a decision document or card. Preserve the original words and the open question in the daily note and summary. Use the user's language for the handoff. The watchdog reads “Open question” and “Открытый вопрос”.
++
++Once the choice is clear, record it in the same turn. Missing equipment can delay verification while the decision itself is accepted. Write the decision under the configured `decision_dir` (create the directory when needed) with the owner, their words or source, and the chosen procedure. Add a milestone to `memory/projects/<project>/items.yaml` using the register's existing ID convention. Each card has `id`, `fact`, `category`, `status` and `source`. Link a replaced card with `status: superseded` and `superseded_by`. Keep earlier cards and source documents intact. Keep the blocker in the handoff. When the owner answers an open question, append the resolution to the journal, keep the original question in its history and remove the question from the current summary.
++
++Then run `./.bin/beacon pin <decision-path> --input <specification-path>` with each relevant source as a separate `--input`. This saves the reviewed version even if Git's object store is read-only. Finish with `./.bin/beacon start`, inspect warnings and report the decision ID.
++
++## When a source changes
++
++REVIEW lists the path, the old and new versions and the affected cards and decisions. Read the changed passage. For a changed fact, preserve its existing card and wording, mark it superseded, link its replacement, and add the new active card with a new ID. Keep unrelated facts and decisions intact. Put the exact supporting excerpt in a `quote` field on a sourced text fact. For a paraphrase, keep its wording in `fact` and its literal evidence in `quote`. Update the summary if needed. After this reconciliation run `./.bin/beacon pin <source>`, then `./.bin/beacon start`. Record the outcome and outstanding questions.
++
++Keep data gathering and proposals distinct from confirmed findings. Record the evidence for each finding. Read `source_dirs` in `memory/beacon.json` to find the project’s incoming documents. Keep sources and code at their project paths and cite paths relative to the repository root. Keep dated working notes at `memory/YYYY-MM-DD.md`, preferences at `memory/MEMORY.md`, and the current handoff in the project summary.
+diff --git a/.bin/beacon b/.bin/beacon
+new file mode 100755
+index 0000000..d751612
+--- /dev/null
++++ b/.bin/beacon
+@@ -0,0 +1,373 @@
++#!/usr/bin/env python3
++"""Inspect a Memory Beacon working tree or the exact files staged for commit."""
++import hashlib
++import argparse
++import json
++import tempfile
++import fcntl
++import os
++from pathlib import Path
++import re
++import subprocess
++import sys
++from collections import defaultdict
++from functools import lru_cache
++from itertools import zip_longest
++
++CLI = ".bin/beacon"
++ROOT = Path(__file__).resolve().parents[1]
++VERSION = "0.1.0rc1+beacon.4"
++CONFIG = "memory/beacon.json"
++PINS = "memory/reviewed-sources.json"
++MEMORY_SKILL = ".agents/skills/memory-beacon/SKILL.md"
++HOOKS = {".githooks/pre-commit", ".codex/hooks.json"}
++
++
++def git(*args):
++    result = subprocess.run(["git", *args], capture_output=True)
++    if result.returncode:
++        raise ValueError(f"git {args[0]}: {os.fsdecode(result.stderr).strip()}")
++    return result.stdout
++
++
++class Snapshot:
++    def __init__(self, staged):
++        self.staged = staged
++        self.entries = {}
++        for line in git("ls-files", "--stage", "-z").split(b"\0"):
++            if not line:
++                continue
++            meta, path = line.split(b"\t", 1)
++            mode, oid, stage = meta.decode("ascii").split()
++            name = os.fsdecode(path)
++            if stage != "0":
++                raise ValueError(f"Unresolved Git conflict: {name}")
++            self.entries[name] = (mode, oid)
++        self.paths = set(self.entries)
++        if not staged:
++            untracked = git("ls-files", "--others", "--exclude-standard", "-z")
++            self.paths.update(os.fsdecode(p) for p in untracked.split(b"\0") if p)
++            self.paths = {p for p in self.paths if os.path.isfile(p) or os.path.islink(p)}
++            self.hash_format = git("rev-parse", "--show-object-format").decode().strip()
++
++    @lru_cache(maxsize=None)
++    def read(self, name):
++        if name not in self.paths:
++            raise ValueError(f"Missing file: {name}")
++        if self.staged:
++            mode, oid = self.entries[name]
++            if mode not in ("100644", "100755"):
++                raise ValueError(f"Expected a regular file: {name}")
++            return git("cat-file", "blob", oid)
++        path = ROOT / name
++        if path.resolve() != path or not path.is_file():
++            raise ValueError(f"Expected a regular file: {name}")
++        return path.read_bytes()
++
++    def text(self, name):
++        return self.read(name).decode("utf-8")
++
++    def oid(self, name):
++        if self.staged:
++            return self.entries[name][1]
++        data = self.read(name)
++        digest = hashlib.new(self.hash_format)
++        digest.update(f"blob {len(data)}\0".encode("ascii"))
++        digest.update(data)
++        return digest.hexdigest()
++
++
++def registers(snap, errors, yaml):
++    facts = defaultdict(list)
++    decisions = {}
++    for filename in sorted(snap.paths):
++        match = re.fullmatch(r"memory/projects/([^/]+)/items.yaml", filename)
++        if not match:
++            continue
++        project = match[1]
++        rows = yaml.safe_load(snap.text(filename))
++        if not isinstance(rows, list):
++            raise ValueError(f"Invalid register: {filename}")
++        seen = set()
++        for row in rows:
++            key = row["id"]
++            if key in seen:
++                errors.append(f"DUPLICATE {filename} {key}")
++            seen.add(key)
++            facts[row["source"]].append(row)
++            if row["category"] == "milestone":
++                decisions[f"{project}/{key}"] = row
++    return facts, decisions
++
++
++def check_decisions(snap, decisions, errors, primary):
++    active = []
++    for key, row in decisions.items():
++        project, ident = key.split("/", 1)
++        target = row.get("superseded_by")
++        status = row["status"]
++        if status == "active":
++            if target:
++                errors.append(f"STATUS {ident} — already replaced by {target}")
++            if project == primary:
++                active.append(f"{ident.upper()} · {row['fact']} [{row['source']}]")
++        elif status == "superseded":
++            if f"{project}/{target}" not in decisions:
++                errors.append(f"LINK {ident} → {target or '∅'} — replacement decision missing")
++        else:
++            errors.append(f"STATUS {ident} — unknown status")
++        seen = set()
++        current = ident
++        while current:
++            if current in seen:
++                errors.append(f"CYCLE {ident} — replacement cycle")
++                break
++            seen.add(current)
++            current = decisions.get(f"{project}/{current}", {}).get("superseded_by")
++        source = row["source"]
++        if source in snap.paths and Path(source).suffix.lower() in (".md", ".txt"):
++            for ref in re.findall(r"\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]", snap.text(source)):
++                dest = ref if Path(ref).suffix else ref + ".md"
++                if dest not in snap.paths:
++                    errors.append(f"DOC_LINK {source} → {dest} — file missing")
++    return active
++
++
++def version_bytes(snap, oid):
++    name = "memory/versions/" + oid
++    if name in snap.paths:
++        if snap.oid(name) != oid:
++            raise ValueError(f"VERSION {name} · content hash mismatch")
++        return snap.read(name)
++    return git("cat-file", "blob", oid)
++
++
++def write_atomic(path, data):
++    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
++        temp = Path(stream.name)
++        try:
++            stream.write(data)
++            stream.flush()
++            os.fsync(stream.fileno())
++            os.replace(temp, path)
++        finally:
++            temp.unlink(missing_ok=True)
++
++
++def pin(args, yaml):
++    parser = argparse.ArgumentParser(prog="./.bin/beacon pin")
++    parser.add_argument("source")
++    parser.add_argument("--input", action="append", dest="inputs")
++    options = parser.parse_args(args)
++    source = options.source
++    # Lock the directory, so atomically replacing the manifest keeps concurrent
++    # pin operations serialized without creating an extra project file.
++    if (ROOT/"memory").resolve() != ROOT/"memory":
++        raise ValueError("memory must be a project directory")
++    fd = os.open(ROOT/"memory", os.O_RDONLY)
++    try:
++        fcntl.flock(fd, fcntl.LOCK_EX)
++        snap = Snapshot(False)
++        primary = json.loads(snap.text(CONFIG))["project"]
++        pins = json.loads(snap.text(PINS))
++        errors = []
++        facts, decisions = registers(snap, errors, yaml)
++        if errors or source not in facts:
++            raise ValueError("Register the source and resolve duplicate IDs before pinning it")
++        content = snap.read(source)
++        oid = hashlib.new(snap.hash_format, f"blob {len(content)}\0".encode() + content).hexdigest()
++        for row in facts[source]:
++            if row["status"] == "active" and row.get("quote") and row["quote"].encode() not in content:
++                raise ValueError(f"REVIEW {source} · {row['id']} · cited passage missing")
++        if options.inputs is not None:
++            keys = [key for key, row in decisions.items() if key.startswith(primary+"/") and row["source"] == source]
++            if len(keys) != 1:
++                raise ValueError("--input requires one decision with this source in the primary project")
++            for name in options.inputs:
++                snap.read(name)
++            pins["decision_inputs"][keys[0]] = list(dict.fromkeys(options.inputs))
++        committed = subprocess.run(["git", "rev-parse", "--verify", "HEAD:"+source], capture_output=True)
++        if committed.returncode or committed.stdout.decode().strip() != oid:
++            folder = ROOT/"memory/versions"
++            if folder.resolve() != folder:
++                raise ValueError("Version directory must stay inside the project")
++            folder.mkdir(exist_ok=True)
++            dest = folder/oid
++            if dest.is_symlink():
++                raise ValueError("Invalid version path")
++            if not dest.exists() or dest.read_bytes() != content:
++                write_atomic(dest, content)
++        if (ROOT/source).read_bytes() != content:
++            raise ValueError("Source changed during review. Repeat the review.")
++        pins["reviewed_blobs"][source] = oid
++        write_atomic(ROOT/PINS, (json.dumps(pins, ensure_ascii=False, indent=2)+"\n").encode())
++        print(f"Reviewed {source} at {oid}")
++    finally:
++        os.close(fd)
++
++
++def project_paths(config):
++    sources = config["source_dirs"]
++    decisions = config["decision_dir"]
++    if not isinstance(sources, list):
++        raise ValueError("source_dirs must be a list of repository-relative directories")
++    for folder in [*sources, decisions]:
++        if (not isinstance(folder, str) or not folder or Path(folder).is_absolute()
++                or any(part in ("", ".", "..", ".git") for part in folder.split("/"))):
++            raise ValueError(f"Invalid project directory: {folder!r}")
++        if folder.split("/")[0] == "memory" and folder != "memory/decisions":
++            raise ValueError("Use memory/decisions or a project-owned directory for evidence")
++    return set(sources) | {decisions}
++
++
++def audit(staged, startup, yaml):
++    snap = Snapshot(staged)
++    errors = []
++    warnings = []
++    cfg = json.loads(snap.text(CONFIG))
++    watched = project_paths(cfg)
++    directories = cfg.get("directories")
++    primary = cfg["project"]
++    ru = cfg.get("language") == "ru"
++    project_dir = f"memory/projects/{primary}"
++    summary_path = project_dir + "/summary.md"
++    allowed = set(cfg["root_files"]) | HOOKS | {CLI, MEMORY_SKILL}
++    for name in sorted(snap.paths):
++        top, slash, _ = name.partition("/")
++        if name not in allowed and not (slash and (directories is None or top == "memory"
++                or top in directories or any(name.startswith(d + "/") for d in watched))):
++            errors.append(f"PLACE {name}")
++    for name in {PINS, summary_path, project_dir+"/items.yaml", CLI, "AGENTS.md", MEMORY_SKILL} | HOOKS:
++        snap.read(name)
++    pins = json.loads(snap.text(PINS))
++    versions, deps = pins["reviewed_blobs"], pins["decision_inputs"]
++    facts, decisions = registers(snap, errors, yaml)
++    active = check_decisions(snap, decisions, errors, primary)
++    for key in deps.keys() - decisions.keys():
++        errors.append(f"LINK {key} — unknown decision")
++    sources = set(facts) | set(versions)
++    oids = set(versions.values())
++    if not all(isinstance(v, str) and re.fullmatch(r"(?:[a-f0-9]{40}|[a-f0-9]{64})", v) for v in oids):
++        raise ValueError("Invalid reviewed version")
++    info = subprocess.run(["git", "cat-file", "--batch-check"], input="".join(v+"\n" for v in oids),
++                          text=True, capture_output=True, check=True)
++    blobs = {parts[0] for line in info.stdout.splitlines() if len(parts := line.split()) == 3 and parts[1] == "blob"}
++    for paths in deps.values():
++        sources.update(paths)
++    for name in sorted(snap.paths - sources):
++        if any(name.startswith(folder + "/") for folder in watched):
++            warnings.append(f"PENDING {name} — source awaits review")
++
++    for source in sorted(sources):
++        if source not in snap.paths:
++            errors.append(f"SOURCE {source} — source missing")
++            continue
++        old = versions.get(source)
++        if not old:
++            warnings.append(f"UNREVIEWED {source} — reviewed version missing")
++            continue
++        if old not in blobs:
++            saved = "memory/versions/" + old
++            if saved not in snap.paths or snap.oid(saved) != old:
++                errors.append(f"VERSION {source} · {old} · reviewed content unavailable")
++                continue
++        now = snap.oid(source)
++        if old == now:
++            if source.endswith((".md", ".txt")):
++                content = snap.text(source)
++                for row in facts[source]:
++                    quote = row.get("quote")
++                    if row["status"] == "active" and quote and quote not in content:
++                        errors.append(f"REVIEW {source} · {row['id']} · cited passage missing")
++            continue
++        affected = [r["id"] for r in facts[source]] + [key for key, paths in deps.items() if source in paths]
++        warning = f"REVIEW {source} · {old[:10]} → {now[:10]} · review {', '.join(affected)}"
++        if startup and source.endswith(".md"):
++            before = version_bytes(snap, old).decode().splitlines(keepends=True)
++            after = snap.text(source).splitlines(keepends=True)
++            for a, b in zip_longest(before, after, fillvalue=""):
++                if a != b:
++                    warning += f"\n  − {a.strip()[:240]}\n  + {b.strip()[:240]}"
++                    break
++        warnings.append(warning)
++
++    summary = snap.read(summary_path)
++    if len(summary) > 4096:
++        warnings.append(f"SIZE {summary_path} — {len(summary)} bytes, target 4096")
++    view = "индекс Git" if staged else "рабочая папка"
++    lines = [f"{cfg['title']} · {view} · ошибок {len(errors)}, предупреждений {len(warnings)}" if ru else
++             f"{cfg['title']} · {'Git index' if staged else 'working tree'} · errors {len(errors)}, warnings {len(warnings)}"]
++    lines.extend("ERROR " + e for e in errors)
++    lines.extend(warnings)
++    if startup:
++        if errors:
++            lines.append("Resolve the errors before relying on active decisions.")
++        else:
++            lines.extend(("Последнее принятое решение: " if ru else "Active decision: ") + item for item in active)
++        bullets = [s for s in summary.decode().splitlines() if s.startswith("- ")]
++        handoff = [s for s in bullets if s.startswith(("- Следующая работа", "- Блокер", "- Next", "- Blocker"))]
++        lines.extend(handoff[:2])
++        for bullet in bullets:
++            # Older summaries describe a pending clarification in a sentence.
++            if bullet in handoff[:2] or bullet.startswith("- [x]") or bullet.startswith("- [X]"):
++                continue
++            if re.match(r"^- (?:Открытый вопрос|Open question)\b", bullet, re.I) or re.search(
++                r"(?<!не )\bнужно уточнить\b", bullet, re.I
++            ):
++                lines.append(bullet)
++    return "\n".join(lines) + "\n", int(bool(errors))
++
++
++def setup():
++    result = subprocess.run(["git", "config", "--get", "core.hooksPath"], capture_output=True)
++    current = os.fsdecode(result.stdout).strip()
++    if result.returncode not in (0, 1):
++        raise ValueError(os.fsdecode(result.stderr).strip())
++    if result.returncode == 0 and current != ".githooks":
++        raise ValueError(f"An existing core.hooksPath is configured: {current}")
++    if result.returncode == 1:
++        existing = Path(os.fsdecode(git("rev-parse", "--git-path", "hooks/pre-commit").strip()))
++        if existing.is_file() and os.access(existing, os.X_OK):
++            raise ValueError("Existing executable pre-commit hook. Add ./.bin/beacon check --staged to it.")
++    git("config", "--local", "core.hooksPath", ".githooks")
++    print("Memory Beacon pre-commit hook enabled for this clone.")
++
++
++def main(args):
++    os.chdir(ROOT)
++    session = args == ["session-start"]
++    try:
++        # Hooks can start with a different PATH from the interactive terminal.
++        git_dir = Path(os.fsdecode(git("rev-parse", "--git-dir")).strip()).resolve()
++        local_python = git_dir/"beacon-venv/bin/python"
++        if not local_python.is_file():
++            local_python = Path(os.fsdecode(git("rev-parse", "--git-path", "para-venv/bin/python")).strip()).absolute()
++        if local_python.is_file() and Path(sys.prefix).resolve() != local_python.parent.parent.resolve():
++            os.execv(local_python, [str(local_python), str(ROOT / CLI), *args])
++        try:
++            import yaml
++        except ModuleNotFoundError as exc:
++            raise ValueError("PyYAML is required. Install memory/beacon-requirements.txt in the clone environment.") from exc
++        if args == ["--version"]:
++            print(VERSION)
++            return 0
++        if args[:1] == ["pin"]:
++            pin(args[1:], yaml)
++            return 0
++        if args == ["setup"]:
++            setup()
++            return 0
++        if args not in (["start"], ["session-start"], ["check"], ["check", "--staged"]):
++            raise ValueError("Usage: ./.bin/beacon setup | start | check [--staged] | pin SOURCE [--input PATH] | session-start")
++        report, code = audit("--staged" in args, session or args == ["start"], yaml)
++    except Exception as exc:
++        report, code = f"ERROR checking memory: {exc}\n", 1
++    if session:
++        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": report}}, ensure_ascii=False))
++        return 0
++    print(report, end="", file=sys.stderr if report.startswith("ERROR checking memory:") else sys.stdout)
++    return code
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/.codex/hooks.json b/.codex/hooks.json
+new file mode 100644
+index 0000000..5e07e6c
+--- /dev/null
++++ b/.codex/hooks.json
+@@ -0,0 +1,14 @@
++{
++  "hooks": {
++    "SessionStart": [
++      {
++        "hooks": [
++          {
++            "type": "command",
++            "command": "exec \"$(git rev-parse --show-toplevel)/.bin/beacon\" session-start"
++          }
++        ]
++      }
++    ]
++  }
++}
+diff --git a/.githooks/pre-commit b/.githooks/pre-commit
+new file mode 100755
+index 0000000..b564c93
+--- /dev/null
++++ b/.githooks/pre-commit
+@@ -0,0 +1,2 @@
++#!/bin/sh
++exec ./.bin/beacon check --staged
+diff --git a/memory/MEMORY.md b/memory/MEMORY.md
+new file mode 100644
+index 0000000..22755f0
+--- /dev/null
++++ b/memory/MEMORY.md
+@@ -0,0 +1 @@
++# Working preferences
+diff --git a/memory/beacon-requirements.txt b/memory/beacon-requirements.txt
+new file mode 100644
+index 0000000..f62ce0c
+--- /dev/null
++++ b/memory/beacon-requirements.txt
+@@ -0,0 +1 @@
++PyYAML==6.0.3
+diff --git a/memory/beacon.json b/memory/beacon.json
+new file mode 100644
+index 0000000..f748a0b
+--- /dev/null
++++ b/memory/beacon.json
+@@ -0,0 +1,17 @@
++{
++  "project": "taxis",
++  "title": "Таксис",
++  "root_files": [
++    ".gitattributes",
++    ".gitignore",
++    "AGENTS.md",
++    "README.md",
++    "ergasis.yaml"
++  ],
++  "directories": null,
++  "source_dirs": [
++    "eisodos"
++  ],
++  "decision_dir": "memory/decisions",
++  "language": "ru"
++}
+diff --git a/memory/decisions/d01-beacon.md b/memory/decisions/d01-beacon.md
+new file mode 100644
+index 0000000..a26fd5d
+--- /dev/null
++++ b/memory/decisions/d01-beacon.md
+@@ -0,0 +1,5 @@
++# D01 · Маяк памяти
++
++16 декабря 2026 года владелец поручил в чате TX-033 подключить Маяк к Таксису и F Game и автоматизировать подключение во всех новых проектах.
++
++Для проекта «Таксис» используем Memory Beacon. В Git допускаем только корневую команду `.bin/beacon` среди содержимого каталогов `.bin/`. Локальное окружение остаётся в каталоге Git. Источники — `eisodos/`, решения — `memory/decisions/`.
+diff --git a/memory/projects/taxis/items.yaml b/memory/projects/taxis/items.yaml
+new file mode 100644
+index 0000000..d42c548
+--- /dev/null
++++ b/memory/projects/taxis/items.yaml
+@@ -0,0 +1,25 @@
++[
++  {
++    "id": "d01",
++    "category": "milestone",
++    "status": "active",
++    "source": "memory/decisions/d01-beacon.md",
++    "fact": "Используем Маяк в Таксисе и автоматически подключаем его в новых проектах."
++  },
++  {
++    "id": "f01",
++    "category": "fact",
++    "status": "active",
++    "source": "eisodos/project-brief.md",
++    "quote": "Оформить согласованный порядок организации проектных материалов",
++    "fact": "Оформить согласованный порядок организации проектных материалов"
++  },
++  {
++    "id": "f04",
++    "category": "fact",
++    "status": "active",
++    "source": ".gitignore",
++    "quote": "!/.bin/beacon",
++    "fact": "Исключение для корневой команды Маяка."
++  }
++]
+diff --git a/memory/projects/taxis/summary.md b/memory/projects/taxis/summary.md
+new file mode 100644
+index 0000000..408dfd2
+--- /dev/null
++++ b/memory/projects/taxis/summary.md
+@@ -0,0 +1,3 @@
++# Таксис
++
++Исходник Таксиса — src/project-structure/. Следуй AGENTS.md и читай актуальные карточки через ergasis-cli. В каждом новом проекте автоматически подключай Memory Beacon по TX-033.
+diff --git a/memory/reviewed-sources.json b/memory/reviewed-sources.json
+new file mode 100644
+index 0000000..be545de
+--- /dev/null
++++ b/memory/reviewed-sources.json
+@@ -0,0 +1,12 @@
++{
++  "reviewed_blobs": {
++    "memory/decisions/d01-beacon.md": "a26fd5df0aac719b4a3bf6214ea864dad6b53706",
++    "eisodos/project-brief.md": "96f906de12b8c1ee317f34d3071fabe5cbd724c3",
++    ".gitignore": "7d6d0f128b15bcb31ac269fd86b322b64e05b44a"
++  },
++  "decision_inputs": {
++    "taxis/d01": [
++      ".gitignore"
++    ]
++  }
++}
+diff --git a/memory/versions/7d6d0f128b15bcb31ac269fd86b322b64e05b44a b/memory/versions/7d6d0f128b15bcb31ac269fd86b322b64e05b44a
+new file mode 100644
+index 0000000..7d6d0f1
+--- /dev/null
++++ b/memory/versions/7d6d0f128b15bcb31ac269fd86b322b64e05b44a
+@@ -0,0 +1,18 @@
++.bin/
++!/.bin/
++/.bin/*
++!/.bin/beacon
++/_outputs/
++/_reports/
++/_research/
++/_work/
++/src/**/_dist/
++/src/**/_tmp/
++node_modules/
++__pycache__/
++.venv/
++.env
++.env.*
++!.env.example
++!.env.*.example
++.DS_Store
+diff --git a/memory/versions/a26fd5df0aac719b4a3bf6214ea864dad6b53706 b/memory/versions/a26fd5df0aac719b4a3bf6214ea864dad6b53706
+new file mode 100644
+index 0000000..a26fd5d
+--- /dev/null
++++ b/memory/versions/a26fd5df0aac719b4a3bf6214ea864dad6b53706
+@@ -0,0 +1,5 @@
++# D01 · Маяк памяти
++
++16 декабря 2026 года владелец поручил в чате TX-033 подключить Маяк к Таксису и F Game и автоматизировать подключение во всех новых проектах.
++
++Для проекта «Таксис» используем Memory Beacon. В Git допускаем только корневую команду `.bin/beacon` среди содержимого каталогов `.bin/`. Локальное окружение остаётся в каталоге Git. Источники — `eisodos/`, решения — `memory/decisions/`.
+diff --git a/src/project-structure/scripts/setup_beacon.py b/src/project-structure/scripts/setup_beacon.py
+new file mode 100644
+index 0000000..f35d329
+--- /dev/null
++++ b/src/project-structure/scripts/setup_beacon.py
+@@ -0,0 +1,71 @@
++"""Connect Memory Beacon from the root of a new Taxis repository."""
++import argparse
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++
++def git(*args):
++    return subprocess.check_output(["git", *args], text=True).strip()
++
++
++def require(condition, message):
++    if not condition:
++        raise SystemExit(message)
++
++
++def preflight():
++    require(Path(git("rev-parse", "--show-toplevel")).resolve() == Path.cwd(),
++            "Run from the project Git root")
++    for name, expected in ((".bin/beacon", 1), (".bin/probe", 0), ("src/.bin/beacon", 0)):
++        result = subprocess.run(["git", "check-ignore", "--no-index", "-q", "--", name])
++        require(result.returncode == expected, f"Check Taxis .gitignore rules for {name}")
++
++    multiple = git("worktree", "list", "--porcelain").count("worktree ") > 1
++    if multiple:
++        require(git("config", "--bool", "--default", "false", "extensions.worktreeConfig") == "true",
++                "Multiple worktrees require worktree-specific Git configuration")
++    hooks = subprocess.run(["git", "config", "--get", "core.hooksPath"],
++                           capture_output=True, text=True)
++    require(hooks.returncode == 1 or (hooks.returncode == 0 and hooks.stdout.strip() == ".githooks"),
++            "Review existing core.hooksPath before connecting Beacon")
++    managed = Path(".githooks")
++    require(not managed.is_symlink(), "Review symlinked .githooks")
++    for folder in (Path(git("rev-parse", "--git-path", "hooks")), managed):
++        if folder.is_dir():
++            for path in folder.iterdir():
++                if path == managed / "pre-commit" or path.name.endswith(".sample"):
++                    continue
++                require(not (path.is_file() and os.access(path, os.X_OK)),
++                        f"Review existing hook {path} before connecting Beacon")
++    return multiple
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("project", help="Beacon project ID")
++    parser.add_argument("--installer", type=Path,
++                        default=Path.home() / "_work/.general/codex-skill-memory-beacon/install.py")
++    args = parser.parse_args()
++    multiple = preflight()
++    install = [sys.executable, str(args.installer), "."]
++    subprocess.run([*install, "--scan"], check=True)
++    layout = [] if Path("memory/beacon.json").exists() else [
++        "--source-dir", "eisodos", "--decision-dir", "memory/decisions"]
++    subprocess.run([*install, "--apply", "--project", args.project, *layout], check=True)
++    env = Path(git("rev-parse", "--absolute-git-dir")) / "beacon-venv"
++    python = env / "bin/python"
++    if not python.is_file():
++        subprocess.run([sys.executable, "-m", "venv", str(env)], check=True)
++    subprocess.run([str(python), "-m", "pip", "install", "--disable-pip-version-check",
++                    "-r", "memory/beacon-requirements.txt"], check=True)
++    if multiple:
++        subprocess.run(["git", "config", "--worktree", "core.hooksPath", ".githooks"], check=True)
++    else:
++        subprocess.run(["./.bin/beacon", "setup"], check=True)
++    subprocess.run(["./.bin/beacon", "start"], check=True)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/src/tests/test_beacon.py b/src/tests/test_beacon.py
+new file mode 100644
+index 0000000..5c2fbb5
+--- /dev/null
++++ b/src/tests/test_beacon.py
+@@ -0,0 +1,55 @@
++"""Integration test with the shared template and a real Memory Beacon installer."""
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++import unittest
++
++
++ROOT = Path(__file__).resolve().parents[2]
++TEMPLATE = Path.home() / "_work/.general/project-template"
++
++
++@unittest.skipUnless(TEMPLATE.is_dir(), "Requires the local Taxis project template")
++class BeaconTest(unittest.TestCase):
++    def test_new_project(self):
++        with tempfile.TemporaryDirectory() as temp:
++            root = Path(temp).resolve()
++            shutil.copytree(TEMPLATE, root, dirs_exist_ok=True)
++            skill = root / ".agents/skills/project-structure"
++            shutil.copytree(ROOT / "src/project-structure", skill)
++
++            def run(*args, ok=True):
++                result = subprocess.run(args, cwd=root, capture_output=True, text=True)
++                self.assertEqual(result.returncode == 0, ok, result.stdout + result.stderr)
++                return result.stdout + result.stderr
++
++            run("git", "init", "-b", "dev")
++            setup = (sys.executable, str(skill / "scripts/setup_beacon.py"), "probe")
++            hook = root / ".git/hooks/pre-push"
++            hook.write_text("#!/bin/sh\nexit 0\n")
++            hook.chmod(0o755)
++            self.assertIn("existing hook", run(*setup, ok=False))
++            self.assertFalse((root / "memory/beacon.json").exists())
++            hook.unlink()
++            run(*setup)
++            summary = root / "memory/projects/probe/summary.md"
++            summary.write_text("# Test handoff\n")
++            config = root / "memory/beacon.json"
++            saved = config.read_bytes()
++            run(*setup)
++            self.assertEqual(config.read_bytes(), saved)
++            self.assertEqual(summary.read_text(), "# Test handoff\n")
++            self.assertEqual(run("git", "ls-files"), "")
++            self.assertEqual(run("git", "config", "core.hooksPath").strip(), ".githooks")
++            run("./.bin/beacon", "session-start")
++            run("git", "add", ".")
++            run("git", "hook", "run", "pre-commit")
++            run("git", "check-ignore", "--no-index", ".bin/other")
++            run("git", "check-ignore", "--no-index", "src/.bin/beacon")
++            run("git", "check-ignore", "--no-index", ".bin/beacon", ok=False)
++
++
++if __name__ == "__main__":
++    unittest.main()

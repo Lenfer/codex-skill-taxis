@@ -1,0 +1,52 @@
+type: task
+tags:
+  - Эргазис
+  - macOS
+id: TX-043
+caption: Обновить глобальный Эргазис после TX-040 и перезапустить
+description: Установить на этом Mac принятый в dev результат TX-040 (f823a4d) в глобальный пакет Таксиса. Сохранить возможность отката и настройки, обновить приложение и CLI, штатно перезапустить и сверить сборку и проект. Без внешней публикации.
+status: completed
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-17T04:33:31Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-17T04:34:11Z
+      detail: Planned
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-17T04:34:15Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-17T04:34:42Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-17T04:37:08Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-17T04:44:02Z
+      detail: Владелец принял в чате глобальную установку и перезапуск Эргазиса из dev f823a4d. Решение записал Codex.
+git:
+  branch: codex/task/TX-043
+comments:
+  - id: 9b41e252-387e-4d17-8eee-f65f83d6a4e3
+    actor: Codex
+    at: 2026-12-17T04:34:42Z
+    body: Ветка codex/task/TX-043 создана от dev, f823a4d. Устанавливаю на этом Mac локальную сборку TX-040 с Qt в ~/.codex/skills/project-structure/.bin. Документы и скрипты навыка совпадают с dev. Исходники не меняются.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Глобальный Эргазис и CLI на Mac обновлены до сборки dev f823a4d с TX-040. Приложение штатно перезапущено, PID 801 → 19133. Проверьте обновлённые карточки в запущенном Эргазисе.\n\nТехническая приёмка Codex пройдена. Проверены подписи, окно на временной доске, CLI, совпадение установленного пакета и загрузка встроенного Qt. Предыдущая установка сохранена в _work/TX-043/previous.\n\nВетка codex/task/TX-043 совпадает с dev. Принятый коммит 7c019b0 уже в f823a4d. Новых изменений исходников и публикации нет. Номер приложения остаётся 0.4.2.\n\nЗа текущую цель · 3 мин 31 с · 17 667 токенов"
+    requested_by: Codex
+    requested_at: 2026-12-17T04:37:08Z
+    files:
+      ergasis/TX-043/installation.txt: 404c6d885dc8db9798e3eac09a43a5b6fb4fe74a79f2e6ed13b1afafd80d61d2
+    report_format: markdown-v1
+    report_sha256: be97653600e74689823005b00117a56e3e9cc0916461d47c556a856918801eff
+    decision_by: Владелец
+    decision_at: 2026-12-17T04:44:02Z
+    note: Владелец принял в чате глобальную установку и перезапуск Эргазиса из dev f823a4d. Решение записал Codex.

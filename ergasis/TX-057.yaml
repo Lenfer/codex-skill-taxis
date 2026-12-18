@@ -1,0 +1,117 @@
+type: task
+tags:
+  - Git
+id: TX-057
+caption: Привести рабочую копию Таксиса в порядок, сохранить изменения и опубликовать dev
+description: "Исходное наблюдение владельца — detached HEAD и большой список Changed files, включая дизайн, SVG и README. После отдельного решения о запуске сверить основную папку с dev, другими рабочими деревьями и origin. Отделить уникальные изменения от уже включённых в историю, старых копий и временных файлов. Сохранить доску, память и исходники. Устранить detached HEAD без потери работы.\n\nПредъявить состав уборки и коммитов. Исключить секреты, локальные кэши и чужие изменения. После согласования по Git Flow сохранить проверенные изменения, опубликовать разрешённую историю обычным push в origin/dev и проверить SHA, ветку и состояние рабочей папки. Создание карточки не разрешает удаление, коммиты или публикацию."
+status: in_review
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-18T09:33:25Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T09:33:30Z
+      detail: Planned
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T09:34:45Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T09:34:48Z
+      detail: In Progress
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-18T09:37:08Z
+      detail: 1
+comments:
+  - id: 8894963a-c4ab-4df6-bdad-8833e245b7d6
+    actor: ИИ
+    at: 2026-12-18T09:34:45Z
+    body: Рабочая ветка codex/task/TX-057 от dev (6ce7ba0). Владелец подтвердил запуск Git сейчас, коммит и публикацию в origin/dev. Шапка отдельно в TX-059.
+git:
+  branch: codex/task/TX-057
+reviews:
+  - round: 1
+    state: pending
+    summary: Техническая приёмка Codex. Основа dev 6ce7ba0, ветка codex/task/TX-057. Сохранены доска, вложения и обе истории Маяка. Старые версии кода и дизайна не возвращены. Проверены ergasis-cli check, src/deploy/check.py, test_beacon.py и Маяк по индексу. Публикация в origin/dev разрешена отдельно. Референс Notion локальный.
+    requested_by: Codex
+    requested_at: 2026-12-18T09:37:08Z
+    files:
+      ergasis.yaml: 52ad02d46ec0725ea7d7d74aef628f42558ae8ee58b80570c25c388281deb4ac
+      ergasis/TX-029.yaml: 495e4267538713e2fa58e768764dd6c6f071e96faf88e772fb4c8e5007c4a889
+      ergasis/TX-029/TX-029-round-2-1.png: f39636c251d3a9ae8ba0f9a881ecaf0945a0f12c377afc69d5b9ea0af609b2e3
+      ergasis/TX-029/TX-029-round-2-2.png: 7164066d98b2871f70f3731db7eb5078d32a56170cdc4bd21c3effea44c0b211
+      ergasis/TX-029/TX-029-round-2-3.png: 5efd7dc0c66e0528de2f13bddda11bd81a70cc06645fc4e28ffc55dce91d5b71
+      ergasis/TX-029/TX-029-round-2-4.png: 5b88923d9fcb30809fc3e6b6495cbdd0b3c2bd3897a7db17f58960436b3ddd60
+      ergasis/TX-029/TX-029-round-2-5.png: 36b2e1e42ed0c37e5321719d0ba6b4426730dfab0025dabaa1a3043d46b6c901
+      ergasis/TX-029/TX-029-round-2-6.png: d661632859777b38a025740fa998b76415da1485ae3e003f4ed500412059a0e5
+      ergasis/TX-029/TX-029-round-2-7.png: 4d3b1f36aed5a0c0691bc1ee578c2f339dacab88d7fe80a33573799b8c813fd7
+      ergasis/TX-029/TX-029-v2.patch: a1e552d28af237c14de9c7ecaa2b9c47be811481b2da39258ca4212455dd1728
+      ergasis/TX-029/TX-029-v2.sha256: 7791a1aa31e7906a33a14aaf05b1681513da9fe5af8dd228f9e53a81823d9705
+      ergasis/TX-032.yaml: 4a903a8b9394ee36890a23f4d8ab87585d56d171744dd7f0250edd5798d811b9
+      ergasis/TX-032/TX-032-9993e5bda300.patch: 9993e5bda300ef99fabb7c0b12092fbb0813151084cb9f2f5c1c45c30ea69f66
+      ergasis/TX-032/TX-032-9993e5bda300.sha256: 4dbbb65a417ed06e57f283b105874a838a33544e421944a69dff5b7868e63653
+      ergasis/TX-033.yaml: 56b17b19b8805be4585e218b8a335770205c0af8e972f4d226efd89ea7fe8335
+      ergasis/TX-033/v1.patch: eb32c2cdbaa2152803a89ccbc941fd04c7adf3bd0a40d300593d9ed7cada000f
+      ergasis/TX-033/v1.sha256: 23c3b8b3ef14c176d111d4a854beef169b68e288ba014de2e5b852b0db155cd9
+      ergasis/TX-034.yaml: 427b1b1294b901aa83b5abf6777a29e828b189d3bbda88e9fcdac10ecdc9f0e3
+      ergasis/TX-034/TX-034-e69cb1a56edc.patch: e69cb1a56edc72838d58d08c4a00db5b13ead498101d914764008a2d7228e9d4
+      ergasis/TX-034/TX-034-e69cb1a56edc.sha256: c417ae876f4ed07fde39c9dc7a3d0c0160a10fbc4af31e6f09e70a0cfd13ed01
+      ergasis/TX-035.yaml: 81bef20b648256906c44d71dd8ea8207b3b20e961263b5ccd58f6e99e48f3665
+      ergasis/TX-035/0.4.2.patch: 681f14d952c249b87f84330f1e7822b4cbd7c3195b765d7cf102c4b6639406f5
+      ergasis/TX-035/0.4.2.sha256: 05231948ac58220095f6ee308f01be11f3def4e779a9626cfb91eab23e6b40e4
+      ergasis/TX-040.yaml: 8567a90ff971731068e380ec04a3e75c7be3eaf04eaf2ea8d851658f8d44c6b2
+      ergasis/TX-040/TX-040-b7e3166affa7.patch: b7e3166affa7c2ad003fa153e215402cc42eb516285bd9ac2cd95831502a7a57
+      ergasis/TX-040/TX-040-b7e3166affa7.sha256: 02d22980b3574ce6c672ea6f487fa6bcdfe6d8a8576599870e78daf340eacd00
+      ergasis/TX-040/TX-040-round-1-1.png: d49d9a1ed8e870c1be873e2e16f6869b48c0a63e61cafe8b7c933a5f5b8c8c9d
+      ergasis/TX-040/TX-040-round-1-2.png: 9960b3fa7f1fa1f94775201f21165e245d3a2936399124e3346bc97a0bd0a4f5
+      ergasis/TX-040/TX-040-round-1-3.png: 34c1ebd6315ac3fa66128de3461e0b44cc43a038f62ee3597c2182acacae4d34
+      ergasis/TX-040/TX-040-round-1-4.png: 6d1a6b8f10326c048676dbea1dd6a84b58d1da7f4fd87584adc29c5990ba8785
+      ergasis/TX-040/TX-040-round-1-5.png: 8c503bfd86668a4156530c4dfa0ac7d4313016daf043089a674158eecb7bf4a3
+      ergasis/TX-041.yaml: 5dce55c498705bfb8c8f3ccb3795c09de7f0745dfa9ceac5fc7b3151832628f5
+      ergasis/TX-041/multi-model-review.md: 9f0fed67c63beeb75ed4f4362c47d50e96a7677a53dabf6c07647306eba8af0f
+      ergasis/TX-042.yaml: 8d99caa391b406f5bb85409efd63e2f6a71e9b9806da2d08d7f883cf17edaa59
+      ergasis/TX-043.yaml: 5a38db852c2d6535567c4f752cc1d9dbbeec9b1e3b6d885163db0145b437145c
+      ergasis/TX-043/installation.txt: 404c6d885dc8db9798e3eac09a43a5b6fb4fe74a79f2e6ed13b1afafd80d61d2
+      ergasis/TX-044.yaml: 4dbd5467ae043d40050756ee3999ab9c71f070af2d21b4beee6d19851dc59b63
+      ergasis/TX-045.yaml: 67b51901572e3e47f8edc0de83a735414ca7756ecced3195b31fa1d1514dd723
+      ergasis/TX-046.yaml: cbeae866f52181753efa0bc743edf5e68d4b7fc46fe5e8c0de68e12cc93e798f
+      ergasis/TX-047.yaml: 69fc90039519cf1fda4c79afff945ec41d0e3775d698e78bd5fda1b8834ad869
+      ergasis/TX-048.yaml: 48db3673a1801e9e729143d6b829b7954b78f27f7c321821e423f640d5b94f1b
+      ergasis/TX-049.yaml: 2d3ea8a590cbf7a272ae72429dd1a64805d6c29fa0c8815817b052fdebbac68f
+      ergasis/TX-050.yaml: a1e7f8c69fb6f572614c74cd8ac8265e12acd313038413af44c39efe112a87a6
+      ergasis/TX-051.yaml: 7051299d455de52da41dc71a1e02b37edfb1bbbfbb5ae0caa2cbc9c2b771deda
+      ergasis/TX-052.yaml: ac56ea11aa830e3204f251aa3f4fe03abf477466444b86e054929d519ddfe5fe
+      ergasis/TX-053.yaml: 10069d3d7f90be3b7ab47d85a56fcc5f8d3c70721fe2850fcb9fa1063c3b937d
+      ergasis/TX-054.yaml: 877153e000dd67c01fa15b32e20b9b918fa2a19b8fe5a67ba30af073225db6f4
+      ergasis/TX-054/v1.patch: 3ad8b9b63ea741e5ad8fe5797028ec03b114ee13fc0d8a839a2719c806817f78
+      ergasis/TX-054/v1.sha256: 6226d42c9022d065c383b9baddebc4a10ec20488b1600c444d859e3348b2b3de
+      ergasis/TX-054/v2.patch: a577f71e89cae71b8115670f1fbe5c099be9cc366cb1b926d14ba62b51549e9e
+      ergasis/TX-054/v2.sha256: 27e781341613f79e7cfc4962527950763646f5394e90256caa394a8892c07235
+      ergasis/TX-055.yaml: 09b42fbd2fb888a9f93723a6f1c29a1694c2220e9b2a022fd47f8135384c91be
+      ergasis/TX-055/installation.md: 9239d2c1190fa1350fcc4e1ee0e2365aa51be54fd6760af0f56b912c791e8d37
+      ergasis/TX-056.yaml: 830165f7ff0649f59cccdfada914efd490a168c24777bd20a8dd925255787a5a
+      ergasis/TX-056/cleanup.md: 54771fa94f7ef947fc60c78387dfd29f58b84273a1a80be17b45275eb93bd2b9
+      ergasis/TX-058.yaml: 32dd19678a8b9074b52f10a9378872ebe50d6502ec27c9eb4bda935cd2e7cabb
+      ergasis/TX-059.yaml: 525c40dfdf4f439e3322d43a6c73d43f17f86bdb7b4108f2a4bcd34b3a76f0ec
+      memory/decisions/d02-ergasis-tx040.md: 70785f2a2006afb6b9d627845768171e2e7c7bf0f1e82008a73b8287e191cd94
+      memory/decisions/d03-tx040-editing.md: e392ee8b65e0e7be50f2bfdd71631acf6b030a83ec1ca8de3908b1906e9ec75e
+      memory/decisions/d04-tx040-attachments.md: 752cced1ffc7c1db71c1f69249141364a1f07a79245744f4fd95ac492b55ce73
+      memory/projects/taxis/items.yaml: 058ffe90457a03b9cb6ee2f524187ec49f8ebe3cb8a7488222e2ba7cfd48bda5
+      memory/projects/taxis/summary.md: 1a05409004f03b80c03adbbbe35f5b3c7f7905f44e90de1fe0a1fb415b9132fc
+      memory/reviewed-sources.json: b5c3a3c56327e2a143837c4e422595bb126ad1e6551d96ed98b96dbcc34005c6
+      memory/versions/035a336d2271f82ee8b21be0bff546392e89ffcd: e93ba992bb6f6cbe973a8f9b17c3214f1046b5be663d4fe47fe40d4e809f874f
+      memory/versions/1009fc6802c45f49a2df725cf93ce96a324741a1: f5e18fdb481d33ef0058f6eb59cfd65b9da9e53af07c0424d9d6481a521264f9
+      memory/versions/1cd72a098bc5fbb0aa049fb306e8f54aed729002: 70785f2a2006afb6b9d627845768171e2e7c7bf0f1e82008a73b8287e191cd94
+      memory/versions/281ae46e0cd0b44d60ce2759c85a8c96a7d5ee10: 9ac464261e24b7b3c6b8bc296378cc0832f2b65f33c4eb9a6d61f43796a84172
+      memory/versions/3fdd535a10e48c8ab5d28691cd66f57d76a7abfd: 8a79b57ca209e51b15fd8f4cef0d10ae363fb4890161fe69a5c0eee47b0cbca6
+      memory/versions/48a8f459a7c356a227b21bf956066d02d2f1a890: e498034e81f2ca1d368804fde84e31399ec886df68901c18a23c7750c3938f7b
+      memory/versions/50913a92b0b3610e732f8d4897435c8b77fcd26f: 8567a90ff971731068e380ec04a3e75c7be3eaf04eaf2ea8d851658f8d44c6b2
+      memory/versions/68ee3a95e20a1e48abfa1cfbd4acfcb5255ee84c: 7c859d544ba6e2eb4b29a21ee337181f02c683b89527099b4f372755a6c77cbb
+      memory/versions/7ce58600068269e1162646e6361bec7334477891: 752cced1ffc7c1db71c1f69249141364a1f07a79245744f4fd95ac492b55ce73
+      memory/versions/94b0c91cd3c42e8eb0c14760abad05a3cafe102b: 05f99a61ba170d14b662425703ef8652c7db9209ff4756849920d43ddceef5a3
+      memory/versions/9abc9f3981082dda8602313ff5af22a3afec12fc: a0914b13bf25164b36265c45e8e095cd3f6b604dc296cdfd1dabd49194ed0f2a
+      memory/versions/9ff7cb4bd2500589819a6152aa72a11237844e39: 39a9a080278f7261b494d64f1b217efa8a5e4da159cdbba9a8e7a9523b702464
+      memory/versions/f08685728d6dd623dc31bde85374bc6635296eef: e392ee8b65e0e7be50f2bfdd71631acf6b030a83ec1ca8de3908b1906e9ec75e

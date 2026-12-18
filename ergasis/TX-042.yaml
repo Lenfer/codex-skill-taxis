@@ -1,0 +1,47 @@
+type: task
+tags:
+  - Таксис
+  - Установка
+id: TX-042
+caption: Применить актуальный Таксис в основной рабочей папке проекта
+description: Синхронизировать локальный навык с проверенной версией из dev, сверить вход через .agents/skills/project-structure, сохранить местные настройки и проверить пакет. Без изменения версии в dev и без переустановки глобального навыка.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-16T19:14:27Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-16T19:15:15Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T19:15:24Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T19:16:24Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T19:17:49Z
+      detail: Владелец принял в чате TX-042. Локальная версия v0.4.2, 895136b уже в dev. Решение записал Codex.
+git:
+  branch: codex/task/TX-042
+comments:
+  - id: 87c73cfe-5dac-4c1b-abe6-37b9f867037a
+    actor: Codex
+    at: 2026-12-16T19:15:24Z
+    body: Ветка codex/task/TX-042 создана от dev на 895136b (v0.4.2). Локальная установка в основной папке без переключения её HEAD. Родитель dev уже содержит весь пакет. Обновляются только SKILL.md и references/planning.md.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Локальный Таксис обновлён до v0.4.2. Проверьте подключение актуальных правил LPlan и отчётов о времени и токенах. Обновлены SKILL.md и references/planning.md. Проектная ссылка сохранена.\n\nТехническая приёмка Codex пройдена. Все 7 файлов совпадают с релизом и глобальным пакетом. Прошли quick_validate, check.py, test_cleanup.py, test_beacon.py (повтор вне песочницы для pip), git diff --check. Маяк без предупреждений. Резервная копия двух файлов в _work/TX-042/before/.\n\nВетка codex/task/TX-042 и родитель dev уже содержат 895136b2fefc873e1f55c7dc399877ed00aef274. Проверено merge-base. Это локальная установка, повторное слияние не требуется. Основная папка сохранена на прежнем detached HEAD.\n\nЗа текущую цель · 1 мин 31 с · 9142 токенов"
+    requested_by: Codex
+    requested_at: 2026-12-16T19:16:24Z
+    files:
+      src/project-structure/SKILL.md: 941b876315370c3208113d5eab950ef4459fd0c0da3a7e395cb9b2e9deac6afc
+      src/project-structure/references/planning.md: 88e6a3d83cec3b6e77bab9b0a21a9d5a0377573c8895f673eb6e4a1d23b18e94
+    decision_by: Владелец
+    decision_at: 2026-12-16T19:17:49Z
+    note: Владелец принял в чате TX-042. Локальная версия v0.4.2, 895136b уже в dev. Решение записал Codex.

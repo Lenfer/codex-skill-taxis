@@ -1,0 +1,76 @@
+type: task
+tags:
+  - taxis
+  - docs
+id: TX-054
+caption: Директивы для кода
+description: В src/project-structure/references/code-directives.md для проектов с Таксисом закрепить две директивы. Использовать Graphify для поиска связей и мест использования кода. Ограничить каждый файл с кодом 200 строками.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-17T09:28:18Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-17T09:28:57Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-17T09:31:10Z
+      detail: In Progress
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-17T09:31:45Z
+      detail: 1
+    - actor: Владелец
+      action: review_returned
+      at: 2026-12-17T09:37:45Z
+      detail: "Владелец уточнил в чате: нужен Graphify для графа связей кода, без требования GraphQL."
+    - actor: ИИ
+      action: updated
+      at: 2026-12-17T09:38:25Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-17T09:39:05Z
+      detail: 2
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-17T09:40:26Z
+      detail: Владелец принял в чате v2 с Graphify и лимитом 200 строк. Решение записал Codex.
+    - actor: Codex
+      action: commented
+      at: 2026-12-17T09:40:49Z
+comments:
+  - id: de242a35-e423-46c8-a7d7-d95653de6c18
+    actor: ИИ
+    at: 2026-12-17T09:28:57Z
+    body: Ветка codex/task/TX-054 создана от dev (f823a4d).
+  - id: 11077c5a-2142-425f-847d-9c9e2bef2749
+    actor: Codex
+    at: 2026-12-17T09:40:49Z
+    body: Принята v2. codex/task/TX-054 8d058317f443fdddd1f1359faa6af3629aeb0fc7 включён в dev 6ce7ba08c22beced8680da8564371dfda23f9e4c. Проверены merge-base, 14/14 SHA-256, пакет, тест очистки, ссылки, директивы, Маяк без предупреждений. Публикации нет.
+git:
+  branch: codex/task/TX-054
+reviews:
+  - round: 1
+    state: changes_requested
+    summary: Codex технически принял v1 от f823a4d, codex/task/TX-054 → dev. Владелец выбрал пакет Таксиса. Директивы GraphQL и 200 строк, ссылки SKILL.md, AGENTS.md, ТЗ, Маяк D054. Goldfish LGTM. Ссылки, граница 200/201 в ТЗ, check.py, test_cleanup.py, quick_validate.py, beacon start, git diff --check пройдены. Патч воспроизведён, SHA-256 10/10. Только документация, без UI, миграции и автоматического контроля.
+    requested_by: Codex
+    requested_at: 2026-12-17T09:31:45Z
+    files:
+      ergasis/TX-054/v1.patch: 3ad8b9b63ea741e5ad8fe5797028ec03b114ee13fc0d8a839a2719c806817f78
+      ergasis/TX-054/v1.sha256: 6226d42c9022d065c383b9baddebc4a10ec20488b1600c444d859e3348b2b3de
+    decision_by: Владелец
+    decision_at: 2026-12-17T09:37:45Z
+    note: "Владелец уточнил в чате: нужен Graphify для графа связей кода, без требования GraphQL."
+  - round: 2
+    state: accepted
+    summary: Codex технически принял v2 от f823a4d, codex/task/TX-054 → dev. Graphify для поиска связей и мест использования, до 200 строк на файл. Документ, SKILL.md, AGENTS.md, ТЗ, Маяк D054B. Goldfish LGTM. Проверены ссылки, текст директив, граница 200/201, check.py, test_cleanup.py, quick_validate.py, beacon start, git diff --check, воспроизведение патча 14/14 SHA-256. Документация без UI, установки и запуска Graphify.
+    requested_by: Codex
+    requested_at: 2026-12-17T09:39:05Z
+    files:
+      ergasis/TX-054/v2.patch: a577f71e89cae71b8115670f1fbe5c099be9cc366cb1b926d14ba62b51549e9e
+      ergasis/TX-054/v2.sha256: 27e781341613f79e7cfc4962527950763646f5394e90256caa394a8892c07235
+    decision_by: Владелец
+    decision_at: 2026-12-17T09:40:26Z
+    note: Владелец принял в чате v2 с Graphify и лимитом 200 строк. Решение записал Codex.

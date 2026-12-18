@@ -1,0 +1,48 @@
+type: task
+tags:
+  - Релиз
+  - Таксис
+id: TX-035
+caption: Выпустить 0.4.2 и обновить глобальный Таксис
+description: Отдельный выпуск 0.4.2 после завершённого исправления CI TX-032. Проверить кандидата, опубликовать master, dev и релиз, убрать лишние локальные ветки, обновить весь глобальный навык и перезапустить Эргазис.
+status: completed
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-16T15:28:43Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-16T15:29:06Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T15:29:06Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T15:57:26Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T16:30:22Z
+git:
+  branch: codex/task/TX-035
+comments:
+  - id: 2339a468-74b6-4f80-91b2-648d8e7ec47a
+    actor: Codex
+    at: 2026-12-16T15:29:06Z
+    body: codex/task/TX-035 от dev (895136b), кандидат release/0.4.2 с того же SHA. Назначение master и dev.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "## Эргазис 0.4.2 · 16 декабря 2026\n\nCodex технически принял [релиз](https://github.com/Lenfer/codex-skill-taxis/releases/tag/v0.4.2) на 895136b2fefc873e1f55c7dc399877ed00aef274. Ветки codex/task/TX-035 и release/0.4.2 от dev. master продвинут fast-forward, dev уже содержал кандидата. В origin проверены обе ветки и аннотированный тег. Семь вошедших локальных веток удалены, рабочие деревья сохранены.\n\n- Патч от v0.4.1 применён к чистой базе, 223 хеша совпали. Локально прошли 19 тестов, регрессия CLI и интерфейса в Qt offscreen, запуск упакованной версии со старой доской и проверка навыка.\n- [Запуск тега](https://github.com/Lenfer/codex-skill-taxis/actions/runs/49834487628) собрал и проверил macOS, Windows и Debian. Публикация остановилась на Remote tag changed при подмене объекта тега в checkout. Ветка master и dev имеют отменённые задания macOS. Автоматизация не исправлена.\n- Через BrowserOS Neo вручную опубликованы три пакета этого запуска и SHA256SUMS. Сверены хеши архивов Actions и всех четырёх файлов GitHub Releases, отметка Latest и коммит.\n- Глобально установлены семь файлов навыка из тега и проверенные локальные приложение и CLI 0.4.2. Эргазис перезапущен с прежней доской, CLI check без ошибок.\n\nЗа текущую цель · 28 мин 55 с · 79568 токенов"
+    requested_by: Codex
+    requested_at: 2026-12-16T15:57:26Z
+    files:
+      ergasis/TX-035/0.4.2.patch: 681f14d952c249b87f84330f1e7822b4cbd7c3195b765d7cf102c4b6639406f5
+      ergasis/TX-035/0.4.2.sha256: 05231948ac58220095f6ee308f01be11f3def4e779a9626cfb91eab23e6b40e4
+    report_format: markdown-v1
+    report_sha256: b952f7678e5911aac4ee6cb6a780bb2f38914126a1ea9d00fef9dc5327ce34bc
+    decision_by: Владелец
+    decision_at: 2026-12-16T16:30:22Z
+    note: ""

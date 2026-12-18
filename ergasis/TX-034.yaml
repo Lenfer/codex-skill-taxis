@@ -1,0 +1,53 @@
+type: task
+tags:
+  - Таксис
+id: TX-034
+caption: Указывать расход токенов в отчёте исполнителя
+description: По поручению владельца закрепить в Таксисе вывод числа потраченных токенов в отчёте и итоговом ответе с учётом доступности счётчика.
+status: completed
+meta:
+  history:
+    - actor: Codex
+      action: created
+      at: 2026-12-16T15:05:43Z
+    - actor: Codex
+      action: status_changed
+      at: 2026-12-16T15:06:21Z
+      detail: In Progress
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T15:06:21Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-16T15:08:04Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-16T15:08:42Z
+      detail: Владелец принял в чате TX-034, раунд 1, патч e69cb1a56edc. Решение записал Codex.
+    - actor: Codex
+      action: commented
+      at: 2026-12-16T15:08:55Z
+git:
+  branch: codex/task/TX-034
+comments:
+  - id: 6a80f03a-08d7-42ab-bad6-ccf0cfb9d5fd
+    actor: Codex
+    at: 2026-12-16T15:06:21Z
+    body: Рабочая ветка codex/task/TX-034 создана от dev (091e4c9).
+  - id: e9628982-171f-49f0-af62-06c0e378da5f
+    actor: Codex
+    at: 2026-12-16T15:08:55Z
+    body: Принятый коммит codex/task/TX-034 38d65178f95c23ccbc9137d6c48cd021cf9e5676 включён в dev ffb00dab9bdcd257d918422cf7fe8106932d5e7e. Подтверждено merge-base --is-ancestor. На этом SHA прошли check.py, test_cleanup.py, quick_validate.py и git diff --check. Без публикации.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "В правиле отчёта Таксиса закреплены время и расход токенов за текущую цель. Проверьте строку в конце отчёта. В чате после завершения Goal будут свежие значения.\n\nCodex технически принял патч e69cb1a56edc к dev 091e4c9. Изменены только src/project-structure/SKILL.md и docs/designs/taxis.md. После приёмки владельцем — коммит и слияние в dev.\n\nПрошли независимая вычитка Goldfish, check.py, test_cleanup.py, quick_validate.py, git diff --check и применение патча к чистой базе. Проверены ноль и недоступность счётчика. Меняется инструкция исполнителю. Интерфейс, CLI и установленные копии навыка без изменений.\n\nЗа текущую цель · 1 мин 53 с · 25\xa0378 токенов"
+    requested_by: Codex
+    requested_at: 2026-12-16T15:08:04Z
+    files:
+      ergasis/TX-034/TX-034-e69cb1a56edc.patch: e69cb1a56edc72838d58d08c4a00db5b13ead498101d914764008a2d7228e9d4
+      ergasis/TX-034/TX-034-e69cb1a56edc.sha256: c417ae876f4ed07fde39c9dc7a3d0c0160a10fbc4af31e6f09e70a0cfd13ed01
+    decision_by: Владелец
+    decision_at: 2026-12-16T15:08:42Z
+    note: Владелец принял в чате TX-034, раунд 1, патч e69cb1a56edc. Решение записал Codex.

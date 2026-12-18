@@ -7,7 +7,11 @@
     "docs/designs/taxis.md": "7009ef99c55ee041be3e49ae001e243f3e7ac0c5",
     "memory/decisions/d054-code-directives.md": "c6bc881a59b46808d3b75829897ffeac93e3f8f0",
     "src/project-structure/references/code-directives.md": "8bf6333a562b986138bae20c69438fe3456b3c4d",
-    "memory/decisions/d054b-graphify.md": "1731b4da3344f47fff77642185ced291334f7be0"
+    "memory/decisions/d054b-graphify.md": "1731b4da3344f47fff77642185ced291334f7be0",
+    "memory/decisions/d02-ergasis-tx040.md": "1cd72a098bc5fbb0aa049fb306e8f54aed729002",
+    "ergasis/TX-040.yaml": "50913a92b0b3610e732f8d4897435c8b77fcd26f",
+    "memory/decisions/d03-tx040-editing.md": "f08685728d6dd623dc31bde85374bc6635296eef",
+    "memory/decisions/d04-tx040-attachments.md": "7ce58600068269e1162646e6361bec7334477891"
   },
   "decision_inputs": {
     "taxis/d01": [
@@ -23,6 +27,15 @@
     "taxis/d054b": [
       "docs/designs/taxis.md",
       "src/project-structure/references/code-directives.md"
+    ],
+    "taxis/d040": [
+      "ergasis/TX-040.yaml"
+    ],
+    "taxis/d03": [
+      "ergasis/TX-040.yaml"
+    ],
+    "taxis/d04": [
+      "ergasis/TX-040.yaml"
     ]
   }
 }

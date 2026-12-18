@@ -1,0 +1,239 @@
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index 0681278..a145354 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -3,6 +3,7 @@ name: Check Taxis
+ on:
+   push:
+     branches: [dev, master]
++    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+   pull_request:
+     branches: [dev, master]
+ 
+@@ -14,7 +15,12 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v4
++        with:
++          fetch-depth: 2
+       - run: python3 src/deploy/check.py
++      - run: python3 src/tests/test_release.py
++      - run: python3 src/tests/test_cleanup.py
++      - run: python3 -m unittest discover -s src/ergasis/tests -p 'test_compare*.py'
+ 
+   ergasis:
+     runs-on: ${{ matrix.runner }}
+@@ -55,6 +61,11 @@ jobs:
+         run: python3 src/ergasis/tests/test_desktop.py ./build/bin/ergasis-smoke
+       - name: Prepare desktop distribution
+         run: cmake --install build --config Release --prefix "${{ github.workspace }}/package"
++      - name: Verify the macOS bundle and SVG decoder
++        if: runner.os == 'macOS'
++        run: |
++          env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH -u QML_IMPORT_PATH \
++            python3 src/ergasis/tests/test_desktop.py ./package/ergasis.app/Contents/MacOS/ergasis --startup
+       - name: Verify the packaged CLI
+         if: runner.os != 'Windows'
+         shell: bash
+@@ -121,3 +132,23 @@ jobs:
+           name: ergasis-linux-x64
+           path: package/*.deb
+           if-no-files-found: error
++
++  release:
++    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
++    needs: [check, ergasis, ergasis-linux]
++    runs-on: ubuntu-latest
++    permissions:
++      contents: write
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          fetch-depth: 0
++          persist-credentials: false
++      - uses: actions/download-artifact@v4
++        with:
++          pattern: ergasis-*
++          path: artifacts
++      - name: Publish tested packages and checksums
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: bash src/deploy/publish_ergasis.sh
+diff --git a/docs/designs/taxis.md b/docs/designs/taxis.md
+index 911b29c..08a975d 100644
+--- a/docs/designs/taxis.md
++++ b/docs/designs/taxis.md
+@@ -165,3 +165,13 @@
+ 4. В подключённом проекте проверить запуск `./.bin/beacon start`. Для текущего Таксиса зафиксирован блокер установщика, поэтому этот пункт остаётся открытым.
+ 
+ *Черновик подготовлен по EGM.*
++
++## Публикация Эргазиса по тегу (TX-032)
++
++Черновик workflow вызывал `gh release create` с несовместимыми `--repo` и `--notes-from-tag`. Задание также не получало локальный тег. Сохраняем описание из аннотации тега, а для лёгкого тега используем сообщение коммита. Для этого в задании публикации получаем полную историю с тегами и определяем репозиторий по origin. Автоматически сгенерированные заметки изменили бы текст выпуска.
++
++После проверки кандидата владелец выпускает версию тегом `vX.Y.Z` в истории master. Обычные push и PR к dev и master выполняют проверки с доступом на чтение. Публикация требует успешных check, ergasis и ergasis-linux того же запуска. Только release получает право записи содержимого. Перед вызовом CLI сверяем тег с собранным коммитом и историей origin/master. Не создаём отсутствующий тег. При неверной версии, отсутствии или пустом пакете публикация не начинается.
++
++В `.github/workflows/check.yml` восстановить проверки очистки, сравнения изображений и запуска пакета macOS. Скачать артефакты в отдельный каталог и запустить `src/deploy/publish_ergasis.sh`. Включить в выпуск только два архива macOS arm64 и Windows x64, Debian amd64 с версией тега и SHA256SUMS для этих трёх файлов. В `src/tests/test_release.py` проверить команду на временном репозитории с локальными тегами и подставным gh без токена. Проверить отказ для чужого коммита, тега вне master, предварительной версии, отсутствующего тега и неполного комплекта. Локальная проверка не создаёт релиз и не заменяет полный прогон на кандидате.
++
++Непосредственно перед публикацией сверить через GitHub API SHA объекта удалённого тега с локальным, а его коммит с GITHUB_SHA. Отказ API, удаление или переназначение тега останавливают выпуск. Проверки и создание релиза не атомарны. После проверки действует также --verify-tag. В тестах различить аннотированный и лёгкий теги, смену объекта, неверную версию Debian и пустой архив. Сверить аргументы gh, отсутствие --repo, перечень файлов и каждую контрольную сумму.
+diff --git a/src/deploy/publish_ergasis.sh b/src/deploy/publish_ergasis.sh
+new file mode 100644
+index 0000000..5d9d1d7
+--- /dev/null
++++ b/src/deploy/publish_ergasis.sh
+@@ -0,0 +1,32 @@
++#!/usr/bin/env bash
++# Run from the release checkout after downloading the three build artifacts.
++set -euo pipefail
++
++tag=${GITHUB_REF_NAME:?}
++[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid release tag: $tag" >&2; exit 1; }
++ref="refs/tags/$tag"
++commit=$(git rev-parse --verify "$ref^{commit}")
++[[ "$commit" == "$GITHUB_SHA" && "$commit" == "$(git rev-parse HEAD)" ]] ||
++    { echo "Tag does not match the build" >&2; exit 1; }
++git merge-base --is-ancestor "$commit" refs/remotes/origin/master ||
++    { echo "Release commit is not on master" >&2; exit 1; }
++
++files=(ergasis-macos-arm64.tar.gz ergasis-windows-x64.tar.gz "ergasis_${tag#v}_amd64.deb")
++sources=(ergasis-macos-arm64 ergasis-windows-x64 ergasis-linux-x64)
++out=$(mktemp -d)
++for i in "${!files[@]}"; do
++    path="artifacts/${sources[i]}/${files[i]}"
++    [[ -f "$path" && -s "$path" && ! -L "$path" ]] ||
++        { echo "Missing or empty package: $path" >&2; exit 1; }
++    cp "$path" "$out/"
++done
++(cd "$out" && sha256sum "${files[@]}" > SHA256SUMS)
++
++# Compare tag objects, not just commits: an annotation can change independently.
++local_tag=$(git rev-parse --verify "$ref")
++remote_tag=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)
++[[ "$local_tag" == "$remote_tag" ]] || { echo "Remote tag changed" >&2; exit 1; }
++
++# --notes-from-tag requires a local checkout and is incompatible with --repo.
++gh release create "$tag" --verify-tag --title "Ergasis $tag" --notes-from-tag \
++    "${files[@]/#/$out/}" "$out/SHA256SUMS"
+diff --git a/src/tests/test_release.py b/src/tests/test_release.py
+new file mode 100644
+index 0000000..d38249b
+--- /dev/null
++++ b/src/tests/test_release.py
+@@ -0,0 +1,116 @@
++"""Exercise the release script with real Git objects and a local stand-in for gh."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++
++ROOT = Path(__file__).resolve().parents[2]
++SCRIPT = ROOT / "src/deploy/publish_ergasis.sh"
++TAG = "v1.2.3"
++PACKAGES = {
++    "ergasis-macos-arm64": "ergasis-macos-arm64.tar.gz",
++    "ergasis-windows-x64": "ergasis-windows-x64.tar.gz",
++    "ergasis-linux-x64": "ergasis_1.2.3_amd64.deb",
++}
++
++
++class ReleaseTest(unittest.TestCase):
++    def setUp(self):
++        tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.root = Path(tmp.name)
++        self.env = {
++            "PATH": str(self.root) + os.pathsep + os.environ["PATH"],
++            "HOME": tmp.name, "TMPDIR": tmp.name, "GITHUB_REF_NAME": TAG,
++            "GITHUB_REPOSITORY": "example/ergasis",
++            "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "test@example.invalid",
++        }
++        self.git("init", "-q")
++        # Reuse the checked-out history without creating commits or touching project tags.
++        self.git("fetch", "-q", "--no-tags", "--depth=2", str(ROOT), "HEAD")
++        self.git("update-ref", "HEAD", "FETCH_HEAD")
++        self.git("update-ref", "refs/remotes/origin/master", "HEAD")
++        self.env["GITHUB_SHA"] = self.git("rev-parse", "HEAD")
++        self.git("tag", "-a", TAG, "-m", "Release notes")
++        self.env["REMOTE_SHA"] = self.git("rev-parse", "refs/tags/" + TAG)
++        for folder, name in PACKAGES.items():
++            path = self.root / "artifacts" / folder
++            path.mkdir(parents=True)
++            (path / name).write_bytes(folder.encode())
++        self.deb = self.root / "artifacts/ergasis-linux-x64/ergasis_1.2.3_amd64.deb"
++        (self.deb.parent / "unexpected.deb").write_bytes(b"ignore")
++        self.log = self.root / "release.json"
++        stub = self.root / "gh"
++        stub.write_text("""#!/usr/bin/env python3
++import json, os, sys
++from pathlib import Path
++if sys.argv[1] == 'api':
++    assert sys.argv[2:] == ['repos/example/ergasis/git/ref/tags/v1.2.3', '--jq', '.object.sha']
++    if os.environ.get('API_ERROR'):
++        sys.exit(1)
++    print(os.environ['REMOTE_SHA'])
++else:
++    Path('release.json').write_text(json.dumps(sys.argv[1:]))
++""")
++        stub.chmod(0o755)
++
++    def git(self, *args):
++        return subprocess.check_output(["git", *args], cwd=self.root, env=self.env, text=True).strip()
++
++    def publish(self, expected_error=None, **env):
++        result = subprocess.run(["bash", SCRIPT], cwd=self.root, env={**self.env, **env},
++                                text=True, capture_output=True, timeout=15)
++        if expected_error is not None:
++            self.assertNotEqual(result.returncode, 0)
++            self.assertIn(expected_error, result.stderr)
++            self.assertFalse(self.log.exists())
++            return
++        self.assertEqual(result.returncode, 0, result.stderr)
++        args = json.loads(self.log.read_text())
++        self.assertEqual(args[:7], ["release", "create", TAG, "--verify-tag", "--title",
++                                    "Ergasis " + TAG, "--notes-from-tag"])
++        assets = [Path(path) for path in args[7:]]
++        self.assertCountEqual([p.name for p in assets], [*PACKAGES.values(), "SHA256SUMS"])
++        for path in assets:
++            if path.name == "SHA256SUMS":
++                expected = [hashlib.sha256(folder.encode()).hexdigest() + "  " + name
++                            for folder, name in PACKAGES.items()]
++                self.assertCountEqual(path.read_text().splitlines(), expected)
++            else:
++                self.assertEqual(PACKAGES[path.read_text()], path.name)
++
++    def test_annotated(self):
++        self.assertNotEqual(self.env["REMOTE_SHA"], self.env["GITHUB_SHA"])
++        self.publish()
++
++    def test_lightweight(self):
++        self.git("tag", "-f", TAG, "HEAD")
++        self.publish(REMOTE_SHA=self.env["GITHUB_SHA"])
++
++    def test_tag_guards(self):
++        self.publish("Invalid release tag", GITHUB_REF_NAME=TAG + "-rc.1")
++        self.publish("Tag does not match", GITHUB_SHA="0" * 40)
++        self.publish("Remote tag changed", REMOTE_SHA=self.env["GITHUB_SHA"])
++        self.publish("", API_ERROR="1")
++        self.publish("", GITHUB_REF_NAME="v9.9.9")
++        self.git("update-ref", "refs/remotes/origin/master", "HEAD^")
++        self.publish("not on master")
++
++    def test_package_guards(self):
++        archive = self.root / "artifacts/ergasis-macos-arm64/ergasis-macos-arm64.tar.gz"
++        original = archive.read_bytes()
++        archive.write_bytes(b"")
++        self.publish("Missing or empty package")
++        archive.write_bytes(original)
++        self.deb.rename(self.deb.with_name("ergasis_1.2.4_amd64.deb"))
++        self.publish("Missing or empty package")
++        self.deb.touch()
++        self.publish("Missing or empty package")
++
++
++if __name__ == "__main__":
++    unittest.main()

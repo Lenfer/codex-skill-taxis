@@ -1,0 +1,9 @@
+TX-043 · macOS arm64 · 17.12.2026
+dev / codex/task/TX-043 · f823a4d5047f8cd4aa795bb5c5e77f349d541256
+TX-040 7c019b0 included in dev
+Global path ~/.codex/skills/project-structure/.bin
+Bundle version 0.4.2 · previous PID 801 · new PID 19133
+Backup _work/TX-043/previous
+Passed: codesign strict (app deep and CLI), packaged --smoke-startup, test_cli.py, recursive package comparison, NSRunningApplication launch, bundled QtCore, CLI show TX-043.
+6393b6ab08872a270b2343d926b0d0815a38b4301bdbce0a078fa8a13bb72b70  ergasis.app/Contents/MacOS/ergasis
+9e6e0793ec4656a0c9d5ce6d083f275f6fba8f9da0709875158b130a60edf953  bin/ergasis-cli
