@@ -328,3 +328,11 @@ Golos Text 400 используется для основного текста �
 ## TX-059 · Навигация, поиск слева, карточка и Due
 
 [Пакет макетов](ergasis-tx059/README.md) · [12 основных экранов](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc) · [30 состояний](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0) · [Компоненты](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1) · [Протокол Penpot](ergasis-tx059/penpot-final/protocol.md) · [Постановка](../ergasis/TX-059.yaml). Владелец согласовал пропорции вкладок 108 × 32 px. На 42 редактируемых экранах проверены 524 связанных экземпляра компонентов. Итоговый дизайн ожидает отдельной приёмки перед реализацией TX-050 и TX-051.
+
+### TX-050 · Состояния пиктограмм вкладок
+
+Активные версии [Board](assets/ergasis/tab-board-active.svg) и [Table](assets/ergasis/tab-table-active.svg) повторяют контуры принятых SVG TX-059 и используют согласованный цвет `#fefefe`. Неактивные версии сохраняют `#b7b7b7`.
+
+### TX-050 · Модальная карточка D050
+
+Владелец принял новую визуальную концепцию: панель от верхней кромки окна, фон #101010 с непрозрачностью 54%, ширины 666 / 820 / 606 px на контрольных размерах. Клик вне панели — Close обычной или Hide закреплённой с guard. [Актуальная спецификация D050](../docs/designs/ergasis-tx050.md). Ранее принятые открытые экраны TX-059 сохраняются как исторические. [Новый комплект Penpot из 24 экранов](ergasis-tx050/README.md) принят владельцем для реализации.

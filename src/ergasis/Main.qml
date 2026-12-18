@@ -49,7 +49,40 @@ ApplicationWindow {
     property int viewIndex: 0
     property string activeId: ""
     property string drawerId: ""
-    readonly property bool boardSplit: viewIndex === 0 && activeId === "" && drawerId !== ""
+    readonly property string shownId: activeId || drawerId
+    readonly property Item shownCard: shownId ? cardViews.itemAt(indexOf(shownId)) : null
+    readonly property bool modalDrawer: !!shownId
+    // D050: the underlying workspace always has the closed-card geometry.
+    readonly property bool boardSplit: false
+    readonly property bool viewSplit: false
+    property int modalGeneration: 0
+    onShownIdChanged: ++modalGeneration
+    function focusBelongsToCard() {
+        let item = activeFocusItem
+        while (item) {
+            if (item === shownCard) return true
+            item = item.parent
+        }
+        return false
+    }
+    readonly property bool modalShortcutAvailable: modalDrawer && !!shownCard && !confirm.visible
+        && !shownCard.blockingOverlay && focusBelongsToCard()
+    function dismissModal() {
+        if (!modalDrawer || !shownCard || confirm.visible || shownCard.blockingOverlay) return
+        if (activeId) hideCard(activeId)
+        else if (drawerId) closeCard(drawerId)
+    }
+    property var pinnedRows: []
+    readonly property int pinnedCount: pinnedRows.length
+    function refreshPinned() {
+        const rows = []
+        for (let i = 0; i < cards.count; ++i)
+            if (cards.get(i).pinned) rows.push({taskId: cards.get(i).taskId})
+        pinnedRows = rows
+    }
+    property var returnFocus: null
+    property int dueFilter: 0
+    property bool dueAscending: true
     readonly property int boardPaneWidth: width >= 1200 ? 412 : 228
     property string boardLaneId: "backlog"
     readonly property var lanes: [
@@ -57,11 +90,6 @@ ApplicationWindow {
         {id:"in_progress",name:"In Progress"}, {id:"blocked",name:"Blocked"},
         {id:"in_review",name:"In Review"}
     ]
-    onDrawerIdChanged: {
-        const selected = workspace.tasks.find(task => task.id === drawerId)
-        if (selected && selected.status !== "completed")
-            boardLaneId = selected.status
-    }
     property var afterConfirm: null
     property string confirmTitle: ""
     property bool quitConfirmed: false
@@ -84,23 +112,13 @@ ApplicationWindow {
     }
     readonly property int firstSplitLane: Math.max(0, Math.min(
         splitLanes.findIndex(lane => lane.id === boardLaneId), splitLanes.length - splitLaneCount))
-    readonly property var timeline: {
-        const groups = new Map()
-        for (const row of visibleTasks) {
-            const key = row.due || ""
-            if (!groups.has(key))
-                groups.set(key, [])
-            groups.get(key).push(row)
-        }
-        const days = Array.from(groups.keys()).sort((a, b) => a === "" ? 1 : b === "" ? -1 : a.localeCompare(b))
-        const result = []
-        for (const day of days) {
-            result.push({group: true, label: day ? window.dateLabel(day) : "No due date"})
-            for (const row of groups.get(day))
-                result.push({group: false, task: row})
-        }
-        return result
-    }
+    readonly property var tableRows: visibleTasks.filter(row => dueFilter === 0 ||
+        (dueFilter === 1 ? !!row.due : !row.due)).sort((a, b) => {
+            if (!a.due) return b.due ? 1 : 0
+            if (!b.due) return -1
+            return dueAscending ? a.due.localeCompare(b.due) : b.due.localeCompare(a.due)
+        })
+    function toggleDueSort() { dueAscending = !dueAscending }
 
     function dateLabel(date, compact = false) {
         return date ? date.split("-").reverse().join(".") : "—"
@@ -112,9 +130,23 @@ ApplicationWindow {
         return -1
     }
     function flushCards(resume) {
+        const currentProject = String(workspace.current)
+        const generation = modalGeneration
+        const sourceId = shownId
+        const retry = () => {
+            if (String(workspace.current) === currentProject && modalGeneration === generation && shownId === sourceId)
+                resume()
+        }
         for (let i = 0; i < cards.count; ++i) {
             const view = cardViews.itemAt(i)
-            if (view && (view.deferComposition(resume) || !view.flush())) return false
+            if (!view) continue
+            if (view.deferComposition(retry)) return false
+            if (!view.ready || view.saving || !view.flush()) {
+                if (cards.get(i).pinned) activeId = cards.get(i).taskId
+                else activeId = ""
+                Qt.callLater(() => { if (view.visible) view.focusSaveError() })
+                return false
+            }
         }
         return true
     }
@@ -127,90 +159,114 @@ ApplicationWindow {
         return false
     }
     function confirmDiscard(title, action) {
+        if (confirm.visible) return
+        const project = String(workspace.current)
+        const generation = modalGeneration
         confirmTitle = title
-        afterConfirm = action
+        afterConfirm = () => {
+            if (String(workspace.current) === project && modalGeneration === generation) action()
+        }
         confirm.open()
     }
+    function restoreFocus() {
+        Qt.callLater(() => {
+            if (returnFocus && returnFocus.visible && returnFocus.enabled) returnFocus.forceActiveFocus()
+            else if (workspaceTabs.itemAt(viewIndex)) workspaceTabs.itemAt(viewIndex).forceActiveFocus()
+        })
+    }
+    function leavePanel(title, action) {
+        if (!flushCards(() => leavePanel(title, action))) return
+        const ordinary = drawerId
+        const previous = ordinary ? cardViews.itemAt(indexOf(ordinary)) : null
+        const leave = () => {
+            if (ordinary) removeCard(ordinary)
+            activeId = ""
+            action()
+        }
+        if (previous && previous.dirty) confirmDiscard(title, leave)
+        else leave()
+    }
     function selectView(index) {
-        if (!flushCards(() => selectView(index))) return
-        viewIndex = index
-        activeId = ""
+        leavePanel("Switch view", () => {
+            viewIndex = index
+            restoreFocus()
+        })
+    }
+    function beginSearch() {
+        leavePanel("Search project", () => Qt.callLater(() => { search.forceActiveFocus(); search.selectAll() }))
     }
     function showTask(id) { openTask(id, false) }
     function openTask(id, disclose) {
         if (!flushCards(() => openTask(id, disclose))) return
-        const reveal = () => {
-            const view = cardViews.itemAt(indexOf(id))
-            if (view && view.visible && view.waitingChanges.length)
-                view.showChanges()
-        }
-        const existing = indexOf(id)
-        if (existing >= 0) {
-            if (cards.get(existing).pinned)
-                selectTab(id)
-            else if (activeId)
-                pin(id)
-            else {
-                drawerId = id
-            }
-            if (disclose) Qt.callLater(reveal)
+        if (shownId === id) {
+            if (disclose && shownCard && shownCard.waitingChanges.length) shownCard.showChanges()
             return
         }
-        const inTab = activeId !== ""
-        const index = indexOf(drawerId)
-        const previous = index < 0 ? null : cardViews.itemAt(index)
+        const previous = drawerId ? cardViews.itemAt(indexOf(drawerId)) : null
         const open = () => {
-            const card = workspace.openCard(id)
-            if (!card)
-                return
-            if (!inTab && drawerId)
-                removeCard(drawerId)
-            cards.append({taskId: id, handle: card, pinned: inTab})
-            if (inTab)
+            const existing = indexOf(id)
+            const card = existing < 0 ? workspace.openCard(id) : null
+            if (existing < 0 && !card) return
+            if (!shownId) {
+                returnFocus = activeFocusItem
+            }
+            if (drawerId && drawerId !== id) removeCard(drawerId)
+            const current = indexOf(id)
+            if (current >= 0 && cards.get(current).pinned) {
                 activeId = id
-            else
+                drawerId = ""
+            } else {
+                activeId = ""
+                if (current < 0) cards.append({taskId: id, handle: card, pinned: false})
                 drawerId = id
-            if (disclose) Qt.callLater(reveal)
+            }
+            if (disclose) Qt.callLater(() => {
+                const view = cardViews.itemAt(indexOf(id))
+                if (view && view.visible && view.waitingChanges.length) view.showChanges()
+            })
+            Qt.callLater(() => { if (shownId === id && shownCard) shownCard.focusPanel() })
         }
-        if (!inTab && previous && previous.dirty)
-            confirmDiscard("Open another task", open)
-        else
-            open()
+        if (previous && previous.dirty) confirmDiscard("Open another task", open)
+        else open()
     }
     function pin(id) {
         if (!flushCards(() => pin(id))) return
         const index = indexOf(id)
-        if (index < 0)
-            return
+        if (index < 0 || shownId !== id) return
         cards.setProperty(index, "pinned", true)
-        if (drawerId === id)
-            drawerId = ""
+        refreshPinned()
+        drawerId = ""
         activeId = id
     }
     function selectTab(id) {
-        if (!flushCards(() => selectTab(id))) return
-        activeId = id
+        if (id) openTask(id, false)
+        else leavePanel("Hide task", restoreFocus)
+    }
+    function hideCard(id) {
+        if (!flushCards(() => hideCard(id))) return
+        if (activeId === id) { activeId = ""; restoreFocus() }
     }
     function removeCard(id) {
         const index = indexOf(id)
-        if (index < 0)
-            return
+        if (index < 0) return
         const handle = cards.get(index).handle
+        if (drawerId === id) drawerId = ""
+        if (activeId === id) activeId = ""
         cards.remove(index)
+        refreshPinned()
         workspace.closeCard(handle)
-        if (drawerId === id)
-            drawerId = ""
-        if (activeId === id)
-            selectTab("")
     }
     function closeCard(id) {
         if (!flushCards(() => closeCard(id))) return
         const index = indexOf(id)
         const view = index < 0 ? null : cardViews.itemAt(index)
-        if (view && view.dirty)
-            confirmDiscard("Close task", () => removeCard(id))
-        else
+        const close = () => {
+            const wasShown = shownId === id
             removeCard(id)
+            if (wasShown) restoreFocus()
+        }
+        if (view && view.dirty) confirmDiscard("Close task", close)
+        else close()
     }
     function openProject(path) {
         if (!flushCards(() => openProject(path))) return
@@ -222,7 +278,9 @@ ApplicationWindow {
                 while (cards.count)
                     removeCard(cards.get(0).taskId)
                 search.clear()
-                selectView(0)
+                dueFilter = 0
+                dueAscending = true
+                viewIndex = 0
             }
         }
         if (hasDrafts())
@@ -239,8 +297,23 @@ ApplicationWindow {
     }
 
     Shortcut {
-        sequences: [StandardKey.Find, "Ctrl+K"]
-        onActivated: { window.selectTab(""); search.forceActiveFocus(); search.selectAll() }
+        objectName: "searchShortcut"
+        sequence: "Ctrl+K"
+        context: Qt.WindowShortcut
+        enabled: !confirm.visible && (!window.modalDrawer || window.modalShortcutAvailable)
+        onActivated: window.beginSearch()
+    }
+    Shortcut {
+        sequence: StandardKey.Find
+        context: Qt.WindowShortcut
+        enabled: !confirm.visible && (!window.modalDrawer || window.modalShortcutAvailable)
+        onActivated: window.beginSearch()
+    }
+    Shortcut {
+        sequence: "Escape"
+        context: Qt.WindowShortcut
+        enabled: window.modalShortcutAvailable
+        onActivated: window.dismissModal()
     }
     ListModel { id: cards }
     LinkMenu {
@@ -290,18 +363,19 @@ ApplicationWindow {
     }
     Dialog {
         id: confirm
+        objectName: "discardConfirmation"
         anchors.centerIn: parent
         modal: true
         title: window.confirmTitle
         footer: RowLayout {
             Item { Layout.fillWidth: true }
-            Button { text: "Cancel"; onClicked: confirm.reject() }
-            Button { text: "Discard changes"; onClicked: confirm.accept() }
+            Button { objectName: "discardCancel"; text: "Cancel"; onClicked: confirm.reject() }
+            Button { objectName: "discardAccept"; text: "Discard changes"; onClicked: confirm.accept() }
         }
         onAccepted: {
-            if (window.afterConfirm)
-                window.afterConfirm()
+            const action = window.afterConfirm
             window.afterConfirm = null
+            if (action) action()
         }
         onRejected: window.afterConfirm = null
         contentItem: Label { text: "Discard unsaved changes?"; color: window.textColor; padding: 12 }
@@ -386,126 +460,123 @@ ApplicationWindow {
             onStopped: unreadDot.opacity = 1
         }
     }
+    function tableMetrics(width) {
+        const id = width >= 640 ? 88 : 65
+        const status = width >= 640 ? Math.round(width * 0.20) : 79
+        const due = width >= 640 ? Math.round(width * 0.18) : 80
+        return {id: id, task: width - id - status - due, status: status, due: due}
+    }
     component TaskRow: ItemDelegate {
         id: row
         required property var task
-        property bool showDate: true
-        height: 46
+        readonly property var columns: window.tableMetrics(width)
+        readonly property int inset: width >= 640 ? 12 : 6
+        height: 46; padding: 0
         onClicked: window.showTask(task.id)
+        Keys.onReturnPressed: window.showTask(task.id)
+        Keys.onEnterPressed: window.showTask(task.id)
+        Accessible.name: task.id + " " + task.caption
         background: Rectangle {
-            color: row.hovered || row.activeFocus ? "#283344" : window.panel
+            color: row.hovered || row.activeFocus || window.shownId === row.task.id ? "#283344" : window.panel
             Rectangle { color: window.edge; anchors.bottom: parent.bottom; width: parent.width; height: 1 }
         }
-        contentItem: RowLayout {
-            spacing: 12
-            Label { text: row.task.id; color: window.muted; Layout.preferredWidth: 78 }
-            Label { text: row.task.caption; Layout.fillWidth: true; elide: Text.ElideRight }
-            Unread { unread: row.task.unread }
-            Label {
-                text: row.task.statusLabel
-                color: window.tones[row.task.status] || window.muted
-                Layout.preferredWidth: 125
+        contentItem: Row {
+            spacing: 0
+            Label { text: row.task.id; color: window.muted; width: row.columns.id; height: parent.height
+                leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
+            Item {
+                width: row.columns.task; height: parent.height
+                Label { anchors { left: parent.left; right: unreadMark.left; verticalCenter: parent.verticalCenter }
+                    leftPadding: row.inset; rightPadding: 6; text: row.task.caption; elide: Text.ElideRight }
+                Unread { id: unreadMark; anchors.right: parent.right; anchors.rightMargin: 8
+                    anchors.verticalCenter: parent.verticalCenter; unread: row.task.unread }
             }
-            Label {
-                visible: row.showDate; text: window.dateLabel(row.task.due)
-                color: window.muted; Layout.preferredWidth: 150
-            }
+            Label { text: row.task.statusLabel; color: window.tones[row.task.status] || window.muted
+                width: row.columns.status; height: parent.height; leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
+            Label { text: window.dateLabel(row.task.due); color: window.muted; width: row.columns.due; height: parent.height
+                leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
         }
     }
 
-    header: Rectangle {
-        height: 64; color: window.panel
+    Rectangle {
+        id: workspaceBar
+        objectName: "workspaceBar"
+        anchors { left: sidebar.right; right: parent.right; top: parent.top }
+        height: 32; color: window.panel; z: 3
+        enabled: !window.modalDrawer
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: window.edge }
-        RowLayout {
-            anchors.fill: parent; anchors.leftMargin: 15; anchors.rightMargin: 23; spacing: 10
-            ToolButton {
-                id: brand
-                objectName: "brandButton"
-                text: "Ergasis"
-                Accessible.name: text
-                leftPadding: 4; rightPadding: 8
-                implicitWidth: 138 + leftPadding + rightPadding
-                implicitHeight: 38 + topPadding + bottomPadding
-                contentItem: Image {
-                    objectName: "brandImage"
-                    source: Screen.devicePixelRatio === 1 ? "qrc:/ergasis/brand-1x.png" : "qrc:/ergasis/brand.png"
-                    sourceSize: Qt.size(138 * Screen.devicePixelRatio, 38 * Screen.devicePixelRatio)
-                    fillMode: Image.PreserveAspectFit
-                }
-                background: Rectangle {
-                    radius: 6
-                    color: brand.hovered || brand.activeFocus ? window.surface : "transparent"
-                }
-                onClicked: {
-                    if (window.drawerId)
-                        window.pin(window.drawerId)
-                    window.selectView(0)
-                }
-            }
-
-            ListView {
-                Layout.fillHeight: true; Layout.fillWidth: true
-                orientation: ListView.Horizontal
-                model: cards
-                clip: true; spacing: 4
-                delegate: Rectangle {
-                    id: tab
-                    required property string taskId
-                    required property var handle
-                    required property bool pinned
-                    width: pinned ? 120 : 0
-                    visible: pinned
-                    height: 42
-                    color: window.activeId === taskId ? window.surface : "transparent"
-                    radius: 5
-                    RowLayout {
-                        anchors.fill: parent; anchors.leftMargin: 8
-                        Action {
-                            Layout.fillWidth: true
-                            text: tab.taskId
-                            selected: window.activeId === tab.taskId
-                            onClicked: window.selectTab(tab.taskId)
-                            ToolTip.visible: hovered
-                            ToolTip.text: tab.handle ? tab.handle.card.caption : ""
-                        }
-                        ToolButton {
-                            id: closeTab
-                            Layout.preferredWidth: 27
-                            Layout.preferredHeight: 27
-                            icon.source: "qrc:/ergasis/close-tab.svg"; icon.color: window.muted
-                            background: Rectangle {
-                                radius: 5
-                                color: closeTab.hovered || closeTab.activeFocus ? "#354055" : "transparent"
-                            }
-                            Accessible.name: "Close tab " + tab.taskId
-                            onClicked: window.closeCard(tab.taskId)
+        Row {
+            x: 14; spacing: 4
+            Repeater {
+                id: workspaceTabs
+                model: ["Board", "Table"]
+                ToolButton {
+                    id: viewTab
+                    required property int index
+                    required property string modelData
+                    objectName: index === 0 ? "boardButton" : "tableButton"
+                    text: modelData; Accessible.name: text
+                    readonly property bool selected: index === window.viewIndex
+                    width: 108; height: 32; padding: 0
+                    focusPolicy: Qt.StrongFocus
+                    contentItem: Item {
+                        Row {
+                            anchors.centerIn: parent; spacing: 8
+                            Image { width: 16; height: 16; anchors.verticalCenter: parent.verticalCenter
+                                source: "qrc:/ergasis/tab-" + (viewTab.index === 0 ? "board" : "table") + (viewTab.selected ? "-active" : "") + ".svg" }
+                            Label { text: viewTab.text; color: viewTab.selected ? window.textColor : window.muted }
                         }
                     }
+                    background: Rectangle {
+                        color: viewTab.selected ? window.color : viewTab.hovered ? window.surface : window.panel
+                        Rectangle { anchors.fill: parent; anchors.margins: 3; color: "transparent"; border.width: 2
+                            border.color: viewTab.visualFocus ? window.mint : "transparent" }
+                    }
+                    onClicked: window.selectView(index)
+                    Keys.onReturnPressed: click()
+                    Keys.onEnterPressed: click()
                 }
             }
-            TextField {
-                id: search
-                objectName: "search"
-                Layout.preferredWidth: Math.min(314, window.width * 0.31)
-                font.pixelSize: 12
-                placeholderText: "Search project"
-                topPadding: 7; bottomPadding: 5
-                Accessible.name: "Search project, including completed tasks"
-                leftPadding: 34
-                rightPadding: 45
-                implicitHeight: 36
-                Image {
-                    source: "qrc:/ergasis/review-search.svg"
-                    x: 11
-                    anchors.verticalCenter: parent.verticalCenter
+        }
+    }
+    component OpenTasks: Action {
+        id: openTasksButton
+        objectName: "openTasks"
+        text: "Open tasks " + window.pinnedCount
+        contentItem: Row {
+            anchors.centerIn: parent; spacing: 8
+            Label { text: openTasksButton.text; color: openTasksButton.enabled ? window.textColor : window.muted }
+            Label { text: "⌄"; color: window.muted }
+        }
+        background: Rectangle { radius: 5; color: window.surface; border.color: openTasksButton.visualFocus ? window.mint : window.edge }
+        enabled: window.pinnedCount > 0
+        implicitWidth: 120; implicitHeight: 28
+        onClicked: openTasksMenu.popup(openTasksButton, 0, height)
+        Menu {
+            id: openTasksMenu
+            popupType: Popup.Item
+            objectName: "openTasksMenu"
+            Instantiator {
+                model: window.pinnedRows
+                onObjectAdded: (index, object) => openTasksMenu.insertItem(index, object)
+                onObjectRemoved: (index, object) => openTasksMenu.removeItem(object)
+                delegate: MenuItem {
+                    required property var modelData
+                    readonly property string taskId: modelData.taskId
+                    height: 40
+                    objectName: "openPinned-" + taskId
+                    width: 260; text: taskId
+                    Accessible.name: "Open " + taskId
+                    Accessible.description: "Press Delete to close task"
+                    onTriggered: { openTasksMenu.close(); window.openTask(taskId, false) }
+                    Keys.onDeletePressed: { openTasksMenu.close(); window.closeCard(taskId) }
+                    contentItem: RowLayout {
+                        Action { Layout.fillWidth: true; text: taskId; Accessible.name: "Open " + taskId
+                            onClicked: { openTasksMenu.close(); window.openTask(taskId, false) } }
+                        ToolButton { objectName: "closePinned-" + taskId; text: "×"; Accessible.name: "Close " + taskId
+                            onClicked: { openTasksMenu.close(); window.closeCard(taskId) } }
+                    }
                 }
-                Label { anchors.right: parent.right; anchors.rightMargin: 9; anchors.verticalCenter: parent.verticalCenter; anchors.verticalCenterOffset: 1; visible: !search.text; text: Qt.platform.os === "osx" ? "⌘ K" : "Ctrl K"; color: window.muted; font.pixelSize: 11 }
-                onTextEdited: if (window.activeId) window.selectTab("")
-                Keys.onEscapePressed: clear()
-                color: window.textColor
-                placeholderTextColor: window.muted
-                selectByMouse: true
-                background: Rectangle { color: window.color; radius: 6; border.color: search.activeFocus ? window.mint : window.edge }
             }
         }
     }
@@ -513,13 +584,36 @@ ApplicationWindow {
     Rectangle {
         id: sidebar
         objectName: "sidebar"
-        width: window.boardSplit ? 0 : Math.min(248, Math.max(204, window.width / 5))
-        visible: !window.boardSplit
+        width: window.width >= 1200 ? 248 : 204
+        enabled: !window.modalDrawer
         anchors.top: parent.top; anchors.bottom: parent.bottom
         color: window.panel
         Rectangle { anchors.right: parent.right; height: parent.height; width: 1; color: window.edge }
         ColumnLayout {
-            anchors.fill: parent; anchors.margins: 10; spacing: 9
+            anchors.fill: parent; anchors.margins: 10; anchors.topMargin: 6; spacing: 9
+            ToolButton {
+                id: brand
+                objectName: "brandButton"
+                Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 150; Layout.preferredHeight: 50
+                padding: 6; Accessible.name: "Ergasis"
+                contentItem: Image { objectName: "brandImage"; source: Screen.devicePixelRatio === 1 ? "qrc:/ergasis/brand-1x.png" : "qrc:/ergasis/brand.png"
+                    fillMode: Image.PreserveAspectFit }
+                background: Rectangle { color: brand.hovered || brand.visualFocus ? window.surface : "transparent"; radius: 6 }
+                onClicked: window.selectView(0)
+            }
+            TextField {
+                id: search; objectName: "search"
+                Layout.fillWidth: true; Layout.leftMargin: 4; Layout.rightMargin: 4; Layout.topMargin: -1
+                Layout.preferredHeight: 36; font.pixelSize: 12
+                placeholderText: "Search project"; Accessible.name: "Search project, including completed tasks"
+                leftPadding: 34; rightPadding: 36; color: window.textColor; placeholderTextColor: window.muted
+                Image { source: "qrc:/ergasis/review-search.svg"; x: 11; anchors.verticalCenter: parent.verticalCenter }
+                Label { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
+                    visible: !search.text; text: Qt.platform.os === "osx" ? "⌘ K" : "Ctrl K"; color: window.muted; font.pixelSize: 11 }
+                Keys.onEscapePressed: clear(); selectByMouse: true
+                background: Rectangle { color: window.color; radius: 6; border.color: search.activeFocus ? window.mint : window.edge }
+            }
+            Heading { text: "Projects"; Layout.leftMargin: 8; Layout.topMargin: 6; font.pixelSize: 13 }
             ListView {
                 Layout.fillWidth: true; Layout.fillHeight: true
                 model: workspace.projects; spacing: 5; clip: true
@@ -606,42 +700,28 @@ ApplicationWindow {
     Item {
         id: surface
         objectName: "surface"
-        anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
-        anchors.rightMargin: window.boardSplit ? window.contentItem.width - window.boardPaneWidth : 0
-        visible: window.activeId === ""
+        anchors { left: sidebar.right; right: parent.right; top: workspaceBar.bottom; bottom: parent.bottom }
+        enabled: !window.modalDrawer
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 14
-            anchors.leftMargin: window.boardSplit ? window.splitLaneCount === 2 ? 16 : 21 : 14
-            anchors.rightMargin: window.boardSplit ? window.splitLaneCount === 2 ? 15 : 23 : 14
-            anchors.topMargin: window.boardSplit ? 21 : 14
+            anchors.margins: 16
+            anchors.leftMargin: 16
+            anchors.rightMargin: 16
+            anchors.topMargin: 14
             anchors.bottomMargin: window.boardSplit ? 23 : 14
             spacing: 10
-            RowLayout {
-                Layout.fillWidth: true
-                visible: !window.boardSplit
-                Repeater {
-                    model: ["Board", "Table", "Timeline"]
-                    Action {
-                        required property int index
-                        required property string modelData
-                        objectName: ["boardButton","tableButton","timelineButton"][index]
-                        text: modelData; selected: index === window.viewIndex
-                        onClicked: window.selectView(index)
-                    }
-                }
-                Item { Layout.fillWidth: true }
-            }
             Label {
                 visible: workspace.message !== ""
                 Layout.fillWidth: true; color: "#f0cc9a"
                 text: workspace.message; wrapMode: Text.Wrap
             }
-            Loader {
+            StackLayout {
                 id: surfaceView
                 objectName: "surfaceView"
                 Layout.fillHeight: true; Layout.fillWidth: true
-                sourceComponent: window.viewIndex === 0 ? boardView : window.viewIndex === 1 ? tableView : timelineView
+                currentIndex: window.viewIndex
+                Loader { id: boardLoader; sourceComponent: boardView }
+                Loader { sourceComponent: tableView }
             }
         }
     }
@@ -654,31 +734,26 @@ ApplicationWindow {
             readonly property bool wideSplit: window.boardSplit && window.splitLaneCount === 2
             readonly property bool narrowSplit: window.boardSplit && !wideSplit
             spacing: 10
-            GridLayout {
-                columns: 6
-                rowSpacing: 10
+            Flow {
+                id: boardToolbar
                 Layout.fillWidth: true
-                Heading { Layout.leftMargin: board.wideSplit ? 2 : 0; objectName: "boardHeading"; text: window.searching ? "Search" : "Board"; font.pixelSize: 20 }
-                Label {
-                    Layout.topMargin: window.boardSplit ? 2 : 0
-                    Layout.minimumWidth: 0
-                    elide: Text.ElideRight
-                    text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"
-                    color: window.muted; font.pixelSize: 11
+                Layout.preferredHeight: implicitHeight
+                spacing: 8
+                Row {
+                    id: boardTitleGroup
+                    height: 28; spacing: 9
+                    Heading { objectName: "boardHeading"; text: window.searching ? "Search" : "Board"; font.pixelSize: 20; anchors.verticalCenter: parent.verticalCenter }
+                    Label { text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"
+                        anchors.verticalCenter: parent.verticalCenter; color: window.muted; font.pixelSize: 12 }
                 }
-                Item { Layout.fillWidth: true }
+                Item {
+                    readonly property real availableSpace: boardToolbar.width - boardTitleGroup.width - 120 - (readAll.visible ? 116 : 0) - (readAll.visible ? 24 : 16)
+                    visible: availableSpace >= 0; width: Math.max(0, availableSpace); height: 28
+                }
                 ToolButton {
                     id: readAll
                     objectName: "markAllAsRead"
-                    Layout.row: board.narrowSplit ? 1 : 0
-                    Layout.column: board.narrowSplit ? 0 : 3
-                    Layout.columnSpan: board.narrowSplit ? 6 : 1
-                    Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
-                    Layout.preferredWidth: 116
-                    Layout.preferredHeight: 28
-                    Layout.leftMargin: board.narrowSplit ? -1 : 0
-                    Layout.topMargin: board.wideSplit ? 1 : 0
-                    Layout.rightMargin: board.wideSplit ? 8 : 0
+                    width: 116; height: 28
                     visible: !window.searching && workspace.current !== ""
                     enabled: workspace.tasks.some(task => task.status !== "completed" && task.unread)
                     text: "Mark all as read"
@@ -704,13 +779,36 @@ ApplicationWindow {
                     Keys.onEnterPressed: click()
                     onClicked: workspace.markBoardChangesRead()
                 }
+                OpenTasks { objectName: "boardOpenTasks"; width: 120; height: 28 }
+            }
+            Flow {
+                visible: window.boardSplit && !window.searching && window.activeCount > 0
+                Layout.fillWidth: true
+                Layout.preferredHeight: implicitHeight
+                Layout.leftMargin: board.wideSplit ? 2 : 0
+                Layout.bottomMargin: 0
+                spacing: 2
+                Repeater {
+                    model: window.lanes
+                    ToolButton {
+                        id: laneCount
+                        required property var modelData
+                        background: Rectangle { radius: 4; color: laneCount.hovered ? window.surface : "transparent"; border.color: laneCount.activeFocus ? window.mint : "transparent" }
+                        readonly property int count: workspace.tasks.filter(row => row.status === modelData.id).length
+                        text: modelData.name + " " + count
+                        enabled: count > 0
+                        font.pixelSize: 11
+                        palette.buttonText: window.boardLaneId === modelData.id ? window.textColor : window.muted
+                        topPadding: 2; bottomPadding: 2
+                        padding: 2
+                        onClicked: window.boardLaneId = modelData.id
+                    }
+                }
                 Repeater {
                     model: window.boardSplit && !window.searching ? [-1, 1] : []
                     ToolButton {
                         id: laneArrow
                         required property int modelData
-                        Layout.row: 0
-                        Layout.column: modelData < 0 ? 4 : 5
                         background: Rectangle { radius: 4; color: laneArrow.hovered ? window.surface : "transparent"; border.color: laneArrow.activeFocus ? window.mint : "transparent" }
                         objectName: modelData < 0 ? "previousBoardLane" : "nextBoardLane"
                         contentItem: Item {
@@ -721,35 +819,12 @@ ApplicationWindow {
                                 source: laneArrow.modelData < 0 ? "qrc:/ergasis/review-left.svg" : "qrc:/ergasis/review-right.svg"
                             }
                         }
-                        Layout.preferredHeight: 27
-                        Layout.rightMargin: modelData < 0 ? -4 : board.wideSplit ? -3 : -11
+                        height: 22
                         Accessible.name: modelData < 0 ? "Previous column" : "Next column"
-                        Layout.preferredWidth: 24
+                        width: 20
                         enabled: modelData < 0 ? window.firstSplitLane > 0
                                                : window.firstSplitLane + window.splitLaneCount < window.splitLanes.length
                         onClicked: window.boardLaneId = window.splitLanes[window.firstSplitLane + modelData].id
-                    }
-                }
-            }
-            Flow {
-                visible: window.boardSplit && !window.searching && window.activeCount > 0
-                Layout.fillWidth: true
-                Layout.preferredHeight: implicitHeight
-                Layout.leftMargin: board.wideSplit ? 2 : 0
-                Layout.bottomMargin: board.wideSplit ? 11 : 5
-                spacing: 6
-                Repeater {
-                    model: window.activeLanes
-                    ToolButton {
-                        id: laneCount
-                        required property var modelData
-                        background: Rectangle { radius: 4; color: laneCount.hovered ? window.surface : "transparent"; border.color: laneCount.activeFocus ? window.mint : "transparent" }
-                        text: modelData.name + "  " + workspace.tasks.filter(row => row.status === modelData.id).length
-                        font.pixelSize: 11
-                        palette.buttonText: window.muted
-                        topPadding: 4; bottomPadding: 2
-                        padding: 3
-                        onClicked: window.boardLaneId = modelData.id
                     }
                 }
             }
@@ -803,6 +878,7 @@ ApplicationWindow {
             }
             Flickable {
                 id: columns
+                objectName: "boardColumns"
                 visible: !window.searching && window.activeCount > 0
                 Layout.fillWidth: true; Layout.fillHeight: true
                 Layout.topMargin: board.wideSplit ? -1 : 0
@@ -810,9 +886,8 @@ ApplicationWindow {
                 contentHeight: height
                 clip: true; flickableDirection: Flickable.HorizontalFlick
                 ScrollBar.horizontal: ScrollBar { policy: window.boardSplit ? ScrollBar.AlwaysOff : ScrollBar.AsNeeded }
-                onContentWidthChanged: if (window.boardSplit) contentX = 0
                 RowLayout {
-                    width: columns.contentWidth; height: columns.height; spacing: window.boardSplit ? 13 : 12
+                    width: columns.contentWidth; height: columns.height; spacing: 12
                     Repeater {
                         model: window.boardSplit
                             ? window.splitLanes.slice(window.firstSplitLane, window.firstSplitLane + window.splitLaneCount)
@@ -823,7 +898,10 @@ ApplicationWindow {
                             required property int index
                             readonly property bool insetFirstLane: board.wideSplit && index === 0
                             readonly property var rows: window.visibleTasks.filter(task => task.status === modelData.id)
-                            Layout.fillHeight: true; Layout.fillWidth: true; Layout.preferredWidth: 170
+                            Layout.fillHeight: true; Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                            Layout.preferredWidth: window.boardSplit ? (columns.width - (window.splitLaneCount - 1) * 12) / window.splitLaneCount : 170
+                            Layout.maximumWidth: window.boardSplit ? Layout.preferredWidth : Infinity
                             spacing: window.boardSplit ? 14 : 7
                             RowLayout {
                                 Layout.fillWidth: true
@@ -853,7 +931,7 @@ ApplicationWindow {
                                     topInset: badge.height / 2; rightInset: badge.width / 2
                                     rightPadding: padding + rightInset
                                     height: topInset + (window.boardSplit
-                                        ? Math.max(tileBody.implicitHeight + 24, window.drawerId === tile.modelData.id ? 192 : 154)
+                                        ? Math.max(tileBody.implicitHeight + 24, window.shownId === tile.modelData.id ? 192 : 154)
                                         : tileBody.implicitHeight + 24)
                                     padding: 12
                                     leftPadding: lane.insetFirstLane ? 14 : 12
@@ -874,8 +952,8 @@ ApplicationWindow {
                                     Keys.onUpPressed: focusRow(index - 1)
                                     Keys.onDownPressed: focusRow(index + 1)
                                     background: Rectangle {
-                                        radius: window.boardSplit ? 10 : 8; color: window.drawerId === tile.modelData.id ? "#211d1c" : tile.hovered ? "#242424" : window.panel
-                                        border.color: tile.activeFocus ? window.mint : window.drawerId === tile.modelData.id ? "#b44e4d" : window.edge
+                                        radius: window.boardSplit ? 10 : 8; color: window.shownId === tile.modelData.id ? "#211d1c" : tile.hovered ? "#242424" : window.panel
+                                        border.color: tile.activeFocus ? window.mint : window.shownId === tile.modelData.id ? "#b44e4d" : window.edge
                                     }
                                     ToolButton {
                                         id: badge
@@ -952,7 +1030,7 @@ ApplicationWindow {
                                         Label {
                                             Layout.fillWidth: true; visible: text.length > 0
                                             Layout.topMargin: window.boardSplit ? 0 : 5
-                                            color: window.drawerId === tile.modelData.id ? "#eab658" : window.muted
+                                            color: window.shownId === tile.modelData.id ? "#eab658" : window.muted
                                             font.pixelSize: 11
                                             text: [tile.modelData.due ? window.dateLabel(tile.modelData.due, window.boardSplit) : "",
                                                    ({normal:"Normal", high:"High", low:"Low"})[tile.modelData.level] || tile.modelData.level].filter(Boolean).join(" · ")
@@ -1042,53 +1120,108 @@ ApplicationWindow {
     Component {
         id: tableView
         ColumnLayout {
+            id: table
             objectName: "table"
-            spacing: 0
-            RowLayout {
-                Layout.fillWidth: true; Layout.preferredHeight: 32; spacing: 12
-                Label { text: "ID"; Layout.preferredWidth: 78; leftPadding: 10; color: window.muted }
-                Label { text: "Task"; Layout.fillWidth: true; color: window.muted }
-                Label { text: "Status"; Layout.preferredWidth: 125; color: window.muted }
-                Label { text: "Due date"; Layout.preferredWidth: 163; color: window.muted }
+            spacing: 8
+            readonly property bool compact: width < 380
+            Flow {
+                Layout.fillWidth: true; spacing: 8
+                ComboBox {
+                    id: dueControl
+                    objectName: "dueFilter"; width: 116; height: 28
+                    model: ["All", "With due", "No due"]; currentIndex: window.dueFilter
+                    displayText: "Due: " + currentText
+                    Accessible.name: "Filter by due date"
+                    contentItem: Label { text: dueControl.displayText; leftPadding: 10; rightPadding: 20 }
+                    indicator: Image { source: "qrc:/ergasis/review-down.svg"; x: dueControl.width - 18; anchors.verticalCenter: parent.verticalCenter }
+                    background: Rectangle { radius: 5; color: window.surface; border.color: dueControl.visualFocus ? window.mint : window.edge }
+                    onActivated: index => window.dueFilter = index
+                }
+                Action {
+                    visible: table.compact; objectName: "sortDueCompact"
+                    implicitWidth: 34; implicitHeight: 28
+                    text: window.dueAscending ? "↑" : "↓"; Accessible.name: "Sort by due date"
+                    labelColor: window.mint
+                    background: Rectangle { radius: 5; color: window.surface; border.color: parent.visualFocus ? window.mint : window.edge }
+                    onClicked: window.toggleDueSort()
+                }
+                OpenTasks { objectName: "tableOpenTasks"; width: 120; height: 28 }
             }
-            ListView {
+            Flickable {
+                id: tableScroll
+                objectName: "tableScroll"
                 Layout.fillWidth: true; Layout.fillHeight: true
-                clip: true; model: window.visibleTasks
-                ScrollBar.vertical: ScrollBar {}
-                delegate: TaskRow {
-                    required property var modelData
-                    objectName: "tableTask-" + modelData.id
-                    width: ListView.view.width; task: modelData
+                contentWidth: Math.max(width, 380); contentHeight: height
+                clip: true; flickableDirection: Flickable.HorizontalFlick
+                ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
+                ColumnLayout {
+                    width: tableScroll.contentWidth; height: tableScroll.height; spacing: 0
+                    Row {
+                        id: tableHeader
+                        readonly property var columns: window.tableMetrics(width)
+                        readonly property int inset: width >= 640 ? 12 : 6
+                        Layout.fillWidth: true; Layout.preferredHeight: 34
+                        Label { text: "ID"; width: tableHeader.columns.id; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
+                        Label { text: "Task"; width: tableHeader.columns.task; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
+                        Label { text: "Status"; width: tableHeader.columns.status; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
+                        Action {
+                            id: dueHeading
+                            objectName: "sortDue"; width: tableHeader.columns.due; height: parent.height
+                            text: "Due " + (window.dueAscending ? "↑" : "↓")
+                            Accessible.name: "Sort by due date"; enabled: !table.compact
+                            contentItem: Label { text: dueHeading.text; leftPadding: tableHeader.inset; color: window.muted }
+                            onClicked: window.toggleDueSort()
+                        }
+                    }
+                    ListView {
+                        id: rowsView
+                        objectName: "tableRows"
+                        Layout.fillWidth: true; Layout.fillHeight: true
+                        clip: true; model: window.tableRows
+                        ScrollBar.vertical: ScrollBar {}
+                        delegate: TaskRow {
+                            required property var modelData
+                            objectName: "tableTask-" + modelData.id
+                            width: ListView.view.width; task: modelData
+                        }
+                    }
                 }
             }
         }
     }
-    Component {
-        id: timelineView
-        ListView {
-            objectName: "timeline"
-            model: window.timeline; spacing: 3; clip: true
-            ScrollBar.vertical: ScrollBar {}
-            delegate: Loader {
-                id: entry
-                required property var modelData
-                width: ListView.view.width
-                sourceComponent: modelData.group ? dateHeading : timelineTask
-                Component {
-                    id: dateHeading
-                    Label {
-                        height: 36; text: "●   " + entry.modelData.label
-                        leftPadding: 10; color: window.mint; font.bold: true
-                    }
-                }
-                Component {
-                    id: timelineTask
-                    TaskRow {
-                        objectName: "timelineTask-" + entry.modelData.task.id
-                        task: entry.modelData.task; showDate: false
-                    }
-                }
+
+    Rectangle {
+        id: modalBackdrop
+        objectName: "modalBackdrop"
+        anchors.fill: parent
+        visible: window.modalDrawer
+        color: Qt.rgba(16 / 255, 16 / 255, 16 / 255, 0.54)
+        z: 4
+        MouseArea {
+            objectName: "modalDismissArea"
+            width: window.shownCard ? window.shownCard.x : 0
+            height: parent.height
+            acceptedButtons: Qt.LeftButton
+            preventStealing: true
+            property point pressPoint: Qt.point(0, 0)
+            property int pressGeneration: -1
+            property string pressProject: ""
+            property bool moved: false
+            onPressed: mouse => {
+                pressPoint = Qt.point(mouse.x, mouse.y)
+                pressGeneration = window.modalGeneration
+                pressProject = String(workspace.current)
+                moved = false
             }
+            onPositionChanged: mouse => {
+                if (pressed && (Math.abs(mouse.x - pressPoint.x) > Qt.styleHints.startDragDistance
+                                || Math.abs(mouse.y - pressPoint.y) > Qt.styleHints.startDragDistance)) moved = true
+            }
+            onClicked: mouse => {
+                if (!moved && containsMouse && pressGeneration === window.modalGeneration
+                    && pressProject === String(workspace.current)) window.dismissModal()
+            }
+            onWheel: wheel => { wheel.accepted = true }
         }
     }
 
@@ -1110,14 +1243,16 @@ ApplicationWindow {
                 target: workspace
                 function onChanged() { cardView.waitingChanges = workspace.taskChanges(cardView.taskId) }
             }
-            visible: pinned ? window.activeId === taskId : window.activeId === "" && window.drawerId === taskId
-            readonly property bool split: window.boardSplit && !pinned && !full
-            embedded: split
-            x: split ? window.boardPaneWidth : pinned || full ? (window.contentItem.width - width) / 2 : window.contentItem.width - width - 12
-            y: split ? 0 : pinned || full ? 13 : 53
-            width: split ? window.contentItem.width - window.boardPaneWidth
-                         : Math.min(window.contentItem.width - 24, full ? 1130 : pinned ? 864 : 620)
-            height: window.contentItem.height - y - (split ? 0 : 12)
+            visible: window.shownId === taskId
+            z: 5
+            embedded: false
+            docked: true
+            width: full ? (window.width >= 1200 ? window.width - sidebar.width : window.width)
+                        : (window.width >= 1200 ? Math.round(window.width * 0.49) : window.width - sidebar.width)
+            x: window.width - width
+            y: 0
+            height: window.contentItem.height
+            onHideRequested: window.hideCard(taskId)
             onPinRequested: window.pin(taskId)
             onCloseRequested: window.closeCard(taskId)
             onTaskRemoved: window.removeCard(taskId)

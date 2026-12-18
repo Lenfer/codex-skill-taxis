@@ -8,6 +8,7 @@
 #include <QFontInfo>
 #include <QGuiApplication>
 #include <QJsonArray>
+#include <QJSValue>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMimeData>
@@ -24,6 +25,7 @@
 #include <QStandardPaths>
 #include <QStyleHints>
 #include <QTest>
+#include <QWheelEvent>
 #include <QTemporaryDir>
 #include <QTextDocument>
 #include <QTextCursor>
@@ -621,7 +623,7 @@ void testTileModes(QQuickWindow *window, Workspace &workspace, const QDir &root,
         for (bool split : {false, true}) {
             if (split)
                 act(window, "showTask", id);
-            check(window->property("boardSplit").toBool() == split, "unexpected panel mode");
+            check(!window->property("boardSplit").toBool() && window->property("modalDrawer").toBool() == split, "D050 changed the underlay mode");
             auto *lane = needItem(scene, "boardLane-" + QString::fromUtf8(status));
             auto *tile = needItem(lane, "boardTask-" + id);
             testTileCounters(tile, id, "12", "4");
@@ -637,7 +639,7 @@ void testTileModes(QQuickWindow *window, Workspace &workspace, const QDir &root,
                       "missing, clipped or incorrectly styled tag");
             }
             if (status == "backlog" || status == "in_progress")
-                check((needItem(flow, "tileTag-СВ-32-2")->y() > 0) == split, "unexpected chip row");
+                check(needItem(flow, "tileTag-СВ-32-2")->y() == 0, "overlay unexpectedly wrapped chip row");
             if (status == "blocked")
                 check(needItem(flow, "tileTag-СВ-32-8")->y() > 0, "many tags must wrap");
             check(flow->mapToItem(tile, QPointF(0, flow->height())).y()
@@ -780,6 +782,11 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
                           && target->y() >= 0 && target->x() + target->width() <= target->parentItem()->width(),
                           "large badge outside hit area");
                 }
+                // D050 retains the underlay delegate; undo this synthetic width probe
+                // rather than relying on a split layout to reconstruct the item.
+                target->setProperty("text", QString::number(count));
+                QTest::qWait(40);
+                check(number->property("text").toString() == QString::number(count), "badge fixture did not restore count");
             }
             if (split)
                 act(window, "closeCard", "QA-004");
@@ -798,7 +805,8 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
     auto *draft = needItem(needItem(scene, "card-QA-001"), "caption");
     draft->setProperty("text", "Local draft");
     needItem(needItem(scene, "card-QA-001"), "commentEditor")->setProperty("text", "Private draft");
-    press(needItem(scene, "brandButton"));
+    act(window, "pin", "QA-001");
+    press(needItem(needItem(scene, "card-QA-001"), "hideTask"));
     check(needItem(scene, "sidebar")->isVisible() && needItem(scene, "card-QA-001")->property("pinned").toBool(),
           "brand failed to preserve the drawer as a tab");
     check(!needItem(scene, "events-QA-001")->isVisible(), "zero badge is visible");
@@ -818,20 +826,18 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
     QTest::qWait(150);
     check(window->property("activeId") == "QA-001" && workspace.taskChanges("QA-001").isEmpty()
           && draft->property("text") == "Local draft", "keyboard badge lost draft or missed pinned card");
-    press(needItem(scene, "brandButton"));
+    press(needItem(needItem(scene, "card-QA-001"), "hideTask"));
     act(window, "showTask", "QA-005");
     for (int width : {1360, 1024, 810}) {
         window->resize(width, width == 810 ? 550 : 850);
         capture(QString::number(width));
         const auto pos = button->mapToScene(QPointF());
-        const auto expected = width == 1360 ? QPointF(222, 22) : QPointF(20, 58);
-        const auto offset = pos - QPointF(0, 64) - expected;
-        check(qAbs(offset.x()) <= 1 && qAbs(offset.y()) <= 1,
-              qPrintable(QString("board action at %1, %2").arg(pos.x()).arg(pos.y())));
-        const auto arrow = needItem(scene, "previousBoardLane")->mapToScene(QPointF());
+        check(!button->isEnabled() && window->property("modalDrawer").toBool(),
+              "covered Board read action accessible under D050 overlay");
+        act(window, "closeCard", "QA-005");
         check(button->isEnabled() && button->size() == QSizeF(116, 28)
-              && (width == 1360 ? pos.x() + 116 <= arrow.x() : pos.y() >= arrow.y() + 27),
-              "board action geometry");
+              && button->mapToScene(QPointF()) == pos, "Board read action did not restore at identical position");
+        if (width != 810) act(window, "showTask", "QA-005");
     }
     const auto history = contents(path);
     // A regular file cannot be used as the parent directory of the settings file.
@@ -1013,7 +1019,11 @@ void testGallery(QQuickWindow *window, Workspace &workspace, const QDir &root, c
         auto *next = needItem(gallery, "nextScreenshot");
         auto *caption = needItem(gallery, "screenshotCaption");
         check(next->isVisible() == (count > 1), "single image navigation");
-        check(preview->width() == (width == 1024 ? 403 : 469), "gallery width");
+        const int expectedDrawer = width == 1024 ? 820 : 666;
+        // An 820 px overlay uses the existing two-column review grid.
+        const int expectedPreview = width == 1024 ? 403 : expectedDrawer - 48;
+        check(card->width() == expectedDrawer && preview->width() == expectedPreview,
+              qPrintable(QString("gallery width %1 in drawer %2").arg(preview->width()).arg(card->width())));
         check(count == 1 || caption->mapToScene(QPointF(0, caption->height())).y()
               <= next->mapToScene(QPointF()).y(), "caption overlaps controls");
         if (count > 1) {
@@ -1110,10 +1120,16 @@ void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root
     auto *popup = window->findChild<QObject *>("boardLinks");
     check(popup, "missing links popup");
     auto open = [&] { return popup->property("visible").toBool(); };
-    act(window, "showTask", "СВ-24");
+    auto *columns = needItem(scene, "boardColumns");
+    const auto revealReviewLane = [&] {
+        columns->setProperty("contentX", qMax(0.0, columns->property("contentWidth").toReal() - columns->width()));
+        QTest::qWait(120);
+        check(!window->property("modalDrawer").toBool(), "links require the unblocked board");
+    };
     for (int width : {1360, 1024}) {
         window->resize(width, 850);
         QTest::qWait(200);
+        revealReviewLane();
         auto *tile = needItem(scene, "boardTask-СВ-24");
         auto *left = needItem(tile, "linksLeft-СВ-24");
         auto *right = needItem(tile, "linksRight-СВ-24");
@@ -1169,11 +1185,13 @@ void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root
     QTest::keyClick(window, Qt::Key_Return);
     QTest::qWait(180);
     check(window->property("drawerId").toString() == "СВ-26", "open completed child via keyboard");
-    act(window, "showTask", "СВ-24");
+    act(window, "closeCard", "СВ-26");
+    revealReviewLane();
     click(needItem(scene, "linksLeft-СВ-24"));
     click(needItem(scene, "linkTarget-СВ-12"));
     check(window->property("drawerId").toString() == "СВ-12", "open parent via mouse");
-    act(window, "showTask", "СВ-24");
+    act(window, "closeCard", "СВ-12");
+    revealReviewLane();
     click(needItem(scene, "linksRight-СВ-24"));
     const auto index = root.filePath("ergasis.yaml");
     replace(index, contents(index).replace("  СВ-26: ergasis/СВ-26.yaml\n", ""));
@@ -1183,7 +1201,7 @@ void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root
     check(open() && !deleted->isEnabled(), "removed target still active");
     capture("deleted");
     click(deleted);
-    check(window->property("drawerId").toString() == "СВ-24", "deleted target changed selection");
+    check(window->property("drawerId").toString().isEmpty(), "deleted target opened a card");
     QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, QPoint(650, 90));
     check(!open(), "click outside did not close");
     const auto file = root.filePath("ergasis/СВ-24.yaml");
@@ -1203,8 +1221,16 @@ void testBoardLinks(QQuickWindow *window, Workspace &workspace, const QDir &root
     check(list->property("currentIndex").toInt() == 6 && list->property("contentY").toReal() > 0, "last child");
     capture("scroll");
     QTest::keyClick(window, Qt::Key_Escape);
+    // The full-width board has shorter tiles than the former split view. Populate enough
+    // wrapped tags to put the following linked tile near the lower edge of the viewport.
+    replace(file, contents(file).replace("tags: [LongUnbrokenTagName]",
+            "tags: [LongUnbrokenTagName, Финансы, Отчётность, Согласование, Продажи, "
+            "Планирование, Документация, Проверка, Остатки, Бухгалтерия, Архив, Сводка, "
+            "Поступления, Выручка, Контроль, Результаты, Накладные, Реестр, Склад, Май]"));
+    workspace.refresh();
     window->resize(1024, 550);
-    QTest::qWait(150);
+    QTest::qWait(250);
+    revealReviewLane();
     auto *lower = needItem(scene, "linksRight-СВ-2026-00000037");
     // Wrapped tags change the preceding tile's height. Reveal the button near the bottom edge.
     auto *lane = needItem(scene, "boardLane-in_review");
@@ -1276,6 +1302,8 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
     qInfo("PASS session, legacy, planning, mirrored links and journal recovery");
 }
 
+#include "workspace_shell.hpp"
+
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
@@ -1284,11 +1312,11 @@ int main(int argc, char **argv)
         const bool boardRead = args.value(3) == "--board-read" || args.value(3) == "--board-restart";
         const bool gallery = args.value(3).startsWith("--gallery");
         // Exercise keyboard navigation independently of the Mac user's text-fields-only setting.
-        if (boardRead || gallery || args.value(3) == "--links-preview")
+        if (boardRead || gallery || args.value(3) == "--links-preview" || args.value(3) == "--workspace-shell")
             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
         check(args.size() == 3 || (args.size() == 4
             && (boardRead || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
-                || args[3] == "--links-preview" || args[3] == "--review-preview")), "test usage");
+                || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--workspace-shell")), "test usage");
         const QDir root(args[1]);
         const QDir shots(args[2]);
         if (boardRead) {
@@ -1309,6 +1337,10 @@ int main(int argc, char **argv)
         check(!engine.rootObjects().isEmpty(), "can't load production QML");
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().front());
         check(window, "no production window");
+        if (args.value(3) == "--workspace-shell") {
+            testWorkspaceShell(window, shots);
+            return 0;
+        }
         if (boardRead) {
             testBoardRead(window, workspace, root, shots, args[3] == "--board-restart");
             return 0;
@@ -1337,7 +1369,7 @@ int main(int argc, char **argv)
         QTest::qWait(300);
         check(needItem(scene, "boardButton")->property("text").toString() == "Board"
               && needItem(scene, "tableButton")->property("text").toString() == "Table"
-              && needItem(scene, "timelineButton")->property("text").toString() == "Timeline",
+              && !item(scene, "timelineButton"),
               "view switcher is not English");
         auto *projectPicker = window->findChild<QObject *>("projectPicker");
         check(projectPicker && projectPicker->property("title").toString() == "Open project folder"
@@ -1354,15 +1386,15 @@ int main(int argc, char **argv)
         check(window->grabWindow().save(shots.filePath("board.png")), "board capture");
         auto *brand = needItem(scene, "brandButton");
         auto *logo = brand->property("contentItem").value<QQuickItem *>();
-        check(logo && logo->mapToScene(QPointF()) == QPointF(19, 13)
+        check(logo && logo->mapToScene(QPointF()) == QPointF(55, 12)
               && logo->property("paintedWidth").toReal() == 138
               && logo->property("paintedHeight").toReal() == 38, "Ergasis logo did not load at 138 x 38");
         act(window, "showTask", "TX-001");
         auto *splitCard = needItem(scene, "card-TX-001");
-        for (const auto [width, pane] : {std::pair{1024, 228}, std::pair{1360, 412}}) {
+        for (const auto [width, pane] : {std::pair{1024, 820}, std::pair{1360, 666}}) {
             window->resize(width, 850);
             QTest::qWait(180);
-            check(splitCard->x() == pane && splitCard->width() == width - pane, "review drawer geometry");
+            check(splitCard->x() == width - pane && splitCard->width() == pane && splitCard->y() == 0 && splitCard->height() == 850, "D050 drawer geometry");
             check(window->grabWindow().save(shots.filePath(QString("split-%1.png").arg(width))), "split capture");
         }
         auto *closeTask = needItem(splitCard, "closeTask");
@@ -1387,23 +1419,30 @@ int main(int argc, char **argv)
         QTest::qWait(130);
         check(!item(scene, "tableTask-TX-001"), "search included review history");
         search->setProperty("text", "");
-        press(needItem(scene, "timelineButton"));
-        check(item(scene, "timelineTask-TX-001") && item(scene, "timelineTask-OS-005"), "dated and undated tasks not in timeline");
-        check(window->grabWindow().save(shots.filePath("timeline.png")), "timeline capture");
-        press(needItem(scene, "timelineTask-TX-001"));
+        check(item(scene, "tableTask-TX-001") && item(scene, "tableTask-OS-005"), "dated/undated tasks absent from table");
+        check(!item(scene, "timelineButton"), "Timeline remains navigable");
+        window->setProperty("dueFilter", 2);
+        check(QTest::qWaitFor([&] { return item(scene, "tableTask-TX-001") != nullptr; }), "undated task filtered out");
+        window->setProperty("dueFilter", 0);
+        press(needItem(scene, "sortDue"));
+        check(!window->property("dueAscending").toBool(), "Due direction did not toggle");
+        check(window->grabWindow().save(shots.filePath("due-table.png")), "Due table capture");
+        press(needItem(scene, "tableTask-TX-001"));
         auto *oldCard = needItem(scene, "card-TX-001");
         check(oldCard->isVisible() && oldCard->property("ready").toBool(), "old card not loaded");
         check(needItem(oldCard, "taskType")->property("text").toString().isEmpty(), "legacy card acquired a type");
         check(contents(root.filePath("ergasis/TX-001.yaml")) == oldYaml, "read-only open rewrote original YAML");
         act(window, "pin", "TX-001");
         check(oldCard->property("pinned").toBool(), "card didn't enter tab");
-        press(brand);
+        press(needItem(oldCard, "hideTask"));
         check(window->property("activeId").toString().isEmpty() && oldCard->property("pinned").toBool(),
               "brand button did not return to the project while keeping the tab");
         act(window, "selectTab", "TX-001");
         act(window, "showTask", "OS-005");
         auto *reviewCard = needItem(scene, "card-OS-005");
-        check(reviewCard->isVisible() && !oldCard->isVisible(), "separate task tabs did not switch");
+        check(reviewCard->isVisible() && !oldCard->isVisible() && !reviewCard->property("pinned").toBool(),
+              "ordinary task opened from pinned context must not pin itself");
+        act(window, "pin", "OS-005");
 
         auto *controller = reviewCard->property("controller").value<CardController *>();
         check(controller, "missing card controller");
@@ -1847,7 +1886,10 @@ int main(int argc, char **argv)
         const auto secondIndex = secondProject.filePath("ergasis.yaml");
         replace(secondIndex, "schema_version: 1\nproject: {name: Second, prefix: SP}\nnext_number: 1\ntasks: {}\n");
         const auto secondFolder = QUrl::fromLocalFile(secondProject.path());
-        check(workspace.openProject(secondFolder) && workspace.tasks().isEmpty(), "tasks leaked across project switch");
+        if (!window->property("shownId").toString().isEmpty())
+            act(window, "closeCard", window->property("shownId"));
+        act(window, "openProject", secondFolder);
+        check(workspace.tasks().isEmpty(), "tasks leaked across project switch");
         press(brand);
         auto *empty = needItem(scene, "emptyBoardTitle");
         check(empty->isVisible() && empty->property("text") == "No tasks yet", "empty project guidance");
@@ -1908,7 +1950,7 @@ int main(int argc, char **argv)
               && restored.projects().size() == 2, "project selection did not survive restart");
         exerciseMaintenance(window, shots);
         qInfo("PASS native mirrored links, cycle rejection, deletion refusal, confirmed ownership-safe deletion and journal recovery");
-        qInfo("PASS split widths, project isolation, board/table/timeline, search, old YAML and files, tabs, field merge, review, and change sets");
+        qInfo("PASS split widths, project isolation, board/table/Due, search, old YAML and files, tabs, field merge, review, and change sets");
         return 0;
     } catch (const std::exception &error) {
         qCritical("FAIL %s", error.what());

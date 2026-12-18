@@ -1,0 +1,172 @@
+{
+  "scrim": {
+    "id": "aa4089db-8bf9-803a-8009-1e094359588b",
+    "name": "Modal backdrop · 54%",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09433d557b",
+    "w": 1360,
+    "h": 850
+  },
+  "dialog": {
+    "id": "aa4089db-8bf9-803a-8009-1e09437a51c0",
+    "name": "Confirm · Discard changes",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09435add55",
+    "w": 310,
+    "h": 146
+  },
+  "table-1360-pinned": {
+    "id": "aa4089db-8bf9-803a-8009-1e09449b007b",
+    "name": "Task details · table-1360-pinned",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09437c706d",
+    "w": 666,
+    "h": 850,
+    "toolbar": [
+      666,
+      57,
+      623,
+      "5aaf6a70-6328-807c-8009-1ddd6a379c76"
+    ]
+  },
+  "table-1360-ordinary": {
+    "id": "aa4089db-8bf9-803a-8009-1e09460fb901",
+    "name": "Task details · table-1360-ordinary",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09449eb54b",
+    "w": 666,
+    "h": 850,
+    "toolbar": [
+      666,
+      57,
+      623,
+      "5aaf6a70-6328-807c-8009-1ddd6af755f3"
+    ]
+  },
+  "table-1024-pinned": {
+    "id": "aa4089db-8bf9-803a-8009-1e0997ff0ae4",
+    "name": "Task details · table-1024-pinned",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09969b80fd",
+    "w": 820,
+    "h": 850,
+    "toolbar": [
+      820,
+      57,
+      777,
+      "5aaf6a70-6328-807c-8009-1ddd6a379c76"
+    ]
+  },
+  "table-1024-ordinary": {
+    "id": "aa4089db-8bf9-803a-8009-1e0999e61b9c",
+    "name": "Task details · table-1024-ordinary",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e0998036a62",
+    "w": 820,
+    "h": 850,
+    "toolbar": [
+      820,
+      57,
+      777,
+      "5aaf6a70-6328-807c-8009-1ddd6af755f3"
+    ]
+  },
+  "table-810-pinned": {
+    "id": "aa4089db-8bf9-803a-8009-1e099c528c48",
+    "name": "Task details · table-810-pinned",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e0999eabf5b",
+    "w": 606,
+    "h": 550,
+    "toolbar": [
+      606,
+      57,
+      563,
+      "5aaf6a70-6328-807c-8009-1ddd6a379c76"
+    ]
+  },
+  "table-810-ordinary": {
+    "id": "aa4089db-8bf9-803a-8009-1e09a1d3e56c",
+    "name": "Task details · table-810-ordinary",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09a05f64c9",
+    "w": 606,
+    "h": 550,
+    "toolbar": [
+      606,
+      57,
+      563,
+      "5aaf6a70-6328-807c-8009-1ddd6af755f3"
+    ]
+  },
+  "table-1360-pinned-expand": {
+    "id": "aa4089db-8bf9-803a-8009-1e09a3b2eaf1",
+    "name": "Task details · table-1360-pinned-expand",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09a1d81670",
+    "w": 1112,
+    "h": 850,
+    "toolbar": [
+      1112,
+      57,
+      1069,
+      "5aaf6a70-6328-807c-8009-1ddd6a379c76"
+    ]
+  },
+  "table-1024-pinned-expand": {
+    "id": "aa4089db-8bf9-803a-8009-1e09a61c9575",
+    "name": "Task details · table-1024-pinned-expand",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09a3b7937a",
+    "w": 1024,
+    "h": 850,
+    "toolbar": [
+      1024,
+      57,
+      981,
+      "5aaf6a70-6328-807c-8009-1ddd6a379c76"
+    ]
+  },
+  "table-810-pinned-expand": {
+    "id": "aa4089db-8bf9-803a-8009-1e09ae2aaa24",
+    "name": "Task details · table-810-pinned-expand",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09acb378f7",
+    "w": 810,
+    "h": 550,
+    "toolbar": [
+      810.0000000000001,
+      57,
+      767,
+      "5aaf6a70-6328-807c-8009-1ddd6a379c76"
+    ]
+  },
+  "table-810-pinned-scroll": {
+    "id": "aa4089db-8bf9-803a-8009-1e09b01a4eff",
+    "name": "Task details · table-810-pinned-scroll",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09ae2f2978",
+    "w": 606,
+    "h": 550,
+    "toolbar": [
+      606,
+      57,
+      563,
+      "5aaf6a70-6328-807c-8009-1ddd6a379c76"
+    ]
+  },
+  "board-1360-other": {
+    "id": "aa4089db-8bf9-803a-8009-1e09b1c57b12",
+    "name": "Task details · board-1360-other",
+    "path": "Ergasis / TX-050 / D050",
+    "board": "aa4089db-8bf9-803a-8009-1e09b01fb26f",
+    "w": 666,
+    "h": 850,
+    "toolbar": [
+      666,
+      57,
+      623,
+      "5aaf6a70-6328-807c-8009-1ddd6af755f3"
+    ]
+  }
+}
