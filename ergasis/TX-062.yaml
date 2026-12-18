@@ -1,0 +1,70 @@
+type: task
+tags:
+  - git
+id: TX-062
+caption: Добавить оставшиеся материалы и отправить dev в origin
+description: Включить 15 исходников и вариантов иллюстраций и 9 снимков Маяка. Проверить диапазон и отправить dev в origin/dev без переписывания истории. Сверить SHA.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-18T15:38:48Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T15:39:01Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T15:39:02Z
+    - actor: Codex
+      action: review_requested
+      at: 2026-12-18T15:40:14Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-18T15:44:45Z
+      detail: Владелец принял раунд 1 в чате и разрешил включить оба файла учёта. 24 файла в 44ccd32, слияние и проверенный origin/dev 832babb. Решение записал Codex.
+git:
+  branch: codex/task/TX-062
+comments:
+  - id: a1993833-ea83-436d-8ff2-49f437bffa03
+    actor: ИИ
+    at: 2026-12-18T15:39:02Z
+    body: Рабочая ветка codex/task/TX-062 создана от dev ec9ce16. Владелец поручил включить все оставшиеся untracked и отправить dev в origin.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Проверены все 24 исходных untracked-файла. Включаем 15 иллюстраций и 9 снимков технического задания без правок. Для закрытия TX-062 в репозитории нужны также индекс и карточка.\n\nТехнически принял Codex на macOS. Сверены хеши снимков и форматы графики, просмотрены 10 исходящих коммитов, проверены сигнатуры секретов. Проверка пакета и 18 тестов пройдены. Полный релизный прогон не выполнялся. SSH dry-run прошёл со строгой проверкой ключа GitHub.\n\ncodex/task/TX-062 от dev ec9ce16, назначение dev, затем обычная отправка в origin/dev от 895136b с проверкой удалённого SHA.\n\nЗа текущую цель · 1 мин 30 с · 8218 токенов"
+    requested_by: Codex
+    requested_at: 2026-12-18T15:40:14Z
+    files:
+      design/assets/taxis-before-after.png: c50bdc840935261bf1db1905fff1ba815f2018e55772a84f9f06a8327f4cc691
+      design/assets/taxis-project.svg: e42b1d83c8265b5ac79a0d6a6a6c401c5b5fac655f64725ebb7006c8abdf1a54
+      design/assets/taxis-structure-04.jpg: 72c75e1a96e95b3054c7ecb56a1864caf701d666415ec37e6b19f4241e60108a
+      design/assets/taxis-structure-04.svg: 882b94361c1af43a91ba5e6d4148dafb624983507f1a08fe788d58531a145ef4
+      design/assets/taxis-structure-05.jpg: 3ff2611d15afa877122719a46c8eb63b100e0304503c821186470559510f87b1
+      design/assets/taxis-structure-05.svg: 8a4fd74487d7d61517016d47f924f9c55ffb19b004c16ba4988e1dcb34173c2a
+      design/assets/taxis-structure-06.jpg: e2406ee6eb814763c8a95e247d397b28a96117ac8d674071eddaf4c6cd41d0e9
+      design/assets/taxis-structure-06.svg: 3ea6bea1e79064e8a782d5d52418fb5cd75a0cbe37b89f533a77271f6ff12de3
+      design/assets/taxis-structure-07.jpg: fe37bdaa9fbbea0ca91a436246f907e57012b0265cc7a404ffd923194369913e
+      design/assets/taxis-structure-07.svg: ec490bfb0c9b900637c11e864444e9a08042d503ccd612552c4451e56a671b32
+      design/assets/taxis-structure-08.jpg: 8655eaa6c30f654897b1464bcc8911683109a123fe1d2474f0d4c1ef8adfa01d
+      design/assets/taxis-structure-08.svg: 414b5aac921ccae91b6ec31997900fa94c4a2291afb1747f0797560d470c16fe
+      design/assets/taxis-structure.jpg: 854c65e618c139b15f6ff2acf3970ab3754cbda6f988484f1bdbcc6f2c4fbf3c
+      design/assets/taxis-structure.svg: 51c15fe60e7f308935b814a3caf37c2fe433a8d28f6b5d809516b0beefd6aa89
+      design/assets/taxis-workflow.svg: b3041d74122c49c949827662b62e500a781e0aed7a1d9ca4fabc972bfa22264c
+      memory/versions/0a29ee08ce211f17041da444e6d2dabb467c59ac: 8988908f3018d826a3a8c2bbbc0da9293fb87faf6bb0ff6203608256c8870a0e
+      memory/versions/1f979bd1ca6af4648b3fec5b987382781f093502: 0d7f40f9582a6e616ab0f560f2dca7a292449e979be6e2f11b078431156b33d3
+      memory/versions/9662d126171c5cd7235574d532245b68d4350025: 662465ded471dc4c43812dac24659276a157aa027b70ac721d9579270ac09734
+      memory/versions/a2860b729a8240d0e1c5b2898549810c392e064e: c5e4afb32b48ee4a4f572cb7fb4f190f6d849216d414aba49acbf97fe51c9e13
+      memory/versions/c268d5da597f891961378be17fabb8d4f1599e77: bdd6b9f7a6f22c4aa95ef0dd416fdb6c382c50a0260b54f37c5de2d02b86079b
+      memory/versions/c634aac6bc8f28913a8494cec7ae2da35659be9e: 8acef567a55a082ff1186a77426331d68cce788e9ef43f5e42597bd2e5a57da6
+      memory/versions/e5409d2f85efe9c07d2abc98ea4836b436b922b3: f061c39dc188c3d1dd457db3a73f2dec2a7ea87ada4377ba97f48b0d10e2c531
+      memory/versions/e90a850cfbf877e08f0a162e862dc12f2c27bf6a: fe20c0afd98cd2eef669c6b743fe5563aadc45131d519c62fd6d54e722fa7bc8
+      memory/versions/f27176a689639795d1ac1d1908163c8e340b16e8: 6822c7bffb7eb82c2e5ad3da6825993daff04230b8c2003f358552c6f3d7e74b
+    report_format: markdown-v1
+    report_sha256: 876974b549da8e5a38ac29d0a89d9cd6fe284f551c9ef9fc0dc354df26b0997b
+    decision_by: Владелец
+    decision_at: 2026-12-18T15:44:45Z
+    note: Владелец принял раунд 1 в чате и разрешил включить оба файла учёта. 24 файла в 44ccd32, слияние и проверенный origin/dev 832babb. Решение записал Codex.
