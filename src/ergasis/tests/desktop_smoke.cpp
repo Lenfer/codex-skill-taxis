@@ -780,6 +780,8 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
                           && target->y() >= 0 && target->x() + target->width() <= target->parentItem()->width(),
                           "large badge outside hit area");
                 }
+                // Restore the synthetic counter before the next mode; lane delegates now persist.
+                target->setProperty("text", QString::number(count));
             }
             if (split)
                 act(window, "closeCard", "QA-004");
@@ -1276,6 +1278,8 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
     qInfo("PASS session, legacy, planning, mirrored links and journal recovery");
 }
 
+#include "board_scroll.hpp"
+
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
@@ -1288,7 +1292,7 @@ int main(int argc, char **argv)
             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
         check(args.size() == 3 || (args.size() == 4
             && (boardRead || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
-                || args[3] == "--links-preview" || args[3] == "--review-preview")), "test usage");
+                || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--board-scroll" || args[3] == "--board-scroll-edges")), "test usage");
         const QDir root(args[1]);
         const QDir shots(args[2]);
         if (boardRead) {
@@ -1309,6 +1313,14 @@ int main(int argc, char **argv)
         check(!engine.rootObjects().isEmpty(), "can't load production QML");
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().front());
         check(window, "no production window");
+        if (args.value(3) == "--board-scroll-edges") {
+            testImmediateScrollAndEmptyLanes(window, workspace, root);
+            return 0;
+        }
+        if (args.value(3) == "--board-scroll") {
+            testBoardScroll(window, workspace, root, shots);
+            return 0;
+        }
         if (boardRead) {
             testBoardRead(window, workspace, root, shots, args[3] == "--board-restart");
             return 0;
