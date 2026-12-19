@@ -463,25 +463,19 @@ ApplicationWindow {
             anchors.verticalCenter: parent.verticalCenter
         }
     }
-    component Unread: Rectangle {
-        id: unreadDot
-        property bool unread: false
-        width: 8; height: 8; radius: 4
-        visible: unread
-        color: "#83e6a9"
-        SequentialAnimation on opacity {
-            loops: Animation.Infinite
-            running: unread && visible && !workspace.reducedMotion
-            NumberAnimation { from: 1; to: 0.55; duration: 950; easing.type: Easing.InOutSine }
-            NumberAnimation { from: 0.55; to: 1; duration: 950; easing.type: Easing.InOutSine }
-            onStopped: unreadDot.opacity = 1
-        }
-    }
     function tableMetrics(width) {
-        const id = width >= 640 ? 88 : 65
-        const status = width >= 640 ? Math.round(width * 0.20) : 79
-        const due = width >= 640 ? Math.round(width * 0.18) : 80
-        return {id: id, task: width - id - status - due, status: status, due: due}
+        const anchors = [
+            [476, 65, 84, 112, 84],
+            [574, 82, 80, 115, 98],
+            [788, 100, 96, 158, 134],
+            [1080, 100, 112, 216, 184]
+        ]
+        const upper = width <= 574 ? 1 : width <= 788 ? 2 : 3
+        const low = anchors[upper - 1], high = anchors[upper]
+        const fraction = Math.max(0, Math.min(1, (width - low[0]) / (high[0] - low[0])))
+        const [id, changes, status, due] = high.slice(1).map((value, index) =>
+            Math.round(low[index + 1] + (value - low[index + 1]) * fraction))
+        return {id: id, task: width - id - changes - status - due, changes: changes, status: status, due: due}
     }
     component TaskRow: ItemDelegate {
         id: row
@@ -493,6 +487,7 @@ ApplicationWindow {
         Keys.onReturnPressed: window.showTask(task.id)
         Keys.onEnterPressed: window.showTask(task.id)
         Accessible.name: task.id + " " + task.caption
+        Accessible.description: task.changeCount + " unread changes"
         background: Rectangle {
             color: row.hovered || row.activeFocus || window.shownId === row.task.id ? "#283344" : window.panel
             Rectangle { color: window.edge; anchors.bottom: parent.bottom; width: parent.width; height: 1 }
@@ -501,12 +496,34 @@ ApplicationWindow {
             spacing: 0
             Label { text: row.task.id; color: window.muted; width: row.columns.id; height: parent.height
                 leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
-            Item {
+            Label {
+                objectName: "tableCaption-" + row.task.id
                 width: row.columns.task; height: parent.height
-                Label { anchors { left: parent.left; right: unreadMark.left; verticalCenter: parent.verticalCenter }
-                    leftPadding: row.inset; rightPadding: 6; text: row.task.caption; elide: Text.ElideRight }
-                Unread { id: unreadMark; anchors.right: parent.right; anchors.rightMargin: 8
-                    anchors.verticalCenter: parent.verticalCenter; unread: row.task.unread }
+                leftPadding: row.inset; rightPadding: 6; text: row.task.caption
+                font.weight: Font.Medium; wrapMode: Text.Wrap; maximumLineCount: 2
+                elide: Text.ElideRight
+            }
+            Item {
+                width: row.columns.changes; height: parent.height
+                Rectangle {
+                    id: changesBadge
+                    objectName: "tableChanges-" + row.task.id
+                    property int count: row.task.changeCount
+                    anchors.centerIn: parent
+                    visible: count > 0; height: 18; radius: height / 2
+                    width: Math.max(height, Math.ceil(changesNumber.implicitWidth) + 10)
+                    color: window.accent
+                    Accessible.ignored: true
+                    Label {
+                        id: changesNumber
+                        objectName: "tableChangesNumber-" + row.task.id
+                        anchors.centerIn: parent
+                        text: changesBadge.count > 0 ? String(changesBadge.count).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : ""
+                        color: "#101010"; font.family: window.monoFontFamily
+                        font.pixelSize: 11; font.weight: Font.DemiBold
+                        Accessible.ignored: true
+                    }
+                }
             }
             Label { text: row.task.statusLabel; color: window.tones[row.task.status] || window.muted
                 width: row.columns.status; height: parent.height; leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
@@ -1139,7 +1156,7 @@ ApplicationWindow {
             id: table
             objectName: "table"
             spacing: 12
-            readonly property bool compact: width < 380
+            readonly property bool compact: width < 476
             Flow {
                 id: tableToolbar
                 Layout.fillWidth: true
@@ -1182,7 +1199,7 @@ ApplicationWindow {
                 id: tableScroll
                 objectName: "tableScroll"
                 Layout.fillWidth: true; Layout.fillHeight: true
-                contentWidth: Math.max(width, 380); contentHeight: height
+                contentWidth: Math.max(width, 476); contentHeight: height
                 clip: true; flickableDirection: Flickable.HorizontalFlick
                 ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
                 ColumnLayout {
@@ -1194,6 +1211,11 @@ ApplicationWindow {
                         Layout.fillWidth: true; Layout.preferredHeight: 34
                         Label { text: "ID"; width: tableHeader.columns.id; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
                         Label { text: "Task"; width: tableHeader.columns.task; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
+                        Label {
+                            objectName: "tableChangesHeader"
+                            text: "Changes"; width: tableHeader.columns.changes; height: parent.height
+                            horizontalAlignment: Text.AlignHCenter; color: window.muted
+                        }
                         Label { text: "Status"; width: tableHeader.columns.status; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
                         Action {
                             id: dueHeading
@@ -1208,7 +1230,28 @@ ApplicationWindow {
                         id: rowsView
                         objectName: "tableRows"
                         Layout.fillWidth: true; Layout.fillHeight: true
-                        clip: true; model: window.tableRows
+                        clip: true; model: []
+                        property string modelContext: ""
+                        function refreshRows() {
+                            const next = window.tableRows
+                            const context = JSON.stringify([String(workspace.current), search.text.trim().toLocaleLowerCase(),
+                                window.dueFilter, window.dueAscending])
+                            const preserve = modelContext === context && model.length === next.length
+                                && model.every((task, index) => task.id === next[index].id)
+                            const previousIndex = currentIndex, previousY = contentY
+                            modelContext = context
+                            model = next
+                            if (preserve) {
+                                currentIndex = previousIndex
+                                forceLayout()
+                                contentY = Math.max(originY, Math.min(previousY, originY + Math.max(0, contentHeight - height)))
+                            }
+                        }
+                        Component.onCompleted: refreshRows()
+                        Connections {
+                            target: window
+                            function onTableRowsChanged() { rowsView.refreshRows() }
+                        }
                         ScrollBar.vertical: ScrollBar {}
                         delegate: TaskRow {
                             required property var modelData
