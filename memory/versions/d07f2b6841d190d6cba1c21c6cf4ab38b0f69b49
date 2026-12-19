@@ -1,0 +1,88 @@
+type: feature
+tags:
+  - Эргазис
+  - Доска
+  - UI
+id: TX-049
+caption: Разрешить ручное перетаскивание карточек только из Backlog в Planned
+description: "## Сценарий владельца\nСейчас перетаскивание карточки мышью не меняет колонку. Владелец хочет вручную собрать план из бэклога и затем отдельно поручить ИИ в чате взять запланированные задачи в работу.\n\n## Правило\nЕдинственный разрешённый ручной перенос между колонками — Backlog → Planned. Он меняет статус одной задачи и сам по себе не запускает работу ИИ.\n\nВ рамках этого сценария дальнейшие переходы выполняет ИИ по действующим правилам. Это старт из Planned в In Progress, фиксация причины блокировки (Blocked), передача из In Progress в In Review, затем завершение (Completed) или возврат в In Progress по решению владельца. Сохранить проверки зависимостей и приёмки. Перетаскивание не заменяет решение владельца.\n\n## Критерии приёмки\n- При перетаскивании карточки из Backlog обозначить Planned как единственную доступную цель. После отпускания над ней карточка один раз переходит в Planned, изменение сохраняется после повторного открытия доски и видно через ergasis-cli find --status planned.\n- Проверить прямой перенос Backlog → In Progress, обратный Planned → Backlog и все прочие пары колонок. Ни один такой жест не меняет данные, историю, исполнителя или порядок карточек.\n- При отмене, отпускании вне цели или ошибке сохранения карточка остаётся на исходном месте. При ошибке показать причину. Обычный клик открывает карточку без переноса.\n\nОбъём задачи ограничен перетаскиванием на доске. Пакетный запуск задач из чата и изменение прав других команд сюда не входят."
+status: in_review
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-17T08:53:33Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-17T08:53:35Z
+      detail: Planned
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-066 · TX-049
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T16:06:10Z
+      detail: TX-049 · TX-044
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:58:19Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:58:19Z
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T17:31:06Z
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T20:22:49Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-18T20:55:26Z
+      detail: 1
+links:
+  parent: TX-066
+  depends_on:
+    - TX-044
+git:
+  branch: codex/feature/TX-049
+comments:
+  - id: 93f4bf2a-ffaa-4ea0-9a62-1c543f60e0d3
+    actor: ИИ
+    at: 2026-12-18T16:58:19Z
+    body: Ветка codex/feature/TX-049 от codex/feature/TX-066 c839ea6. TX-044 завершена, повторные проверки родителя прошли.
+  - id: 935c9a01-cc3e-47da-8892-fd262285d58b
+    actor: Владелец
+    at: 2026-12-18T17:31:06Z
+    body: Дизайн первого варианта не принят. Убрать историю и подпись Drop to plan. Отступы внутри обводки Planned увеличить, чтобы текст заголовка не прилегал к контуру. Индикацию невозможного переноса переработать в стандартное понятное состояние курсора. Весь изменяемый интерфейс повторно вычитать по Design.
+  - id: a85ab109-8e70-4a76-bb90-6516d584e358
+    actor: Владелец
+    at: 2026-12-18T20:22:49Z
+    body: Переходный дизайн TX-049 в Penpot принят для реализации. Итоговая общая шапка синхронизируется в TX-050; итоговая приёмка кода отдельно.
+reviews:
+  - round: 1
+    state: pending
+    summary: Раунд 1 · 80 проверенных файлов. Только Backlog→Planned, 25 пар, границы и отмена, нативная 810, SC008 и SC051 scroll anchors, Goldfish LGTM. 19 групп в полном прогоне с перестройкой бинарника; точные финальные целевые тесты PASS. Ветка codex/feature/TX-049 → codex/feature/TX-066. Новую общую оболочку переносим в TX-050 отдельно.
+    requested_by: ИИ
+    requested_at: 2026-12-18T20:55:26Z
+    files:
+      ergasis/TX-049/result.md: e109b20be87138718fa6d6bad8710f35c25e04eef51473b2d6154daa2feb86a5
+      ergasis/TX-049/goldfish.md: c5544c0193a93eba420d8d1050dfbd322140cc8818fa35cd7213dd19cc59c731
+      ergasis/TX-049/manifest.sha256: f9dae56ff6e77a7e5d468067b650dac68b91013b0b496f66b5cd3f48c4fd29d4
+      ergasis/TX-049/review.patch: 5fb686ad74a872c3d01b3157b8676008b325cb0bc03f7cc2b6f0b2150df03551
+      ergasis/TX-049/tx049-exact-final.log: 289cf7cc1102295b370a73c2ed90f0ce60503b37b2390195fe47d3495a9330ad
+      ergasis/TX-049/tx049-scroll-drag-final.log: 96dae963b6b7ed0003e01ab58421fa52017fc6ab70ba8fcd5b6ebe446de55ed0
+      ergasis/TX-049/tx049-full-final.log: 694a15de5978b9eba5c9f3cfaa65507f14c4efbf065aca2945ea5b1303f98620
+      ergasis/TX-049/TX-049-round-1-1.png: 043ad257b205888185dc4f2f442f9f159ffeb6974380997545ce2297f6ad54ed
+      ergasis/TX-049/TX-049-round-1-2.png: 52452a591c3d095271aac9eb8f5cba9ea298500851cb9262dcd480100bb4cb0b
+      ergasis/TX-049/TX-049-round-1-3.png: 7a5a92e1acfb6c06db6ec8363ae71835fe1cc8bf60d5dff05b9ce15011f25089
+    screenshots:
+      - path: ergasis/TX-049/TX-049-round-1-1.png
+        caption: Цель Planned
+      - path: ergasis/TX-049/TX-049-round-1-2.png
+        caption: Узкий сплит
+      - path: ergasis/TX-049/TX-049-round-1-3.png
+        caption: Минимум и пустая Planned
+    report_format: markdown-v1
+    report_sha256: a65b8c75c23d9f1c1de42f5f327ce9a9cd06bfbd009e0b8bbc54f5b92e62d185

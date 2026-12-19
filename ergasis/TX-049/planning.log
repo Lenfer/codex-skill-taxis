@@ -1,0 +1,31 @@
+qt.qpa.fonts: Populating font family aliases took 90 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS horizontal clipped Planned and restored hit target
+invalid planning "PD-001" "backlog"
+invalid planning "PD-001" "in_progress"
+invalid planning "PD-001" "blocked"
+invalid planning "PD-001" "in_review"
+invalid planning "PD-007" "backlog"
+invalid planning "PD-007" "planned"
+invalid planning "PD-007" "in_progress"
+invalid planning "PD-007" "blocked"
+invalid planning "PD-007" "in_review"
+invalid planning "PD-004" "backlog"
+invalid planning "PD-004" "planned"
+invalid planning "PD-004" "in_progress"
+invalid planning "PD-004" "blocked"
+invalid planning "PD-004" "in_review"
+invalid planning "PD-006" "backlog"
+invalid planning "PD-006" "planned"
+invalid planning "PD-006" "in_progress"
+invalid planning "PD-006" "blocked"
+invalid planning "PD-006" "in_review"
+invalid planning "PD-005" "backlog"
+invalid planning "PD-005" "planned"
+invalid planning "PD-005" "in_progress"
+invalid planning "PD-005" "blocked"
+invalid planning "PD-005" "in_review"
+PASS board planning gestures and atomic backend
+qt.qpa.fonts: Populating font family aliases took 94 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+"boardLane-backlog" expected "EP-001" 0 actual "EP-001" 0
+final focus "boardHeading" window active true
+PASS minimum empty Planned, last Backlog, preserved draft and focus

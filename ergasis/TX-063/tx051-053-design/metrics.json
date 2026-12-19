@@ -1,0 +1,338 @@
+{
+  "01-board-seven": {
+    "stage": 51,
+    "width": 1360,
+    "height": 850,
+    "pane": 1112,
+    "divider": 88,
+    "active": 7,
+    "query": "",
+    "due": "All",
+    "sort": "↑",
+    "rows": 7,
+    "project_unread": 6,
+    "completed_unread": 0,
+    "selected": "",
+    "layout": null
+  },
+  "02-table-seven": {
+    "stage": 51,
+    "width": 1360,
+    "height": 850,
+    "pane": 1112,
+    "divider": 88,
+    "active": 7,
+    "query": "",
+    "due": "All",
+    "sort": "↑",
+    "rows": 8,
+    "project_unread": 6,
+    "completed_unread": 0,
+    "selected": "",
+    "layout": null
+  },
+  "03-board-empty": {
+    "stage": 51,
+    "width": 810,
+    "height": 550,
+    "pane": 606,
+    "divider": 88,
+    "active": 0,
+    "query": "",
+    "due": "All",
+    "sort": "↑",
+    "rows": 0,
+    "project_unread": 0,
+    "completed_unread": 0,
+    "selected": "",
+    "layout": null
+  },
+  "04-table-empty": {
+    "stage": 51,
+    "width": 810,
+    "height": 550,
+    "pane": 606,
+    "divider": 88,
+    "active": 0,
+    "query": "",
+    "due": "All",
+    "sort": "↑",
+    "rows": 0,
+    "project_unread": 0,
+    "completed_unread": 0,
+    "selected": "",
+    "layout": null
+  },
+  "05-changes": {
+    "stage": 52,
+    "width": 1360,
+    "height": 850,
+    "pane": 1112,
+    "divider": 88,
+    "active": 7,
+    "query": "",
+    "due": "All",
+    "sort": "↑",
+    "rows": 8,
+    "project_unread": 6,
+    "completed_unread": 0,
+    "selected": "",
+    "layout": {
+      "widths": [
+        100,
+        468,
+        112,
+        216,
+        184
+      ],
+      "visible": 1080,
+      "offset": 0,
+      "centers": [
+        276,
+        376,
+        888.0,
+        956,
+        1172
+      ],
+      "top": 100
+    }
+  },
+  "06-mark-all": {
+    "stage": 53,
+    "width": 1360,
+    "height": 850,
+    "pane": 1112,
+    "divider": 88,
+    "active": 7,
+    "query": "",
+    "due": "All",
+    "sort": "↑",
+    "rows": 8,
+    "project_unread": 6,
+    "completed_unread": 0,
+    "selected": "",
+    "layout": {
+      "widths": [
+        100,
+        468,
+        112,
+        216,
+        184
+      ],
+      "visible": 1080,
+      "offset": 0,
+      "centers": [
+        276,
+        376,
+        888.0,
+        956,
+        1172
+      ],
+      "top": 100
+    }
+  },
+  "07-due-scope": {
+    "stage": 53,
+    "width": 1024,
+    "height": 850,
+    "pane": 820,
+    "divider": 88,
+    "active": 7,
+    "query": "",
+    "due": "No due",
+    "sort": "↑",
+    "rows": 2,
+    "project_unread": 6,
+    "completed_unread": 0,
+    "selected": "",
+    "layout": {
+      "widths": [
+        100,
+        300,
+        96,
+        158,
+        134
+      ],
+      "visible": 788,
+      "offset": 0,
+      "centers": [
+        232,
+        332,
+        668.0,
+        728,
+        886
+      ],
+      "top": 100
+    }
+  },
+  "08-search-due": {
+    "stage": 53,
+    "width": 1360,
+    "height": 850,
+    "pane": 412,
+    "divider": 126,
+    "active": 7,
+    "query": "TX-0",
+    "due": "With due",
+    "sort": "↓",
+    "rows": 6,
+    "project_unread": 6,
+    "completed_unread": 0,
+    "selected": "TX-059",
+    "layout": {
+      "widths": [
+        65,
+        93,
+        63,
+        79,
+        80
+      ],
+      "visible": 380,
+      "offset": 0,
+      "centers": [
+        270,
+        335,
+        453.5,
+        491,
+        570
+      ],
+      "top": 138
+    }
+  },
+  "09-cleared": {
+    "stage": 53,
+    "width": 810,
+    "height": 550,
+    "pane": 606,
+    "divider": 88,
+    "active": 7,
+    "query": "",
+    "due": "All",
+    "sort": "↑",
+    "rows": 8,
+    "project_unread": 0,
+    "completed_unread": 0,
+    "selected": "",
+    "layout": {
+      "widths": [
+        82,
+        199,
+        80,
+        115,
+        98
+      ],
+      "visible": 574,
+      "offset": 0,
+      "centers": [
+        232,
+        314,
+        541.0,
+        593,
+        708
+      ],
+      "top": 100
+    }
+  },
+  "10-split-412": {
+    "stage": 53,
+    "width": 1360,
+    "height": 850,
+    "pane": 412,
+    "divider": 126,
+    "active": 9999,
+    "query": "",
+    "due": "All",
+    "sort": "↑",
+    "rows": 10000,
+    "project_unread": 10006,
+    "completed_unread": 99999,
+    "selected": "TX-059",
+    "layout": {
+      "widths": [
+        65,
+        93,
+        63,
+        79,
+        80
+      ],
+      "visible": 380,
+      "offset": 0,
+      "centers": [
+        270,
+        335,
+        453.5,
+        491,
+        570
+      ],
+      "top": 138
+    }
+  },
+  "11-split-228": {
+    "stage": 53,
+    "width": 1024,
+    "height": 850,
+    "pane": 228,
+    "divider": 198,
+    "active": 9999,
+    "query": "",
+    "due": "All",
+    "sort": "↑",
+    "rows": 10000,
+    "project_unread": 10006,
+    "completed_unread": 99999,
+    "selected": "TX-059",
+    "layout": {
+      "widths": [
+        65,
+        131,
+        84,
+        112,
+        84
+      ],
+      "visible": 196,
+      "offset": 0,
+      "centers": [
+        226,
+        291,
+        458.0,
+        506,
+        618
+      ],
+      "top": 210
+    }
+  },
+  "12-split-228-changes": {
+    "stage": 53,
+    "width": 1024,
+    "height": 850,
+    "pane": 228,
+    "divider": 198,
+    "active": 9999,
+    "query": "",
+    "due": "All",
+    "sort": "↑",
+    "rows": 10000,
+    "project_unread": 10006,
+    "completed_unread": 99999,
+    "selected": "TX-059",
+    "layout": {
+      "widths": [
+        65,
+        131,
+        84,
+        112,
+        84
+      ],
+      "visible": 196,
+      "offset": 196,
+      "centers": [
+        30,
+        95,
+        262.0,
+        310,
+        422
+      ],
+      "top": 210
+    }
+  }
+}

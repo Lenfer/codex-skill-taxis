@@ -1,0 +1,47 @@
+[
+  {
+    "id": "d22595d0-5d7b-808b-8009-1dcb5b87eaf2",
+    "name": "Navigation tabs",
+    "main": "d22595d0-5d7b-808b-8009-1dcb5b7570c9",
+    "position": {
+      "x": 20,
+      "y": 43,
+      "w": 350,
+      "h": 65
+    },
+    "boardParent": "226c9cde-1731-8023-8009-1dc6191101e5"
+  },
+  {
+    "id": "d22595d0-5d7b-808b-8009-1dcb74552977",
+    "name": "Table heading and Due",
+    "main": "d22595d0-5d7b-808b-8009-1dcb74548783",
+    "position": {
+      "x": 395,
+      "y": 43,
+      "w": 385,
+      "h": 120
+    }
+  },
+  {
+    "id": "d22595d0-5d7b-808b-8009-1dcb7459f601",
+    "name": "Open tasks button and list",
+    "main": "d22595d0-5d7b-808b-8009-1dcb74598464",
+    "position": {
+      "x": 20,
+      "y": 168,
+      "w": 330,
+      "h": 134
+    }
+  },
+  {
+    "id": "d22595d0-5d7b-808b-8009-1dcb745dcfa8",
+    "name": "Due selections",
+    "main": "d22595d0-5d7b-808b-8009-1dcb745da38d",
+    "position": {
+      "x": 395,
+      "y": 211,
+      "w": 250,
+      "h": 121
+    }
+  }
+]

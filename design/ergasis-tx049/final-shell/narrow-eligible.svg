@@ -1,0 +1,289 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" overflow="hidden" xmlns="http://www.w3.org/2000/svg" width="1024" height="850" viewBox="0 0 1024 850">
+<title>Ergasis · narrow-eligible</title>
+<rect x="0" y="0" width="1024" height="850" rx="0" fill="#101010"/>
+<g id="Projects">
+<rect x="0" y="0" width="204" height="850" rx="0" fill="#191919"/>
+<rect x="203" y="0" width="1" height="850" rx="0" fill="#2b2b2b"/>
+<g transform="translate(33 12)">
+<title>ERGASIS · Фаланга</title>
+<g id="helm-phalanx" transform="scale(0.1484375)">
+  <g id="corinthian" transform="translate(3 0)">
+  <g id="horsehair">
+  <path fill="#53D2BB" fill-rule="evenodd" d="M23 125C21 57 72 10 140 10Q193 10 231 45L203 78Q180 54 143 53C95 51 52 83 44 136L37 173L10 198Q27 167 23 125Z"/>
+  <path fill="#288C82" fill-rule="evenodd" d="M10 198Q27 167 23 125Q22 90 43 57Q29 103 44 121L37 173Z"/>
+  <path fill="#A0F4E6" fill-rule="evenodd" d="M48 85Q77 26 145 23Q185 22 222 55L231 45C172 -11 65 1 34 77Z"/>
+  <path fill="#191919" fill-rule="evenodd" d="M217 62L192 41L212 70ZM187 70L176 31L178 66ZM146 59L138 24L134 58ZM108 69L88 39L98 72ZM76 86L50 67L68 96ZM52 116L30 107L50 125Z"/>
+</g>
+  <g id="crest-band">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M51 139C59 55 153 37 196 82C143 52 72 78 51 139Z"/>
+</g>
+  <g id="dome">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M48 189Q67 171 65 146C67 76 180 54 205 134Q166 118 128 123L104 146L103 196Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M48 189Q67 171 65 146Q66 110 103 92Q78 111 90 145L89 175L103 196Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M102 119L121 97L142 92L121 112Z"/>
+</g>
+  <g id="mask">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M113 151L132 130Q168 125 205 141L223 189L200 181L188 154C177 151 153 146 150 153C146 162 167 168 183 169L182 247L113 207Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M113 194L182 232V247L113 207Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M205 141L223 189L208 184L193 143Z"/>
+  <path fill="#53D2BB" fill-rule="evenodd" d="M133 164L144 181L170 188L169 202L139 192Z"/>
+  <path fill="#191919" fill-rule="evenodd" d="M75 147L87 134L99 147L87 160Z"/>
+  <path fill="#FFBB69" fill-rule="evenodd" d="M80 147L87 140L94 147L87 154Z"/>
+</g>
+</g>
+</g>
+<g id="ERGASIS" transform="translate(45 11.59937) scale(0.1451104)">
+<g id="E" transform="translate(0 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 0H78V24L65 11H29V43H58L68 36V61L58 54H29V89H66L81 73L77 100H0L9 90V10Z"/>
+</g>
+<g id="R" transform="translate(91 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 0H48C96 0 96 46 59 55C73 81 90 103 116 118C83 116 59 96 39 59H29V91L40 100H0L9 91V9ZM29 11V48H42C69 48 71 11 44 11Z"/>
+</g>
+<g id="G" transform="translate(185 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M93 4V30Q81 9 56 9C11 9 11 91 55 91Q68 91 75 85V60L60 50H105L95 60V92Q76 102 54 102C-17 102 -14 -2 56 -2Q78 -2 93 4Z"/>
+</g>
+<g id="A" transform="translate(295 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 100L12 89L54 -17L99 89L111 100H67L75 91L49 24L24 91L32 100Z"/><path fill="#53D2BB" fill-rule="evenodd" d="M34 63L49 67L63 59L68 72L49 82L29 76Z"/>
+</g>
+<g id="S1" transform="translate(416 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M68 4V29Q57 9 36 9C17 9 13 27 34 36L52 44C94 62 76 102 37 102Q17 102 3 95L1 67Q16 91 37 91C62 91 64 72 42 63L23 54C-15 37 0 -2 37 -2Q56 -2 68 4Z"/>
+</g>
+<g id="I" transform="translate(503 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M0 0H44L32 10V90L44 100H0L12 90V10Z"/>
+</g>
+<g id="S2" transform="translate(558 0)">
+<path fill="#F5EBD5" fill-rule="evenodd" d="M68 4V29Q57 9 36 9C17 9 13 27 34 36L52 44C94 62 76 102 37 102Q17 102 3 95L1 67Q16 91 37 91C62 91 64 72 42 63L23 54C-15 37 0 -2 37 -2Q56 -2 68 4Z"/>
+</g>
+</g>
+</g>
+<rect x="14.5" y="64.5" width="175" height="35" rx="6" fill="#101010" stroke="#353535" stroke-width="1"/>
+<g transform="translate(24 74) scale(1.0)" >
+  <path fill="none" stroke="#b7b7b7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M7,2C4.24,2.002,2.004,4.242,2.005,7.002C2.006,9.764,4.245,12,7.005,12C9.765,12,12.004,9.764,12.005,7.002C12.006,4.242,9.771,2.002,7.01,2M11,11L15,15"/>
+</g>
+<text x="48" y="86" fill="#b7b7b7" font-size="12" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Search project</text>
+<g transform="translate(158 76)">
+<path d="M4 4H2.5a1.5 1.5 0 1 1 1.5-1.5V9.5a1.5 1.5 0 1 1-1.5-1.5H9.5a1.5 1.5 0 1 1-1.5 1.5V2.5a1.5 1.5 0 1 1 1.5 1.5H4" fill="none" stroke="#b7b7b7" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="174" y="86" fill="#b7b7b7" font-size="11" font-weight="500" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">K</text>
+<text x="18" y="128" fill="#fefefe" font-size="14" font-weight="600" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Projects</text>
+<rect x="10" y="140" width="184" height="43" rx="7" fill="#293746"/>
+<circle cx="31" cy="161.5" r="12.5" fill="#15242c" stroke="none"/>
+<g transform="translate(20 150) scale(.0859375)">
+<title>TAXIS · Фаланга</title>
+<g id="aspis">
+  <g id="laurel">
+  <g id="laurel-left">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M31 102Q19 68 60 44Q58 78 31 102ZM27 148Q3 128 9 90Q33 108 27 148ZM45 188Q11 180 7 146Q36 155 45 188ZM80 220Q45 224 25 195Q60 194 80 220ZM120 233Q99 256 66 233Q87 223 120 233Z"/>
+</g>
+  <g id="laurel-right" transform="translate(256 0) scale(-1 1)">
+  <path fill="#FFBB69" fill-rule="evenodd" d="M31 102Q19 68 60 44Q58 78 31 102ZM27 148Q3 128 9 90Q33 108 27 148ZM45 188Q11 180 7 146Q36 155 45 188ZM80 220Q45 224 25 195Q60 194 80 220ZM120 233Q99 256 66 233Q87 223 120 233Z"/>
+</g>
+</g>
+  <g id="helm">
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M50 114C52 64 80 36 128 36C176 36 204 64 206 114L164 101L128 115L92 101Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M128 36C176 36 204 64 206 114L164 101L128 115Z"/>
+  <path fill="#191919" fill-rule="evenodd" d="M102 17L128 6L154 17L145 55H111Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M111 21L128 13L145 21L139 50H117Z"/>
+  <path fill="#F5EBD5" fill-rule="evenodd" d="M59 120L79 144L103 151L110 219L64 184Z"/>
+  <path fill="#A5BDB6" fill-rule="evenodd" d="M197 120L177 144L153 151L146 219L192 184Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M88 72H168L158 88H98Z"/>
+  <path fill="#15242C" fill-rule="evenodd" d="M105 94H151L142 105H114Z"/>
+  <path fill="#82E4C6" fill-rule="evenodd" d="M94 111L128 124L162 111L142 139L139 178L128 189L117 178L114 139Z"/>
+  <path fill="#6F9C93" fill-rule="evenodd" d="M128 124L162 111L142 139L139 178L128 189Z"/>
+</g>
+</g>
+</g>
+<rect x="11.0" y="141" width="16" height="16" rx="8" fill="#ff6363"/>
+<text x="19.0" y="152" fill="#101010" font-size="9" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">6</text>
+<text x="51" y="166" fill="#fefefe" font-size="13" font-weight="500" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Taxis</text>
+<g transform="translate(128 155.5) scale(1.0)" fill="none" stroke="#F2C882" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="5"/><path d="M6 3.2V6l2 1.3"/></g>
+<text x="143" y="166" fill="#f2c882" font-size="11" font-weight="400" text-anchor="start" font-family="JetBrains Mono, monospace">1</text>
+<g transform="translate(162 155.5) scale(1.0)" fill="none" stroke="#C3A9FA" stroke-width="1.2" stroke-linejoin="round"><path d="M6 1l5 5-5 5-5-5Z"/></g>
+<text x="177" y="166" fill="#c3a9fa" font-size="11" font-weight="400" text-anchor="start" font-family="JetBrains Mono, monospace">1</text>
+<circle cx="31" cy="209.5" r="12.5" fill="#32495c" stroke="none"/>
+<text x="31" y="213" fill="#fefefe" font-size="10" font-weight="600" text-anchor="middle" font-family="Golos Text, system-ui, sans-serif">OD</text>
+<rect x="11.0" y="189" width="16" height="16" rx="8" fill="#ff6363"/>
+<text x="19.0" y="200" fill="#101010" font-size="9" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">2</text>
+<text x="51" y="214" fill="#fefefe" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Oddssund</text>
+<g transform="translate(128 203.5) scale(1.0)" fill="none" stroke="#F2C882" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="5"/><path d="M6 3.2V6l2 1.3"/></g>
+<text x="143" y="214" fill="#f2c882" font-size="11" font-weight="400" text-anchor="start" font-family="JetBrains Mono, monospace">–</text>
+<g transform="translate(162 203.5) scale(1.0)" fill="none" stroke="#C3A9FA" stroke-width="1.2" stroke-linejoin="round"><path d="M6 1l5 5-5 5-5-5Z"/></g>
+<text x="177" y="214" fill="#c3a9fa" font-size="11" font-weight="400" text-anchor="start" font-family="JetBrains Mono, monospace">2</text>
+<circle cx="31" cy="257.5" r="12.5" fill="#32495c" stroke="none"/>
+<text x="31" y="261" fill="#fefefe" font-size="10" font-weight="600" text-anchor="middle" font-family="Golos Text, system-ui, sans-serif">FO</text>
+<text x="51" y="262" fill="#fefefe" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">FoodTrack</text>
+<g transform="translate(128 251.5) scale(1.0)" fill="none" stroke="#F2C882" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="5"/><path d="M6 3.2V6l2 1.3"/></g>
+<text x="143" y="262" fill="#f2c882" font-size="11" font-weight="400" text-anchor="start" font-family="JetBrains Mono, monospace">1</text>
+<g transform="translate(162 251.5) scale(1.0)" fill="none" stroke="#C3A9FA" stroke-width="1.2" stroke-linejoin="round"><path d="M6 1l5 5-5 5-5-5Z"/></g>
+<text x="177" y="262" fill="#c3a9fa" font-size="11" font-weight="400" text-anchor="start" font-family="JetBrains Mono, monospace">–</text>
+<g transform="translate(20 785) scale(1.0)" ><path d="M1 7h12M7 1v12" fill="none" stroke="#fefefe" stroke-width="1.5" stroke-linecap="round"/></g>
+<text x="44" y="797" fill="#fefefe" font-size="13" font-weight="500" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Add project</text>
+<text x="18" y="831" fill="#b7b7b7" font-size="12" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Completed  1/8</text>
+</g>
+<g id="Workspace-tabs">
+<rect x="204" y="0" width="820" height="32" rx="0" fill="#191919"/>
+<rect x="218" y="0" width="108" height="32" rx="0" fill="#101010"/>
+<rect x="218" y="0" width="1" height="32" rx="0" fill="#2b2b2b"/>
+<rect x="325" y="0" width="1" height="32" rx="0" fill="#2b2b2b"/>
+<g id="Tab-icon-Board" transform="translate(241 8)">
+<path d="M2 3.5h2a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5ZM7 3.5h2a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-.5.5H7a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5ZM12 3.5h2a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5Z" fill="none" stroke="#fefefe" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="265" y="21" fill="#fefefe" font-size="13" font-weight="600" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Board</text>
+<g id="Tab-icon-Table" transform="translate(354 8)">
+<path d="M3 2.5h10a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 12V4A1.5 1.5 0 0 1 3 2.5ZM1.5 6h13M1.5 9.5h13M6 6v7.5" fill="none" stroke="#b7b7b7" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="378" y="21" fill="#b7b7b7" font-size="13" font-weight="500" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Table</text>
+<rect x="204" y="32" width="14" height="1" rx="0" fill="#2b2b2b"/>
+<rect x="326" y="32" width="698" height="1" rx="0" fill="#2b2b2b"/>
+</g>
+<g id="View-header">
+<text x="220" y="68" fill="#fefefe" font-size="20" font-weight="650" text-anchor="start" font-family="JetBrains Mono, monospace">Board</text>
+<text x="289" y="66" fill="#b7b7b7" font-size="12" font-weight="450" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">7 active</text>
+<rect x="220.5" y="84.5" width="119" height="27" rx="5" fill="#1e1e1e" stroke="#353535" stroke-width="1"/>
+<text x="271.0" y="102" fill="#fefefe" font-size="12" font-weight="500" text-anchor="middle" font-family="Golos Text, system-ui, sans-serif">Open tasks 1</text>
+<g transform="translate(317 90) scale(1.0)" >
+  <path fill="none" stroke="#b7b7b7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M4,6L8,10L12,6"/>
+</g>
+<rect x="220.5" y="120.5" width="115" height="27" rx="5" fill="#203230" stroke="#41625e" stroke-width="1"/>
+<text x="278.0" y="138" fill="#7dd9d0" font-size="12" font-weight="500" text-anchor="middle" font-family="Golos Text, system-ui, sans-serif">Mark all as read</text>
+<text x="220" y="172" fill="#fefefe" font-size="11" font-weight="500" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Backlog 2</text>
+<text x="281" y="172" fill="#b7b7b7" font-size="11" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Planned 0</text>
+<text x="342" y="172" fill="#b7b7b7" font-size="11" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">In Progress 1</text>
+<text x="220" y="196" fill="#b7b7b7" font-size="11" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Blocked 3</text>
+<text x="280" y="196" fill="#b7b7b7" font-size="11" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">In Review 1</text>
+<g transform="translate(367 126) scale(1.0)" >
+  <path fill="none" stroke="#b7b7b7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M10,4L6,8L10,12"/>
+</g>
+<g transform="translate(395 126) scale(1.0)" >
+  <path fill="none" stroke="#b7b7b7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M6,4L10,8L6,12"/>
+</g>
+<rect x="220" y="214" width="196" height="1" rx="0" fill="#2b2b2b"/>
+</g>
+<g id="Board">
+<g id="lane-Backlog">
+<text data-role="column-name" x="220" y="242" fill="#9ba7bb" font-size="13" font-weight="550" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Backlog</text>
+<text x="416" y="242" fill="#b7b7b7" font-size="12" font-weight="500" text-anchor="end" font-family="Golos Text, system-ui, sans-serif">2</text>
+<defs><clipPath id="clip-Backlog"><rect x="219" y="250" width="206" height="577"/></clipPath></defs><g clip-path="url(#clip-Backlog)">
+<g id="tile-49" opacity="0.69">
+<g id="Tile-TX-049">
+<rect x="220.5" y="262.5" width="195" height="153" rx="9" fill="#191919" stroke="#2b2b2b" stroke-width="1"/>
+<text x="232" y="284" fill="#b7b7b7" font-size="11" font-weight="500" text-anchor="start" font-family="JetBrains Mono, monospace">TX-049</text>
+<text x="232" y="310" fill="#fefefe" font-size="14" font-weight="500" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Plan card manually</text>
+<text x="232" y="338" fill="#b7b7b7" font-size="12" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">21.12.2026</text>
+<rect x="232" y="351" width="27" height="22" rx="5" fill="#311f2c"/>
+<text x="245.5" y="366" fill="#f189bb" font-size="10" font-weight="550" text-anchor="middle" font-family="Golos Text, system-ui, sans-serif">UI</text>
+<g transform="translate(232 387) scale(1.0)" >
+  <path fill="none" stroke="#b7b7b7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M3,1L9,1L13,5L13,15L3,15L3,1M9,1L9,6L13,6M5,9L11,9M5,12L10,12"/>
+</g>
+<text x="252" y="399" fill="#b7b7b7" font-size="11" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">0</text>
+<g transform="translate(283 387) scale(1.0)" >
+  <path fill="none" stroke="#b7b7b7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M2,2L14,2L14,12L6,12L2,14L2,2"/>
+</g>
+<text x="304" y="399" fill="#b7b7b7" font-size="11" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">1</text>
+</g>
+</g>
+<g id="Tile-TX-051">
+<rect x="220.5" y="432.5" width="195" height="153" rx="9" fill="#211d1c" stroke="#b44e4d" stroke-width="1"/>
+<text x="232" y="454" fill="#b7b7b7" font-size="11" font-weight="500" text-anchor="start" font-family="JetBrains Mono, monospace">TX-051</text>
+<text x="232" y="480" fill="#fefefe" font-size="14" font-weight="500" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Workspace headers</text>
+<text x="232" y="508" fill="#eab658" font-size="12" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">21.12.2026</text>
+<rect x="232" y="521" width="27" height="22" rx="5" fill="#311f2c"/>
+<text x="245.5" y="536" fill="#f189bb" font-size="10" font-weight="550" text-anchor="middle" font-family="Golos Text, system-ui, sans-serif">UI</text>
+<g transform="translate(232 557) scale(1.0)" >
+  <path fill="none" stroke="#b7b7b7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M3,1L9,1L13,5L13,15L3,15L3,1M9,1L9,6L13,6M5,9L11,9M5,12L10,12"/>
+</g>
+<text x="252" y="569" fill="#b7b7b7" font-size="11" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">0</text>
+<g transform="translate(283 557) scale(1.0)" >
+  <path fill="none" stroke="#b7b7b7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M2,2L14,2L14,12L6,12L2,14L2,2"/>
+</g>
+<text x="304" y="569" fill="#b7b7b7" font-size="11" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">0</text>
+</g>
+</g>
+</g>
+</g>
+<g id="open-editor">
+<g id="Task-details">
+<rect x="432" y="32" width="592" height="818" rx="0" fill="#1e1e1e"/>
+<rect x="432" y="32" width="1" height="818" rx="0" fill="#2b2b2b"/>
+<g id="Task-toolbar">
+<g transform="translate(981 51) scale(1.125)" >
+  <path fill="none" stroke="#fefefe" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M4,4L12,12M4,12L12,4"/>
+</g>
+<g transform="translate(950 52)">
+<path d="M3 7V3h4M9 3h4v4M13 9v4H9M7 13H3V9" fill="none" stroke="#fefefe" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(920 52)">
+<path d="M5 2h6l-1 2v4l3 3H3l3-3V4ZM8 11v4" fill="none" stroke="#fefefe" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="904" y="51" width="1" height="18" rx="0" fill="#414141"/>
+<circle cx="879.0" cy="60" r="1.3" fill="#fefefe" stroke="none"/>
+<circle cx="884.5" cy="60" r="1.3" fill="#fefefe" stroke="none"/>
+<circle cx="890.0" cy="60" r="1.3" fill="#fefefe" stroke="none"/>
+<g transform="translate(845 51) scale(0.75)" >
+  <path fill="none" stroke="#777777" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5L21 11L15 17M20 11H10Q3 11 3 20"/>
+</g>
+<g transform="translate(815 51) scale(0.75)" >
+  <path fill="none" stroke="#F4F4F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 5L3 11L9 17M4 11H14Q21 11 21 20"/>
+</g>
+<text x="796" y="65" fill="#7dd9d0" font-size="12" font-weight="450" text-anchor="end" font-family="Golos Text, system-ui, sans-serif">Saved</text>
+<text x="452" y="65" fill="#b7b7b7" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Taxis / feature / TX-051</text>
+<rect x="648" y="47" width="92" height="26" rx="5" fill="#28313b"/>
+<text x="694" y="65" fill="#9ba7bb" font-size="12" font-weight="500" text-anchor="middle" font-family="Golos Text, system-ui, sans-serif">Backlog</text>
+<rect x="452" y="88" width="552" height="1" rx="0" fill="#393939"/>
+</g>
+<g id="Task-content">
+<defs><clipPath id="details-scroll"><rect x="449" y="90" width="558" height="750"/></clipPath></defs><g clip-path="url(#details-scroll)">
+<text x="452" y="126" fill="#fefefe" font-size="23" font-weight="600" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Workspace headers</text>
+<text x="452" y="163" fill="#b7b7b7" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Status</text>
+<rect x="582" y="144" width="118" height="28" rx="5" fill="#28313b"/>
+<text x="594" y="163" fill="#9ba7bb" font-size="13" font-weight="500" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Backlog</text>
+<g transform="translate(676 150) scale(1.0)" >
+  <path fill="none" stroke="#9ba7bb" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M4,6L8,10L12,6"/>
+</g>
+<text x="452" y="203" fill="#b7b7b7" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Due date</text>
+<rect x="582" y="184" width="118" height="28" rx="5" fill="#303030"/>
+<text x="641" y="203" fill="#fefefe" font-size="13" font-weight="450" text-anchor="middle" font-family="Golos Text, system-ui, sans-serif">21.12.2026</text>
+<text x="452" y="243" fill="#b7b7b7" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Type</text>
+<text x="594" y="243" fill="#fefefe" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Feature</text>
+<text x="452" y="283" fill="#b7b7b7" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Tags</text>
+<rect x="582" y="264" width="37" height="28" rx="5" fill="#311f2c"/>
+<text x="600.5" y="282" fill="#f189bb" font-size="12" font-weight="550" text-anchor="middle" font-family="Golos Text, system-ui, sans-serif">UI</text>
+<text x="633" y="283" fill="#7dd9d0" font-size="13" font-weight="500" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Edit</text>
+<rect x="452" y="308" width="552" height="1" rx="0" fill="#393939"/>
+<text x="452" y="335" fill="#fefefe" font-size="14" font-weight="550" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Description</text>
+<text x="452" y="359" fill="#b7b7b7" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Keep the active task count consistent across Board and Table.</text>
+<text x="452" y="379" fill="#b7b7b7" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Show the result count while a project search is active.</text>
+<text x="452" y="412" fill="#fefefe" font-size="14" font-weight="550" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Attachments</text>
+<g transform="translate(983 401) scale(0.9285714285714286)" ><path d="M1 7h12M7 1v12" fill="none" stroke="#fefefe" stroke-width="1.5" stroke-linecap="round"/></g>
+<rect x="452" y="429" width="552" height="1" rx="0" fill="#393939"/>
+<text x="452" y="458" fill="#ff8181" font-size="13" font-weight="550" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Comments</text>
+<rect x="452" y="470" width="68" height="2" rx="0" fill="#ff6363"/>
+<text x="550" y="458" fill="#b7b7b7" font-size="13" font-weight="450" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Subtasks</text>
+<text x="639" y="458" fill="#b7b7b7" font-size="13" font-weight="450" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Dependencies</text>
+<text x="758" y="458" fill="#b7b7b7" font-size="13" font-weight="450" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Activity</text>
+<text x="837" y="458" fill="#b7b7b7" font-size="13" font-weight="450" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Review</text>
+<rect x="452" y="794" width="464" height="36" rx="5" fill="#191919"/>
+<text x="464" y="817" fill="#b7b7b7" font-size="13" font-weight="400" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Keep the count correct after planning.</text>
+<rect x="928" y="794" width="76" height="36" rx="5" fill="#7dd9d0"/>
+<text x="966" y="817" fill="#101010" font-size="13" font-weight="550" text-anchor="middle" font-family="Golos Text, system-ui, sans-serif">Post</text>
+</g>
+</g>
+</g>
+</g>
+<rect id="editor-dim" x="432" y="89" width="592" height="761" fill="#101010" opacity=".57"/>
+<rect id="floating-panel" x="416" y="214" width="224" height="636" fill="#101010"/>
+<rect x="640" y="214" width="1" height="636" rx="0" fill="#2b2b2b"/>
+<g id="lane-Planned">
+<text data-role="column-name" x="428" y="242" fill="#7dd9d0" font-size="13" font-weight="550" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Planned</text>
+<text x="624" y="242" fill="#7dd9d0" font-size="12" font-weight="500" text-anchor="end" font-family="Golos Text, system-ui, sans-serif">0</text>
+<rect id="target-outline" x="422.5" y="250.5" width="207" height="580" rx="9.5" fill="none" stroke="#4f847e" stroke-width="1"/>
+<defs><clipPath id="clip-Planned"><rect x="427" y="250" width="206" height="577"/></clipPath></defs><g clip-path="url(#clip-Planned)">
+</g>
+</g>
+<g id="drag-preview" transform="translate(321 339)" pointer-events="none">
+<rect x="0.5" y="0.5" width="183" height="61" rx="7.5" fill="#242424" stroke="#515151" stroke-width="1"/>
+<text x="12" y="23" fill="#b7b7b7" font-size="11" font-weight="400" text-anchor="start" font-family="JetBrains Mono, monospace">TX-049</text>
+<text x="12" y="45" fill="#fefefe" font-size="13" font-weight="500" text-anchor="start" font-family="Golos Text, system-ui, sans-serif">Plan card manually</text>
+</g>
+<image id="system-cursor-reference" x="278" y="307" width="32" height="32" xlink:href="data:image/png;base64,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" pointer-events="none"/>
+</svg>

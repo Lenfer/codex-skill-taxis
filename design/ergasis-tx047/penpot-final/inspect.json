@@ -1,0 +1,1077 @@
+{
+  "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+  "page": "aa7e9159-ccb3-80f1-8009-1dfd8f239efd",
+  "name": "TX-047 · Project removal",
+  "masters": {
+    "02": {
+      "key": "02",
+      "main": "aa7e9159-ccb3-80f1-8009-1dfd98e46579",
+      "component": "aa7e9159-ccb3-80f1-8009-1dfd98eea06e",
+      "container": "aa7e9159-ccb3-80f1-8009-1dfd98efc7a9",
+      "props": {
+        "Project": "Background",
+        "Read": "Disabled",
+        "Remove": "Hover"
+      },
+      "error": null,
+      "box": [
+        180,
+        0,
+        150,
+        66
+      ],
+      "path": "Ergasis / Projects / TX-047",
+      "name": "Ergasis / Projects / TX-047 / Project context menu",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfd98e46579",
+      "kind": "board",
+      "links": [
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfd98e6bfa2",
+          "name": "Ergasis / Projects / TX-046 / Project context menu",
+          "box": [
+            180,
+            0,
+            150,
+            66
+          ],
+          "component": "1b306f7e-85a7-8023-8009-1dd7ee2331c4",
+          "main": "1b306f7e-85a7-8023-8009-1dd7ee0e770c"
+        }
+      ],
+      "texts": [
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfd98e6bfa9",
+          "s": "Mark as read",
+          "box": [
+            214,
+            9,
+            108,
+            18
+          ],
+          "font": "Golos Text",
+          "size": "12",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfd98e6bfaf",
+          "s": "Remove from list",
+          "box": [
+            214,
+            39,
+            108,
+            18
+          ],
+          "font": "Golos Text",
+          "size": "12",
+          "weight": "400",
+          "hidden": false
+        }
+      ],
+      "raster": 0,
+      "layers": [
+        [
+          "Ergasis / Projects / TX-047 / Project context menu",
+          "board",
+          false,
+          null,
+          210,
+          30,
+          150,
+          66
+        ],
+        [
+          "Ergasis / Projects / TX-046 / Project context menu",
+          "board",
+          false,
+          null,
+          0,
+          0,
+          150,
+          66
+        ],
+        [
+          "Remove · hover",
+          "rectangle",
+          false,
+          null,
+          3,
+          33,
+          144,
+          30
+        ],
+        [
+          "Mark · double check",
+          "group",
+          false,
+          0.45,
+          12,
+          11.5,
+          13,
+          13
+        ],
+        [
+          "base-background",
+          "rectangle",
+          true,
+          null,
+          0,
+          0,
+          13,
+          13
+        ],
+        [
+          "svg-g",
+          "group",
+          false,
+          null,
+          1.4444444179534912,
+          3.6111111640930176,
+          10.111110925674438,
+          5.777778148651123
+        ],
+        [
+          "svg-path",
+          "path",
+          false,
+          null,
+          0,
+          0,
+          7.944444894790649,
+          5.777778148651123
+        ],
+        [
+          "svg-path",
+          "path",
+          false,
+          null,
+          4.694444417953491,
+          0.7222223281860352,
+          5.416666507720947,
+          5.055555820465088
+        ],
+        [
+          "Mark as read",
+          "text",
+          false,
+          0.45,
+          34,
+          9,
+          108,
+          18
+        ],
+        [
+          "Remove · basket",
+          "group",
+          false,
+          1,
+          12,
+          41.5,
+          13,
+          13
+        ],
+        [
+          "base-background",
+          "rectangle",
+          true,
+          null,
+          0,
+          0,
+          13,
+          13
+        ],
+        [
+          "svg-g",
+          "group",
+          false,
+          null,
+          1.8055555820465088,
+          1.8055555820465088,
+          9.388889074325562,
+          9.388889074325562
+        ],
+        [
+          "svg-path",
+          "path",
+          false,
+          null,
+          0,
+          0,
+          9.388889074325562,
+          9.388889074325562
+        ],
+        [
+          "svg-path",
+          "path",
+          false,
+          null,
+          3.6111109256744385,
+          3.972222089767456,
+          2.1666669845581055,
+          3.611111640930176
+        ],
+        [
+          "Remove from list",
+          "text",
+          false,
+          1,
+          34,
+          39,
+          108,
+          18
+        ]
+      ]
+    },
+    "01": {
+      "key": "01",
+      "main": "aa7e9159-ccb3-80f1-8009-1dfd98d1cdb8",
+      "component": "aa7e9159-ccb3-80f1-8009-1dfd98e30c9f",
+      "container": "aa7e9159-ccb3-80f1-8009-1dfd98efc7a9",
+      "props": {
+        "Project": "Selected",
+        "Read": "Enabled",
+        "Remove": "Focus"
+      },
+      "error": null,
+      "box": [
+        0,
+        0,
+        150,
+        66
+      ],
+      "path": "Ergasis / Projects / TX-047",
+      "name": "Ergasis / Projects / TX-047 / Project context menu",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfd98d1cdb8",
+      "kind": "board",
+      "links": [
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfd98d61524",
+          "name": "Ergasis / Projects / TX-046 / Project context menu",
+          "box": [
+            0,
+            0,
+            150,
+            66
+          ],
+          "component": "1b306f7e-85a7-8023-8009-1dd7ee3a37f0",
+          "main": "1b306f7e-85a7-8023-8009-1dd7ee24235c"
+        }
+      ],
+      "texts": [
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfd98d66f59",
+          "s": "Mark as read",
+          "box": [
+            34,
+            9,
+            108,
+            18
+          ],
+          "font": "Golos Text",
+          "size": "12",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfd98d66f5f",
+          "s": "Remove from list",
+          "box": [
+            34,
+            39,
+            108,
+            18
+          ],
+          "font": "Golos Text",
+          "size": "12",
+          "weight": "400",
+          "hidden": false
+        }
+      ],
+      "raster": 0,
+      "layers": [
+        [
+          "Ergasis / Projects / TX-047 / Project context menu",
+          "board",
+          false,
+          null,
+          30,
+          30,
+          150,
+          66
+        ],
+        [
+          "Ergasis / Projects / TX-046 / Project context menu",
+          "board",
+          false,
+          null,
+          0,
+          0,
+          150,
+          66
+        ],
+        [
+          "Remove · keyboard focus",
+          "rectangle",
+          false,
+          null,
+          3,
+          33,
+          144,
+          30
+        ],
+        [
+          "Mark · double check",
+          "group",
+          false,
+          null,
+          12,
+          11.5,
+          13,
+          13
+        ],
+        [
+          "base-background",
+          "rectangle",
+          true,
+          null,
+          0,
+          0,
+          13,
+          13
+        ],
+        [
+          "svg-g",
+          "group",
+          false,
+          null,
+          1.4444444179534912,
+          3.6111111640930176,
+          10.111110925674438,
+          5.777778148651123
+        ],
+        [
+          "svg-path",
+          "path",
+          false,
+          null,
+          0,
+          0,
+          7.944444894790649,
+          5.777778148651123
+        ],
+        [
+          "svg-path",
+          "path",
+          false,
+          null,
+          4.694444417953491,
+          0.7222223281860352,
+          5.416666507720947,
+          5.055555820465088
+        ],
+        [
+          "Mark as read",
+          "text",
+          false,
+          null,
+          34,
+          9,
+          108,
+          18
+        ],
+        [
+          "Remove · basket",
+          "group",
+          false,
+          1,
+          12,
+          41.5,
+          13,
+          13
+        ],
+        [
+          "base-background",
+          "rectangle",
+          true,
+          null,
+          0,
+          0,
+          13,
+          13
+        ],
+        [
+          "svg-g",
+          "group",
+          false,
+          null,
+          1.8055555820465088,
+          1.8055555820465088,
+          9.388889074325562,
+          9.388889074325562
+        ],
+        [
+          "svg-path",
+          "path",
+          false,
+          null,
+          0,
+          0,
+          9.388889074325562,
+          9.388889074325562
+        ],
+        [
+          "svg-path",
+          "path",
+          false,
+          null,
+          3.6111109256744385,
+          3.972222089767456,
+          2.1666669845581055,
+          3.611111640930176
+        ],
+        [
+          "Remove from list",
+          "text",
+          false,
+          1,
+          34,
+          39,
+          108,
+          18
+        ]
+      ]
+    },
+    "08": {
+      "key": "08",
+      "main": "aa7e9159-ccb3-80f1-8009-1dfdc4a90a05",
+      "component": "aa7e9159-ccb3-80f1-8009-1dfdc4ea4655",
+      "container": "aa7e9159-ccb3-80f1-8009-1dfdc4eba446",
+      "props": {
+        "Step": "Confirm drafts",
+        "Name": "Duplicate"
+      },
+      "error": null,
+      "box": [
+        2010,
+        0,
+        472,
+        278
+      ],
+      "path": "Ergasis / Projects / TX-047",
+      "name": "Ergasis / Projects / TX-047 / Removal confirmation",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfdc4a90a05",
+      "kind": "board",
+      "links": [],
+      "texts": [
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4ae5c93",
+          "s": "Discard unsent drafts for “North Terminal —",
+          "box": [
+            2034,
+            23,
+            405,
+            25
+          ],
+          "font": "Golos Text",
+          "size": "19",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4b2c8af",
+          "s": "Warehouse Receiving and Stock Control”?",
+          "box": [
+            2034,
+            48,
+            395,
+            25
+          ],
+          "font": "Golos Text",
+          "size": "19",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4b78d70",
+          "s": "/Volumes/Archive/Planning/2026/December/Operations/",
+          "box": [
+            2034,
+            82,
+            376,
+            18
+          ],
+          "font": "JetBrains Mono",
+          "size": "12",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4bbe157",
+          "s": "North Terminal — Warehouse Receiving and Stock Control",
+          "box": [
+            2034,
+            101,
+            398,
+            18
+          ],
+          "font": "JetBrains Mono",
+          "size": "12",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4c0808d",
+          "s": "QA-001",
+          "box": [
+            2034,
+            136,
+            50,
+            18
+          ],
+          "font": "JetBrains Mono",
+          "size": "12",
+          "weight": "500",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4c56765",
+          "s": "Unsent comment",
+          "box": [
+            2098,
+            135,
+            113,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4c9ed5f",
+          "s": "QA-002",
+          "box": [
+            2034,
+            158,
+            50,
+            18
+          ],
+          "font": "JetBrains Mono",
+          "size": "12",
+          "weight": "500",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4cef151",
+          "s": "Unsent review note",
+          "box": [
+            2098,
+            157,
+            128,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4d3bd45",
+          "s": "These drafts will be discarded only if removal succeeds.",
+          "box": [
+            2034,
+            179,
+            356,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4dbe92d",
+          "s": "Cancel",
+          "box": [
+            2180,
+            228,
+            50,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4e4cd5a",
+          "s": "Remove and discard drafts",
+          "box": [
+            2270.5,
+            228,
+            175,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        }
+      ],
+      "raster": 0
+    },
+    "07": {
+      "key": "07",
+      "main": "aa7e9159-ccb3-80f1-8009-1dfdc48364d7",
+      "component": "aa7e9159-ccb3-80f1-8009-1dfdc4a82a38",
+      "container": "aa7e9159-ccb3-80f1-8009-1dfdc4eba446",
+      "props": {
+        "Step": "Confirm drafts",
+        "Name": "Unique"
+      },
+      "error": null,
+      "box": [
+        1500,
+        0,
+        472,
+        184
+      ],
+      "path": "Ergasis / Projects / TX-047",
+      "name": "Ergasis / Projects / TX-047 / Removal confirmation",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfdc48364d7",
+      "kind": "board",
+      "links": [],
+      "texts": [
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc48759c9",
+          "s": "Discard the unsent draft for “Taxis”?",
+          "box": [
+            1524,
+            23,
+            342,
+            25
+          ],
+          "font": "Golos Text",
+          "size": "19",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc48be64a",
+          "s": "QA-001",
+          "box": [
+            1524,
+            64,
+            50,
+            18
+          ],
+          "font": "JetBrains Mono",
+          "size": "12",
+          "weight": "500",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc48ff7b2",
+          "s": "Unsent comment",
+          "box": [
+            1588,
+            63,
+            113,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc494186b",
+          "s": "This draft will be discarded only if removal succeeds.",
+          "box": [
+            1524,
+            85,
+            337,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc49b6d19",
+          "s": "Cancel",
+          "box": [
+            1670,
+            134,
+            50,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4a34a14",
+          "s": "Remove and discard draft",
+          "box": [
+            1764.5,
+            134,
+            167,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        }
+      ],
+      "raster": 0
+    },
+    "04": {
+      "key": "04",
+      "main": "aa7e9159-ccb3-80f1-8009-1dfda10232f9",
+      "component": "aa7e9159-ccb3-80f1-8009-1dfdc4826136",
+      "container": "aa7e9159-ccb3-80f1-8009-1dfdc4eba446",
+      "props": {
+        "Step": "Remove",
+        "Name": "Duplicate"
+      },
+      "error": null,
+      "box": [
+        990,
+        0,
+        472,
+        256
+      ],
+      "path": "Ergasis / Projects / TX-047",
+      "name": "Ergasis / Projects / TX-047 / Removal confirmation",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfda10232f9",
+      "kind": "board",
+      "links": [],
+      "texts": [
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfda1069855",
+          "s": "Remove “North Terminal — Warehouse",
+          "box": [
+            1014,
+            23,
+            360,
+            25
+          ],
+          "font": "Golos Text",
+          "size": "19",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfda10b0493",
+          "s": "Receiving and Stock Control” from list?",
+          "box": [
+            1014,
+            48,
+            368,
+            25
+          ],
+          "font": "Golos Text",
+          "size": "19",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfda10f8c75",
+          "s": "/Volumes/Archive/Planning/2026/December/Operations/",
+          "box": [
+            1014,
+            82,
+            376,
+            18
+          ],
+          "font": "JetBrains Mono",
+          "size": "12",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc467c3ee",
+          "s": "North Terminal — Warehouse Receiving and Stock Control",
+          "box": [
+            1014,
+            101,
+            398,
+            18
+          ],
+          "font": "JetBrains Mono",
+          "size": "12",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc46c7884",
+          "s": "The project files will stay on disk.",
+          "box": [
+            1014,
+            135,
+            215,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc47098f2",
+          "s": "Ergasis will clear this project’s local history of unread changes.",
+          "box": [
+            1014,
+            157,
+            401,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc4775d9f",
+          "s": "Cancel",
+          "box": [
+            1270,
+            206,
+            50,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfdc47df360",
+          "s": "Remove",
+          "box": [
+            1364.5,
+            206,
+            57,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        }
+      ],
+      "raster": 0
+    },
+    "03": {
+      "key": "03",
+      "main": "aa7e9159-ccb3-80f1-8009-1dfda0e1052e",
+      "component": "aa7e9159-ccb3-80f1-8009-1dfda1015f58",
+      "container": "aa7e9159-ccb3-80f1-8009-1dfdc4eba446",
+      "props": {
+        "Step": "Remove",
+        "Name": "Unique"
+      },
+      "error": null,
+      "box": [
+        480,
+        0,
+        472,
+        184
+      ],
+      "path": "Ergasis / Projects / TX-047",
+      "name": "Ergasis / Projects / TX-047 / Removal confirmation",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfda0e1052e",
+      "kind": "board",
+      "links": [],
+      "texts": [
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfda0e5c0a6",
+          "s": "Remove “Taxis” from list?",
+          "box": [
+            504,
+            23,
+            245,
+            25
+          ],
+          "font": "Golos Text",
+          "size": "19",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfda0e9d190",
+          "s": "The project files will stay on disk.",
+          "box": [
+            504,
+            63,
+            215,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfda0edabc6",
+          "s": "Ergasis will clear this project’s local history of unread changes.",
+          "box": [
+            504,
+            85,
+            401,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "400",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfda0f50b31",
+          "s": "Cancel",
+          "box": [
+            760,
+            134,
+            50,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        },
+        {
+          "id": "aa7e9159-ccb3-80f1-8009-1dfda0fc7cb3",
+          "s": "Remove",
+          "box": [
+            854.5,
+            134,
+            57,
+            19
+          ],
+          "font": "Golos Text",
+          "size": "13",
+          "weight": "600",
+          "hidden": false
+        }
+      ],
+      "raster": 0
+    }
+  },
+  "roots": [
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfd98efc7a9",
+      "name": "Ergasis / Projects / TX-047 / Project context menu",
+      "kind": "board",
+      "box": [
+        -30,
+        -30,
+        390,
+        126
+      ]
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfdc4eba446",
+      "name": "Ergasis / Projects / TX-047 / Removal confirmation",
+      "kind": "board",
+      "box": [
+        450,
+        -30,
+        2062,
+        338
+      ]
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfdd49937b8",
+      "name": "TX-047 · 01 · Menu · active",
+      "kind": "board",
+      "box": [
+        0,
+        600,
+        810,
+        550
+      ]
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfdfe9c3b04",
+      "name": "TX-047 · 02 · Menu · background",
+      "kind": "board",
+      "box": [
+        1500,
+        600,
+        1360,
+        850
+      ]
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe04af37b1",
+      "name": "TX-047 · 03 · Confirm · Taxis",
+      "kind": "board",
+      "box": [
+        0,
+        1590,
+        1360,
+        850
+      ]
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe0a9080ea",
+      "name": "TX-047 · 04 · Confirm · same name",
+      "kind": "board",
+      "box": [
+        1500,
+        1590,
+        810,
+        550
+      ]
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe10a44293",
+      "name": "TX-047 · 05 · Save failed · draft kept",
+      "kind": "board",
+      "box": [
+        0,
+        2580,
+        810,
+        550
+      ]
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1554281a",
+      "name": "TX-047 · 06 · Last project removed",
+      "kind": "board",
+      "box": [
+        1500,
+        2580,
+        810,
+        550
+      ]
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1c5189ad",
+      "name": "TX-047 · 07 · Unsent comment",
+      "kind": "board",
+      "box": [
+        0,
+        3570,
+        1360,
+        850
+      ]
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe22ead372",
+      "name": "TX-047 · 08 · Unsent comment and review note",
+      "kind": "board",
+      "box": [
+        1500,
+        3570,
+        810,
+        550
+      ]
+    }
+  ]
+}

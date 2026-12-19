@@ -1,0 +1,40 @@
+F
+======================================================================
+FAIL: test_new_project (__main__.BeaconTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/lenfer/_work/01-active/codex-skill-taxis/src/tests/test_beacon.py", line 36, in test_new_project
+    run(*setup)
+  File "/Users/lenfer/_work/01-active/codex-skill-taxis/src/tests/test_beacon.py", line 25, in run
+    self.assertEqual(result.returncode == 0, ok, result.stdout + result.stderr)
+AssertionError: False != True : Project configuration files: [".gitignore", "AGENTS.md"]
+Project directories: ["eisodos", "memory"]
+Suggested source directories: []
+Decision directory: "memory/decisions"
+Project configuration files: [".gitignore", "AGENTS.md"]
+Project directories: ["eisodos", "memory"]
+Suggested source directories: []
+Decision directory: "memory/decisions"
+Installed Memory Beacon for probe. Run ./.bin/beacon setup then ./.bin/beacon start in /private/var/folders/6t/vc5_l1hd1dx5x3wzjx4cyphm0000gn/T/tmpb8gddrhl.
+WARNING: The directory '/Users/lenfer/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x10a1aeaf0>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known')': /simple/pyyaml/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x10aa61220>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known')': /simple/pyyaml/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x10aa617c0>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known')': /simple/pyyaml/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x10a61c070>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known')': /simple/pyyaml/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x10a61ceb0>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known')': /simple/pyyaml/
+ERROR: Could not find a version that satisfies the requirement PyYAML==6.0.3 (from versions: none)
+ERROR: No matching distribution found for PyYAML==6.0.3
+Traceback (most recent call last):
+  File "/private/var/folders/6t/vc5_l1hd1dx5x3wzjx4cyphm0000gn/T/tmpb8gddrhl/.agents/skills/project-structure/scripts/setup_beacon.py", line 71, in <module>
+    main()
+  File "/private/var/folders/6t/vc5_l1hd1dx5x3wzjx4cyphm0000gn/T/tmpb8gddrhl/.agents/skills/project-structure/scripts/setup_beacon.py", line 61, in main
+    subprocess.run([str(python), "-m", "pip", "install", "--disable-pip-version-check",
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/private/var/folders/6t/vc5_l1hd1dx5x3wzjx4cyphm0000gn/T/tmpb8gddrhl/.git/beacon-venv/bin/python', '-m', 'pip', 'install', '--disable-pip-version-check', '-r', 'memory/beacon-requirements.txt']' returned non-zero exit status 1.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 11.482s
+
+FAILED (failures=1)

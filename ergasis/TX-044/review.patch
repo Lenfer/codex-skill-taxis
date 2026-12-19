@@ -1,0 +1,724 @@
+diff --git a/src/ergasis/CMakeLists.txt b/src/ergasis/CMakeLists.txt
+index 85d5bee..97e6bfd 100644
+--- a/src/ergasis/CMakeLists.txt
++++ b/src/ergasis/CMakeLists.txt
+@@ -61,7 +61,7 @@ qt_add_qml_module(ergasis
+     URI Ergasis
+     RESOURCE_PREFIX /ergasis
+     NO_RESOURCE_TARGET_PATH
+-    QML_FILES Main.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
++    QML_FILES Main.qml BoardLaneList.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
+ )
+ target_compile_features(ergasis PRIVATE cxx_std_20)
+ target_link_libraries(ergasis PRIVATE Qt6::Quick Qt6::QuickControls2 yaml-cpp::yaml-cpp)
+@@ -87,7 +87,7 @@ if(ERGASIS_BUILD_DESKTOP_TESTS)
+     endif()
+     qt_add_resources(ergasis-smoke "desktop_test_qml"
+         PREFIX "/ergasis"
+-        FILES Main.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
++        FILES Main.qml BoardLaneList.qml Card.qml ActionMenu.qml LinkMenu.qml ReviewGallery.qml ReviewReport.qml
+     )
+ endif()
+ 
+diff --git a/src/ergasis/Main.qml b/src/ergasis/Main.qml
+index 2f60132..02aa360 100644
+--- a/src/ergasis/Main.qml
++++ b/src/ergasis/Main.qml
+@@ -52,6 +52,19 @@ ApplicationWindow {
+     readonly property bool boardSplit: viewIndex === 0 && activeId === "" && drawerId !== ""
+     readonly property int boardPaneWidth: width >= 1200 ? 412 : 228
+     property string boardLaneId: "backlog"
++    property var boardScrollAnchors: ({})
++    Connections {
++        target: workspace
++        function onChanged() {
++            const current = String(workspace.current)
++            const occupied = new Set(workspace.tasks.map(task => task.status))
++            for (const key in window.boardScrollAnchors) {
++                const [project, status] = JSON.parse(key)
++                if (project === current && !occupied.has(status))
++                    delete window.boardScrollAnchors[key]
++            }
++        }
++    }
+     readonly property var lanes: [
+         {id:"backlog",name:"Backlog"}, {id:"planned",name:"Planned"},
+         {id:"in_progress",name:"In Progress"}, {id:"blocked",name:"Blocked"},
+@@ -814,15 +827,16 @@ ApplicationWindow {
+                 RowLayout {
+                     width: columns.contentWidth; height: columns.height; spacing: window.boardSplit ? 13 : 12
+                     Repeater {
+-                        model: window.boardSplit
+-                            ? window.splitLanes.slice(window.firstSplitLane, window.firstSplitLane + window.splitLaneCount)
+-                            : window.lanes
++                        model: window.lanes
+                         ColumnLayout {
+                             id: lane
+                             required property var modelData
+                             required property int index
+-                            readonly property bool insetFirstLane: board.wideSplit && index === 0
+-                            readonly property var rows: window.visibleTasks.filter(task => task.status === modelData.id)
++                            readonly property int splitIndex: window.splitLanes.findIndex(status => status.id === modelData.id)
++                            visible: !window.boardSplit || (splitIndex >= window.firstSplitLane
++                                && splitIndex < window.firstSplitLane + window.splitLaneCount)
++                            readonly property bool insetFirstLane: board.wideSplit && splitIndex === window.firstSplitLane
++                            readonly property var rows: workspace.tasks.filter(task => task.status === modelData.id)
+                             Layout.fillHeight: true; Layout.fillWidth: true; Layout.preferredWidth: 170
+                             spacing: window.boardSplit ? 14 : 7
+                             RowLayout {
+@@ -837,17 +851,25 @@ ApplicationWindow {
+                                     }
+                                 }
+                             }
+-                            ListView {
++                            BoardLaneList {
+                                 id: cardsInLane
++                                projectPath: workspace.current
++                                laneId: lane.modelData.id
++                                anchorStore: window.boardScrollAnchors
+                                 Layout.topMargin: board.wideSplit ? 16 : window.boardSplit ? 14 : 0
+                                 objectName: "boardLane-" + lane.modelData.id
+                                 Layout.fillWidth: true; Layout.fillHeight: true
+-                                clip: true; spacing: 0; model: lane.rows
+-                                ScrollBar.vertical: ScrollBar { width: 4 }
++                                model: lane.rows
++                                Connections {
++                                    target: window
++                                    function onDrawerIdChanged() { cardsInLane.requestRestore() }
++                                    function onBoardSplitChanged() { cardsInLane.requestRestore() }
++                                }
+                                 delegate: ItemDelegate {
+                                     id: tile
+                                     required property int index
+                                     required property var modelData
++                                    readonly property bool boardRow: true
+                                     objectName: "boardTask-" + modelData.id
+                                     width: cardsInLane.width
+                                     topInset: badge.height / 2; rightInset: badge.width / 2
+@@ -866,10 +888,12 @@ ApplicationWindow {
+                                     Keys.onReturnPressed: window.showTask(modelData.id)
+                                     Keys.onEnterPressed: window.showTask(modelData.id)
+                                     function focusRow(target) {
++                                        cardsInLane.beginManualScroll()
+                                         cardsInLane.currentIndex = Math.max(0, Math.min(cardsInLane.count - 1, target))
+                                         cardsInLane.positionViewAtIndex(cardsInLane.currentIndex, ListView.Contain)
+                                         if (cardsInLane.currentItem)
+                                             cardsInLane.currentItem.forceActiveFocus()
++                                        cardsInLane.rememberManualPosition()
+                                     }
+                                     Keys.onUpPressed: focusRow(index - 1)
+                                     Keys.onDownPressed: focusRow(index + 1)
+diff --git a/src/ergasis/tests/desktop_smoke.cpp b/src/ergasis/tests/desktop_smoke.cpp
+index 3d1d837..5299964 100644
+--- a/src/ergasis/tests/desktop_smoke.cpp
++++ b/src/ergasis/tests/desktop_smoke.cpp
+@@ -780,6 +780,8 @@ void testBoardRead(QQuickWindow *window, Workspace &workspace, const QDir &root,
+                           && target->y() >= 0 && target->x() + target->width() <= target->parentItem()->width(),
+                           "large badge outside hit area");
+                 }
++                // Restore the synthetic counter before the next mode; lane delegates now persist.
++                target->setProperty("text", QString::number(count));
+             }
+             if (split)
+                 act(window, "closeCard", "QA-004");
+@@ -1276,6 +1278,8 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
+     qInfo("PASS session, legacy, planning, mirrored links and journal recovery");
+ }
+ 
++#include "board_scroll.hpp"
++
+ int main(int argc, char **argv)
+ {
+     QGuiApplication app(argc, argv);
+@@ -1288,7 +1292,7 @@ int main(int argc, char **argv)
+             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
+         check(args.size() == 3 || (args.size() == 4
+             && (boardRead || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
+-                || args[3] == "--links-preview" || args[3] == "--review-preview")), "test usage");
++                || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--board-scroll" || args[3] == "--board-scroll-edges")), "test usage");
+         const QDir root(args[1]);
+         const QDir shots(args[2]);
+         if (boardRead) {
+@@ -1309,6 +1313,14 @@ int main(int argc, char **argv)
+         check(!engine.rootObjects().isEmpty(), "can't load production QML");
+         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().front());
+         check(window, "no production window");
++        if (args.value(3) == "--board-scroll-edges") {
++            testImmediateScrollAndEmptyLanes(window, workspace, root);
++            return 0;
++        }
++        if (args.value(3) == "--board-scroll") {
++            testBoardScroll(window, workspace, root, shots);
++            return 0;
++        }
+         if (boardRead) {
+             testBoardRead(window, workspace, root, shots, args[3] == "--board-restart");
+             return 0;
+diff --git a/src/ergasis/tests/test_desktop.py b/src/ergasis/tests/test_desktop.py
+index abb20b9..11815af 100644
+--- a/src/ergasis/tests/test_desktop.py
++++ b/src/ergasis/tests/test_desktop.py
+@@ -347,6 +347,8 @@ if __name__ == "__main__":
+             if not startup:
+                 board_read(binary, scratch, captures)
+                 links_preview(binary, scratch / "links", captures)
++                from test_board_scroll import run as run_board_scroll
++                run_board_scroll(binary, captures / "board-scroll")
+                 from test_gallery import run as run_gallery
+                 cli = binary.with_name("ergasis-cli" + binary.suffix)
+                 run_gallery(cli, binary, captures, captures)
+diff --git a/docs/designs/ergasis-tx044.md b/docs/designs/ergasis-tx044.md
+new file mode 100644
+index 0000000..7529fc1
+--- /dev/null
++++ b/docs/designs/ergasis-tx044.md
+@@ -0,0 +1,40 @@
++# TX-044 · Сохранение прокрутки столбцов доски
++
++**Статус:** проект требования для независимой проверки · 18 декабря 2026.
++Источник — [TX-044](../../ergasis/TX-044.yaml). База проверки кода `b2a8283c93dd185d59f5c2a3c057308f73311352`.
++
++## Проблема и цель
++
++При выборе карточки на полной доске с длинными списками пользователь теряет место, к которому прокрутил столбец. Каждый из пяти столбцов должен хранить свою позицию при выборе карточек, открытии и закрытии боковой панели, переходе между отображаемыми столбцами и изменении размера окна. Для смены ширины, при которой изменяется высота плиток, сохранить верхнюю видимую карточку и её смещение от верхнего края области списка, в пределах допустимой прокрутки.
++
++## Текущее поведение и влияние
++
++В [`Main.qml`](../../src/ergasis/Main.qml) горизонтальный `Flickable` содержит `Repeater` с моделью из пяти статусов либо срезом `splitLanes`. Изменение `drawerId` меняет `boardSplit`, `boardLaneId`, срез модели и размеры карточек, в том числе минимальную высоту выбранной плитки. Пересоздание делегатов `Repeater` уничтожает вложенные `ListView` с их текущим `contentY`. При обновлении `workspace.tasks` заменяется также JS-массив `lane.rows`, что способно сбросить положение внутри сохраняющегося списка. В [`workspace.cpp`](../../src/ergasis/workspace.cpp) внешний watcher и операции с карточками обновляют задачи через `changed`; `workspace.current` меняется только при смене текущего проекта.
++
++Действующий UX полной доски и панелей 228 и 412 px описан в [UI-ТЗ](ergasis-ui.md) и [принятых макетах](../../design/README.md), включая [основной экран 10.11](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=d6c16a64-91b6-8079-8009-18686b70b59d). Исправление восстанавливает навигационное поведение существующей компоновки. Визуальные токены, размеры и стили берутся из действующего дизайна. Визуальный эталон должен быть сверён перед реализацией по процедуре Таксиса, при необходимости через ответственного за общий Penpot-файл.
++
++## Контракт
++
++- Позиция относится к текущему проекту и ID статуса (`backlog`, `planned`, `in_progress`, `blocked`, `in_review`), независимо от индекса отображаемого столбца. Новая колонка начинается с начала. Переход в другой проект очищает позиции или использует только его собственные позиции текущего сеанса. Постоянное хранение после перезапуска не требуется.
++- Верхняя карточка — плитка с положительной высотой, для которой координата верха viewport попадает в полуоткрытый вертикальный интервал `[y, y + height)`. Если верх viewport находится в промежутке между плитками, выбрать первую плитку с видимой частью ниже этой границы. Запомнить ID задачи и смещение `offset = y - contentY` верхней границы плитки относительно верхней границы списка в логических пикселях. При неизменной геометрии совпадают ID и смещение. Для изменившейся высоты вычислить желаемое положение `targetY = newY - clampedOffset`, где `clampedOffset = max(offset, -max(0, newHeight - min(1, newHeight)))`; так при уменьшении плитки сохраняется хотя бы один логический пиксель её видимой части, если высота и диапазон это позволяют. Итоговая координата — `targetY`, ограниченная диапазоном `[originY, originY + max(0, contentHeight - viewportHeight)]` при текущем обнулённом padding содержимого списка. При ограничении конца списка фактическая верхняя карточка определяется заново по полуоткрытым интервалам; она может отличаться от исходной. Учитывать `ListView.originY`, а не предполагать абсолютный ноль.
++- При исчезновении верхней задачи из прежней колонки из-за перемещения или удаления использовать ближайшую сохранившуюся задачу по прежнему порядку (сначала следующую, иначе предыдущую), а при отсутствии таких задач — допустимое положение около прежнего индекса либо начало пустого списка. Если задача обновлена, но её ID остался в колонке, держать эту задачу. Не переносить положение из прежнего статуса в другой.
++- Скрытие колонки (срез панели, поиск, временная смена представления) не должно записывать искусственную нулевую позицию или позицию фильтрованного поиска. Последнее положение хранится до возвращения колонки. При появлении вернуть ID и смещение после формирования новой геометрии. При появлении панели остаётся действующий выбор показываемых статусов, включая стрелки и счётчики, однако их вертикальные позиции сохраняются.
++- Последняя ручная прокрутка (колесо, тачпад, полоса прокрутки, клавиатурная навигация вверх/вниз) становится новым сохранённым положением. При последовательных переходах и быстром выборе карточек устаревшее отложенное восстановление не должно перезаписать новый результат или влиять на другой проект. Автоматическая позиция во время сборки делегатов и обновления модели не считается новым ручным положением. Положение после окончательного ограничения диапазоном является видимым результатом и основой следующего перехода для видимой колонки.
++
++## Варианты реализации
++
++1. Хранить только `contentY` на уровне окна. Это устранило бы простой сброс при пересоздании списка, но изменилась бы верхняя карточка при переносах текста и переменной высоте. Отклонено.
++2. Оставить пять постоянных экземпляров столбцов и переключать видимость. Это снижает пересоздание, но сам `ListView` по-прежнему меняет JS-модель и геометрию. Потребуется механизм якорей независимо от стабильности экземпляров. Кроме того, скрытые колонки не должны занимать ширину `RowLayout`.
++3. Выбранный подход — хранить якорь ID+смещение отдельно от делегатов, по ID статуса, делать снимок пока исходная геометрия доступна и восстанавливать после формирования актуальной геометрии. Можно сохранить существующий срез видимых колонок, если снимок не теряется при их удалении. Вновь созданный список должен найти индекс по ID в актуальных `lane.rows`; позиционирование по индексу сначала материализует делегат, затем восстановление уточняет смещение по его действительным координатам. Учесть виртуализацию, позднее уточнение `contentHeight`, ненулевой origin и реально созданные делегаты. Использовать ограниченное восстановление, не бессрочный цикл. Исключить сохранение промежуточных координат в процессе восстановления и отменять/заменять отложенную операцию при смене модели, проекта, геометрии или намеренной прокрутке. Не устанавливать `currentIndex` ради восстановления, чтобы не менять выбор, фокус и действие клавиатуры.
++
++Изменение ограничено навигацией доски и её desktop-тестом. Поиск, таблица, таймлайн, сохранение карточки, предупреждения о черновиках, открытие завершённых задач, связи, просмотр событий, права и файлы YAML сохраняют текущие контракты. Особая проверка — существующий `focusRow()` должен по-прежнему перемещать фокус и прокручивать к соседней плитке, а дальнейший переход должен использовать новое положение. Горизонтальное поведение доски и правила разделения колонок относятся к смежным задачам и проверяются на отсутствие регрессии.
++
++## Проверка и критерии приёмки
++
++Использовать нативную цель `ergasis-smoke` с временным проектом: не менее 35 строк в каждом статусе с неодинаковой высотой за счёт длинных заголовков и тегов, включая короткие/длинные элементы и узкие размеры. Снимать из сцены значение ID первой реально видимой плитки, её смещение и допустимость значения позиции, проверяя уже установившуюся геометрию; допустимая погрешность смещения — 2 логических px. Фиксировать ID, размер окна, статус, исходное и конечное смещения, сценарий ограничения диапазоном и снимки с видимыми плитками.
++
++1. На ширине 1360 прокрутить по меньшей мере три колонки независимо (разные ID и дробные по высоте плиток смещения), выбрать карточку из середины списка, открыть панель, затем выбрать другую в том же и видимом соседнем столбце. Высота выбранной плитки может измениться. Проверить сохранение положения каждой колонки, включая вернувшиеся после скрытия. Закрыть панель и сравнить все ранее прокрученные колонки.
++2. Повторить в окне 1024×850 и при 810×550. В открытой панели перейти стрелками и счётчиками на другой столбец и обратно. Прокрутить один столбец вручную, переключиться и вернуться: сохраняется новая позиция, остальные сохраняют свои. Изменить размер окна с переходом через 1200 px в обе стороны и повторить. Подготовить длинную плитку, прокрутить внутрь неё глубже её будущей высоты, расширить доступную ширину, дождаться изменения размеров. При доступном диапазоне сравнить тот же ID и ожидаемое смещение `-(newHeight - min(1, newHeight))` с точностью 2 px; проверить, что хотя бы часть якоря осталась видимой (пограничное попадание сверять по ID отдельно). Для конца списка подготовить якорь, чей желаемый `targetY` превышает новую верхнюю границу диапазона прокрутки, например увеличить высоту viewport. Сверить `contentY` с точным нижним концом прокрутки, вычисленным по `originY + max(0, contentHeight - viewportHeight)`, а первую видимую плитку вычислить независимо по координатам её интервала в сцене; произвольная допустимая координата не проходит тест. Проверить начало непрокрученного списка. Отдельно подать реальное событие колеса и перетащить вертикальный ползунок мышью, для каждого действия проверить новый ID/offset после ухода со столбца и возвращения.
++3. Переключить карточки быстро, прокрутить после устойчивого возврата, дождаться завершения всех операций: никаких поздних скачков вверх. Отдельно в переходе с ожидающим отложенным восстановлением подать реальное событие колеса или перетащить вертикальный ползунок до завершения восстановления, удостовериться, что ввод пришёл в тот же список, затем дождаться всех отложенных операций и проверить, что новому положению не мешает устаревший якорь. Если тест использует специальную точку синхронизации для обнаружения pending restore, не подменять ею сам ввод пользователя. Повторить с активацией карточки через клавиатуру и стрелками между соседними плитками. Проверить поиск и его очистку, переход в таблицу и обратно, переход к закреплённой задаче и обратно, смену проекта с совпадающими ID задач.
++4. На прокрученной доске обновить данные (редактирование задачи, добавление, изменение высоты, удаление верхней видимой, переход задачи в другой статус, очистка колонки и повторное заполнение), дождаться обновления watcher. Проверить стабильный якорь либо определённый выше fallback. Проверить независимость других колонок и отсутствие унаследованной позиции нового проекта.
++5. Запустить относящиеся к доске существующие сценарии desktop (board-read, links и общий desktop smoke). Проверить отсутствие наложений и новой визуальной компоновки, доступность панели, связей, выбора карточки и ручной прокрутки. Зафиксировать точную сборку, команды, фактические результаты и ограничения, приложить нативные кадры. На этой стадии тесты ещё не выполнены.
+diff --git a/src/ergasis/BoardLaneList.qml b/src/ergasis/BoardLaneList.qml
+new file mode 100644
+index 0000000..fc32cc7
+--- /dev/null
++++ b/src/ergasis/BoardLaneList.qml
+@@ -0,0 +1,190 @@
++import QtQuick
++import QtQuick.Controls.Basic
++
++// The lane exists throughout the board session, even when its column is hidden.
++ListView {
++    id: laneList
++    required property string projectPath
++    required property string laneId
++    required property var anchorStore
++    readonly property string anchorKey: JSON.stringify([projectPath, laneId])
++    property bool ready: false
++    property bool restoring: false
++    property bool manualScroll: false
++    property bool snapshotting: false
++    property int revision: 0
++
++    clip: true
++    spacing: 0
++    ScrollBar.vertical: ScrollBar {
++        id: verticalBar
++        width: 4
++        objectName: laneList.objectName + "-scrollbar"
++        onPressedChanged: {
++            if (pressed)
++                laneList.beginManualScroll()
++        }
++    }
++    Timer {
++        id: correction
++        interval: 16
++        property int ticket: 0
++        property int row: 0
++        property real offset: 0
++        property int attempt: 0
++        onTriggered: laneList.adjust(ticket, row, offset, attempt)
++    }
++    WheelHandler {
++        target: null
++        blocking: false
++        onWheel: laneList.beginManualScroll()
++    }
++
++    function rememberPosition() {
++        if (!ready || restoring || !visible || width <= 0 || height <= 0 || !model || count === 0)
++            return
++        let first = null
++        for (const item of contentItem.children) {
++            if (item.boardRow !== true || item.height <= 0 || item.y + item.height <= contentY
++                    || item.y >= contentY + height)
++                continue
++            if (!first || item.y < first.y)
++                first = item
++        }
++        if (first) {
++            anchorStore[anchorKey] = {
++                id: first.modelData.id,
++                offset: first.y - contentY,
++                index: first.index,
++                order: model.map(row => row.id)
++            }
++        }
++    }
++
++    function rememberManualPosition() {
++        if (snapshotting || restoring || !visible)
++            return
++        snapshotting = true
++        forceLayout()
++        rememberPosition()
++        snapshotting = false
++    }
++
++    function rememberLater() {
++        const ticket = revision
++        Qt.callLater(() => {
++            if (ticket !== revision)
++                return
++            rememberPosition()
++            if (!moving && !verticalBar.pressed)
++                manualScroll = false
++        })
++    }
++
++    function beginManualScroll() {
++        ++revision
++        correction.stop()
++        restoring = false
++        manualScroll = true
++        rememberLater()
++    }
++
++    function anchorIndex(saved) {
++        if (!saved)
++            return 0
++        const ids = model.map(row => row.id)
++        const index = ids.indexOf(saved.id)
++        if (index >= 0)
++            return index
++        for (let i = saved.index + 1; i < saved.order.length; ++i) {
++            const next = ids.indexOf(saved.order[i])
++            if (next >= 0)
++                return next
++        }
++        for (let i = saved.index - 1; i >= 0; --i) {
++            const previous = ids.indexOf(saved.order[i])
++            if (previous >= 0)
++                return previous
++        }
++        return Math.min(saved.index, count - 1)
++    }
++
++    function requestRestore() {
++        if (!ready)
++            return
++        const ticket = ++revision
++        correction.stop()
++        restoring = true
++        manualScroll = false
++        if (!model || model.length === 0) {
++            delete anchorStore[anchorKey]
++            restoring = false
++            return
++        }
++        if (!visible || width <= 0 || height <= 0)
++            return
++        Qt.callLater(() => restore(ticket))
++    }
++
++    function restore(ticket) {
++        if (ticket !== revision || !restoring || !visible)
++            return
++        if (!count) {
++            delete anchorStore[anchorKey]
++            restoring = false
++            return
++        }
++        forceLayout()
++        const saved = anchorStore[anchorKey]
++        const index = anchorIndex(saved)
++        positionViewAtIndex(index, ListView.Beginning)
++        forceLayout()
++        adjust(ticket, index, saved ? saved.offset : 0, 0)
++    }
++
++    function adjust(ticket, index, offset, attempt) {
++        if (ticket !== revision || !restoring || !visible)
++            return
++        forceLayout()
++        const item = itemAtIndex(index)
++        if (item) {
++            const limitedOffset = Math.max(offset, -Math.max(0, item.height - Math.min(1, item.height)))
++            const maximum = originY + Math.max(0, contentHeight - height)
++            contentY = Math.max(originY, Math.min(maximum, item.y - limitedOffset))
++            forceLayout()
++        }
++        // Delegate wrapping and ListView's content-height estimates can settle on later passes.
++        if (attempt < 4) {
++            correction.ticket = ticket
++            correction.row = index
++            correction.offset = offset
++            correction.attempt = attempt + 1
++            correction.restart()
++        } else {
++            restoring = false
++            rememberPosition()
++        }
++    }
++
++    onContentYChanged: {
++        if (!restoring && !snapshotting) {
++            if (manualScroll || moving || verticalBar.pressed)
++                rememberManualPosition()
++            rememberLater()
++        }
++    }
++    onMovementStarted: beginManualScroll()
++    onMovementEnded: {
++        rememberManualPosition()
++        rememberLater()
++    }
++    onModelChanged: requestRestore()
++    onWidthChanged: requestRestore()
++    onHeightChanged: requestRestore()
++    onVisibleChanged: requestRestore()
++    onAnchorKeyChanged: requestRestore()
++    Component.onCompleted: {
++        ready = true
++        requestRestore()
++    }
++}
+diff --git a/src/ergasis/tests/board_scroll.hpp b/src/ergasis/tests/board_scroll.hpp
+new file mode 100644
+index 0000000..2b3b661
+--- /dev/null
++++ b/src/ergasis/tests/board_scroll.hpp
+@@ -0,0 +1,199 @@
++#pragma once
++#include <QWheelEvent>
++namespace {
++struct LaneAnchor {
++    QString id;
++    qreal offset;
++};
++LaneAnchor firstVisibleAt(QQuickItem *lane, qreal top)
++{
++    const auto content = lane->property("contentItem").value<QQuickItem *>();
++    QQuickItem *first = nullptr;
++    for (auto *child : content->childItems()) {
++        if (!child->objectName().startsWith("boardTask-") || child->height() <= 0
++                || child->y() + child->height() <= top || child->y() >= top + lane->height())
++            continue;
++        if (!first || child->y() < first->y())
++            first = child;
++    }
++    check(first, "no visible anchor tile");
++    return {first->objectName().mid(10), first->y() - top};
++}
++LaneAnchor firstVisible(QQuickItem *lane)
++{
++    return firstVisibleAt(lane, lane->property("contentY").toReal());
++}
++void assertAnchor(QQuickItem *lane, const LaneAnchor &expected)
++{
++    const auto actual = firstVisible(lane);
++    qInfo().nospace() << lane->objectName() << " expected " << expected.id << ' ' << expected.offset
++        << " actual " << actual.id << ' ' << actual.offset;
++    auto *tile = needItem(lane, "boardTask-" + expected.id);
++    const qreal clamped = qMax(expected.offset, -qMax(qreal(0), tile->height() - 1));
++    const auto origin = lane->property("originY").toReal();
++    const auto maximum = origin + qMax(qreal(0), lane->property("contentHeight").toReal() - lane->height());
++    const auto wanted = qBound(origin, tile->y() - clamped, maximum);
++    const auto bounded = firstVisibleAt(lane, wanted);
++    check(actual.id == bounded.id && qAbs(actual.offset - bounded.offset) <= 2, "board anchor changed");
++}
++QQuickItem *scrollLane(QQuickItem *scene, const QString &status)
++{
++    return needItem(scene, "boardLane-" + status);
++}
++void prepareLane(QQuickItem *lane, qreal position)
++{
++    check(lane->setProperty("contentY", position), "set lane offset");
++    QTest::qWait(180);
++    check(firstVisible(lane).offset < 5, "invalid prepared anchor");
++}
++void wheelLane(QQuickWindow *window, QQuickItem *lane)
++{
++    const auto position = lane->mapToScene(QPointF(lane->width() / 2, lane->height() / 2));
++    QWheelEvent wheel(position, window->mapToGlobal(position.toPoint()), QPoint(), QPoint(0, -360),
++        Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
++    QCoreApplication::sendEvent(window, &wheel);
++    QTest::qWait(700);
++}
++void dragScrollbar(QQuickWindow *window, QQuickItem *lane)
++{
++    auto *bar = needItem(lane, lane->objectName() + "-scrollbar");
++    auto *thumb = bar->property("contentItem").value<QQuickItem *>();
++    const QPoint start = thumb->mapToScene(QPointF(thumb->width()/2, thumb->height()/2)).toPoint();
++    const QPoint end = start + QPoint(0, 30);
++    QTest::mousePress(window, Qt::LeftButton, Qt::NoModifier, start);
++    QTest::mouseMove(window, end, 150);
++    QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, end);
++    QTest::qWait(350);
++}
++
++#include "board_scroll_edges.hpp"
++void testBoardScroll(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
++{
++    auto *scene = window->contentItem();
++    window->resize(1360, 850);
++    check(QTest::qWaitForWindowExposed(window), "scroll board window");
++    QTest::qWait(500);
++    auto *backlog = scrollLane(scene, "backlog");
++    auto *planned = scrollLane(scene, "planned");
++    auto *progress = scrollLane(scene, "in_progress");
++    prepareLane(backlog, 860);
++    prepareLane(planned, 1410);
++    prepareLane(progress, 1920);
++    auto savedBacklog = firstVisible(backlog);
++    auto savedPlanned = firstVisible(planned);
++    auto savedProgress = firstVisible(progress);
++    check(window->grabWindow().save(shots.filePath("scroll-full.png")), "full scroll capture");
++    // Select a real visible task via the board's normal handler.
++    act(window, "showTask", savedBacklog.id);
++    QTest::qWait(250);
++    assertAnchor(backlog, savedBacklog);
++    assertAnchor(planned, savedPlanned);
++    check(!progress->isVisible(), "third lane should be hidden");
++    check(window->grabWindow().save(shots.filePath("scroll-split.png")), "split scroll capture");
++    const auto beforeWheel = firstVisible(backlog);
++    wheelLane(window, backlog);
++    savedBacklog = firstVisible(backlog);
++    check(savedBacklog.id != beforeWheel.id || qAbs(savedBacklog.offset - beforeWheel.offset) > 2, "wheel did not scroll");
++    const auto next = needItem(scene, "nextBoardLane");
++    const auto nextPosition = next->mapToScene(QPointF(next->width()/2, next->height()/2));
++    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, nextPosition.toPoint());
++    QTest::qWait(250);
++    check(!backlog->isVisible(), "previous lane still visible");
++    assertAnchor(progress, savedProgress);
++    const auto previous = needItem(scene, "previousBoardLane");
++    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
++        previous->mapToScene(QPointF(previous->width()/2, previous->height()/2)).toPoint());
++    QTest::qWait(250);
++    assertAnchor(backlog, savedBacklog);
++    assertAnchor(planned, savedPlanned);
++    const auto beforeDrag = firstVisible(planned);
++    dragScrollbar(window, planned);
++    savedPlanned = firstVisible(planned);
++    check(savedPlanned.id != beforeDrag.id || qAbs(savedPlanned.offset - beforeDrag.offset) > 2, "scrollbar did not scroll");
++    act(window, "showTask", savedPlanned.id);
++    QTest::qWait(200);
++    assertAnchor(planned, savedPlanned);
++    act(window, "closeCard", savedPlanned.id);
++    QTest::qWait(250);
++    assertAnchor(backlog, savedBacklog);
++    assertAnchor(planned, savedPlanned);
++    assertAnchor(progress, savedProgress);
++    savedBacklog = firstVisible(backlog);
++    savedPlanned = firstVisible(planned);
++    window->resize(1024, 850);
++    QTest::qWait(200);
++    assertAnchor(backlog, savedBacklog);
++    assertAnchor(planned, savedPlanned);
++    act(window, "showTask", savedPlanned.id);
++    QTest::qWait(200);
++    assertAnchor(planned, savedPlanned);
++    window->resize(810, 550);
++    QTest::qWait(200);
++    assertAnchor(planned, savedPlanned);
++    act(window, "closeCard", savedPlanned.id);
++    QTest::qWait(200);
++    assertAnchor(backlog, savedBacklog);
++    assertAnchor(planned, savedPlanned);
++    check(window->grabWindow().save(shots.filePath("scroll-return.png")), "return scroll capture");
++    savedBacklog = firstVisible(backlog);
++    savedPlanned = firstVisible(planned);
++    act(window, "selectView", 1);
++    act(window, "selectView", 0);
++    QTest::qWait(250);
++    backlog = scrollLane(scene, "backlog");
++    planned = scrollLane(scene, "planned");
++    assertAnchor(backlog, savedBacklog);
++    assertAnchor(planned, savedPlanned);
++    // Send manual input synchronously while the lane's restore is pending.
++    check(QMetaObject::invokeMethod(backlog, "requestRestore"), "schedule pending restore");
++    check(backlog->property("restoring").toBool(), "restore must be pending before user input");
++    wheelLane(window, backlog);
++    const auto afterInput = firstVisible(backlog);
++    check(!backlog->property("restoring").toBool(), "restore pending after wheel input");
++    check(afterInput.id != savedBacklog.id || qAbs(afterInput.offset - savedBacklog.offset) > 2,
++          "manual input lost to pending restore");
++    QTest::qWait(300);
++    assertAnchor(backlog, afterInput);
++    const auto file = root.filePath("ergasis/" + afterInput.id + ".yaml");
++    const auto previousData = contents(file);
++    auto updatedData = previousData;
++    updatedData.replace("caption:", "caption: Additional text in a much longer title ");
++    replace(file, updatedData);
++    workspace.refresh();
++    QTest::qWait(250);
++    assertAnchor(backlog, afterInput);
++    auto movedData = updatedData;
++    movedData.replace("status: backlog", "status: planned");
++    replace(file, movedData);
++    workspace.refresh();
++    QTest::qWait(250);
++    const auto successor = QString("SC-%1").arg(afterInput.id.mid(3).toInt() + 1, 3, 10, QChar('0'));
++    assertAnchor(backlog, {successor, afterInput.offset});
++    assertAnchor(planned, savedPlanned);
++    // Prepare the end of the lane, then increase viewport height to force bottom clamping.
++    check(QMetaObject::invokeMethod(backlog, "positionViewAtEnd"), "position lane at end");
++    QTest::qWait(250);
++    window->resize(810, 850);
++    QTest::qWait(350);
++    const auto end = backlog->property("originY").toReal()
++        + qMax(qreal(0), backlog->property("contentHeight").toReal() - backlog->height());
++    check(qAbs(backlog->property("contentY").toReal() - end) <= 2, "bottom clamp did not reach end");
++    const auto bottomAnchor = firstVisibleAt(backlog, end);
++    assertAnchor(backlog, bottomAnchor);
++    auto *search = needItem(scene, "search");
++    search->setProperty("text", "Task SC-001");
++    QTest::qWait(200);
++    search->setProperty("text", "");
++    QTest::qWait(250);
++    assertAnchor(backlog, bottomAnchor);
++    act(window, "openProject", QUrl::fromLocalFile(root.filePath("other")));
++    QTest::qWait(250);
++    check(firstVisible(backlog).id == "SC-001", "new project inherited previous scroll");
++    act(window, "openProject", QUrl::fromLocalFile(root.absolutePath()));
++    QTest::qWait(250);
++    assertAnchor(backlog, bottomAnchor);
++    check(window->grabWindow().save(shots.filePath("scroll-bottom.png")), "bottom scroll capture");
++    testImmediateScrollAndEmptyLanes(window, workspace, root);
++    qInfo("PASS board scroll independent columns, wheel, drawer and hidden lanes");
++}
++}
+diff --git a/src/ergasis/tests/board_scroll_edges.hpp b/src/ergasis/tests/board_scroll_edges.hpp
+new file mode 100644
+index 0000000..ed04487
+--- /dev/null
++++ b/src/ergasis/tests/board_scroll_edges.hpp
+@@ -0,0 +1,51 @@
++// Included by board_scroll.hpp alongside its lane and anchor helpers.
++void moveFixtureRange(const QDir &root, int first, int last, const QByteArray &from, const QByteArray &to)
++{
++    for (int i = first; i <= last; ++i) {
++        const auto path = root.filePath(QString("ergasis/SC-%1.yaml").arg(i, 3, 10, QChar('0')));
++        auto data = contents(path);
++        data.replace("status: " + from, "status: " + to);
++        replace(path, data);
++    }
++}
++
++void testImmediateScrollAndEmptyLanes(QQuickWindow *window, Workspace &workspace, const QDir &root)
++{
++    window->resize(810, 850);
++    check(QTest::qWaitForWindowExposed(window), "edge test board window");
++    QTest::qWait(250);
++    auto *scene = window->contentItem();
++    auto *backlog = scrollLane(scene, "backlog");
++    auto *progress = scrollLane(scene, "in_progress");
++    prepareLane(progress, 900);
++    prepareLane(backlog, 1500);
++    const auto previous = firstVisible(backlog);
++    check(previous.id != "SC-001", "prepare an old anchor before immediate manual move");
++    // Run the same synchronous path as keyboard focus navigation, then open a card before callLater.
++    check(QMetaObject::invokeMethod(backlog, "beginManualScroll"), "begin immediate manual move");
++    check(QMetaObject::invokeMethod(backlog, "positionViewAtBeginning"), "move immediately to beginning");
++    check(QMetaObject::invokeMethod(window, "showTask", Q_ARG(QVariant, QString("SC-001"))), "open before deferred snapshot");
++    QTest::qWait(300);
++    assertAnchor(backlog, {"SC-001", 0});
++    check(!progress->isVisible(), "progress must be hidden while emptied");
++    moveFixtureRange(root, 81, 120, "in_progress", "planned");
++    workspace.refresh();
++    QTest::qWait(250);
++    check(progress->property("count").toInt() == 0, "hidden lane is empty");
++    moveFixtureRange(root, 161, 200, "in_review", "in_progress");
++    workspace.refresh();
++    QTest::qWait(250);
++    act(window, "closeCard", "SC-001");
++    QTest::qWait(250);
++    assertAnchor(progress, {"SC-161", 0});
++    prepareLane(progress, 1200);
++    moveFixtureRange(root, 161, 200, "in_progress", "in_review");
++    workspace.refresh();
++    QTest::qWait(250);
++    check(progress->property("count").toInt() == 0, "visible lane is empty");
++    moveFixtureRange(root, 81, 120, "planned", "in_progress");
++    workspace.refresh();
++    QTest::qWait(250);
++    assertAnchor(progress, {"SC-081", 0});
++    qInfo("PASS immediate selection snapshots manual position; hidden and visible empty lanes reset");
++}
+diff --git a/src/ergasis/tests/test_board_scroll.py b/src/ergasis/tests/test_board_scroll.py
+new file mode 100644
+index 0000000..cca673a
+--- /dev/null
++++ b/src/ergasis/tests/test_board_scroll.py
+@@ -0,0 +1,45 @@
++#!/usr/bin/env python3
++"""Exercise independent board lane scrolling against disposable task data."""
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++
++
++def run(binary: Path, captures: Path, mode="--board-scroll"):
++    captures.mkdir(parents=True, exist_ok=True)
++    with tempfile.TemporaryDirectory(prefix="ergasis-scroll-") as directory:
++        sample = Path(directory).resolve()
++        cards = sample / "ergasis"
++        cards.mkdir()
++        index = "schema_version: 1\nproject: {name: Scroll, prefix: SC}\nnext_number: 201\ntasks:\n"
++        for column, status in enumerate(("backlog", "planned", "in_progress", "blocked", "in_review")):
++            for row in range(40):
++                key = f"SC-{column * 40 + row + 1:03}"
++                index += f"  {key}: ergasis/{key}.yaml\n"
++                caption = f"Task {key}" + (" long title with multiple sentences and tag information" * 6 if row % 4 == 1 else " title")
++                content = f"id: {key}\ncaption: {caption}\nstatus: {status if status != 'blocked' else 'planned'}\n"
++                if status == "blocked":
++                    content += "links: {blocked_reason: Waiting for input}\n"
++                if row % 3 == 1:
++                    content += "tags: [Onboarding, Documents, Planning, Development]\n"
++                (cards / f"{key}.yaml").write_text(content, encoding="utf-8")
++        (sample / "ergasis.yaml").write_text(index, encoding="utf-8")
++        other = sample / "other"
++        (other / "ergasis").mkdir(parents=True)
++        other_index = "schema_version: 1\nproject: {name: Other, prefix: SC}\nnext_number: 201\ntasks:\n"
++        # Same visible IDs and enough rows to scroll, without duplicating the large fixture.
++        for row in (*range(1, 11), *range(36, 41)):
++            key = f"SC-{row:03}"
++            shutil.copyfile(cards / f"{key}.yaml", other / "ergasis" / f"{key}.yaml")
++            other_index += f"  {key}: ergasis/{key}.yaml\n"
++        (other / "ergasis.yaml").write_text(other_index, encoding="utf-8")
++        env = dict(os.environ, QT_QUICK_BACKEND="software", QT_QPA_PLATFORM="offscreen")
++        subprocess.run([str(binary), str(sample), str(captures), mode],
++                       env=env, check=True, timeout=360)
++
++
++if __name__ == "__main__":
++    run(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), *sys.argv[3:])

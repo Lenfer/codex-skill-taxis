@@ -1,0 +1,667 @@
+{
+  "task": "TX-059",
+  "revision": 3,
+  "state": "owner_concept_accepted_final_design_review_pending",
+  "penpot": "native_kit_and_42_linked_boards_verified",
+  "source": "Astra full-screen concept dated 2026-12-18, wide tabs 108x32",
+  "screens": [
+    {
+      "name": "board-1024-closed",
+      "viewport": [
+        1024,
+        850
+      ],
+      "svg": "screens/board-1024-closed.svg",
+      "sha256": "9a285168be039130409a38c3592aef79229c02dff6438291215ab1661372ee83",
+      "preview": "previews/board-1024-closed.png"
+    },
+    {
+      "name": "board-1024-open",
+      "viewport": [
+        1024,
+        850
+      ],
+      "svg": "screens/board-1024-open.svg",
+      "sha256": "a7d6df0f1b1667b84aebe3f0b4fd656f508a8cb5dece7065e214b5fe2b0d1bd0",
+      "preview": "previews/board-1024-open.png"
+    },
+    {
+      "name": "board-1360-closed",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/board-1360-closed.svg",
+      "sha256": "dc9c9b022ad855c2a597763c16e5f19c633c8db1a0b02e6a5234ed34ef997c30",
+      "preview": "previews/board-1360-closed.png"
+    },
+    {
+      "name": "board-1360-open",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/board-1360-open.svg",
+      "sha256": "eabe7815f3e7675dce829a6658f60ce2a1e824d2d346784286bd2b81de4c2bee",
+      "preview": "previews/board-1360-open.png"
+    },
+    {
+      "name": "board-810-closed",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/board-810-closed.svg",
+      "sha256": "41bdc2b1c29edeaa20084b58c56274d1051c5d52695a5c24f14ef2f4ee43c647",
+      "preview": "previews/board-810-closed.png"
+    },
+    {
+      "name": "board-810-open",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/board-810-open.svg",
+      "sha256": "1779bf50ade28dc7766f79450d55997f36e3b5675428a910227f9d271fd843e9",
+      "preview": "previews/board-810-open.png"
+    },
+    {
+      "name": "due-desc",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/due-desc.svg",
+      "sha256": "c5f0dfa351e0d5d9f28ad988f1faae07fe1c28ea662ddc558158e75d6c1b8155",
+      "preview": "previews/due-desc.png"
+    },
+    {
+      "name": "due-menu",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/due-menu.svg",
+      "sha256": "7316a05099d198963ab05c68b55b81aab8a4fb9e8fb9beb89c11dc37ddf7bb2d",
+      "preview": "previews/due-menu.png"
+    },
+    {
+      "name": "due-none",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/due-none.svg",
+      "sha256": "887948365dc0a2ab0b5c1d90db03abf81c8d9c834b82d6be453dd2c6030e3705",
+      "preview": "previews/due-none.png"
+    },
+    {
+      "name": "empty",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/empty.svg",
+      "sha256": "0ece78bb4e33ec05448daa01b9faad2c35a890ea9f47e5326a4d0e5bc50378fa",
+      "preview": "previews/empty.png"
+    },
+    {
+      "name": "expand",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/expand.svg",
+      "sha256": "29c87ebd32a7791a4dd8bcc2f0bc7b152cf35459f54fec93c3ce83924ee45565",
+      "preview": "previews/expand.png"
+    },
+    {
+      "name": "load-1024",
+      "viewport": [
+        1024,
+        850
+      ],
+      "svg": "screens/load-1024.svg",
+      "sha256": "21ea587394da85570dda9a3fbee62a1a739dc56a731b933f4103a492d1d1af6d",
+      "preview": "previews/load-1024.png"
+    },
+    {
+      "name": "load-1360",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/load-1360.svg",
+      "sha256": "b4ef7b230aa3b543eb55acacc56b50d5680ebb41dd69daa0f28f2fce39cc2841",
+      "preview": "previews/load-1360.png"
+    },
+    {
+      "name": "load-810",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/load-810.svg",
+      "sha256": "1552154f54a3d39a3684c3ee740c0f0b91d56c0813b3d94f0339397d5d42adf4",
+      "preview": "previews/load-810.png"
+    },
+    {
+      "name": "narrow-overlay-focus",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/narrow-overlay-focus.svg",
+      "sha256": "8dc22012a86c418c1627a9a0b9d4e3f09a8c4e6f3775350eed4320b50a9ab41e",
+      "preview": "previews/narrow-overlay-focus.png"
+    },
+    {
+      "name": "narrow-return",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/narrow-return.svg",
+      "sha256": "b6a0e8fbc995e420f1ca2cc8a071b4c413165c34688c33f196f81931991bf228",
+      "preview": "previews/narrow-return.png"
+    },
+    {
+      "name": "narrow-scroll",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/narrow-scroll.svg",
+      "sha256": "a51780e9d454b6536a0247f9f16ac821e8e265c30bf823635cc4187376647770",
+      "preview": "previews/narrow-scroll.png"
+    },
+    {
+      "name": "ordinary-b",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/ordinary-b.svg",
+      "sha256": "2f648f1e4561866c72740443deba2e02f2a5d1e87ff517ceb84b14518e17951a",
+      "preview": "previews/ordinary-b.png"
+    },
+    {
+      "name": "ordinary-c",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/ordinary-c.svg",
+      "sha256": "a69a39a67f882ca71a853b416ce0f54acf20d9da6eabdc864a6f2d2c81e906d7",
+      "preview": "previews/ordinary-c.png"
+    },
+    {
+      "name": "pin-menu",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/pin-menu.svg",
+      "sha256": "2f37d07efc807aa43038c6de900b78ea774bbc981824bf30e36507f94ace3be8",
+      "preview": "previews/pin-menu.png"
+    },
+    {
+      "name": "project-reset",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/project-reset.svg",
+      "sha256": "7ff178dfbd22022d9c327ff77a9b15fc580fae96c576f35ca59c484c1bfca5c7",
+      "preview": "previews/project-reset.png"
+    },
+    {
+      "name": "query-1024",
+      "viewport": [
+        1024,
+        850
+      ],
+      "svg": "screens/query-1024.svg",
+      "sha256": "0510a2e810a34b86b06a81ef2735db74cd74daded126e2e3e795e460e66f47d8",
+      "preview": "previews/query-1024.png"
+    },
+    {
+      "name": "query-1360",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/query-1360.svg",
+      "sha256": "498daa410956b026083ff72db432ed85218c297a05af157eda142ded2891fd25",
+      "preview": "previews/query-1360.png"
+    },
+    {
+      "name": "query-810",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/query-810.svg",
+      "sha256": "6a5165b07e639af3946fb382e5d10de2a3a150af94418d1ee3ca637da236e73a",
+      "preview": "previews/query-810.png"
+    },
+    {
+      "name": "search-board",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/search-board.svg",
+      "sha256": "92d826a1027a6089917889fbf1de39589b673b1b72f6f9d4e2d361a16e0cd73a",
+      "preview": "previews/search-board.png"
+    },
+    {
+      "name": "search-none",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/search-none.svg",
+      "sha256": "7c95895e45f85d43ff5da88f0ceef597d43a3bee57dc46b10ed2ab2cccb6747a",
+      "preview": "previews/search-none.png"
+    },
+    {
+      "name": "search-table",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/search-table.svg",
+      "sha256": "d102779edf79b7ff0b3e15465f51cf004f66e8932cb0dd6f6fd4bc16c90416b0",
+      "preview": "previews/search-table.png"
+    },
+    {
+      "name": "single-1024",
+      "viewport": [
+        1024,
+        850
+      ],
+      "svg": "screens/single-1024.svg",
+      "sha256": "13236fa4dba82fc52607697114e3bead8099c4f4202c2506c8ff082837ffd7ca",
+      "preview": "previews/single-1024.png"
+    },
+    {
+      "name": "single-1360",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/single-1360.svg",
+      "sha256": "8b8f305039800ed31e5540145948eb4ec344027c0fad3ba626e9077115d784e3",
+      "preview": "previews/single-1360.png"
+    },
+    {
+      "name": "single-810",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/single-810.svg",
+      "sha256": "3068cefed3e37db343e374ec1444805b4cd98e93220f84d9720e6db2f46423af",
+      "preview": "previews/single-810.png"
+    },
+    {
+      "name": "stress-1024",
+      "viewport": [
+        1024,
+        850
+      ],
+      "svg": "screens/stress-1024.svg",
+      "sha256": "d91f66bad28c1f343bb44e4cfe1358bd16aa390e4976165533a073e6d8c21da0",
+      "preview": "previews/stress-1024.png"
+    },
+    {
+      "name": "stress-1360",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/stress-1360.svg",
+      "sha256": "fdef4f0abf86974d0636bd232f146741a38bdb4ac906282587b2968b2ac1eac8",
+      "preview": "previews/stress-1360.png"
+    },
+    {
+      "name": "stress-810",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/stress-810.svg",
+      "sha256": "e8bf10ca2172cc0f57a8b2a144267b14bed14eb9a001117bbe216e6582aeb80c",
+      "preview": "previews/stress-810.png"
+    },
+    {
+      "name": "tab-focus",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/tab-focus.svg",
+      "sha256": "bf5835667957d0433983dc4ba3603a60e597f377d93f0fb6d0fbb8d8518a8e59",
+      "preview": "previews/tab-focus.png"
+    },
+    {
+      "name": "tab-hover",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/tab-hover.svg",
+      "sha256": "dcab13546b601edabd55f660fae4aa6836324ca8962e77236659683910292f3a",
+      "preview": "previews/tab-hover.png"
+    },
+    {
+      "name": "table-1024-closed",
+      "viewport": [
+        1024,
+        850
+      ],
+      "svg": "screens/table-1024-closed.svg",
+      "sha256": "345b43ecb791df40006eb89bc648d5621403d98bf3c61b6d209b69395780d41b",
+      "preview": "previews/table-1024-closed.png"
+    },
+    {
+      "name": "table-1024-open",
+      "viewport": [
+        1024,
+        850
+      ],
+      "svg": "screens/table-1024-open.svg",
+      "sha256": "1ab5dad9ea547956eea6962e6f9e0fcdcb62c9020cee2216b738d57c7a8736fc",
+      "preview": "previews/table-1024-open.png"
+    },
+    {
+      "name": "table-1360-closed",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/table-1360-closed.svg",
+      "sha256": "6d1bfb375d3790551798e3bb0ba19e9cfb47fd09ddd0010d3b5ffae426980dcc",
+      "preview": "previews/table-1360-closed.png"
+    },
+    {
+      "name": "table-1360-open",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/table-1360-open.svg",
+      "sha256": "97e731bfff42f59883ccc762959c2a4348251d63001cbfc7a2ff7010070e125a",
+      "preview": "previews/table-1360-open.png"
+    },
+    {
+      "name": "table-810-closed",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/table-810-closed.svg",
+      "sha256": "0f7f9a6d52c98bc0b2a42ed452138e83b37315f288096c6840fec0b093ff70f7",
+      "preview": "previews/table-810-closed.png"
+    },
+    {
+      "name": "table-810-open",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "screens/table-810-open.svg",
+      "sha256": "7af839db48a2fdf1140608ed2e56d771231db2a64fee7dc31f13a5d036ba6db0",
+      "preview": "previews/table-810-open.png"
+    },
+    {
+      "name": "task-menu",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "screens/task-menu.svg",
+      "sha256": "378c15d383e8f3f65de603461c56ce5d4e23eea5b87a63392bb76e5f68ca8feb",
+      "preview": "previews/task-menu.png"
+    }
+  ],
+  "assets": [
+    {
+      "path": "../assets/ergasis/tab-board.svg",
+      "sha256": "880aa294a59949aea7b700327c2e4bf22690a5db276ccdec108ac295f5e425b7"
+    },
+    {
+      "path": "../assets/ergasis/tab-table.svg",
+      "sha256": "61cf7219c22081cc7398f765fb41a0d69ab8c53d06fee8c9ba57e41222088fec"
+    }
+  ],
+  "generator": [
+    {
+      "path": "geometry.py",
+      "sha256": "2dbf0695e3752f17f376936dc8fa1aea0b448be42803b2e61b52a93ccd2c4ed3"
+    },
+    {
+      "path": "content.py",
+      "sha256": "acfca49629678068134d25db9a5ade4f51c8fb24195d66c684e88ee031621e1d"
+    },
+    {
+      "path": "detail.py",
+      "sha256": "c81f86b9891c69888a6361ad0e2110c81dda07f16d01e84e2bf0598168bd7ba6"
+    },
+    {
+      "path": "generate.py",
+      "sha256": "0cfb23afc55bdc413af21571d274442d9ec06cafa3ec882bc20a5d12e90e6055"
+    }
+  ],
+  "html": {
+    "path": "index.html",
+    "sha256": "dfee561f4aee2806f91f4233a61da7baf351da1d74216a3bea7c9a44e198e992"
+  },
+  "reports": [
+    {
+      "path": "reports/before-tabs.json",
+      "sha256": "361c8752b4aaf4ecb9401e8b6bcdc7e4bb53fd95e7e7008a3f33f66105345111"
+    },
+    {
+      "path": "reports/goldfish-v3.md",
+      "sha256": "ca2bbbe23b8cf7d7d537a0c096c355d1c2dbd6ac0d0794ca1354cb75a6a49c1f"
+    },
+    {
+      "path": "reports/neo-bounds.json",
+      "sha256": "2a748989ce280b7dd567e4469acc48c45911e193674c0c548157ce65b3c5cd5a"
+    },
+    {
+      "path": "reports/neo-tabs-108.json",
+      "sha256": "cf81db0498ac82d0386e234eb3b088ddf9b34f3c9fb078fc89df09ae6b5ffb62"
+    },
+    {
+      "path": "reports/neo-tabs.json",
+      "sha256": "0c6e4d209e894368a2f8ca26c561f8a0f2d34728e4ffc87ede57fc829e317c28"
+    },
+    {
+      "path": "reports/tabs-verified.json",
+      "sha256": "ea60fec48fbe50a752c7d80c2ab20845dc71ac2a49159a4d017de8a569fe899c"
+    }
+  ],
+  "validation": {
+    "svgXmlValid": 42,
+    "previewViewportMatch": 42,
+    "generatorMatchesOriginalSvgBytes": 42,
+    "generatorMatchesOriginalHtmlBytes": true
+  },
+  "penpotKit": {
+    "status": "working_components_snapshot_before_final_tabs",
+    "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1",
+    "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+    "page": "5aaf6a70-6328-807c-8009-1ddcd49004b1",
+    "readbackRevision": 314,
+    "stats": {
+      "masters": 38,
+      "families": 13,
+      "linkedInstances": 87,
+      "includingTX045": 18,
+      "includingTX046": 4,
+      "unknownComponents": 0,
+      "editableTexts": 299,
+      "imageFillCount": 0,
+      "missingOrMismatched": [],
+      "dimensionsTolerancePx": 1e-06
+    },
+    "demoCount": 4,
+    "sourceSvgHashesVerified": 17,
+    "fullLinkedBoardsPending": 0,
+    "artifacts": [
+      {
+        "path": "penpot-kit/compact.png",
+        "sha256": "3a2f790d35bd8b4ba15bdfefc815f1b1ab68362cd7b96fd7afb9dfedf901e24e"
+      },
+      {
+        "path": "penpot-kit/drawers.png",
+        "sha256": "0d14d35496ef8a0a775d52f7bab399acf69f90e815e72ac97770d0cb7129562a"
+      },
+      {
+        "path": "penpot-kit/exports.json",
+        "sha256": "9ca62f24c247cf9c0ee9b586393724825f67e4501881a39fdd5af2514511839e"
+      },
+      {
+        "path": "penpot-kit/headings.png",
+        "sha256": "d95a313f55936f9a7f7d147a9c678eee8fbd0cc5f06003a683aea7fb2b151c9c"
+      },
+      {
+        "path": "penpot-kit/penpot.json",
+        "sha256": "06c16e104801ead305fb01991005d999138756e4bbaa977a6416bd5c2778acd9"
+      },
+      {
+        "path": "penpot-kit/projects.png",
+        "sha256": "68ee1e2a3059b376c4728dc0c3e7a84308dbd341132f5d03ead7bacc007fb49b"
+      },
+      {
+        "path": "penpot-kit/protocol.md",
+        "sha256": "ff75480947ec3edd969a5433cdcc8b2769a82e09aaa369a55cc3da6eb6530d30"
+      },
+      {
+        "path": "penpot-kit/readback.json",
+        "sha256": "5a85e8cb1cc0e499796b695fb781953836772b55551e7baca259a9688ec18c02"
+      }
+    ]
+  },
+  "penpotFinal": {
+    "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+    "revision": 338,
+    "pages": {
+      "primary": {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc",
+        "name": "TX-059 · Primary views · final candidate · 12",
+        "revision": 338,
+        "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc",
+        "size": 12
+      },
+      "states": {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0",
+        "name": "TX-059 · Interaction states · final candidate · 30",
+        "revision": 338,
+        "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0",
+        "size": 30
+      }
+    },
+    "kitUrl": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1",
+    "stats": {
+      "screens": 42,
+      "distinctIDs": 42,
+      "distinctSources": 42,
+      "checks": 431,
+      "passed": 431,
+      "instances": 524,
+      "nativeTexts": 2983,
+      "visibleNativeTexts": 2940,
+      "pngs": 10,
+      "rasterFillsOrImages": 0,
+      "badgeInstances": 126,
+      "tabInstances": 84,
+      "tabVariants": 8
+    },
+    "artifacts": [
+      {
+        "path": "penpot-final/board-1360-open.png",
+        "sha256": "f0634a1f05d61fa3eef4b660e1b0d175aad361453e62b484121c0e911e21c4f2"
+      },
+      {
+        "path": "penpot-final/board-810-open.png",
+        "sha256": "29a0f3fb09e3da15eb9fae099c164e46615fb403e68e18386f16814eefa7bfb3"
+      },
+      {
+        "path": "penpot-final/components.json",
+        "sha256": "1dd2bdafb58f7b704069aaf94db19d1905ba436b98d77bf23aee3384cb9f3124"
+      },
+      {
+        "path": "penpot-final/due-menu.png",
+        "sha256": "be890377f33cbd8660d894b65c5e41b5e7947ca6901d955f7c72806a42cd81b0"
+      },
+      {
+        "path": "penpot-final/native-text-primary.json",
+        "sha256": "32964aef674ead902cf714c8f1aefbe72b456362e99df4594e04ddb94a4acaea"
+      },
+      {
+        "path": "penpot-final/native-text-states.json",
+        "sha256": "1da31d58e912de14e42f4413fe5a3d4216bb926cdb0bad0e5594fe930c28b23b"
+      },
+      {
+        "path": "penpot-final/penpot.json",
+        "sha256": "451726bc4193e4218dda37aa13f3580e5ca8b418a4c2d66356572842cebc51b0"
+      },
+      {
+        "path": "penpot-final/pin-menu.png",
+        "sha256": "a71a7ea6a39ce357f4b66219ea6d6008101d23ce59a016e4aea6406d38ec4001"
+      },
+      {
+        "path": "penpot-final/protocol.md",
+        "sha256": "1785494ab679531911e22b6be004de2b4a709e4ada98dfadc5f857ba97f0eadd"
+      },
+      {
+        "path": "penpot-final/readback-primary.json",
+        "sha256": "ddc97d2a54f7cd24f1c3600c4a8eefd61b8c89b3fbed4a180e1007023b17b41d"
+      },
+      {
+        "path": "penpot-final/readback-states.json",
+        "sha256": "d94d80d1b9f4e64f7f432f9a443db6c7def11bcca9bc010839fbc13c136c564c"
+      },
+      {
+        "path": "penpot-final/search-table.png",
+        "sha256": "4a9e64846ba0f7cbb695d27acb0707bcb7b1703bf45a70b2757cd25dd6800bf1"
+      },
+      {
+        "path": "penpot-final/snapshot.json",
+        "sha256": "af0d3cff717873a253c330f3fe28448cb14ab6e1e65703459c938e02d3776f32"
+      },
+      {
+        "path": "penpot-final/stress-1024.png",
+        "sha256": "91bbbb278a009734fd1bf26ed2944677ddd06f9834331bde1f0675b7d6215802"
+      },
+      {
+        "path": "penpot-final/stress-1360.png",
+        "sha256": "0cc12a2dcbae4c023ba02fd3005365445871b98200a9842b8a16113cebb2bd28"
+      },
+      {
+        "path": "penpot-final/stress-810.png",
+        "sha256": "1513393dee0fe3e882472661a322b00f400236ca70bb60ae2a3cba6c6c6cfdca"
+      },
+      {
+        "path": "penpot-final/tab-focus.png",
+        "sha256": "a51539fe9f3a922a4a5650bd2f4f538c379bdaa09c1c468bfce6090f8f4763c8"
+      },
+      {
+        "path": "penpot-final/table-1024-open.png",
+        "sha256": "2a16a2dc820cb8e2f6a135efaef9b34bacb603449a76b31646652f79537479ae"
+      },
+      {
+        "path": "penpot-final/text-checks.json",
+        "sha256": "c2c44a96038d62e411af239bbea7f1e41a6ab3abf683d59fab2df4f8eb5a7b41"
+      },
+      {
+        "path": "penpot-final/verify.py",
+        "sha256": "47255a99ab953d741bbe30517f777eff2d2f84f052e14cc2b231a42582a36aa7"
+      }
+    ]
+  }
+}

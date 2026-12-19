@@ -1,0 +1,2 @@
+PASS TX053 actual Table and Board scope, empty and hidden Due, search, focus, modality, read rollback and retry, stable viewport, project isolation and new event
+PASS TX053 checkpoint restart, subsequent event, completed and other-project isolation

@@ -1,0 +1,796 @@
+{
+  "01-board-seven": {
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "changeColumn": null,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Board",
+      "7 active",
+      "Open tasks 1",
+      "Mark all as read"
+    ],
+    "mark": null,
+    "rowGeometry": [],
+    "sameGroupOverlaps": [],
+    "sortCount": 0,
+    "texts": 80
+  },
+  "02-table-seven": {
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "changeColumn": null,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Table",
+      "7 active",
+      "Open tasks 1",
+      "Due: All"
+    ],
+    "mark": null,
+    "rowGeometry": [],
+    "sameGroupOverlaps": [],
+    "sortCount": 1,
+    "texts": 60
+  },
+  "03-board-empty": {
+    "canvas": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "changeColumn": null,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Board",
+      "0 active",
+      "Open tasks 0",
+      "Mark all as read"
+    ],
+    "mark": null,
+    "rowGeometry": [],
+    "sameGroupOverlaps": [],
+    "sortCount": 0,
+    "texts": 24
+  },
+  "04-table-empty": {
+    "canvas": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "changeColumn": null,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Table",
+      "0 active",
+      "Open tasks 0",
+      "Due: All"
+    ],
+    "mark": null,
+    "rowGeometry": [],
+    "sameGroupOverlaps": [],
+    "sortCount": 1,
+    "texts": 28
+  },
+  "05-changes": {
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "changeColumn": 888,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Table",
+      "7 active",
+      "Open tasks 1",
+      "Due: All"
+    ],
+    "mark": null,
+    "rowGeometry": [
+      [
+        "TX-030",
+        134,
+        46,
+        null
+      ],
+      [
+        "TX-059",
+        180,
+        46,
+        888
+      ],
+      [
+        "TX-050",
+        226,
+        46,
+        888
+      ],
+      [
+        "TX-051",
+        272,
+        46,
+        null
+      ],
+      [
+        "TX-053",
+        318,
+        46,
+        888
+      ],
+      [
+        "TX-040",
+        364,
+        46,
+        null
+      ],
+      [
+        "TX-052",
+        410,
+        46,
+        null
+      ],
+      [
+        "TX-058",
+        456,
+        46,
+        null
+      ]
+    ],
+    "sameGroupOverlaps": [],
+    "sortCount": 1,
+    "texts": 64
+  },
+  "06-mark-all": {
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "changeColumn": 888,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Table",
+      "7 active",
+      "Due: All",
+      "Mark all as read",
+      "Open tasks 1"
+    ],
+    "mark": {
+      "button": [
+        1101,
+        47,
+        115,
+        27
+      ],
+      "disabled": "false",
+      "scope": "Applies to all active tasks in this project, including tasks hidden by the Due filter."
+    },
+    "rowGeometry": [
+      [
+        "TX-030",
+        134,
+        46,
+        null
+      ],
+      [
+        "TX-059",
+        180,
+        46,
+        888
+      ],
+      [
+        "TX-050",
+        226,
+        46,
+        888
+      ],
+      [
+        "TX-051",
+        272,
+        46,
+        null
+      ],
+      [
+        "TX-053",
+        318,
+        46,
+        888
+      ],
+      [
+        "TX-040",
+        364,
+        46,
+        null
+      ],
+      [
+        "TX-052",
+        410,
+        46,
+        null
+      ],
+      [
+        "TX-058",
+        456,
+        46,
+        null
+      ]
+    ],
+    "sameGroupOverlaps": [],
+    "sortCount": 1,
+    "texts": 65
+  },
+  "07-due-scope": {
+    "canvas": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "changeColumn": 668,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Table",
+      "7 active",
+      "Due: No due",
+      "Mark all as read",
+      "Open tasks 1"
+    ],
+    "mark": {
+      "button": [
+        765,
+        47,
+        115,
+        27
+      ],
+      "disabled": "false",
+      "scope": "Applies to all active tasks in this project, including tasks hidden by the Due filter."
+    },
+    "rowGeometry": [
+      [
+        "TX-052",
+        134,
+        46,
+        null
+      ],
+      [
+        "TX-058",
+        180,
+        46,
+        null
+      ]
+    ],
+    "sameGroupOverlaps": [],
+    "sortCount": 1,
+    "texts": 39
+  },
+  "08-search-due": {
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "changeColumn": 453.5,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Search",
+      "Results: 6",
+      "Due: With due",
+      "Open tasks 1"
+    ],
+    "mark": null,
+    "rowGeometry": [
+      [
+        "TX-040",
+        172,
+        46,
+        null
+      ],
+      [
+        "TX-053",
+        218,
+        46,
+        453.5
+      ],
+      [
+        "TX-050",
+        264,
+        46,
+        453.5
+      ],
+      [
+        "TX-051",
+        310,
+        46,
+        null
+      ],
+      [
+        "TX-059",
+        356,
+        46,
+        453.5
+      ],
+      [
+        "TX-030",
+        402,
+        46,
+        null
+      ]
+    ],
+    "sameGroupOverlaps": [],
+    "sortCount": 1,
+    "texts": 97
+  },
+  "09-cleared": {
+    "canvas": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "changeColumn": 541,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Table",
+      "7 active",
+      "Due: All",
+      "Mark all as read",
+      "Open tasks 1"
+    ],
+    "mark": {
+      "button": [
+        551,
+        47,
+        115,
+        27
+      ],
+      "disabled": "true",
+      "scope": "Applies to all active tasks in this project, including tasks hidden by the Due filter."
+    },
+    "rowGeometry": [
+      [
+        "TX-030",
+        134,
+        46,
+        null
+      ],
+      [
+        "TX-059",
+        180,
+        46,
+        null
+      ],
+      [
+        "TX-050",
+        226,
+        46,
+        null
+      ],
+      [
+        "TX-051",
+        272,
+        46,
+        null
+      ],
+      [
+        "TX-053",
+        318,
+        46,
+        null
+      ],
+      [
+        "TX-040",
+        364,
+        46,
+        null
+      ],
+      [
+        "TX-052",
+        410,
+        46,
+        null
+      ],
+      [
+        "TX-058",
+        456,
+        46,
+        null
+      ]
+    ],
+    "sameGroupOverlaps": [],
+    "sortCount": 1,
+    "texts": 61
+  },
+  "10-split-412": {
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "changeColumn": 453.5,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Table",
+      "9 999 active",
+      "Due: All",
+      "Mark all as read",
+      "Open tasks 1"
+    ],
+    "mark": {
+      "button": [
+        395,
+        85,
+        115,
+        27
+      ],
+      "disabled": "false",
+      "scope": "Applies to all active tasks in this project, including tasks hidden by the Due filter."
+    },
+    "rowGeometry": [
+      [
+        "TX-030",
+        172,
+        46,
+        453.5
+      ],
+      [
+        "TX-059",
+        218,
+        46,
+        453.5
+      ],
+      [
+        "TX-050",
+        264,
+        46,
+        453.5
+      ],
+      [
+        "TX-051",
+        310,
+        46,
+        null
+      ],
+      [
+        "TX-9999",
+        356,
+        46,
+        453.5
+      ],
+      [
+        "TX-053",
+        402,
+        46,
+        453.5
+      ],
+      [
+        "TX-040",
+        448,
+        46,
+        null
+      ],
+      [
+        "TX-052",
+        494,
+        46,
+        null
+      ],
+      [
+        "TX-058",
+        540,
+        46,
+        null
+      ],
+      [
+        "TX-100",
+        586,
+        46,
+        null
+      ],
+      [
+        "TX-101",
+        632,
+        46,
+        null
+      ],
+      [
+        "TX-102",
+        678,
+        46,
+        null
+      ],
+      [
+        "TX-103",
+        724,
+        46,
+        null
+      ],
+      [
+        "TX-104",
+        770,
+        46,
+        null
+      ],
+      [
+        "TX-105",
+        816,
+        46,
+        null
+      ]
+    ],
+    "sameGroupOverlaps": [],
+    "sortCount": 1,
+    "texts": 146
+  },
+  "11-split-228": {
+    "canvas": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "changeColumn": 458,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Table",
+      "9 999 active",
+      "Due: All",
+      "Mark all as read",
+      "Open tasks 1"
+    ],
+    "mark": {
+      "button": [
+        221,
+        121,
+        115,
+        27
+      ],
+      "disabled": "false",
+      "scope": "Applies to all active tasks in this project, including tasks hidden by the Due filter."
+    },
+    "rowGeometry": [
+      [
+        "TX-030",
+        244,
+        46,
+        458
+      ],
+      [
+        "TX-059",
+        290,
+        46,
+        458
+      ],
+      [
+        "TX-050",
+        336,
+        46,
+        458
+      ],
+      [
+        "TX-051",
+        382,
+        46,
+        null
+      ],
+      [
+        "TX-9999",
+        428,
+        46,
+        458
+      ],
+      [
+        "TX-053",
+        474,
+        46,
+        458
+      ],
+      [
+        "TX-040",
+        520,
+        46,
+        null
+      ],
+      [
+        "TX-052",
+        566,
+        46,
+        null
+      ],
+      [
+        "TX-058",
+        612,
+        46,
+        null
+      ],
+      [
+        "TX-100",
+        658,
+        46,
+        null
+      ],
+      [
+        "TX-101",
+        704,
+        46,
+        null
+      ],
+      [
+        "TX-102",
+        750,
+        46,
+        null
+      ],
+      [
+        "TX-103",
+        796,
+        46,
+        null
+      ]
+    ],
+    "sameGroupOverlaps": [],
+    "sortCount": 1,
+    "texts": 132
+  },
+  "12-split-228-changes": {
+    "canvas": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "changeColumn": 262,
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "header": [
+      "Table",
+      "9 999 active",
+      "Due: All",
+      "Mark all as read",
+      "Open tasks 1"
+    ],
+    "mark": {
+      "button": [
+        221,
+        121,
+        115,
+        27
+      ],
+      "disabled": "false",
+      "scope": "Applies to all active tasks in this project, including tasks hidden by the Due filter."
+    },
+    "rowGeometry": [
+      [
+        "TX-030",
+        244,
+        46,
+        262
+      ],
+      [
+        "TX-059",
+        290,
+        46,
+        262
+      ],
+      [
+        "TX-050",
+        336,
+        46,
+        262
+      ],
+      [
+        "TX-051",
+        382,
+        46,
+        null
+      ],
+      [
+        "TX-9999",
+        428,
+        46,
+        262
+      ],
+      [
+        "TX-053",
+        474,
+        46,
+        262
+      ],
+      [
+        "TX-040",
+        520,
+        46,
+        null
+      ],
+      [
+        "TX-052",
+        566,
+        46,
+        null
+      ],
+      [
+        "TX-058",
+        612,
+        46,
+        null
+      ],
+      [
+        "TX-100",
+        658,
+        46,
+        null
+      ],
+      [
+        "TX-101",
+        704,
+        46,
+        null
+      ],
+      [
+        "TX-102",
+        750,
+        46,
+        null
+      ],
+      [
+        "TX-103",
+        796,
+        46,
+        null
+      ]
+    ],
+    "sameGroupOverlaps": [],
+    "sortCount": 1,
+    "texts": 132
+  }
+}

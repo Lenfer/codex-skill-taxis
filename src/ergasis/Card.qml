@@ -10,6 +10,16 @@ Item {
     required property string monoFontFamily
     signal pinRequested()
     signal closeRequested()
+    signal hideRequested()
+    function focusPanel() { closeAction.forceActiveFocus() }
+    readonly property bool blockingOverlay: discardEdit.visible || metadataDialog.visible || blockerDialog.visible
+        || deletionDialog.visible || attachmentPicker.visible || picker.visible
+        || taskActions.visible || statusActions.visible || datePopup.visible
+    function focusSaveError() {
+        if (commentDirty) composer.input.forceActiveFocus()
+        else if (titleField.text !== item.caption || item.captionConflict.replay) titleField.forceActiveFocus()
+        else description.input.forceActiveFocus()
+    }
     signal taskRequested(string id)
     signal changesRequested(var eventIds)
     signal taskRemoved()
@@ -18,6 +28,7 @@ Item {
     property bool changesExpanded: false
     property int changeBlock: 0
     property bool embedded: false
+    property bool docked: false
     readonly property bool embeddedReview: embedded && section === 4 && pending
     property int section: 0
     property bool full: false
@@ -38,10 +49,13 @@ Item {
     property bool saving: false
     property bool failed: false
     readonly property bool composing: ready && (titleField.inputMethodComposing || description.input.inputMethodComposing
-        || (editingComment && composer.input.inputMethodComposing) || levelInput.inputMethodComposing || blockerInput.inputMethodComposing)
+        || composer.input.inputMethodComposing || note.inputMethodComposing || levelInput.inputMethodComposing || blockerInput.inputMethodComposing)
     readonly property bool editing: dirty || editingComment || metadataDialog.visible || blockerDialog.visible || composing || !!item.captionConflict.replay
     onEditingChanged: controller.editing = editing
-    onComposingChanged: if (composing) autosave.stop(); else schedule()
+    onComposingChanged: {
+        if (composing) autosave.stop()
+        else { schedule(); Qt.callLater(runDeferredAction) }
+    }
     function schedule() {
         if (ready && !saving && !composing) autosave.restart()
     }
@@ -93,18 +107,28 @@ Item {
         saving = false
         return ok
     }
+    readonly property var unsentDrafts: {
+        const result = []
+        if (!editingComment && composer.input.length > 0)
+            result.push({type: "Unsent comment", text: composer.input.text})
+        if (note.text.trim() !== "")
+            result.push({type: "Unsent review note", text: note.text})
+        return result
+    }
     property var deferredAction: null
     function deferComposition(action) {
         if (deferredAction) return true
         if (!composing) return false
         deferredAction = action
         Qt.inputMethod.commit()
-        Qt.callLater(() => {
-            const pendingAction = deferredAction
-            deferredAction = null
-            if (!composing && pendingAction) pendingAction()
-        })
+        Qt.callLater(runDeferredAction)
         return true
+    }
+    function runDeferredAction() {
+        if (composing || !deferredAction) return
+        const pendingAction = deferredAction
+        deferredAction = null
+        pendingAction()
     }
     function replay(forward) {
         if (deferComposition(() => replay(forward)) || !flush()) return
@@ -856,6 +880,7 @@ Item {
                     onClicked: imageTools.open()
                     Menu {
                         id: imageTools
+                        popupType: Popup.Item; modal: true; dim: false
                         MenuItem {
                             text: "Insert file…"
                             onTriggered: {
@@ -1382,13 +1407,12 @@ Item {
     Rectangle {
         anchors.fill: parent
             color: shell.panel
-            radius: shell.embedded ? 0 : 10
-            border.width: shell.embedded ? 0 : 1
+            radius: shell.docked || shell.embedded ? 0 : 10
+            border.width: shell.docked || shell.embedded ? 0 : 1
             border.color: shell.edge
             Rectangle {
-                visible: shell.embedded
+                visible: shell.docked || shell.embedded
                 anchors.left: parent.left
-                anchors.leftMargin: -1
                 height: parent.height
                 width: 1
                 color: shell.edge
@@ -1397,8 +1421,8 @@ Item {
                 anchors.fill: parent; spacing: 0
                 RowLayout {
                     Layout.fillWidth: true
-                    Layout.leftMargin: shell.embedded ? 24 : 13; Layout.rightMargin: shell.embedded ? 24 : 13
-                    Layout.preferredHeight: shell.embeddedReview ? 46 : 53
+                    Layout.leftMargin: shell.docked ? 20 : shell.embedded ? 24 : 13; Layout.rightMargin: shell.docked ? 20 : shell.embedded ? 24 : 13
+                    Layout.preferredHeight: shell.docked ? 56 : shell.embeddedReview ? 46 : 53
                     Caption {
                         visible: shell.embeddedReview
                         text: shell.heading
@@ -1422,7 +1446,7 @@ Item {
                         labelColor: shell.muted
                         onClicked: shell.section = 0
                     }
-                    Action { quiet: true; text: shell.full ? "Collapse" : "⛶"; Accessible.name: "Expand task"; onClicked: shell.full = !shell.full }
+                    Action { objectName: "expandTask"; quiet: true; text: shell.full ? "Collapse" : "⛶"; Accessible.name: "Expand task"; onClicked: shell.full = !shell.full }
                     ToolButton {
                         id: pinButton
                         visible: !shell.pinned
@@ -1510,6 +1534,7 @@ Item {
                         }
                         ActionMenu {
                             id: taskActions
+                            popupType: Popup.Item; modal: true; dim: false
                             label: "Delete task"
                             actionName: "requestDeleteTask"
                             accessibleLabel: "Delete task"
@@ -1522,6 +1547,11 @@ Item {
                         }
                     }
                     Action {
+                        visible: shell.pinned; text: "Hide"; quiet: true; objectName: "hideTask"
+                        onClicked: shell.hideRequested()
+                    }
+                    Action {
+                        id: closeAction
                         objectName: "closeTask"
                         quiet: true
                         implicitWidth: 28
@@ -1638,6 +1668,7 @@ Item {
                                 onClicked: if (shell.flush()) statusActions.open()
                                 Menu {
                                     id: statusActions
+                                    popupType: Popup.Item; modal: true; dim: false
                                     width: 220
                                     padding: 4
                                     background: Rectangle {
@@ -1682,6 +1713,7 @@ Item {
                                 Popup {
                                     id: datePopup
                                     objectName: "datePopup"
+                                    modal: true; dim: false
                                     focus: true
                                     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
                                     onOpened: calendarBody.forceActiveFocus(Qt.PopupFocusReason)
@@ -2082,6 +2114,7 @@ Item {
                                                     }
                                                 }
                                                 popup: Popup {
+                                                    modal: true; dim: false
                                                     y: relationTarget.height + 4
                                                     width: relationTarget.width
                                                     padding: 4

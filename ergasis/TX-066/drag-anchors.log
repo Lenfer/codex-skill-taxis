@@ -1,0 +1,9 @@
+qt.qpa.fonts: Populating font family aliases took 123 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+"boardLane-backlog" expected "SC-007" -46 actual "SC-007" -46
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-backlog" expected "SC-008" -46 actual "SC-008" -46
+PASS scrolled drag cancellation and target anchor after success
+real 2.68
+user 0.66
+sys 0.19

@@ -1,0 +1,259 @@
+{
+  "07-draft-comment": {
+    "buttons": [
+      [
+        "Cancel",
+        "#7dd9d0",
+        [
+          595,
+          460,
+          88,
+          32
+        ]
+      ],
+      [
+        "Remove and discard draft",
+        "#40302f",
+        [
+          693,
+          460,
+          198,
+          32
+        ]
+      ]
+    ],
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "dialogBox": [
+      445,
+      334,
+      471,
+      183
+    ],
+    "fonts": [
+      [
+        "Golos Text",
+        "loaded"
+      ],
+      [
+        "JetBrains Mono",
+        "loaded"
+      ]
+    ],
+    "outside": [],
+    "overlaps": [],
+    "spokenDescription": "QA-001 Unsent comment. This draft will be discarded only if removal succeeds.",
+    "spokenTarget": "Discard the unsent draft for “Taxis”?",
+    "texts": [
+      {
+        "box": [
+          468,
+          357,
+          336,
+          23
+        ],
+        "text": "Discard the unsent draft for “Taxis”?"
+      },
+      {
+        "box": [
+          468,
+          398,
+          43,
+          16
+        ],
+        "text": "QA-001"
+      },
+      {
+        "box": [
+          532,
+          398,
+          107,
+          16
+        ],
+        "text": "Unsent comment"
+      },
+      {
+        "box": [
+          468,
+          420,
+          331,
+          16
+        ],
+        "text": "This draft will be discarded only if removal succeeds."
+      },
+      {
+        "box": [
+          617,
+          469,
+          43,
+          16
+        ],
+        "text": "Cancel"
+      },
+      {
+        "box": [
+          712,
+          469,
+          161,
+          16
+        ],
+        "text": "Remove and discard draft"
+      }
+    ]
+  },
+  "08-drafts-duplicate": {
+    "buttons": [
+      [
+        "Cancel",
+        "#7dd9d0",
+        [
+          320,
+          357,
+          88,
+          32
+        ]
+      ],
+      [
+        "Remove and discard drafts",
+        "#40302f",
+        [
+          418,
+          357,
+          198,
+          32
+        ]
+      ]
+    ],
+    "canvas": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "dialogBox": [
+      170,
+      137,
+      471,
+      277
+    ],
+    "fonts": [
+      [
+        "Golos Text",
+        "loaded"
+      ],
+      [
+        "JetBrains Mono",
+        "loaded"
+      ]
+    ],
+    "outside": [],
+    "overlaps": [],
+    "spokenDescription": "/Volumes/Archive/Planning/2026/December/Operations/North Terminal — Warehouse Receiving and Stock Control QA-001 Unsent comment. QA-002 Unsent review note. These drafts will be discarded only if removal succeeds.",
+    "spokenTarget": "Discard unsent drafts for “North Terminal — Warehouse Receiving and Stock Control”?",
+    "texts": [
+      {
+        "box": [
+          193,
+          160,
+          399,
+          23
+        ],
+        "text": "Discard unsent drafts for “North Terminal —"
+      },
+      {
+        "box": [
+          193,
+          185,
+          389,
+          23
+        ],
+        "text": "Warehouse Receiving and Stock Control”?"
+      },
+      {
+        "box": [
+          193,
+          219,
+          367,
+          16
+        ],
+        "text": "/Volumes/Archive/Planning/2026/December/Operations/"
+      },
+      {
+        "box": [
+          193,
+          238,
+          389,
+          16
+        ],
+        "text": "North Terminal — Warehouse Receiving and Stock Control"
+      },
+      {
+        "box": [
+          193,
+          273,
+          43,
+          16
+        ],
+        "text": "QA-001"
+      },
+      {
+        "box": [
+          257,
+          273,
+          107,
+          16
+        ],
+        "text": "Unsent comment"
+      },
+      {
+        "box": [
+          193,
+          295,
+          43,
+          16
+        ],
+        "text": "QA-002"
+      },
+      {
+        "box": [
+          257,
+          295,
+          122,
+          16
+        ],
+        "text": "Unsent review note"
+      },
+      {
+        "box": [
+          193,
+          317,
+          349,
+          16
+        ],
+        "text": "These drafts will be discarded only if removal succeeds."
+      },
+      {
+        "box": [
+          342,
+          366,
+          43,
+          16
+        ],
+        "text": "Cancel"
+      },
+      {
+        "box": [
+          433,
+          366,
+          168,
+          16
+        ],
+        "text": "Remove and discard drafts"
+      }
+    ]
+  }
+}

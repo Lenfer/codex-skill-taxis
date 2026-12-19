@@ -1,0 +1,202 @@
+{
+  "penpotFile": "6dcac7ed-b707-8045-8009-1833612d329c",
+  "primaryPage": "226c9cde-1731-8023-8009-1dc4e3972fe1",
+  "statesPage": "226c9cde-1731-8023-8009-1dc59afd7f4c",
+  "screens": [
+    {
+      "name": "board-1360-closed",
+      "id": "226c9cde-1731-8023-8009-1dc536f26686",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "board-1024-closed",
+      "id": "226c9cde-1731-8023-8009-1dc541b41178",
+      "w": 1024,
+      "h": 850
+    },
+    {
+      "name": "board-810-closed",
+      "id": "226c9cde-1731-8023-8009-1dc54ca5e7be",
+      "w": 810,
+      "h": 550
+    },
+    {
+      "name": "board-1360-open",
+      "id": "226c9cde-1731-8023-8009-1dc57c999ad4",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "board-1024-open",
+      "id": "226c9cde-1731-8023-8009-1dc57f8f851a",
+      "w": 1024,
+      "h": 850
+    },
+    {
+      "name": "board-810-open",
+      "id": "226c9cde-1731-8023-8009-1dc582145c71",
+      "w": 810,
+      "h": 550
+    },
+    {
+      "name": "table-1360-closed",
+      "id": "226c9cde-1731-8023-8009-1dc5855da3c5",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "table-1024-closed",
+      "id": "226c9cde-1731-8023-8009-1dc58820add4",
+      "w": 1024,
+      "h": 850
+    },
+    {
+      "name": "table-810-closed",
+      "id": "226c9cde-1731-8023-8009-1dc58aea5db0",
+      "w": 810,
+      "h": 550
+    },
+    {
+      "name": "table-1360-open",
+      "id": "226c9cde-1731-8023-8009-1dc58d41d754",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "table-1024-open",
+      "id": "226c9cde-1731-8023-8009-1dc5912f171f",
+      "w": 1024,
+      "h": 850
+    },
+    {
+      "name": "table-810-open",
+      "id": "226c9cde-1731-8023-8009-1dc594033b42",
+      "w": 810,
+      "h": 550
+    },
+    {
+      "name": "due-desc",
+      "id": "226c9cde-1731-8023-8009-1dc5a9faa01e",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "due-menu",
+      "id": "226c9cde-1731-8023-8009-1dc5ae73f614",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "due-none",
+      "id": "226c9cde-1731-8023-8009-1dc5b19d8582",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "empty",
+      "id": "226c9cde-1731-8023-8009-1dc5b5209e9b",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "narrow-overlay-focus",
+      "id": "226c9cde-1731-8023-8009-1dc5b7acb6ad",
+      "w": 810,
+      "h": 550
+    },
+    {
+      "name": "narrow-return",
+      "id": "226c9cde-1731-8023-8009-1dc5ba47a9ee",
+      "w": 810,
+      "h": 550
+    },
+    {
+      "name": "ordinary-b",
+      "id": "226c9cde-1731-8023-8009-1dc5bcab576a",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "ordinary-c",
+      "id": "226c9cde-1731-8023-8009-1dc5bf36c5a2",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "pin-current",
+      "id": "226c9cde-1731-8023-8009-1dc5c210e1c5",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "pin-menu",
+      "id": "226c9cde-1731-8023-8009-1dc5c45f6ea5",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "project-reset",
+      "id": "226c9cde-1731-8023-8009-1dc5c81119a4",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "return-a",
+      "id": "226c9cde-1731-8023-8009-1dc5cbcc189b",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "search-board",
+      "id": "226c9cde-1731-8023-8009-1dc5ce47ce75",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "search-none",
+      "id": "226c9cde-1731-8023-8009-1dc5d0b9098e",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "search-table",
+      "id": "226c9cde-1731-8023-8009-1dc5d335170e",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "stress-1024",
+      "id": "226c9cde-1731-8023-8009-1dc5eaf46952",
+      "w": 1024,
+      "h": 850
+    },
+    {
+      "name": "stress-1360",
+      "id": "226c9cde-1731-8023-8009-1dc5edbac823",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "tab-focus",
+      "id": "226c9cde-1731-8023-8009-1dc5f0646305",
+      "w": 1360,
+      "h": 850
+    },
+    {
+      "name": "tab-hover",
+      "id": "226c9cde-1731-8023-8009-1dc5f3fc5a52",
+      "w": 1360,
+      "h": 850
+    }
+  ],
+  "nativeKit": {
+    "id": "226c9cde-1731-8023-8009-1dc6191101e5",
+    "width": 800,
+    "height": 390,
+    "shapes": 34
+  },
+  "sourceFont": "Golos Text; JetBrains Mono; SVG fallback Arial, Menlo",
+  "generated": "2026-12-18",
+  "state": "candidate"
+}

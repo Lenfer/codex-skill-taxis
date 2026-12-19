@@ -1,0 +1,295 @@
+{
+  "page": "02fadef8-3a79-8028-8009-1e0307113379",
+  "groups": [
+    {
+      "id": "02fadef8-3a79-8028-8009-1e0315110c1c",
+      "name": "Ergasis / Table / TX-051–053 / View summary",
+      "rect": [
+        -30,
+        3120,
+        664,
+        90
+      ],
+      "report": [
+        {
+          "id": "02fadef8-3a79-8028-8009-1e0314e9f9fa",
+          "board": "02fadef8-3a79-8028-8009-1e0314c39415",
+          "props": {
+            "View": "Board"
+          },
+          "error": null
+        },
+        {
+          "id": "02fadef8-3a79-8028-8009-1e0314f86ba8",
+          "board": "02fadef8-3a79-8028-8009-1e0314eb523d",
+          "props": {
+            "View": "Table"
+          },
+          "error": null
+        },
+        {
+          "id": "02fadef8-3a79-8028-8009-1e03150fb381",
+          "board": "02fadef8-3a79-8028-8009-1e0314f9be65",
+          "props": {
+            "View": "Search"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "02fadef8-3a79-8028-8009-1e03155dac55",
+      "name": "Ergasis / Table / TX-051–053 / Changes count",
+      "rect": [
+        -30,
+        3380,
+        284,
+        78
+      ],
+      "report": [
+        {
+          "id": "02fadef8-3a79-8028-8009-1e031527d68b",
+          "board": "02fadef8-3a79-8028-8009-1e031519dae6",
+          "props": {
+            "Digits": "One"
+          },
+          "error": null
+        },
+        {
+          "id": "02fadef8-3a79-8028-8009-1e03154308be",
+          "board": "02fadef8-3a79-8028-8009-1e03152a470c",
+          "props": {
+            "Digits": "Five"
+          },
+          "error": null
+        },
+        {
+          "id": "02fadef8-3a79-8028-8009-1e03155c5b04",
+          "board": "02fadef8-3a79-8028-8009-1e0315448510",
+          "props": {
+            "Digits": "Four"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "02fadef8-3a79-8028-8009-1e03166c10c4",
+      "name": "Ergasis / Table / TX-051–053 / Table columns",
+      "rect": [
+        -30,
+        3640,
+        4018,
+        94
+      ],
+      "report": [
+        {
+          "id": "02fadef8-3a79-8028-8009-1e03158a5929",
+          "board": "02fadef8-3a79-8028-8009-1e0315639851",
+          "props": {
+            "Width": "1080",
+            "Sort": "Asc"
+          },
+          "error": null
+        },
+        {
+          "id": "02fadef8-3a79-8028-8009-1e0315b1f97d",
+          "board": "02fadef8-3a79-8028-8009-1e03158bc35d",
+          "props": {
+            "Width": "788",
+            "Sort": "Asc"
+          },
+          "error": null
+        },
+        {
+          "id": "02fadef8-3a79-8028-8009-1e0315dab456",
+          "board": "02fadef8-3a79-8028-8009-1e0315b33e0e",
+          "props": {
+            "Width": "380",
+            "Sort": "Desc"
+          },
+          "error": null
+        },
+        {
+          "id": "02fadef8-3a79-8028-8009-1e0316076f5e",
+          "board": "02fadef8-3a79-8028-8009-1e0315dc2b23",
+          "props": {
+            "Width": "574",
+            "Sort": "Asc"
+          },
+          "error": null
+        },
+        {
+          "id": "02fadef8-3a79-8028-8009-1e0316376ac6",
+          "board": "02fadef8-3a79-8028-8009-1e031608e154",
+          "props": {
+            "Width": "380",
+            "Sort": "Asc"
+          },
+          "error": null
+        },
+        {
+          "id": "02fadef8-3a79-8028-8009-1e03166a44e6",
+          "board": "02fadef8-3a79-8028-8009-1e031638e14e",
+          "props": {
+            "Width": "Scroll",
+            "Sort": "Asc"
+          },
+          "error": null
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "summaryBoard": {
+      "id": "02fadef8-3a79-8028-8009-1e0314e9f9fa",
+      "name": "View summary",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e0314c39415",
+      "w": 164,
+      "h": 30,
+      "key": "summaryBoard",
+      "props": {
+        "View": "Board"
+      }
+    },
+    "summaryTable": {
+      "id": "02fadef8-3a79-8028-8009-1e0314f86ba8",
+      "name": "View summary",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e0314eb523d",
+      "w": 164,
+      "h": 30,
+      "key": "summaryTable",
+      "props": {
+        "View": "Table"
+      }
+    },
+    "summarySearch": {
+      "id": "02fadef8-3a79-8028-8009-1e03150fb381",
+      "name": "View summary",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e0314f9be65",
+      "w": 164,
+      "h": 30,
+      "key": "summarySearch",
+      "props": {
+        "View": "Search"
+      }
+    },
+    "changes18": {
+      "id": "02fadef8-3a79-8028-8009-1e031527d68b",
+      "name": "Changes count",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e031519dae6",
+      "w": 18,
+      "h": 18,
+      "key": "changes18",
+      "props": {
+        "Digits": "One"
+      }
+    },
+    "changes50": {
+      "id": "02fadef8-3a79-8028-8009-1e03154308be",
+      "name": "Changes count",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e03152a470c",
+      "w": 50,
+      "h": 18,
+      "key": "changes50",
+      "props": {
+        "Digits": "Five"
+      }
+    },
+    "changes44": {
+      "id": "02fadef8-3a79-8028-8009-1e03155c5b04",
+      "name": "Changes count",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e0315448510",
+      "w": 44,
+      "h": 18,
+      "key": "changes44",
+      "props": {
+        "Digits": "Four"
+      }
+    },
+    "columns1080Asc": {
+      "id": "02fadef8-3a79-8028-8009-1e03158a5929",
+      "name": "Table columns",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e0315639851",
+      "w": 1080,
+      "h": 34,
+      "key": "columns1080Asc",
+      "props": {
+        "Width": "1080",
+        "Sort": "Asc"
+      }
+    },
+    "columns788Asc": {
+      "id": "02fadef8-3a79-8028-8009-1e0315b1f97d",
+      "name": "Table columns",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e03158bc35d",
+      "w": 788,
+      "h": 34,
+      "key": "columns788Asc",
+      "props": {
+        "Width": "788",
+        "Sort": "Asc"
+      }
+    },
+    "columns380Desc": {
+      "id": "02fadef8-3a79-8028-8009-1e0315dab456",
+      "name": "Table columns",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e0315b33e0e",
+      "w": 380,
+      "h": 34,
+      "key": "columns380Desc",
+      "props": {
+        "Width": "380",
+        "Sort": "Desc"
+      }
+    },
+    "columns574Asc": {
+      "id": "02fadef8-3a79-8028-8009-1e0316076f5e",
+      "name": "Table columns",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e0315dc2b23",
+      "w": 574,
+      "h": 34,
+      "key": "columns574Asc",
+      "props": {
+        "Width": "574",
+        "Sort": "Asc"
+      }
+    },
+    "columns380Asc": {
+      "id": "02fadef8-3a79-8028-8009-1e0316376ac6",
+      "name": "Table columns",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e031608e154",
+      "w": 380,
+      "h": 34,
+      "key": "columns380Asc",
+      "props": {
+        "Width": "380",
+        "Sort": "Asc"
+      }
+    },
+    "columnsScrollAsc": {
+      "id": "02fadef8-3a79-8028-8009-1e03166a44e6",
+      "name": "Table columns",
+      "path": "Ergasis / Table / TX-051–053",
+      "board": "02fadef8-3a79-8028-8009-1e031638e14e",
+      "w": 476,
+      "h": 34,
+      "key": "columnsScrollAsc",
+      "props": {
+        "Width": "Scroll",
+        "Sort": "Asc"
+      }
+    }
+  }
+}

@@ -1,0 +1,1958 @@
+--- a/design/README.md
++++ b/design/README.md
+@@ -342,3 +342,15 @@
+ ## TX-049 · Drag Backlog → Planned
+ 
+ [Переходные и итоговые макеты](ergasis-tx049/README.md) · [13 переходных бордов в Penpot](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=d70e983d-3d82-803a-8009-1ddaab266f74) · [Протокол переноса и экспорты](ergasis-tx049/penpot-transition/protocol.md). Владелец одобрил вид и механику реальной цели Planned. Переходные состояния технически сверены и приняты владельцем 18 декабря 2026; итоговая оболочка после TX-050 ожидает переноса в Penpot и приёмки общей системы.
++
++## TX-059 · Навигация, поиск слева, карточка и Due
++
++[Пакет макетов](ergasis-tx059/README.md) · [12 основных экранов](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc) · [30 состояний](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0) · [Компоненты](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1) · [Протокол Penpot](ergasis-tx059/penpot-final/protocol.md) · [Постановка](../ergasis/TX-059.yaml). Владелец согласовал пропорции вкладок 108 × 32 px. На 42 редактируемых экранах проверены 524 связанных экземпляра компонентов. Итоговый дизайн ожидает отдельной приёмки перед реализацией TX-050 и TX-051.
++
++### TX-050 · Состояния пиктограмм вкладок
++
++Активные версии [Board](assets/ergasis/tab-board-active.svg) и [Table](assets/ergasis/tab-table-active.svg) повторяют контуры принятых SVG TX-059 и используют согласованный цвет `#fefefe`. Неактивные версии сохраняют `#b7b7b7`.
++
++### TX-050 · Модальная карточка D050
++
++Владелец принял новую визуальную концепцию: панель от верхней кромки окна, фон #101010 с непрозрачностью 54%, ширины 666 / 820 / 606 px на контрольных размерах. Клик вне панели — Close обычной или Hide закреплённой с guard. [Актуальная спецификация D050](../docs/designs/ergasis-tx050.md). Ранее принятые открытые экраны TX-059 сохраняются как исторические. [Новый комплект Penpot из 24 экранов](ergasis-tx050/README.md) принят владельцем для реализации.
+--- a/src/ergasis/Main.qml
++++ b/src/ergasis/Main.qml
+@@ -51,7 +51,40 @@
+     property var openedProjectMenu: null
+     readonly property bool projectMenuVisible: !!openedProjectMenu && openedProjectMenu.visible
+     property string drawerId: ""
+-    readonly property bool boardSplit: viewIndex === 0 && activeId === "" && drawerId !== ""
++    readonly property string shownId: activeId || drawerId
++    readonly property Item shownCard: shownId ? cardViews.itemAt(indexOf(shownId)) : null
++    readonly property bool modalDrawer: !!shownId
++    // D050: the underlying workspace always has the closed-card geometry.
++    readonly property bool boardSplit: false
++    readonly property bool viewSplit: false
++    property int modalGeneration: 0
++    onShownIdChanged: ++modalGeneration
++    function focusBelongsToCard() {
++        let item = activeFocusItem
++        while (item) {
++            if (item === shownCard) return true
++            item = item.parent
++        }
++        return false
++    }
++    readonly property bool modalShortcutAvailable: modalDrawer && !!shownCard && !confirm.visible
++        && !shownCard.blockingOverlay && focusBelongsToCard()
++    function dismissModal() {
++        if (!modalDrawer || !shownCard || confirm.visible || shownCard.blockingOverlay) return
++        if (activeId) hideCard(activeId)
++        else if (drawerId) closeCard(drawerId)
++    }
++    property var pinnedRows: []
++    readonly property int pinnedCount: pinnedRows.length
++    function refreshPinned() {
++        const rows = []
++        for (let i = 0; i < cards.count; ++i)
++            if (cards.get(i).pinned) rows.push({taskId: cards.get(i).taskId})
++        pinnedRows = rows
++    }
++    property var returnFocus: null
++    property int dueFilter: 0
++    property bool dueAscending: true
+     readonly property int boardPaneWidth: width >= 1200 ? 412 : 228
+     property string boardLaneId: "backlog"
+     // Read a detached task snapshot on Workspace.changed rather than recomputing
+@@ -78,11 +111,6 @@
+         {id:"in_progress",name:"In Progress"}, {id:"blocked",name:"Blocked"},
+         {id:"in_review",name:"In Review"}
+     ]
+-    onDrawerIdChanged: {
+-        const selected = window.taskRows.find(task => task.id === drawerId)
+-        if (selected && selected.status !== "completed")
+-            boardLaneId = selected.status
+-    }
+     property var afterConfirm: null
+     property string confirmTitle: ""
+     property bool quitConfirmed: false
+@@ -107,23 +135,13 @@
+     }
+     readonly property int firstSplitLane: Math.max(0, Math.min(
+         splitLanes.findIndex(lane => lane.id === boardLaneId), splitLanes.length - splitLaneCount))
+-    readonly property var timeline: {
+-        const groups = new Map()
+-        for (const row of visibleTasks) {
+-            const key = row.due || ""
+-            if (!groups.has(key))
+-                groups.set(key, [])
+-            groups.get(key).push(row)
+-        }
+-        const days = Array.from(groups.keys()).sort((a, b) => a === "" ? 1 : b === "" ? -1 : a.localeCompare(b))
+-        const result = []
+-        for (const day of days) {
+-            result.push({group: true, label: day ? window.dateLabel(day) : "No due date"})
+-            for (const row of groups.get(day))
+-                result.push({group: false, task: row})
+-        }
+-        return result
+-    }
++    readonly property var tableRows: visibleTasks.filter(row => dueFilter === 0 ||
++        (dueFilter === 1 ? !!row.due : !row.due)).sort((a, b) => {
++            if (!a.due) return b.due ? 1 : 0
++            if (!b.due) return -1
++            return dueAscending ? a.due.localeCompare(b.due) : b.due.localeCompare(a.due)
++        })
++    function toggleDueSort() { dueAscending = !dueAscending }
+ 
+     function dateLabel(date, compact = false) {
+         return date ? date.split("-").reverse().join(".") : "—"
+@@ -135,9 +153,23 @@
+         return -1
+     }
+     function flushCards(resume) {
++        const currentProject = String(workspace.current)
++        const generation = modalGeneration
++        const sourceId = shownId
++        const retry = () => {
++            if (String(workspace.current) === currentProject && modalGeneration === generation && shownId === sourceId)
++                resume()
++        }
+         for (let i = 0; i < cards.count; ++i) {
+             const view = cardViews.itemAt(i)
+-            if (view && (view.deferComposition(resume) || !view.flush())) return false
++            if (!view) continue
++            if (view.deferComposition(retry)) return false
++            if (!view.ready || view.saving || !view.flush()) {
++                if (cards.get(i).pinned) activeId = cards.get(i).taskId
++                else activeId = ""
++                Qt.callLater(() => { if (view.visible) view.focusSaveError() })
++                return false
++            }
+         }
+         return true
+     }
+@@ -150,19 +182,46 @@
+         return false
+     }
+     function confirmDiscard(title, action) {
++        if (confirm.visible) return
++        const project = String(workspace.current)
++        const generation = modalGeneration
+         confirmTitle = title
+-        afterConfirm = action
++        afterConfirm = () => {
++            if (String(workspace.current) === project && modalGeneration === generation) action()
++        }
+         confirm.open()
+     }
++    function restoreFocus() {
++        Qt.callLater(() => {
++            if (returnFocus && returnFocus.visible && returnFocus.enabled) returnFocus.forceActiveFocus()
++            else if (workspaceTabs.itemAt(viewIndex)) workspaceTabs.itemAt(viewIndex).forceActiveFocus()
++        })
++    }
++    function leavePanel(title, action) {
++        if (!flushCards(() => leavePanel(title, action))) return
++        const ordinary = drawerId
++        const previous = ordinary ? cardViews.itemAt(indexOf(ordinary)) : null
++        const leave = () => {
++            if (ordinary) removeCard(ordinary)
++            activeId = ""
++            action()
++        }
++        if (previous && previous.dirty) confirmDiscard(title, leave)
++        else leave()
++    }
+     function selectView(index) {
+-        if (!flushCards(() => selectView(index))) return
+-        viewIndex = index
+-        activeId = ""
++        leavePanel("Switch view", () => {
++            viewIndex = index
++            restoreFocus()
++        })
++    }
++    function beginSearch() {
++        leavePanel("Search project", () => Qt.callLater(() => { search.forceActiveFocus(); search.selectAll() }))
+     }
+     function showTask(id) { openTask(id, false) }
+     function focusBoard() {
+-        if (viewIndex === 0 && surfaceView.item)
+-            surfaceView.item.focusHeading()
++        if (!modalDrawer && viewIndex === 0 && boardLoader.item)
++            boardLoader.item.focusHeading()
+     }
+ 
+     BoardPlanningDrag {
+@@ -170,86 +229,86 @@
+         anchors.fill: parent
+         workspaceModel: workspace
+         hostWindow: window
+-        plannedLane: surfaceView.item && window.viewIndex === 0 ? surfaceView.item.plannedLane : null
+-        viewport: surfaceView.item && window.viewIndex === 0 ? surfaceView.item.planningViewport : null
++        plannedLane: boardLoader.item && window.viewIndex === 0 ? boardLoader.item.plannedLane : null
++        viewport: boardLoader.item && window.viewIndex === 0 ? boardLoader.item.planningViewport : null
+     }
+     function openTask(id, disclose) {
+         if (!flushCards(() => openTask(id, disclose))) return
+-        const projectPath = workspace.current
+-        const reveal = () => {
+-            if (workspace.current !== projectPath) return
+-            const view = cardViews.itemAt(indexOf(id))
+-            if (view && view.visible && view.waitingChanges.length)
+-                view.showChanges()
+-        }
+-        const existing = indexOf(id)
+-        if (existing >= 0) {
+-            if (cards.get(existing).pinned)
+-                selectTab(id)
+-            else if (activeId)
+-                pin(id)
+-            else {
++        const projectPath = String(workspace.current)
++        if (shownId === id) {
++            if (disclose && shownCard && shownCard.waitingChanges.length) shownCard.showChanges()
++            return
++        }
++        const previous = drawerId ? cardViews.itemAt(indexOf(drawerId)) : null
++        const open = () => {
++            if (String(workspace.current) !== projectPath) return
++            const existing = indexOf(id)
++            const card = existing < 0 ? workspace.openCard(id) : null
++            if (existing < 0 && !card) return
++            if (!shownId) {
++                returnFocus = activeFocusItem
++            }
++            if (drawerId && drawerId !== id) removeCard(drawerId)
++            const current = indexOf(id)
++            if (current >= 0 && cards.get(current).pinned) {
++                activeId = id
++                drawerId = ""
++            } else {
++                activeId = ""
++                if (current < 0) cards.append({taskId: id, handle: card, pinned: false, projectPath: projectPath})
+                 drawerId = id
+             }
+-            if (disclose) Qt.callLater(reveal)
+-            return
+-        }
+-        const inTab = activeId !== ""
+-        const index = indexOf(drawerId)
+-        const previous = index < 0 ? null : cardViews.itemAt(index)
+-        const open = () => {
+-            if (workspace.current !== projectPath) return
+-            const card = workspace.openCard(id)
+-            if (!card)
+-                return
+-            if (!inTab && drawerId)
+-                removeCard(drawerId)
+-            cards.append({taskId: id, handle: card, pinned: inTab, projectPath: workspace.current})
+-            if (inTab)
+-                activeId = id
+-            else
+-                drawerId = id
+-            if (disclose) Qt.callLater(reveal)
+-        }
+-        if (!inTab && previous && previous.dirty)
+-            confirmDiscard("Open another task", open)
+-        else
+-            open()
++            if (disclose) Qt.callLater(() => {
++                if (workspace.current !== projectPath || shownId !== id) return
++                const view = cardViews.itemAt(indexOf(id))
++                if (view && view.projectPath === projectPath && view.visible && view.waitingChanges.length) view.showChanges()
++            })
++            Qt.callLater(() => {
++                if (workspace.current === projectPath && shownId === id && shownCard && shownCard.projectPath === projectPath)
++                    shownCard.focusPanel()
++            })
++        }
++        if (previous && previous.dirty) confirmDiscard("Open another task", open)
++        else open()
+     }
+     function pin(id) {
+         if (!flushCards(() => pin(id))) return
+         const index = indexOf(id)
+-        if (index < 0)
+-            return
++        if (index < 0 || shownId !== id) return
+         cards.setProperty(index, "pinned", true)
+-        if (drawerId === id)
+-            drawerId = ""
++        refreshPinned()
++        drawerId = ""
+         activeId = id
+     }
+     function selectTab(id) {
+-        if (!flushCards(() => selectTab(id))) return
+-        activeId = id
++        if (id) openTask(id, false)
++        else leavePanel("Hide task", restoreFocus)
++    }
++    function hideCard(id) {
++        if (!flushCards(() => hideCard(id))) return
++        if (activeId === id) { activeId = ""; restoreFocus() }
+     }
+     function removeCard(id) {
+         const index = indexOf(id)
+-        if (index < 0)
+-            return
++        if (index < 0) return
+         const handle = cards.get(index).handle
++        if (drawerId === id) drawerId = ""
++        if (activeId === id) activeId = ""
+         cards.remove(index)
++        refreshPinned()
+         workspace.closeCard(handle)
+-        if (drawerId === id)
+-            drawerId = ""
+-        if (activeId === id)
+-            selectTab("")
+     }
+     function closeCard(id) {
+         if (!flushCards(() => closeCard(id))) return
+         const index = indexOf(id)
+         const view = index < 0 ? null : cardViews.itemAt(index)
+-        if (view && view.dirty)
+-            confirmDiscard("Close task", () => removeCard(id))
+-        else
++        const close = () => {
++            const wasShown = shownId === id
+             removeCard(id)
++            if (wasShown) restoreFocus()
++        }
++        if (view && view.dirty) confirmDiscard("Close task", close)
++        else close()
+     }
+     property var removalErrors: ({})
+     function clearRemovalError(path) {
+@@ -362,7 +421,10 @@
+                 cards.remove(0)
+                 workspace.closeCard(handle)
+             }
++            refreshPinned()
+             search.clear()
++            dueFilter = 0
++            dueAscending = true
+             viewIndex = 0
+         }
+     }
+@@ -382,7 +444,9 @@
+                 while (cards.count)
+                     removeCard(cards.get(0).taskId)
+                 search.clear()
+-                selectView(0)
++                dueFilter = 0
++                dueAscending = true
++                viewIndex = 0
+             }
+         }
+         if (hasDrafts())
+@@ -399,8 +463,23 @@
+     }
+ 
+     Shortcut {
+-        sequences: [StandardKey.Find, "Ctrl+K"]
+-        onActivated: { window.selectTab(""); search.forceActiveFocus(); search.selectAll() }
++        objectName: "searchShortcut"
++        sequence: "Ctrl+K"
++        context: Qt.WindowShortcut
++        enabled: !confirm.visible && (!window.modalDrawer || window.modalShortcutAvailable)
++        onActivated: window.beginSearch()
++    }
++    Shortcut {
++        sequence: StandardKey.Find
++        context: Qt.WindowShortcut
++        enabled: !confirm.visible && (!window.modalDrawer || window.modalShortcutAvailable)
++        onActivated: window.beginSearch()
++    }
++    Shortcut {
++        sequence: "Escape"
++        context: Qt.WindowShortcut
++        enabled: window.modalShortcutAvailable
++        onActivated: window.dismissModal()
+     }
+     ListModel { id: cards }
+     LinkMenu {
+@@ -450,18 +529,19 @@
+     }
+     Dialog {
+         id: confirm
++        objectName: "discardConfirmation"
+         anchors.centerIn: parent
+         modal: true
+         title: window.confirmTitle
+         footer: RowLayout {
+             Item { Layout.fillWidth: true }
+-            Button { text: "Cancel"; onClicked: confirm.reject() }
+-            Button { text: "Discard changes"; onClicked: confirm.accept() }
++            Button { objectName: "discardCancel"; text: "Cancel"; onClicked: confirm.reject() }
++            Button { objectName: "discardAccept"; text: "Discard changes"; onClicked: confirm.accept() }
+         }
+         onAccepted: {
+-            if (window.afterConfirm)
+-                window.afterConfirm()
++            const action = window.afterConfirm
+             window.afterConfirm = null
++            if (action) action()
+         }
+         onRejected: window.afterConfirm = null
+         contentItem: Label { text: "Discard unsaved changes?"; color: window.textColor; padding: 12 }
+@@ -546,126 +626,123 @@
+             onStopped: unreadDot.opacity = 1
+         }
+     }
++    function tableMetrics(width) {
++        const id = width >= 640 ? 88 : 65
++        const status = width >= 640 ? Math.round(width * 0.20) : 79
++        const due = width >= 640 ? Math.round(width * 0.18) : 80
++        return {id: id, task: width - id - status - due, status: status, due: due}
++    }
+     component TaskRow: ItemDelegate {
+         id: row
+         required property var task
+-        property bool showDate: true
+-        height: 46
++        readonly property var columns: window.tableMetrics(width)
++        readonly property int inset: width >= 640 ? 12 : 6
++        height: 46; padding: 0
+         onClicked: window.showTask(task.id)
++        Keys.onReturnPressed: window.showTask(task.id)
++        Keys.onEnterPressed: window.showTask(task.id)
++        Accessible.name: task.id + " " + task.caption
+         background: Rectangle {
+-            color: row.hovered || row.activeFocus ? "#283344" : window.panel
++            color: row.hovered || row.activeFocus || window.shownId === row.task.id ? "#283344" : window.panel
+             Rectangle { color: window.edge; anchors.bottom: parent.bottom; width: parent.width; height: 1 }
+         }
+-        contentItem: RowLayout {
+-            spacing: 12
+-            Label { text: row.task.id; color: window.muted; Layout.preferredWidth: 78 }
+-            Label { text: row.task.caption; Layout.fillWidth: true; elide: Text.ElideRight }
+-            Unread { unread: row.task.unread }
+-            Label {
+-                text: row.task.statusLabel
+-                color: window.tones[row.task.status] || window.muted
+-                Layout.preferredWidth: 125
+-            }
+-            Label {
+-                visible: row.showDate; text: window.dateLabel(row.task.due)
+-                color: window.muted; Layout.preferredWidth: 150
+-            }
++        contentItem: Row {
++            spacing: 0
++            Label { text: row.task.id; color: window.muted; width: row.columns.id; height: parent.height
++                leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
++            Item {
++                width: row.columns.task; height: parent.height
++                Label { anchors { left: parent.left; right: unreadMark.left; verticalCenter: parent.verticalCenter }
++                    leftPadding: row.inset; rightPadding: 6; text: row.task.caption; elide: Text.ElideRight }
++                Unread { id: unreadMark; anchors.right: parent.right; anchors.rightMargin: 8
++                    anchors.verticalCenter: parent.verticalCenter; unread: row.task.unread }
++            }
++            Label { text: row.task.statusLabel; color: window.tones[row.task.status] || window.muted
++                width: row.columns.status; height: parent.height; leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
++            Label { text: window.dateLabel(row.task.due); color: window.muted; width: row.columns.due; height: parent.height
++                leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
+         }
+     }
+ 
+-    header: Rectangle {
+-        height: 64; color: window.panel
++    Rectangle {
++        id: workspaceBar
++        objectName: "workspaceBar"
++        anchors { left: sidebar.right; right: parent.right; top: parent.top }
++        height: 32; color: window.panel; z: 3
++        enabled: !window.modalDrawer
+         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: window.edge }
+-        RowLayout {
+-            anchors.fill: parent; anchors.leftMargin: 15; anchors.rightMargin: 23; spacing: 10
+-            ToolButton {
+-                id: brand
+-                objectName: "brandButton"
+-                text: "Ergasis"
+-                Accessible.name: text
+-                leftPadding: 4; rightPadding: 8
+-                implicitWidth: 138 + leftPadding + rightPadding
+-                implicitHeight: 38 + topPadding + bottomPadding
+-                contentItem: Image {
+-                    objectName: "brandImage"
+-                    source: Screen.devicePixelRatio === 1 ? "qrc:/ergasis/brand-1x.png" : "qrc:/ergasis/brand.png"
+-                    sourceSize: Qt.size(138 * Screen.devicePixelRatio, 38 * Screen.devicePixelRatio)
+-                    fillMode: Image.PreserveAspectFit
+-                }
+-                background: Rectangle {
+-                    radius: 6
+-                    color: brand.hovered || brand.activeFocus ? window.surface : "transparent"
+-                }
+-                onClicked: {
+-                    if (window.drawerId)
+-                        window.pin(window.drawerId)
+-                    window.selectView(0)
+-                }
+-            }
+-
+-            ListView {
+-                Layout.fillHeight: true; Layout.fillWidth: true
+-                orientation: ListView.Horizontal
+-                model: cards
+-                clip: true; spacing: 4
+-                delegate: Rectangle {
+-                    id: tab
+-                    required property string taskId
+-                    required property var handle
+-                    required property bool pinned
+-                    width: pinned ? 120 : 0
+-                    visible: pinned
+-                    height: 42
+-                    color: window.activeId === taskId ? window.surface : "transparent"
+-                    radius: 5
+-                    RowLayout {
+-                        anchors.fill: parent; anchors.leftMargin: 8
+-                        Action {
+-                            Layout.fillWidth: true
+-                            text: tab.taskId
+-                            selected: window.activeId === tab.taskId
+-                            onClicked: window.selectTab(tab.taskId)
+-                            ToolTip.visible: hovered
+-                            ToolTip.text: tab.handle ? tab.handle.card.caption : ""
++        Row {
++            x: 14; spacing: 4
++            Repeater {
++                id: workspaceTabs
++                model: ["Board", "Table"]
++                ToolButton {
++                    id: viewTab
++                    required property int index
++                    required property string modelData
++                    objectName: index === 0 ? "boardButton" : "tableButton"
++                    text: modelData; Accessible.name: text
++                    readonly property bool selected: index === window.viewIndex
++                    width: 108; height: 32; padding: 0
++                    focusPolicy: Qt.StrongFocus
++                    contentItem: Item {
++                        Row {
++                            anchors.centerIn: parent; spacing: 8
++                            Image { width: 16; height: 16; anchors.verticalCenter: parent.verticalCenter
++                                source: "qrc:/ergasis/tab-" + (viewTab.index === 0 ? "board" : "table") + (viewTab.selected ? "-active" : "") + ".svg" }
++                            Label { text: viewTab.text; color: viewTab.selected ? window.textColor : window.muted }
+                         }
+-                        ToolButton {
+-                            id: closeTab
+-                            Layout.preferredWidth: 27
+-                            Layout.preferredHeight: 27
+-                            icon.source: "qrc:/ergasis/close-tab.svg"; icon.color: window.muted
+-                            background: Rectangle {
+-                                radius: 5
+-                                color: closeTab.hovered || closeTab.activeFocus ? "#354055" : "transparent"
+-                            }
+-                            Accessible.name: "Close tab " + tab.taskId
+-                            onClicked: window.closeCard(tab.taskId)
+-                        }
+-                    }
+-                }
+-            }
+-            TextField {
+-                id: search
+-                objectName: "search"
+-                Layout.preferredWidth: Math.min(314, window.width * 0.31)
+-                font.pixelSize: 12
+-                placeholderText: "Search project"
+-                topPadding: 7; bottomPadding: 5
+-                Accessible.name: "Search project, including completed tasks"
+-                leftPadding: 34
+-                rightPadding: 45
+-                implicitHeight: 36
+-                Image {
+-                    source: "qrc:/ergasis/review-search.svg"
+-                    x: 11
+-                    anchors.verticalCenter: parent.verticalCenter
+-                }
+-                Label { anchors.right: parent.right; anchors.rightMargin: 9; anchors.verticalCenter: parent.verticalCenter; anchors.verticalCenterOffset: 1; visible: !search.text; text: Qt.platform.os === "osx" ? "⌘ K" : "Ctrl K"; color: window.muted; font.pixelSize: 11 }
+-                onTextEdited: if (window.activeId) window.selectTab("")
+-                Keys.onEscapePressed: clear()
+-                color: window.textColor
+-                placeholderTextColor: window.muted
+-                selectByMouse: true
+-                background: Rectangle { color: window.color; radius: 6; border.color: search.activeFocus ? window.mint : window.edge }
++                    }
++                    background: Rectangle {
++                        color: viewTab.selected ? window.color : viewTab.hovered ? window.surface : window.panel
++                        Rectangle { anchors.fill: parent; anchors.margins: 3; color: "transparent"; border.width: 2
++                            border.color: viewTab.visualFocus ? window.mint : "transparent" }
++                    }
++                    onClicked: window.selectView(index)
++                    Keys.onReturnPressed: click()
++                    Keys.onEnterPressed: click()
++                }
++            }
++        }
++    }
++    component OpenTasks: Action {
++        id: openTasksButton
++        objectName: "openTasks"
++        text: "Open tasks " + window.pinnedCount
++        contentItem: Row {
++            anchors.centerIn: parent; spacing: 8
++            Label { text: openTasksButton.text; color: openTasksButton.enabled ? window.textColor : window.muted }
++            Label { text: "⌄"; color: window.muted }
++        }
++        background: Rectangle { radius: 5; color: window.surface; border.color: openTasksButton.visualFocus ? window.mint : window.edge }
++        enabled: window.pinnedCount > 0
++        implicitWidth: 120; implicitHeight: 28
++        onClicked: openTasksMenu.popup(openTasksButton, 0, height)
++        Menu {
++            id: openTasksMenu
++            popupType: Popup.Item
++            objectName: "openTasksMenu"
++            Instantiator {
++                model: window.pinnedRows
++                onObjectAdded: (index, object) => openTasksMenu.insertItem(index, object)
++                onObjectRemoved: (index, object) => openTasksMenu.removeItem(object)
++                delegate: MenuItem {
++                    required property var modelData
++                    readonly property string taskId: modelData.taskId
++                    height: 40
++                    objectName: "openPinned-" + taskId
++                    width: 260; text: taskId
++                    Accessible.name: "Open " + taskId
++                    Accessible.description: "Press Delete to close task"
++                    onTriggered: { openTasksMenu.close(); window.openTask(taskId, false) }
++                    Keys.onDeletePressed: { openTasksMenu.close(); window.closeCard(taskId) }
++                    contentItem: RowLayout {
++                        Action { Layout.fillWidth: true; text: taskId; Accessible.name: "Open " + taskId
++                            onClicked: { openTasksMenu.close(); window.openTask(taskId, false) } }
++                        ToolButton { objectName: "closePinned-" + taskId; text: "×"; Accessible.name: "Close " + taskId
++                            onClicked: { openTasksMenu.close(); window.closeCard(taskId) } }
++                    }
++                }
+             }
+         }
+     }
+@@ -673,13 +750,36 @@
+     Rectangle {
+         id: sidebar
+         objectName: "sidebar"
+-        width: window.boardSplit ? 0 : Math.min(248, Math.max(204, window.width / 5))
+-        visible: !window.boardSplit
++        width: window.width >= 1200 ? 248 : 204
++        enabled: !window.modalDrawer
+         anchors.top: parent.top; anchors.bottom: parent.bottom
+         color: window.panel
+         Rectangle { anchors.right: parent.right; height: parent.height; width: 1; color: window.edge }
+         ColumnLayout {
+-            anchors.fill: parent; anchors.margins: 10; spacing: 9
++            anchors.fill: parent; anchors.margins: 10; anchors.topMargin: 6; spacing: 9
++            ToolButton {
++                id: brand
++                objectName: "brandButton"
++                Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 150; Layout.preferredHeight: 50
++                padding: 6; Accessible.name: "Ergasis"
++                contentItem: Image { objectName: "brandImage"; source: Screen.devicePixelRatio === 1 ? "qrc:/ergasis/brand-1x.png" : "qrc:/ergasis/brand.png"
++                    fillMode: Image.PreserveAspectFit }
++                background: Rectangle { color: brand.hovered || brand.visualFocus ? window.surface : "transparent"; radius: 6 }
++                onClicked: window.selectView(0)
++            }
++            TextField {
++                id: search; objectName: "search"
++                Layout.fillWidth: true; Layout.leftMargin: 4; Layout.rightMargin: 4; Layout.topMargin: -1
++                Layout.preferredHeight: 36; font.pixelSize: 12
++                placeholderText: "Search project"; Accessible.name: "Search project, including completed tasks"
++                leftPadding: 34; rightPadding: 36; color: window.textColor; placeholderTextColor: window.muted
++                Image { source: "qrc:/ergasis/review-search.svg"; x: 11; anchors.verticalCenter: parent.verticalCenter }
++                Label { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
++                    visible: !search.text; text: Qt.platform.os === "osx" ? "⌘ K" : "Ctrl K"; color: window.muted; font.pixelSize: 11 }
++                Keys.onEscapePressed: clear(); selectByMouse: true
++                background: Rectangle { color: window.color; radius: 6; border.color: search.activeFocus ? window.mint : window.edge }
++            }
++            Heading { text: "Projects"; Layout.leftMargin: 8; Layout.topMargin: 6; font.pixelSize: 13 }
+             ListView {
+                 Layout.fillWidth: true; Layout.fillHeight: true
+                 model: workspace.projects; spacing: 5; clip: true
+@@ -878,32 +978,16 @@
+     Item {
+         id: surface
+         objectName: "surface"
+-        anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
+-        anchors.rightMargin: window.boardSplit ? window.contentItem.width - window.boardPaneWidth : 0
+-        visible: window.activeId === ""
++        anchors { left: sidebar.right; right: parent.right; top: workspaceBar.bottom; bottom: parent.bottom }
++        enabled: !window.modalDrawer
+         ColumnLayout {
+             anchors.fill: parent
+-            anchors.margins: 14
+-            anchors.leftMargin: window.boardSplit ? window.splitLaneCount === 2 ? 16 : 21 : 14
+-            anchors.rightMargin: window.boardSplit ? window.splitLaneCount === 2 ? 15 : 23 : 14
+-            anchors.topMargin: window.boardSplit ? 21 : 14
++            anchors.margins: 16
++            anchors.leftMargin: 16
++            anchors.rightMargin: 16
++            anchors.topMargin: 14
+             anchors.bottomMargin: window.boardSplit ? 23 : 14
+             spacing: 10
+-            RowLayout {
+-                Layout.fillWidth: true
+-                visible: !window.boardSplit
+-                Repeater {
+-                    model: ["Board", "Table", "Timeline"]
+-                    Action {
+-                        required property int index
+-                        required property string modelData
+-                        objectName: ["boardButton","tableButton","timelineButton"][index]
+-                        text: modelData; selected: index === window.viewIndex
+-                        onClicked: window.selectView(index)
+-                    }
+-                }
+-                Item { Layout.fillWidth: true }
+-            }
+             Label {
+                 visible: text !== ""
+                 Layout.fillWidth: true; color: "#f0cc9a"
+@@ -911,11 +995,13 @@
+                        workspace.planningMessage].filter(Boolean).join("\n")
+                 wrapMode: Text.Wrap
+             }
+-            Loader {
++            StackLayout {
+                 id: surfaceView
+                 objectName: "surfaceView"
+                 Layout.fillHeight: true; Layout.fillWidth: true
+-                sourceComponent: window.viewIndex === 0 ? boardView : window.viewIndex === 1 ? tableView : timelineView
++                currentIndex: window.viewIndex
++                Loader { id: boardLoader; sourceComponent: boardView }
++                Loader { sourceComponent: tableView }
+             }
+         }
+     }
+@@ -932,48 +1018,43 @@
+             readonly property bool wideSplit: window.boardSplit && window.splitLaneCount === 2
+             readonly property bool narrowSplit: window.boardSplit && !wideSplit
+             spacing: 10
+-            GridLayout {
+-                columns: 6
+-                rowSpacing: 10
++            Flow {
++                id: boardToolbar
+                 Layout.fillWidth: true
+-                Heading {
+-                    id: boardTitle
+-                    Layout.leftMargin: board.wideSplit ? 2 : 0
+-                    objectName: "boardHeading"
+-                    text: window.searching ? "Search" : "Board"
+-                    font.pixelSize: 20
+-                    Accessible.name: text
+-                    Accessible.role: Accessible.Heading
+-                    activeFocusOnTab: true
+-                    Rectangle {
+-                        anchors.fill: parent
+-                        anchors.margins: -2
+-                        z: -1
+-                        color: "transparent"
+-                        radius: 3
+-                        border.color: boardTitle.activeFocus ? window.mint : "transparent"
+-                    }
+-                }
+-                Label {
+-                    Layout.topMargin: window.boardSplit ? 2 : 0
+-                    Layout.minimumWidth: 0
+-                    elide: Text.ElideRight
+-                    text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"
+-                    color: window.muted; font.pixelSize: 11
+-                }
+-                Item { Layout.fillWidth: true }
++                Layout.preferredHeight: implicitHeight
++                spacing: 8
++                Row {
++                    id: boardTitleGroup
++                    height: 28; spacing: 9
++                    Heading {
++                        id: boardTitle
++                        objectName: "boardHeading"
++                        text: window.searching ? "Search" : "Board"
++                        font.pixelSize: 20
++                        anchors.verticalCenter: parent.verticalCenter
++                        Accessible.name: text
++                        Accessible.role: Accessible.Heading
++                        activeFocusOnTab: true
++                        Rectangle {
++                            anchors.fill: parent
++                            anchors.margins: -2
++                            z: -1
++                            color: "transparent"
++                            radius: 3
++                            border.color: boardTitle.activeFocus ? window.mint : "transparent"
++                        }
++                    }
++                    Label { text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"
++                        anchors.verticalCenter: parent.verticalCenter; color: window.muted; font.pixelSize: 12 }
++                }
++                Item {
++                    readonly property real availableSpace: boardToolbar.width - boardTitleGroup.width - 120 - (readAll.visible ? 116 : 0) - (readAll.visible ? 24 : 16)
++                    visible: availableSpace >= 0; width: Math.max(0, availableSpace); height: 28
++                }
+                 ToolButton {
+                     id: readAll
+                     objectName: "markAllAsRead"
+-                    Layout.row: board.narrowSplit ? 1 : 0
+-                    Layout.column: board.narrowSplit ? 0 : 3
+-                    Layout.columnSpan: board.narrowSplit ? 6 : 1
+-                    Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
+-                    Layout.preferredWidth: 116
+-                    Layout.preferredHeight: 28
+-                    Layout.leftMargin: board.narrowSplit ? -1 : 0
+-                    Layout.topMargin: board.wideSplit ? 1 : 0
+-                    Layout.rightMargin: board.wideSplit ? 8 : 0
++                    width: 116; height: 28
+                     visible: !window.searching && workspace.current !== ""
+                     enabled: window.taskRows.some(task => task.status !== "completed" && task.unread)
+                     text: "Mark all as read"
+@@ -999,13 +1080,36 @@
+                     Keys.onEnterPressed: click()
+                     onClicked: workspace.markBoardChangesRead()
+                 }
++                OpenTasks { objectName: "boardOpenTasks"; width: 120; height: 28 }
++            }
++            Flow {
++                visible: window.boardSplit && !window.searching && window.activeCount > 0
++                Layout.fillWidth: true
++                Layout.preferredHeight: implicitHeight
++                Layout.leftMargin: board.wideSplit ? 2 : 0
++                Layout.bottomMargin: 0
++                spacing: 2
++                Repeater {
++                    model: window.lanes
++                    ToolButton {
++                        id: laneCount
++                        required property var modelData
++                        background: Rectangle { radius: 4; color: laneCount.hovered ? window.surface : "transparent"; border.color: laneCount.activeFocus ? window.mint : "transparent" }
++                        readonly property int count: window.taskRows.filter(row => row.status === modelData.id).length
++                        text: modelData.name + " " + count
++                        enabled: count > 0
++                        font.pixelSize: 11
++                        palette.buttonText: window.boardLaneId === modelData.id ? window.textColor : window.muted
++                        topPadding: 2; bottomPadding: 2
++                        padding: 2
++                        onClicked: window.boardLaneId = modelData.id
++                    }
++                }
+                 Repeater {
+                     model: window.boardSplit && !window.searching ? [-1, 1] : []
+                     ToolButton {
+                         id: laneArrow
+                         required property int modelData
+-                        Layout.row: 0
+-                        Layout.column: modelData < 0 ? 4 : 5
+                         background: Rectangle { radius: 4; color: laneArrow.hovered ? window.surface : "transparent"; border.color: laneArrow.activeFocus ? window.mint : "transparent" }
+                         objectName: modelData < 0 ? "previousBoardLane" : "nextBoardLane"
+                         contentItem: Item {
+@@ -1016,35 +1120,12 @@
+                                 source: laneArrow.modelData < 0 ? "qrc:/ergasis/review-left.svg" : "qrc:/ergasis/review-right.svg"
+                             }
+                         }
+-                        Layout.preferredHeight: 27
+-                        Layout.rightMargin: modelData < 0 ? -4 : board.wideSplit ? -3 : -11
++                        height: 22
+                         Accessible.name: modelData < 0 ? "Previous column" : "Next column"
+-                        Layout.preferredWidth: 24
++                        width: 20
+                         enabled: modelData < 0 ? window.firstSplitLane > 0
+                                                : window.firstSplitLane + window.splitLaneCount < window.splitLanes.length
+                         onClicked: window.boardLaneId = window.splitLanes[window.firstSplitLane + modelData].id
+-                    }
+-                }
+-            }
+-            Flow {
+-                visible: window.boardSplit && !window.searching && window.activeCount > 0
+-                Layout.fillWidth: true
+-                Layout.preferredHeight: implicitHeight
+-                Layout.leftMargin: board.wideSplit ? 2 : 0
+-                Layout.bottomMargin: board.wideSplit ? 11 : 5
+-                spacing: 6
+-                Repeater {
+-                    model: window.activeLanes
+-                    ToolButton {
+-                        id: laneCount
+-                        required property var modelData
+-                        background: Rectangle { radius: 4; color: laneCount.hovered ? window.surface : "transparent"; border.color: laneCount.activeFocus ? window.mint : "transparent" }
+-                        text: modelData.name + "  " + window.taskRows.filter(row => row.status === modelData.id).length
+-                        font.pixelSize: 11
+-                        palette.buttonText: window.muted
+-                        topPadding: 4; bottomPadding: 2
+-                        padding: 3
+-                        onClicked: window.boardLaneId = modelData.id
+                     }
+                 }
+             }
+@@ -1098,6 +1179,7 @@
+             }
+             Flickable {
+                 id: columns
++                objectName: "boardColumns"
+                 visible: !window.searching && window.activeCount > 0
+                 Layout.fillWidth: true; Layout.fillHeight: true
+                 Layout.topMargin: board.wideSplit ? -1 : 0
+@@ -1111,7 +1193,7 @@
+                 onWidthChanged: planning.geometryRevision++
+                 onHeightChanged: planning.geometryRevision++
+                 RowLayout {
+-                    width: columns.contentWidth; height: columns.height; spacing: window.boardSplit ? 13 : 12
++                    width: columns.contentWidth; height: columns.height; spacing: 12
+                     Repeater {
+                         model: window.lanes
+                         Item {
+@@ -1159,7 +1241,7 @@
+                             }
+                             readonly property bool insetFirstLane: board.wideSplit && splitIndex === window.firstSplitLane
+                             readonly property var rows: window.taskRows.filter(task => task.status === modelData.id)
+-                            Layout.fillHeight: true; Layout.fillWidth: true; Layout.preferredWidth: 170
++                            Layout.fillHeight: true; Layout.fillWidth: true; Layout.minimumWidth: 0; Layout.preferredWidth: 170
+                             Rectangle {
+                                 visible: lane.planningTarget
+                                 x: -6; y: lane.titleBaseline + 8
+@@ -1187,6 +1269,7 @@
+                             }
+                             BoardLaneList {
+                                 id: cardsInLane
++                                explicitVerticalWheel: columns.contentWidth > columns.width
+                                 projectPath: workspace.current
+                                 laneId: lane.modelData.id
+                                 anchorStore: window.boardScrollAnchors
+@@ -1194,11 +1277,6 @@
+                                 objectName: "boardLane-" + lane.modelData.id
+                                 Layout.fillWidth: true; Layout.fillHeight: true
+                                 model: lane.rows
+-                                Connections {
+-                                    target: window
+-                                    function onDrawerIdChanged() { cardsInLane.requestRestore() }
+-                                    function onBoardSplitChanged() { cardsInLane.requestRestore() }
+-                                }
+                                 delegate: ItemDelegate {
+                                     id: tile
+                                     required property int index
+@@ -1211,6 +1289,7 @@
+                                         target: null
+                                         acceptedDevices: PointerDevice.Mouse
+                                         acceptedButtons: Qt.LeftButton
++                                        enabled: !window.modalDrawer
+                                         grabPermissions: PointerHandler.CanTakeOverFromItems | PointerHandler.ApprovesCancellation
+                                         cursorShape: active ? (planning.dragging ? planning.cursor : Qt.ForbiddenCursor) : Qt.ArrowCursor
+                                         function beganOnControl(position) {
+@@ -1244,7 +1323,7 @@
+                                     topInset: badge.height / 2; rightInset: badge.width / 2
+                                     rightPadding: padding + rightInset
+                                     height: topInset + (window.boardSplit
+-                                        ? Math.max(tileBody.implicitHeight + 24, window.drawerId === tile.modelData.id ? 192 : 154)
++                                        ? Math.max(tileBody.implicitHeight + 24, window.shownId === tile.modelData.id ? 192 : 154)
+                                         : tileBody.implicitHeight + 24)
+                                     padding: 12
+                                     leftPadding: lane.insetFirstLane ? 14 : 12
+@@ -1267,8 +1346,8 @@
+                                     Keys.onUpPressed: focusRow(index - 1)
+                                     Keys.onDownPressed: focusRow(index + 1)
+                                     background: Rectangle {
+-                                        radius: window.boardSplit ? 10 : 8; color: window.drawerId === tile.modelData.id ? "#211d1c" : tile.hovered ? "#242424" : window.panel
+-                                        border.color: tile.activeFocus ? window.mint : window.drawerId === tile.modelData.id ? "#b44e4d" : window.edge
++                                        radius: window.boardSplit ? 10 : 8; color: window.shownId === tile.modelData.id ? "#211d1c" : tile.hovered ? "#242424" : window.panel
++                                        border.color: tile.activeFocus ? window.mint : window.shownId === tile.modelData.id ? "#b44e4d" : window.edge
+                                     }
+                                     ToolButton {
+                                         id: badge
+@@ -1345,7 +1424,7 @@
+                                         Label {
+                                             Layout.fillWidth: true; visible: text.length > 0
+                                             Layout.topMargin: window.boardSplit ? 0 : 5
+-                                            color: window.drawerId === tile.modelData.id ? "#eab658" : window.muted
++                                            color: window.shownId === tile.modelData.id ? "#eab658" : window.muted
+                                             font.pixelSize: 11
+                                             text: [tile.modelData.due ? window.dateLabel(tile.modelData.due, window.boardSplit) : "",
+                                                    ({normal:"Normal", high:"High", low:"Low"})[tile.modelData.level] || tile.modelData.level].filter(Boolean).join(" · ")
+@@ -1436,63 +1515,118 @@
+     Component {
+         id: tableView
+         ColumnLayout {
++            id: table
+             objectName: "table"
+-            spacing: 0
+-            RowLayout {
+-                Layout.fillWidth: true; Layout.preferredHeight: 32; spacing: 12
+-                Label { text: "ID"; Layout.preferredWidth: 78; leftPadding: 10; color: window.muted }
+-                Label { text: "Task"; Layout.fillWidth: true; color: window.muted }
+-                Label { text: "Status"; Layout.preferredWidth: 125; color: window.muted }
+-                Label { text: "Due date"; Layout.preferredWidth: 163; color: window.muted }
+-            }
+-            ListView {
++            spacing: 8
++            readonly property bool compact: width < 380
++            Flow {
++                Layout.fillWidth: true; spacing: 8
++                ComboBox {
++                    id: dueControl
++                    objectName: "dueFilter"; width: 116; height: 28
++                    model: ["All", "With due", "No due"]; currentIndex: window.dueFilter
++                    displayText: "Due: " + currentText
++                    Accessible.name: "Filter by due date"
++                    contentItem: Label { text: dueControl.displayText; leftPadding: 10; rightPadding: 20 }
++                    indicator: Image { source: "qrc:/ergasis/review-down.svg"; x: dueControl.width - 18; anchors.verticalCenter: parent.verticalCenter }
++                    background: Rectangle { radius: 5; color: window.surface; border.color: dueControl.visualFocus ? window.mint : window.edge }
++                    onActivated: index => window.dueFilter = index
++                }
++                Action {
++                    visible: table.compact; objectName: "sortDueCompact"
++                    implicitWidth: 34; implicitHeight: 28
++                    text: window.dueAscending ? "↑" : "↓"; Accessible.name: "Sort by due date"
++                    labelColor: window.mint
++                    background: Rectangle { radius: 5; color: window.surface; border.color: parent.visualFocus ? window.mint : window.edge }
++                    onClicked: window.toggleDueSort()
++                }
++                OpenTasks { objectName: "tableOpenTasks"; width: 120; height: 28 }
++            }
++            Flickable {
++                id: tableScroll
++                objectName: "tableScroll"
+                 Layout.fillWidth: true; Layout.fillHeight: true
+-                clip: true; model: window.visibleTasks
+-                ScrollBar.vertical: ScrollBar {}
+-                delegate: TaskRow {
+-                    required property var modelData
+-                    objectName: "tableTask-" + modelData.id
+-                    width: ListView.view.width; task: modelData
+-                }
+-            }
+-        }
+-    }
+-    Component {
+-        id: timelineView
+-        ListView {
+-            objectName: "timeline"
+-            model: window.timeline; spacing: 3; clip: true
+-            ScrollBar.vertical: ScrollBar {}
+-            delegate: Loader {
+-                id: entry
+-                required property var modelData
+-                width: ListView.view.width
+-                sourceComponent: modelData.group ? dateHeading : timelineTask
+-                Component {
+-                    id: dateHeading
+-                    Label {
+-                        height: 36; text: "●   " + entry.modelData.label
+-                        leftPadding: 10; color: window.mint; font.bold: true
+-                    }
+-                }
+-                Component {
+-                    id: timelineTask
+-                    TaskRow {
+-                        objectName: "timelineTask-" + entry.modelData.task.id
+-                        task: entry.modelData.task; showDate: false
+-                    }
+-                }
+-            }
++                contentWidth: Math.max(width, 380); contentHeight: height
++                clip: true; flickableDirection: Flickable.HorizontalFlick
++                ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
++                ColumnLayout {
++                    width: tableScroll.contentWidth; height: tableScroll.height; spacing: 0
++                    Row {
++                        id: tableHeader
++                        readonly property var columns: window.tableMetrics(width)
++                        readonly property int inset: width >= 640 ? 12 : 6
++                        Layout.fillWidth: true; Layout.preferredHeight: 34
++                        Label { text: "ID"; width: tableHeader.columns.id; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
++                        Label { text: "Task"; width: tableHeader.columns.task; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
++                        Label { text: "Status"; width: tableHeader.columns.status; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
++                        Action {
++                            id: dueHeading
++                            objectName: "sortDue"; width: tableHeader.columns.due; height: parent.height
++                            text: "Due " + (window.dueAscending ? "↑" : "↓")
++                            Accessible.name: "Sort by due date"; enabled: !table.compact
++                            contentItem: Label { text: dueHeading.text; leftPadding: tableHeader.inset; color: window.muted }
++                            onClicked: window.toggleDueSort()
++                        }
++                    }
++                    ListView {
++                        id: rowsView
++                        objectName: "tableRows"
++                        Layout.fillWidth: true; Layout.fillHeight: true
++                        clip: true; model: window.tableRows
++                        ScrollBar.vertical: ScrollBar {}
++                        delegate: TaskRow {
++                            required property var modelData
++                            objectName: "tableTask-" + modelData.id
++                            width: ListView.view.width; task: modelData
++                        }
++                    }
++                }
++            }
++        }
++    }
++
++    Rectangle {
++        id: modalBackdrop
++        objectName: "modalBackdrop"
++        anchors.fill: parent
++        visible: window.modalDrawer
++        color: Qt.rgba(16 / 255, 16 / 255, 16 / 255, 0.54)
++        z: 4
++        MouseArea {
++            objectName: "modalDismissArea"
++            width: window.shownCard ? window.shownCard.x : 0
++            height: parent.height
++            acceptedButtons: Qt.LeftButton
++            preventStealing: true
++            property point pressPoint: Qt.point(0, 0)
++            property int pressGeneration: -1
++            property string pressProject: ""
++            property bool moved: false
++            onPressed: mouse => {
++                pressPoint = Qt.point(mouse.x, mouse.y)
++                pressGeneration = window.modalGeneration
++                pressProject = String(workspace.current)
++                moved = false
++            }
++            onPositionChanged: mouse => {
++                if (pressed && (Math.abs(mouse.x - pressPoint.x) > Qt.styleHints.startDragDistance
++                                || Math.abs(mouse.y - pressPoint.y) > Qt.styleHints.startDragDistance)) moved = true
++            }
++            onClicked: mouse => {
++                if (!moved && containsMouse && pressGeneration === window.modalGeneration
++                    && pressProject === String(workspace.current)) window.dismissModal()
++            }
++            onWheel: wheel => { wheel.accepted = true }
+         }
+     }
+ 
+     Rectangle {
+         id: removalNotice
+         objectName: "splitProjectRemoveError"
+-        readonly property var entry: workspace.projects.find(item => !!item.removeError
+-            || !!window.removalErrors[String(item.path)]) || null
++        readonly property var entry: workspace.projects.find(item => item.selected && (!!item.removeError
++            || !!window.removalErrors[String(item.path)])) || null
+         readonly property var errorState: entry ? (window.removalErrors[String(entry.path)] || ({})) : ({})
+-        visible: !!entry && !sidebar.visible
++        visible: !!entry && window.modalDrawer
+         z: 20
+         anchors.bottom: parent.bottom
+         anchors.right: parent.right
+@@ -1547,16 +1681,16 @@
+                 target: workspace
+                 function onChanged() { if (workspace.current === cardView.projectPath) cardView.waitingChanges = workspace.taskChanges(cardView.taskId) }
+             }
+-            visible: pinned ? window.activeId === taskId : window.activeId === "" && window.drawerId === taskId
+-            readonly property bool split: window.boardSplit && !pinned && !full
+-            embedded: split
+-            readonly property real cardAreaWidth: pinned ? window.contentItem.width - sidebar.width : window.contentItem.width
+-            x: split ? window.boardPaneWidth : pinned ? sidebar.width + (cardAreaWidth - width) / 2
+-                : full ? (cardAreaWidth - width) / 2 : cardAreaWidth - width - 12
+-            y: split ? 0 : pinned || full ? 13 : 53
+-            width: split ? window.contentItem.width - window.boardPaneWidth
+-                         : Math.min(cardAreaWidth - 24, full ? 1130 : pinned ? 864 : 620)
+-            height: window.contentItem.height - y - (split ? 0 : 12)
++            visible: window.shownId === taskId
++            z: 5
++            embedded: false
++            docked: true
++            width: full ? (window.width >= 1200 ? window.width - sidebar.width : window.width)
++                        : (window.width >= 1200 ? Math.round(window.width * 0.49) : window.width - sidebar.width)
++            x: window.width - width
++            y: 0
++            height: window.contentItem.height
++            onHideRequested: if (workspace.current === projectPath) window.hideCard(taskId)
+             onPinRequested: if (workspace.current === projectPath) window.pin(taskId)
+             onCloseRequested: if (workspace.current === projectPath) window.closeCard(taskId)
+             onTaskRemoved: if (workspace.current === projectPath) window.removeCard(taskId)
+--- a/src/ergasis/BoardPlanningDrag.qml
++++ b/src/ergasis/BoardPlanningDrag.qml
+@@ -35,7 +35,7 @@
+     }
+     function hit(p, geometry) {
+         const lane = plannedLane
+-        if (!lane || !lane.visible || !viewport)
++        if (hostWindow.modalDrawer || !lane || !lane.visible || !viewport)
+             return false
+         const at = lane.mapFromItem(drag, p.x, p.y)
+         if (at.x < -6 || at.x >= lane.width + 6 || at.y < lane.targetTop || at.y >= lane.targetBottom)
+@@ -46,7 +46,7 @@
+         return !bar || !bar.visible || !inside(bar, p)
+     }
+     function begin(tile, lane, position) {
+-        if (dragging || tile.modelData.status !== "backlog")
++        if (dragging || hostWindow.modalDrawer || tile.modelData.status !== "backlog")
+             return
+         sourceTile = tile
+         sourceLane = lane
+@@ -88,7 +88,7 @@
+         })
+     }
+     function canRestoreFocus(path) {
+-        return hostWindow.active && hostWindow.viewIndex === 0 && !hostWindow.searching &&
++        return hostWindow.active && !hostWindow.modalDrawer && hostWindow.viewIndex === 0 && !hostWindow.searching &&
+                 workspaceModel.current === path
+     }
+     function restoreFocus(source, id, path) {
+--- a/src/ergasis/BoardLaneList.qml
++++ b/src/ergasis/BoardLaneList.qml
+@@ -9,6 +9,7 @@
+     required property var anchorStore
+     readonly property string anchorKey: JSON.stringify([projectPath, laneId])
+     readonly property alias scrollbar: verticalBar
++    property bool explicitVerticalWheel: false
+     property bool ready: false
+     property bool restoring: false
+     property bool manualScroll: false
+@@ -37,8 +38,19 @@
+     }
+     WheelHandler {
+         target: null
+-        blocking: false
+-        onWheel: laneList.beginManualScroll()
++        orientation: Qt.Vertical
++        blocking: laneList.explicitVerticalWheel
++        onWheel: event => {
++            laneList.beginManualScroll()
++            if (!laneList.explicitVerticalWheel) return
++            // A horizontally clipped board must still dispatch pure vertical
++            // wheel input to its lane after a modal disable/enable cycle.
++            // The default native lane moves 72 px per notch with three wheel
++            // scroll lines. Preserve that line step, use exact trackpad pixels.
++            const delta = event.pixelDelta.y || event.angleDelta.y / 120 * Qt.styleHints.wheelScrollLines * 24
++            const maximum = laneList.originY + Math.max(0, laneList.contentHeight - laneList.height)
++            laneList.contentY = Math.max(laneList.originY, Math.min(maximum, laneList.contentY - delta))
++        }
+     }
+ 
+     function rememberPosition() {
+--- a/src/ergasis/Card.qml
++++ b/src/ergasis/Card.qml
+@@ -10,6 +10,16 @@
+     required property string monoFontFamily
+     signal pinRequested()
+     signal closeRequested()
++    signal hideRequested()
++    function focusPanel() { closeAction.forceActiveFocus() }
++    readonly property bool blockingOverlay: discardEdit.visible || metadataDialog.visible || blockerDialog.visible
++        || deletionDialog.visible || attachmentPicker.visible || picker.visible
++        || taskActions.visible || statusActions.visible || datePopup.visible
++    function focusSaveError() {
++        if (commentDirty) composer.input.forceActiveFocus()
++        else if (titleField.text !== item.caption || item.captionConflict.replay) titleField.forceActiveFocus()
++        else description.input.forceActiveFocus()
++    }
+     signal taskRequested(string id)
+     signal changesRequested(var eventIds)
+     signal taskRemoved()
+@@ -18,6 +28,7 @@
+     property bool changesExpanded: false
+     property int changeBlock: 0
+     property bool embedded: false
++    property bool docked: false
+     readonly property bool embeddedReview: embedded && section === 4 && pending
+     property int section: 0
+     property bool full: false
+@@ -41,7 +52,10 @@
+         || composer.input.inputMethodComposing || note.inputMethodComposing || levelInput.inputMethodComposing || blockerInput.inputMethodComposing)
+     readonly property bool editing: dirty || editingComment || metadataDialog.visible || blockerDialog.visible || composing || !!item.captionConflict.replay
+     onEditingChanged: controller.editing = editing
+-    onComposingChanged: if (composing) autosave.stop(); else schedule()
++    onComposingChanged: {
++        if (composing) autosave.stop()
++        else { schedule(); Qt.callLater(runDeferredAction) }
++    }
+     function schedule() {
+         if (ready && !saving && !composing) autosave.restart()
+     }
+@@ -107,12 +121,14 @@
+         if (!composing) return false
+         deferredAction = action
+         Qt.inputMethod.commit()
+-        Qt.callLater(() => {
+-            const pendingAction = deferredAction
+-            deferredAction = null
+-            if (!composing && pendingAction) pendingAction()
+-        })
++        Qt.callLater(runDeferredAction)
+         return true
++    }
++    function runDeferredAction() {
++        if (composing || !deferredAction) return
++        const pendingAction = deferredAction
++        deferredAction = null
++        pendingAction()
+     }
+     function replay(forward) {
+         if (deferComposition(() => replay(forward)) || !flush()) return
+@@ -864,6 +880,7 @@
+                     onClicked: imageTools.open()
+                     Menu {
+                         id: imageTools
++                        popupType: Popup.Item; modal: true; dim: false
+                         MenuItem {
+                             text: "Insert file…"
+                             onTriggered: {
+@@ -1390,13 +1407,12 @@
+     Rectangle {
+         anchors.fill: parent
+             color: shell.panel
+-            radius: shell.embedded ? 0 : 10
+-            border.width: shell.embedded ? 0 : 1
++            radius: shell.docked || shell.embedded ? 0 : 10
++            border.width: shell.docked || shell.embedded ? 0 : 1
+             border.color: shell.edge
+             Rectangle {
+-                visible: shell.embedded
++                visible: shell.docked || shell.embedded
+                 anchors.left: parent.left
+-                anchors.leftMargin: -1
+                 height: parent.height
+                 width: 1
+                 color: shell.edge
+@@ -1405,8 +1421,8 @@
+                 anchors.fill: parent; spacing: 0
+                 RowLayout {
+                     Layout.fillWidth: true
+-                    Layout.leftMargin: shell.embedded ? 24 : 13; Layout.rightMargin: shell.embedded ? 24 : 13
+-                    Layout.preferredHeight: shell.embeddedReview ? 46 : 53
++                    Layout.leftMargin: shell.docked ? 20 : shell.embedded ? 24 : 13; Layout.rightMargin: shell.docked ? 20 : shell.embedded ? 24 : 13
++                    Layout.preferredHeight: shell.docked ? 56 : shell.embeddedReview ? 46 : 53
+                     Caption {
+                         visible: shell.embeddedReview
+                         text: shell.heading
+@@ -1430,7 +1446,7 @@
+                         labelColor: shell.muted
+                         onClicked: shell.section = 0
+                     }
+-                    Action { quiet: true; text: shell.full ? "Collapse" : "⛶"; Accessible.name: "Expand task"; onClicked: shell.full = !shell.full }
++                    Action { objectName: "expandTask"; quiet: true; text: shell.full ? "Collapse" : "⛶"; Accessible.name: "Expand task"; onClicked: shell.full = !shell.full }
+                     ToolButton {
+                         id: pinButton
+                         visible: !shell.pinned
+@@ -1518,6 +1534,7 @@
+                         }
+                         ActionMenu {
+                             id: taskActions
++                            popupType: Popup.Item; modal: true; dim: false
+                             label: "Delete task"
+                             actionName: "requestDeleteTask"
+                             accessibleLabel: "Delete task"
+@@ -1530,6 +1547,11 @@
+                         }
+                     }
+                     Action {
++                        visible: shell.pinned; text: "Hide"; quiet: true; objectName: "hideTask"
++                        onClicked: shell.hideRequested()
++                    }
++                    Action {
++                        id: closeAction
+                         objectName: "closeTask"
+                         quiet: true
+                         implicitWidth: 28
+@@ -1646,6 +1668,7 @@
+                                 onClicked: if (shell.flush()) statusActions.open()
+                                 Menu {
+                                     id: statusActions
++                                    popupType: Popup.Item; modal: true; dim: false
+                                     width: 220
+                                     padding: 4
+                                     background: Rectangle {
+@@ -1690,6 +1713,7 @@
+                                 Popup {
+                                     id: datePopup
+                                     objectName: "datePopup"
++                                    modal: true; dim: false
+                                     focus: true
+                                     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+                                     onOpened: calendarBody.forceActiveFocus(Qt.PopupFocusReason)
+@@ -2090,6 +2114,7 @@
+                                                     }
+                                                 }
+                                                 popup: Popup {
++                                                    modal: true; dim: false
+                                                     y: relationTarget.height + 4
+                                                     width: relationTarget.width
+                                                     padding: 4
+--- a/src/ergasis/tests/desktop_smoke.cpp
++++ b/src/ergasis/tests/desktop_smoke.cpp
+@@ -8,6 +8,7 @@
+ #include <QFontInfo>
+ #include <QGuiApplication>
+ #include <QJsonArray>
++#include <QJSValue>
+ #include <QJsonDocument>
+ #include <QJsonObject>
+ #include <QMimeData>
+@@ -24,6 +25,7 @@
+ #include <QStandardPaths>
+ #include <QStyleHints>
+ #include <QTest>
++#include <QWheelEvent>
+ #include <QTemporaryDir>
+ #include <QTextDocument>
+ #include <QTextCursor>
+@@ -621,7 +623,7 @@
+         for (bool split : {false, true}) {
+             if (split)
+                 act(window, "showTask", id);
+-            check(window->property("boardSplit").toBool() == split, "unexpected panel mode");
++            check(!window->property("boardSplit").toBool() && window->property("modalDrawer").toBool() == split, "D050 changed the underlay mode");
+             auto *lane = needItem(scene, "boardLane-" + QString::fromUtf8(status));
+             auto *tile = needItem(lane, "boardTask-" + id);
+             testTileCounters(tile, id, "12", "4");
+@@ -637,7 +639,7 @@
+                       "missing, clipped or incorrectly styled tag");
+             }
+             if (status == "backlog" || status == "in_progress")
+-                check((needItem(flow, "tileTag-СВ-32-2")->y() > 0) == split, "unexpected chip row");
++                check(needItem(flow, "tileTag-СВ-32-2")->y() == 0, "overlay unexpectedly wrapped chip row");
+             if (status == "blocked")
+                 check(needItem(flow, "tileTag-СВ-32-8")->y() > 0, "many tags must wrap");
+             check(flow->mapToItem(tile, QPointF(0, flow->height())).y()
+@@ -782,8 +784,11 @@
+                           && target->y() >= 0 && target->x() + target->width() <= target->parentItem()->width(),
+                           "large badge outside hit area");
+                 }
+-                // Restore the synthetic counter before the next mode; lane delegates now persist.
++                // D050 retains the underlay delegate; undo this synthetic width probe
++                // rather than relying on a split layout to reconstruct the item.
+                 target->setProperty("text", QString::number(count));
++                QTest::qWait(40);
++                check(number->property("text").toString() == QString::number(count), "badge fixture did not restore count");
+             }
+             if (split)
+                 act(window, "closeCard", "QA-004");
+@@ -802,7 +807,8 @@
+     auto *draft = needItem(needItem(scene, "card-QA-001"), "caption");
+     draft->setProperty("text", "Local draft");
+     needItem(needItem(scene, "card-QA-001"), "commentEditor")->setProperty("text", "Private draft");
+-    press(needItem(scene, "brandButton"));
++    act(window, "pin", "QA-001");
++    press(needItem(needItem(scene, "card-QA-001"), "hideTask"));
+     check(needItem(scene, "sidebar")->isVisible() && needItem(scene, "card-QA-001")->property("pinned").toBool(),
+           "brand failed to preserve the drawer as a tab");
+     check(!needItem(scene, "events-QA-001")->isVisible(), "zero badge is visible");
+@@ -822,20 +828,18 @@
+     QTest::qWait(150);
+     check(window->property("activeId") == "QA-001" && workspace.taskChanges("QA-001").isEmpty()
+           && draft->property("text") == "Local draft", "keyboard badge lost draft or missed pinned card");
+-    press(needItem(scene, "brandButton"));
++    press(needItem(needItem(scene, "card-QA-001"), "hideTask"));
+     act(window, "showTask", "QA-005");
+     for (int width : {1360, 1024, 810}) {
+         window->resize(width, width == 810 ? 550 : 850);
+         capture(QString::number(width));
+         const auto pos = button->mapToScene(QPointF());
+-        const auto expected = width == 1360 ? QPointF(222, 22) : QPointF(20, 58);
+-        const auto offset = pos - QPointF(0, 64) - expected;
+-        check(qAbs(offset.x()) <= 1 && qAbs(offset.y()) <= 1,
+-              qPrintable(QString("board action at %1, %2").arg(pos.x()).arg(pos.y())));
+-        const auto arrow = needItem(scene, "previousBoardLane")->mapToScene(QPointF());
++        check(!button->isEnabled() && window->property("modalDrawer").toBool(),
++              "covered Board read action accessible under D050 overlay");
++        act(window, "closeCard", "QA-005");
+         check(button->isEnabled() && button->size() == QSizeF(116, 28)
+-              && (width == 1360 ? pos.x() + 116 <= arrow.x() : pos.y() >= arrow.y() + 27),
+-              "board action geometry");
++              && button->mapToScene(QPointF()) == pos, "Board read action did not restore at identical position");
++        if (width != 810) act(window, "showTask", "QA-005");
+     }
+     const auto history = contents(path);
+     // A regular file cannot be used as the parent directory of the settings file.
+@@ -1020,7 +1024,11 @@
+         auto *next = needItem(gallery, "nextScreenshot");
+         auto *caption = needItem(gallery, "screenshotCaption");
+         check(next->isVisible() == (count > 1), "single image navigation");
+-        check(preview->width() == (width == 1024 ? 403 : 469), "gallery width");
++        const int expectedDrawer = width == 1024 ? 820 : 666;
++        // An 820 px overlay uses the existing two-column review grid.
++        const int expectedPreview = width == 1024 ? 403 : expectedDrawer - 48;
++        check(card->width() == expectedDrawer && preview->width() == expectedPreview,
++              qPrintable(QString("gallery width %1 in drawer %2").arg(preview->width()).arg(card->width())));
+         check(count == 1 || caption->mapToScene(QPointF(0, caption->height())).y()
+               <= next->mapToScene(QPointF()).y(), "caption overlaps controls");
+         if (count > 1) {
+@@ -1117,10 +1125,16 @@
+     auto *popup = window->findChild<QObject *>("boardLinks");
+     check(popup, "missing links popup");
+     auto open = [&] { return popup->property("visible").toBool(); };
+-    act(window, "showTask", "СВ-24");
++    auto *columns = needItem(scene, "boardColumns");
++    const auto revealReviewLane = [&] {
++        columns->setProperty("contentX", qMax(0.0, columns->property("contentWidth").toReal() - columns->width()));
++        QTest::qWait(120);
++        check(!window->property("modalDrawer").toBool(), "links require the unblocked board");
++    };
+     for (int width : {1360, 1024}) {
+         window->resize(width, 850);
+         QTest::qWait(200);
++        revealReviewLane();
+         auto *tile = needItem(scene, "boardTask-СВ-24");
+         auto *left = needItem(tile, "linksLeft-СВ-24");
+         auto *right = needItem(tile, "linksRight-СВ-24");
+@@ -1176,11 +1190,13 @@
+     QTest::keyClick(window, Qt::Key_Return);
+     QTest::qWait(180);
+     check(window->property("drawerId").toString() == "СВ-26", "open completed child via keyboard");
+-    act(window, "showTask", "СВ-24");
++    act(window, "closeCard", "СВ-26");
++    revealReviewLane();
+     click(needItem(scene, "linksLeft-СВ-24"));
+     click(needItem(scene, "linkTarget-СВ-12"));
+     check(window->property("drawerId").toString() == "СВ-12", "open parent via mouse");
+-    act(window, "showTask", "СВ-24");
++    act(window, "closeCard", "СВ-12");
++    revealReviewLane();
+     click(needItem(scene, "linksRight-СВ-24"));
+     const auto index = root.filePath("ergasis.yaml");
+     replace(index, contents(index).replace("  СВ-26: ergasis/СВ-26.yaml\n", ""));
+@@ -1190,7 +1206,7 @@
+     check(open() && !deleted->isEnabled(), "removed target still active");
+     capture("deleted");
+     click(deleted);
+-    check(window->property("drawerId").toString() == "СВ-24", "deleted target changed selection");
++    check(window->property("drawerId").toString().isEmpty(), "deleted target opened a card");
+     QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, QPoint(650, 90));
+     check(!open(), "click outside did not close");
+     const auto file = root.filePath("ergasis/СВ-24.yaml");
+@@ -1210,8 +1226,16 @@
+     check(list->property("currentIndex").toInt() == 6 && list->property("contentY").toReal() > 0, "last child");
+     capture("scroll");
+     QTest::keyClick(window, Qt::Key_Escape);
++    // The full-width board has shorter tiles than the former split view. Populate enough
++    // wrapped tags to put the following linked tile near the lower edge of the viewport.
++    replace(file, contents(file).replace("tags: [LongUnbrokenTagName]",
++            "tags: [LongUnbrokenTagName, Финансы, Отчётность, Согласование, Продажи, "
++            "Планирование, Документация, Проверка, Остатки, Бухгалтерия, Архив, Сводка, "
++            "Поступления, Выручка, Контроль, Результаты, Накладные, Реестр, Склад, Май]"));
++    workspace.refresh();
+     window->resize(1024, 550);
+-    QTest::qWait(150);
++    QTest::qWait(250);
++    revealReviewLane();
+     auto *lower = needItem(scene, "linksRight-СВ-2026-00000037");
+     // Wrapped tags change the preceding tile's height. Reveal the button near the bottom edge.
+     auto *lane = needItem(scene, "boardLane-in_review");
+@@ -1286,6 +1310,7 @@
+ #include "board_scroll.hpp"
+ #include "board_planning.hpp"
+ #include "board_planning_edges.hpp"
++#include "workspace_shell.hpp"
+ 
+ void testProjectUnread(QGuiApplication &app);
+ void testProjectMarkRead(QGuiApplication &app);
+@@ -1317,11 +1342,11 @@
+         const bool boardPlanning = args.value(3).startsWith("--board-planning");
+         const bool gallery = args.value(3).startsWith("--gallery");
+         // Exercise keyboard navigation independently of the Mac user's text-fields-only setting.
+-        if (boardRead || boardPlanning || gallery || args.value(3) == "--links-preview")
++        if (boardRead || boardPlanning || gallery || args.value(3) == "--links-preview" || args.value(3) == "--workspace-shell")
+             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
+         check(args.size() == 3 || (args.size() == 4
+             && (boardRead || boardPlanning || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
+-                || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--board-scroll" || args[3] == "--board-scroll-edges" || args[3] == "--board-planning")), "test usage");
++                || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--board-scroll" || args[3] == "--board-scroll-edges" || args[3] == "--board-planning" || args[3] == "--workspace-shell")), "test usage");
+         const QDir root(args[1]);
+         const QDir shots(args[2]);
+         if (boardRead) {
+@@ -1369,6 +1394,10 @@
+             testBoardScroll(window, workspace, root, shots);
+             return 0;
+         }
++        if (args.value(3) == "--workspace-shell") {
++            testWorkspaceShell(window, shots);
++            return 0;
++        }
+         if (boardRead) {
+             testBoardRead(window, workspace, root, shots, args[3] == "--board-restart");
+             return 0;
+@@ -1397,7 +1426,7 @@
+         QTest::qWait(300);
+         check(needItem(scene, "boardButton")->property("text").toString() == "Board"
+               && needItem(scene, "tableButton")->property("text").toString() == "Table"
+-              && needItem(scene, "timelineButton")->property("text").toString() == "Timeline",
++              && !item(scene, "timelineButton"),
+               "view switcher is not English");
+         auto *projectPicker = window->findChild<QObject *>("projectPicker");
+         check(projectPicker && projectPicker->property("title").toString() == "Open project folder"
+@@ -1414,15 +1443,15 @@
+         check(window->grabWindow().save(shots.filePath("board.png")), "board capture");
+         auto *brand = needItem(scene, "brandButton");
+         auto *logo = brand->property("contentItem").value<QQuickItem *>();
+-        check(logo && logo->mapToScene(QPointF()) == QPointF(19, 13)
++        check(logo && logo->mapToScene(QPointF()) == QPointF(55, 12)
+               && logo->property("paintedWidth").toReal() == 138
+               && logo->property("paintedHeight").toReal() == 38, "Ergasis logo did not load at 138 x 38");
+         act(window, "showTask", "TX-001");
+         auto *splitCard = needItem(scene, "card-TX-001");
+-        for (const auto [width, pane] : {std::pair{1024, 228}, std::pair{1360, 412}}) {
++        for (const auto [width, pane] : {std::pair{1024, 820}, std::pair{1360, 666}}) {
+             window->resize(width, 850);
+             QTest::qWait(180);
+-            check(splitCard->x() == pane && splitCard->width() == width - pane, "review drawer geometry");
++            check(splitCard->x() == width - pane && splitCard->width() == pane && splitCard->y() == 0 && splitCard->height() == 850, "D050 drawer geometry");
+             check(window->grabWindow().save(shots.filePath(QString("split-%1.png").arg(width))), "split capture");
+         }
+         auto *closeTask = needItem(splitCard, "closeTask");
+@@ -1447,23 +1476,30 @@
+         QTest::qWait(130);
+         check(!item(scene, "tableTask-TX-001"), "search included review history");
+         search->setProperty("text", "");
+-        press(needItem(scene, "timelineButton"));
+-        check(item(scene, "timelineTask-TX-001") && item(scene, "timelineTask-OS-005"), "dated and undated tasks not in timeline");
+-        check(window->grabWindow().save(shots.filePath("timeline.png")), "timeline capture");
+-        press(needItem(scene, "timelineTask-TX-001"));
++        check(item(scene, "tableTask-TX-001") && item(scene, "tableTask-OS-005"), "dated/undated tasks absent from table");
++        check(!item(scene, "timelineButton"), "Timeline remains navigable");
++        window->setProperty("dueFilter", 2);
++        check(QTest::qWaitFor([&] { return item(scene, "tableTask-TX-001") != nullptr; }), "undated task filtered out");
++        window->setProperty("dueFilter", 0);
++        press(needItem(scene, "sortDue"));
++        check(!window->property("dueAscending").toBool(), "Due direction did not toggle");
++        check(window->grabWindow().save(shots.filePath("due-table.png")), "Due table capture");
++        press(needItem(scene, "tableTask-TX-001"));
+         auto *oldCard = needItem(scene, "card-TX-001");
+         check(oldCard->isVisible() && oldCard->property("ready").toBool(), "old card not loaded");
+         check(needItem(oldCard, "taskType")->property("text").toString().isEmpty(), "legacy card acquired a type");
+         check(contents(root.filePath("ergasis/TX-001.yaml")) == oldYaml, "read-only open rewrote original YAML");
+         act(window, "pin", "TX-001");
+         check(oldCard->property("pinned").toBool(), "card didn't enter tab");
+-        press(brand);
++        press(needItem(oldCard, "hideTask"));
+         check(window->property("activeId").toString().isEmpty() && oldCard->property("pinned").toBool(),
+               "brand button did not return to the project while keeping the tab");
+         act(window, "selectTab", "TX-001");
+         act(window, "showTask", "OS-005");
+         auto *reviewCard = needItem(scene, "card-OS-005");
+-        check(reviewCard->isVisible() && !oldCard->isVisible(), "separate task tabs did not switch");
++        check(reviewCard->isVisible() && !oldCard->isVisible() && !reviewCard->property("pinned").toBool(),
++              "ordinary task opened from pinned context must not pin itself");
++        act(window, "pin", "OS-005");
+ 
+         auto *controller = reviewCard->property("controller").value<CardController *>();
+         check(controller, "missing card controller");
+@@ -1907,7 +1943,10 @@
+         const auto secondIndex = secondProject.filePath("ergasis.yaml");
+         replace(secondIndex, "schema_version: 1\nproject: {name: Second, prefix: SP}\nnext_number: 1\ntasks: {}\n");
+         const auto secondFolder = QUrl::fromLocalFile(secondProject.path());
+-        check(workspace.openProject(secondFolder) && workspace.tasks().isEmpty(), "tasks leaked across project switch");
++        if (!window->property("shownId").toString().isEmpty())
++            act(window, "closeCard", window->property("shownId"));
++        act(window, "openProject", secondFolder);
++        check(workspace.tasks().isEmpty(), "tasks leaked across project switch");
+         press(brand);
+         auto *empty = needItem(scene, "emptyBoardTitle");
+         check(empty->isVisible() && empty->property("text") == "No tasks yet", "empty project guidance");
+@@ -1977,7 +2016,7 @@
+               && restored.projects().size() == 2, "project selection did not survive restart");
+         exerciseMaintenance(window, shots);
+         qInfo("PASS native mirrored links, cycle rejection, deletion refusal, confirmed ownership-safe deletion and journal recovery");
+-        qInfo("PASS split widths, project isolation, board/table/timeline, search, old YAML and files, tabs, field merge, review, and change sets");
++        qInfo("PASS split widths, project isolation, board/table/Due, search, old YAML and files, tabs, field merge, review, and change sets");
+         return 0;
+     } catch (const std::exception &error) {
+         qCritical("FAIL %s", error.what());
+--- a/src/ergasis/tests/test_desktop.py
++++ b/src/ergasis/tests/test_desktop.py
+@@ -353,6 +353,9 @@
+                 run_board_scroll(binary, captures / "board-planning-scroll", "--board-planning-scroll")
+                 from test_board_planning import run as run_board_planning
+                 run_board_planning(binary, captures / "board-planning")
++
++                from test_workspace_shell import run as run_workspace_shell
++                run_workspace_shell(binary, captures)
+                 from test_gallery import run as run_gallery
+                 cli = binary.with_name("ergasis-cli" + binary.suffix)
+                 run_gallery(cli, binary, captures, captures)
+--- a/src/ergasis/tests/board_planning.hpp
++++ b/src/ergasis/tests/board_planning.hpp
+@@ -112,36 +112,32 @@
+     QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, target());
+     QTest::qWait(450);
+     verify("PD-001");
++    // D050 leaves the board intact and disables it while a card is shown.
+     act(window, "showTask", QString("PD-002"));
+-    QTest::qWait(350);
+-    window->resize(1360, 850);
+-    QTest::qWait(350);
+-    auto *source = tile("PD-002");
+-    const QPoint startWide = centerOf(source);
+-    beginPlanning(window, source, startWide + QPoint(180, 0));
+-    const QPoint destWide = target();
+-    QTest::mouseMove(window, destWide, 100);
+-    check(preview(), "split drag preview missing");
+-    check(window->grabWindow().save(shots.filePath("planning-wide-split.png")), "planning split capture");
+-    QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, destWide);
+-    QTest::qWait(500);
+-    verify("PD-002");
+-
+-    act(window, "showTask", QString("PD-003"));
+-    window->resize(1024, 850);
+-    QTest::qWait(350);
+-    source = tile("PD-003");
+-    const QPoint startNarrow = centerOf(source);
+-    beginPlanning(window, source, startNarrow + QPoint(60, 0));
+-    check(preview(), "narrow drag preview missing");
+-    const QPoint destNarrow = target();
+-    QTest::mouseMove(window, destNarrow, 100);
+-    check(needItem(scene, "boardLane-planned")->isVisible(), "narrow target not visible");
+-    check(window->grabWindow().save(shots.filePath("planning-narrow-split.png")), "narrow capture");
+-    QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, destNarrow);
+-    QTest::qWait(450);
+-    verify("PD-003");
+-    check(window->property("drawerId").toString() == "PD-003", "drawer selection lost");
++    QTest::qWait(250);
++    check(!tile("PD-002")->isEnabled() && window->property("modalDrawer").toBool(),
++          "modal must disable drag source");
++    const auto beforeModal = snapshot();
++    const auto outside = QPoint(50, 200);
++    QTest::mousePress(window, Qt::LeftButton, Qt::NoModifier, outside);
++    QTest::mouseMove(window, outside + QPoint(0, 30), 100);
++    QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, outside + QPoint(0, 30));
++    check(window->property("shownId") == "PD-002" && !preview() &&
++          snapshot() == beforeModal, "overlay gesture changed data or dismissed card");
++    act(window, "closeCard", QString("PD-002"));
++    for (const auto [width, id] : {std::pair{1360, QString("PD-002")},
++                                  std::pair{1024, QString("PD-003")}}) {
++        window->resize(width, 850);
++        QTest::qWait(350);
++        auto *source = tile(id);
++        const QPoint destination = target();
++        beginPlanning(window, source, destination);
++        check(preview(), "closed shell drag preview missing");
++        check(window->grabWindow().save(shots.filePath(QString("planning-closed-%1.png").arg(width))), "closed shell capture");
++        QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, destination);
++        QTest::qWait(500);
++        verify(id);
++    }
+     // External changes accumulated earlier must survive a local planning commit.
+     const auto pendingSource = root.filePath("ergasis/PD-008.yaml");
+     const auto pendingSibling = root.filePath("ergasis/PD-004.yaml");
+--- a/src/ergasis/tests/board_planning_edges.hpp
++++ b/src/ergasis/tests/board_planning_edges.hpp
+@@ -55,12 +55,16 @@
+     auto *draft = needItem(needItem(scene, "card-EP-001"), "commentEditor");
+     check(draft->setProperty("text", "Keep this unsent comment"), "populate unsent comment");
+     const auto originalDraft = draft->property("text").toString();
++    act(window, "pin", QString("EP-001"));
++    check(window->property("pinnedCount").toInt() == 1, "pin draft");
++    act(window, "hideCard", QString("EP-001"));
++    check(!window->property("modalDrawer").toBool(), "Hide did not expose unchanged board");
+     check(originalDraft.contains("Keep this unsent comment"), "unsent draft fixture not populated");
+     auto *backlog = needItem(scene, "boardLane-backlog");
+     const auto anchor = firstVisible(backlog);
+     const auto tile = [&] { return needItem(scene, "boardTask-EP-001"); };
+     auto *planned = needItem(scene, "boardLane-planned");
+-    check(!planned->isVisible(), "empty Planned unexpectedly displayed in narrow board");
++    check(planned->isVisible(), "empty real Planned missing from closed board");
+     const auto begin = [&] {
+         beginPlanning(window, tile(), centerOf(tile()) + QPoint(35, 0));
+         check(planned->isVisible(), "empty real Planned not visible");
+@@ -104,13 +108,17 @@
+     const auto *saved = fresh.find("EP-001");
+     check(saved && saved->status == "planned" && saved->data["meta"]["history"].size() == 1,
+           "last Backlog planning was not atomic");
+-    check(window->property("drawerId").toString() == "EP-001" &&
+-              draft->property("text").toString() == originalDraft, "last Backlog lost draft");
+-    check(planned->isVisible() && !backlog->isVisible(), "normal split slice not restored");
++    check(window->property("pinnedCount").toInt() == 1 &&
++              draft->property("text").toString() == originalDraft, "last Backlog lost hidden pinned draft");
++    check(planned->isVisible() && backlog->isVisible() && backlog->property("count").toInt() == 0,
++          "closed Board lane geometry changed after drop");
+     qInfo() << "final focus" << (window->activeFocusItem() ? window->activeFocusItem()->objectName() : QString()) << "window active" << window->isActive();
+     check(window->isActive(), "planning focus fixture deactivated");
+     check(window->activeFocusItem() == needItem(scene, "boardHeading"), "missing heading focus fallback");
+-    qInfo("PASS minimum empty Planned, last Backlog, preserved draft and focus");
++    act(window, "selectTab", QString("EP-001"));
++    check(window->property("activeId") == "EP-001" && draft->property("text").toString() == originalDraft,
++          "returning pinned draft after planning");
++    qInfo("PASS minimum empty Planned, last Backlog, preserved hidden pinned draft and focus");
+ }
+ 
+ void testBoardPlanningScroll(QQuickWindow *window, Workspace &, const QDir &root, const QDir &shots)
+--- a/src/ergasis/tests/board_scroll.hpp
++++ b/src/ergasis/tests/board_scroll.hpp
+@@ -83,29 +83,29 @@
+     auto savedPlanned = firstVisible(planned);
+     auto savedProgress = firstVisible(progress);
+     check(window->grabWindow().save(shots.filePath("scroll-full.png")), "full scroll capture");
+-    // Select a real visible task via the board's normal handler.
++    // D050 modal does not resize, hide, or reposition the underlay; wheel
++    // input is swallowed until the panel is closed.
++    const auto boardWidth = backlog->width();
++    const auto boardHeight = backlog->height();
+     act(window, "showTask", savedBacklog.id);
+     QTest::qWait(250);
+     assertAnchor(backlog, savedBacklog);
+     assertAnchor(planned, savedPlanned);
+-    check(!progress->isVisible(), "third lane should be hidden");
+-    check(window->grabWindow().save(shots.filePath("scroll-split.png")), "split scroll capture");
++    assertAnchor(progress, savedProgress);
++    check(progress->isVisible() && !progress->isEnabled()
++          && backlog->width() == boardWidth && backlog->height() == boardHeight,
++          "modal changed underlay geometry");
++    check(window->grabWindow().save(shots.filePath("scroll-modal.png")), "modal scroll capture");
++    wheelLane(window, backlog);
++    assertAnchor(backlog, savedBacklog);
++    act(window, "closeCard", savedBacklog.id);
++    assertAnchor(backlog, savedBacklog);
+     const auto beforeWheel = firstVisible(backlog);
+     wheelLane(window, backlog);
+     savedBacklog = firstVisible(backlog);
+     check(savedBacklog.id != beforeWheel.id || qAbs(savedBacklog.offset - beforeWheel.offset) > 2, "wheel did not scroll");
+-    const auto next = needItem(scene, "nextBoardLane");
+-    const auto nextPosition = next->mapToScene(QPointF(next->width()/2, next->height()/2));
+-    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, nextPosition.toPoint());
+-    QTest::qWait(250);
+-    check(!backlog->isVisible(), "previous lane still visible");
++    assertAnchor(planned, savedPlanned);
+     assertAnchor(progress, savedProgress);
+-    const auto previous = needItem(scene, "previousBoardLane");
+-    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
+-        previous->mapToScene(QPointF(previous->width()/2, previous->height()/2)).toPoint());
+-    QTest::qWait(250);
+-    assertAnchor(backlog, savedBacklog);
+-    assertAnchor(planned, savedPlanned);
+     const auto beforeDrag = firstVisible(planned);
+     dragScrollbar(window, planned);
+     savedPlanned = firstVisible(planned);
+@@ -137,6 +137,32 @@
+     check(window->grabWindow().save(shots.filePath("scroll-return.png")), "return scroll capture");
+     savedBacklog = firstVisible(backlog);
+     savedPlanned = firstVisible(planned);
++    // On the same narrow retained board, the first wheel after modal Close must work.
++    const auto narrowBefore = firstVisible(backlog);
++    wheelLane(window, backlog);
++    savedBacklog = firstVisible(backlog);
++    check(savedBacklog.id != narrowBefore.id || qAbs(savedBacklog.offset - narrowBefore.offset) > 2,
++          "narrow wheel after modal Close did not scroll");
++    assertAnchor(planned, savedPlanned);
++    const auto point = backlog->mapToScene(QPointF(backlog->width()/2, backlog->height()/2));
++    QWheelEvent pixelWheel(point, window->mapToGlobal(point.toPoint()), QPoint(0, -120), QPoint(),
++                           Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
++    QCoreApplication::sendEvent(window, &pixelWheel);
++    QTest::qWait(250);
++    const auto afterPixel = firstVisible(backlog);
++    check(afterPixel.id != savedBacklog.id || qAbs(afterPixel.offset - savedBacklog.offset) > 2,
++          "narrow pixel wheel did not scroll");
++    savedBacklog = afterPixel;
++    auto *horizontal = needItem(scene, "boardColumns");
++    const auto oldX = horizontal->property("contentX").toDouble();
++    QWheelEvent horizontalWheel(point, window->mapToGlobal(point.toPoint()), QPoint(), QPoint(-360, 0),
++                               Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
++    QCoreApplication::sendEvent(window, &horizontalWheel);
++    QTest::qWait(700);
++    check(horizontal->property("contentX").toDouble() > oldX, "horizontal wheel lost in nested lane");
++    assertAnchor(backlog, savedBacklog);
++    horizontal->setProperty("contentX", oldX);
++    QTest::qWait(100);
+     act(window, "selectView", 1);
+     act(window, "selectView", 0);
+     QTest::qWait(250);
+--- a/src/ergasis/tests/board_scroll_edges.hpp
++++ b/src/ergasis/tests/board_scroll_edges.hpp
+@@ -27,7 +27,7 @@
+     check(QMetaObject::invokeMethod(window, "showTask", Q_ARG(QVariant, QString("SC-001"))), "open before deferred snapshot");
+     QTest::qWait(300);
+     assertAnchor(backlog, {"SC-001", 0});
+-    check(!progress->isVisible(), "progress must be hidden while emptied");
++    check(progress->isVisible() && !progress->isEnabled(), "modal must keep progress geometry while disabled");
+     moveFixtureRange(root, 81, 120, "in_progress", "planned");
+     workspace.refresh();
+     QTest::qWait(250);
+--- a/src/ergasis/tests/project_mark_read.cpp
++++ b/src/ergasis/tests/project_mark_read.cpp
+@@ -118,7 +118,7 @@
+         window->resize(810, 550);
+         auto *scene = window->contentItem();
+         check(QMetaObject::invokeMethod(window, "showTask", Q_ARG(QVariant, QVariant("QA-001"))), "open pinned card");
+-        QTest::qWait(130); click(window, need(scene, "brandButton"));
++        QTest::qWait(130); check(QMetaObject::invokeMethod(window, "pin", Q_ARG(QVariant, QVariant("QA-001"))), "explicit pin");
+         check(QMetaObject::invokeMethod(window, "selectTab", Q_ARG(QVariant, QVariant("QA-001"))), "select pinned tab");
+         QTest::qWait(150);
+         auto *editor = need(need(scene, "card-QA-001"), "commentEditor");
+@@ -126,13 +126,26 @@
+         const auto draftYaml = read(af);
+         check(editor->hasActiveFocus(), "comment draft was not focused");
+         check(editor->property("text").toString().contains("Private draft"), "draft fixture");
++        const auto hide = [&] {
++            check(QMetaObject::invokeMethod(window, "hideCard", Q_ARG(QVariant, QVariant("QA-001"))), "Hide pinned card");
++            QTest::qWait(150);
++            check(window->property("pinnedCount").toInt() == 1 && !window->property("modalDrawer").toBool(),
++                  "Hide should preserve pin and expose projects");
++        };
++        const auto reopen = [&] {
++            check(QMetaObject::invokeMethod(window, "selectTab", Q_ARG(QVariant, QVariant("QA-001"))), "reopen pinned tab");
++            QTest::qWait(150);
++            check(window->property("activeId") == "QA-001", "pinned tab selection");
++        };
+         for (const int width : {1360, 1024, 810}) {
+             window->resize(width, 550); QTest::qWait(150);
+-            check(need(scene, "card-QA-001")->x() >= need(scene, "sidebar")->width(), "pinned card occluded project list");
+-            check(openMenu(window, "SpaceTake")->isEnabled(), "wide pinned project read");
++            check(!need(scene, "sidebar")->isEnabled(), "modal bypassed sidebar guard");
++            hide();
++            check(openMenu(window, "SpaceTake")->isEnabled(), "project read after Hide");
+             shot(window, "menu-" + QString::number(width)); QTest::keyClick(window, Qt::Key_Escape); QTest::qWait(150);
++            reopen();
+         }
+-        editor->forceActiveFocus();
++        hide();
+         auto *mark = openMenu(window, "SpaceTake"); shot(window, "background-enabled");
+         check(mark->isEnabled() && need(scene, "deleteProject-SpaceTake")->isEnabled() && w.current() == a, "background menu availability/selection");
+         QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, a + "/ergasis.yaml");
+@@ -142,7 +155,7 @@
+         check(read(af) == draftYaml && editor->property("text").toString().contains("Private draft"), "focused unposted comment wrote YAML or lost draft");
+         w.refresh(); QTest::qWait(150);
+         shot(window, "pinned-error");
+-        check(need(scene, "projectReadError-SpaceTake")->isVisible() && window->property("activeId") == "QA-001", "pinned error missing");
++        check(need(scene, "projectReadError-SpaceTake")->isVisible() && window->property("pinnedCount").toInt() == 1, "hidden pinned error missing");
+         mark = openMenu(window, "Taxis", true);
+         check(mark->isEnabled() && need(scene, "deleteProject-Taxis")->isEnabled(), "current menu availability"); shot(window, "current-enabled");
+         check(need(scene, "deleteProject-Taxis")->property("text").toString() == "Remove from list", "active Remove label");
+@@ -157,13 +170,15 @@
+         QTest::keyClick(window, Qt::Key_Escape); QTest::qWait(150);
+         check(need(scene, "project-SpaceTake")->hasActiveFocus(), "Escape did not restore row focus");
+         mark = openMenu(window, "SpaceTake", true); click(window, mark); counts(w, 0, 0);
+-        check(w.current() == a && window->property("activeId") == "QA-001" && editor->property("text").toString().contains("Private draft")
++        check(w.current() == a && window->property("pinnedCount").toInt() == 1 && editor->property("text").toString().contains("Private draft")
+               && !need(scene, "projectReadError-SpaceTake")->isVisible(), "success lost card, draft or error persisted");
+         mark = openMenu(window, "SpaceTake"); check(!mark->isEnabled() && need(scene, "deleteProject-SpaceTake")->isEnabled(), "background zero menu"); shot(window, "background-zero");
+         QTest::keyClick(window, Qt::Key_Escape);
+         auto *card = need(scene, "card-QA-001");
+         auto *caption = need(card, "caption");
++        reopen();
+         caption->forceActiveFocus(); caption->setProperty("text", "Autosaved title");
++        hide();
+         mark = openMenu(window, "SpaceTake"); QTest::keyClick(window, Qt::Key_Escape); QTest::qWait(650);
+         check(read(af).contains("Autosaved title"), "existing field autosave regressed");
+         check(editor->property("text").toString().contains("Private draft"), "field autosave lost unposted draft"); counts(w, 0, 0);
+@@ -173,16 +188,19 @@
+         w.markChangesRead("QA-001", {w.taskChanges("QA-001").first().toMap().value("id").toString()}); counts(w, 0, 0);
+         check(w.message().isEmpty(), "zero count retained read error");
+         write(af, read(af).replace("Newest", "Disclosed title")); w.refresh(); QTest::qWait(150);
++        reopen();
+         check(QMetaObject::invokeMethod(card, "showChanges"), "disclose feed"); QTest::qWait(150);
+         const auto disclosed = card->property("disclosedChanges").value<QJSValue>().toVariant();
+         check(card->property("changesExpanded").toBool() && disclosed.toList().size() == 1, "disclosed event fixture");
+         write(af, read(af).replace("Disclosed title", "Waiting title")); w.refresh(); QTest::qWait(150);
+         auto *scroll = need(card, "cardScroll"); scroll->setProperty("contentY", 35.0); QTest::qWait(50);
+         const auto scrollBefore = scroll->property("contentY").toDouble();
++        hide();
+         mark = openMenu(window, "Taxis"); click(window, mark); counts(w, 0, 0);
++        reopen();
+         check(card->property("disclosedChanges").value<QJSValue>().toVariant() == disclosed && card->property("changesExpanded").toBool()
+               && card->property("section").toInt() == 0 && qAbs(scroll->property("contentY").toDouble() - scrollBefore) < 1.0, "mark changed disclosed history or section/scroll");
+-        for (const int view : {0, 1, 2}) {
++        for (const int view : {0, 1}) {
+             check(QMetaObject::invokeMethod(window, "selectView", Q_ARG(QVariant, QVariant(view))), "select filtered view");
+             auto *search = need(scene, "search"); search->setProperty("text", "No matching tasks");
+             write(af, read(af) + "# external " + QByteArray::number(view) + "\n"); w.refresh(); QTest::qWait(150);
+--- a/src/ergasis/tests/project_remove.cpp
++++ b/src/ergasis/tests/project_remove.cpp
+@@ -99,6 +99,11 @@
+         auto *editor = need(need(scene, "card-QA-001"), "commentEditor");
+         editor->setProperty("text", "Private draft");
+         const auto open = [&] {
++            if (window->property("modalDrawer").toBool()) {
++                check(QMetaObject::invokeMethod(window, "hideCard", Q_ARG(QVariant, QVariant("QA-001"))), "Hide removal pin");
++                QTest::qWait(150);
++                check(!window->property("modalDrawer").toBool(), "modal must be dismissed before project action");
++            }
+             openMenu(window, "A", true);
+             click(window, need(scene, "deleteProject-A"));
+             QTest::qWait(150);

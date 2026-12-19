@@ -1,0 +1,20 @@
+qt.qpa.fonts: Populating font family aliases took 97 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS TX051 9999 active stress count and header geometry at 1360/1024/810
+       41.68 real        37.56 user         2.54 sys
+           550354944  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               38221  page reclaims
+                  44  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1752  voluntary context switches
+                9436  involuntary context switches
+         16036554720  instructions retired
+          4835695371  cycles elapsed
+            14860816  peak memory footprint

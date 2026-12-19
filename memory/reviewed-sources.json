@@ -4,7 +4,7 @@
     "eisodos/project-brief.md": "96f906de12b8c1ee317f34d3071fabe5cbd724c3",
     ".gitignore": "7d6d0f128b15bcb31ac269fd86b322b64e05b44a",
     "memory/decisions/d02-lplan.md": "d11815f1ca4b8aaafdcafc87ca96f70cfc61af70",
-    "docs/designs/taxis.md": "6fc1724fbc2392735762a6f2f4bd540acef1e77a",
+    "docs/designs/taxis.md": "eadf6bf129095dd10fcd85494f7ed990d71ee3c6",
     "memory/decisions/d054-code-directives.md": "c6bc881a59b46808d3b75829897ffeac93e3f8f0",
     "src/project-structure/references/code-directives.md": "8bf6333a562b986138bae20c69438fe3456b3c4d",
     "memory/decisions/d054b-graphify.md": "1731b4da3344f47fff77642185ced291334f7be0",
@@ -12,7 +12,35 @@
     "ergasis/TX-040.yaml": "50913a92b0b3610e732f8d4897435c8b77fcd26f",
     "memory/decisions/d03-tx040-editing.md": "f08685728d6dd623dc31bde85374bc6635296eef",
     "memory/decisions/d04-tx040-attachments.md": "7ce58600068269e1162646e6361bec7334477891",
-    "memory/decisions/d060-readme.md": "40c27932e41e4d2833c32da0bf1dc1a5acc1a176"
+    "memory/decisions/d060-readme.md": "40c27932e41e4d2833c32da0bf1dc1a5acc1a176",
+    "memory/decisions/d059-navigation.md": "d5c077d08c521c3b0187e00879390ccab3ef0b81",
+    "ergasis/TX-059.yaml": "325186c32595091cf73424f75b4c4a370fe24b73",
+    "ergasis/TX-050.yaml": "ceeff784845abc810150dd465fcfecb11dd4952b",
+    "memory/decisions/d045-project-badges.md": "1684290631fba058afd984acdd566a4ee9fbfdf8",
+    "ergasis/TX-045.yaml": "cc782bec0ef2fb37f0a3e1e3c00086863a48634e",
+    "memory/decisions/d059b-compact-navigation.md": "b4bc91526787ea0c0be7f86972df1df94dbcb66b",
+    "memory/decisions/d059c-sidebar-placement.md": "24f70cd965f638b30f0a6b7a8b2fee856f9eca77",
+    "memory/decisions/d049-drag-feedback.md": "949f0899ac51e3a3399353c52a486d0df17ecc3c",
+    "ergasis/TX-049.yaml": "21949a7960efbd2405145477278372ff2a07f2bc",
+    "memory/decisions/d046-project-read-menu.md": "1c166a70d2238566428f4c2444b9879ce68e3ab4",
+    "ergasis/TX-046.yaml": "3029f5b3cb0f65571a541e2033242eccb51d248e",
+    "memory/decisions/d059d-view-icons.md": "7fb61d25ecaecc10a353b74797cb20042ae25306",
+    "memory/decisions/d059e-tab-padding.md": "6a437d3bdfbdb4ed8c6486428172d0612f3d72a7",
+    "memory/decisions/d047-remove-project.md": "8aa9d28f8f511149ce56b7c8e428c1fde076d218",
+    "memory/decisions/d049b-transition-accepted.md": "949a5989057e1bd17cf7614b3e9e12a51b0c0213",
+    "memory/decisions/d059f-tab-proportion.md": "58a37c8a7c80d8f71209c2acd4ac34254b18f047",
+    "ergasis/TX-047.yaml": "a6f9360e7c79f6f6aa6d076021cac432ea567af9",
+    "memory/decisions/d051-053-table-refinements.md": "790699b91787c39f33c9a0134df6de5312482ab4",
+    "ergasis/TX-051.yaml": "bf4699345b8f41e66bf84226529f4cfd288c2be3",
+    "ergasis/TX-052.yaml": "1abcd2ec4a7dac3d9ed39f33c4ba419a77a712cc",
+    "ergasis/TX-053.yaml": "c0cd78cc774f4fe783ca03ce020c5032659cda5f",
+    "ergasis/TX-066.yaml": "5031118a2e257e126d1971e4f00c77610b656845",
+    "ergasis/TX-065.yaml": "cf5fbb6049d6b8c6000e2c3ac3edf04ca37291a8",
+    "memory/decisions/d050-full-height-modal.md": "e68e0b7b8262fa8ad9c44f0b4b26bd0da005b03f",
+    "ergasis/TX-064.yaml": "bf3dce0a448b60d4da424d63fc1fd7f87ae38f12",
+    "ergasis/TX-063.yaml": "7686e4e3f2c61c80ff9e96f18f8cbd68529e1463",
+    "memory/decisions/d063-final-cascade.md": "507c42ce6dd60b1e571651f76c7c34bbfa444ab6",
+    "ergasis/TX-063/final-release/result.md": "c54d4013b9b3fc9d6c03f4ce2427ad75024175a4"
   },
   "decision_inputs": {
     "taxis/d01": [
@@ -40,6 +68,53 @@
     ],
     "taxis/d060": [
       "docs/designs/taxis.md"
+    ],
+    "taxis/d059": [
+      "ergasis/TX-059.yaml",
+      "ergasis/TX-050.yaml"
+    ],
+    "taxis/d045": [
+      "ergasis/TX-045.yaml"
+    ],
+    "taxis/d059b": [
+      "ergasis/TX-059.yaml"
+    ],
+    "taxis/d059c": [
+      "ergasis/TX-059.yaml"
+    ],
+    "taxis/d049": [
+      "ergasis/TX-049.yaml"
+    ],
+    "taxis/d046": [
+      "ergasis/TX-046.yaml"
+    ],
+    "taxis/d059d": [
+      "ergasis/TX-059.yaml",
+      "ergasis/TX-049.yaml"
+    ],
+    "taxis/d059e": [
+      "ergasis/TX-059.yaml"
+    ],
+    "taxis/d047": [
+      "ergasis/TX-047.yaml"
+    ],
+    "taxis/d049b": [
+      "ergasis/TX-049.yaml"
+    ],
+    "taxis/d059f": [
+      "ergasis/TX-059.yaml"
+    ],
+    "taxis/d051": [
+      "ergasis/TX-051.yaml",
+      "ergasis/TX-052.yaml",
+      "ergasis/TX-053.yaml"
+    ],
+    "taxis/d050": [
+      "ergasis/TX-050.yaml"
+    ],
+    "taxis/d063": [
+      "ergasis/TX-063.yaml",
+      "ergasis/TX-063/final-release/result.md"
     ]
   }
 }

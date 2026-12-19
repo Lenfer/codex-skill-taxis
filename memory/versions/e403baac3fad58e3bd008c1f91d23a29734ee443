@@ -1,0 +1,68 @@
+type: epic
+tags:
+  - Эргазис
+  - Таксис
+id: TX-063
+caption: Обновление Таксиса и Эргазиса
+description: Каскадная реализация и приёмка 12 запланированных задач TX-044–053, TX-058 и TX-059. Группы интерфейса, проектов и доски; итоговая интеграционная проверка и слияние в dev. TX-041 остаётся отдельным эпиком.
+status: in_progress
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-18T15:59:27Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T15:59:35Z
+      detail: In Progress
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-064
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-065
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-066
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-048
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-058
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:00:50Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:06:10Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T17:26:42Z
+git:
+  branch: codex/epic/TX-063
+links:
+  children:
+    - TX-064
+    - TX-065
+    - TX-066
+    - TX-048
+    - TX-058
+comments:
+  - id: 0d064996-cdbb-498e-92c5-52b26cce4673
+    actor: ИИ
+    at: 2026-12-18T16:00:50Z
+    body: Корневая ветка codex/epic/TX-063 от dev b2a8283.
+  - id: d150bcf0-242c-4206-ae00-acffe626a258
+    actor: ИИ
+    at: 2026-12-18T16:06:10Z
+    body: "Task Router: последовательность при пересечениях TX-045 → TX-046 → TX-047; TX-044 → TX-049; TX-059 → TX-050 → TX-051 → TX-052 → TX-053 (родительские ветки остаются открыты до сборки поддеревьев). Общий код Main.qml интегрируется последовательно. TX-048 и TX-058 имеют независимые рабочие копии."
+  - id: 7e1d5747-9ef0-4bd3-b38f-0697eb8f9715
+    actor: ИИ
+    at: 2026-12-18T17:26:42Z
+    body: "Промежуточный рапорт: TX-058 и TX-048 приняты и слиты в TX-063 (7bb75b7); TX-044 принят, слит в TX-066 c839ea6, точные повторные app/CLI/scroll/desktop PASS; TX-045 принят, слит в TX-065 69166b3, точные app/CLI/unread/local/board/model/startup PASS. TX-049 и TX-046 — проверенная документация и макеты Penpot, ожидают DESIGN приёмку. TX-059 первый макет возвращён, D059B компакт 32px, логотип 69×19, вкладки прямые от y0; 2-й вариант готовится во всех состояниях. TX-041 остаётся Backlog. dev не менялся."

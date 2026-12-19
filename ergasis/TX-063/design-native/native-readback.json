@@ -1,0 +1,646 @@
+{
+  "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+  "page": "1b306f7e-85a7-8023-8009-1dd7a2bad575",
+  "groups": [
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7d8b59706",
+      "name": "Ergasis / Projects / TX-045 / Project unread badge",
+      "type": "board",
+      "width": 230,
+      "height": 76,
+      "x": -30,
+      "y": -30
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7ee3b6dcf",
+      "name": "Ergasis / Projects / TX-046 / Project read error",
+      "type": "board",
+      "width": 184,
+      "height": 88,
+      "x": 294,
+      "y": -30
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd84f1bb5ec",
+      "name": "Ergasis / Projects / TX-046 / Project context menu",
+      "type": "board",
+      "width": 890,
+      "height": 126,
+      "x": -30,
+      "y": 142
+    }
+  ],
+  "comps": [
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+      "name": "Project unread badge",
+      "path": "Ergasis / Projects / TX-045",
+      "variant": {
+        "Count": "Zero"
+      },
+      "main": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+        "name": "Ergasis / Projects / TX-045 / Project unread badge",
+        "type": "board",
+        "width": 16,
+        "height": 16,
+        "x": 30,
+        "y": 30
+      },
+      "texts": [
+        [
+          "0",
+          "JetBrains Mono",
+          "10",
+          "600",
+          true,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+      "name": "Project unread badge",
+      "path": "Ergasis / Projects / TX-045",
+      "variant": {
+        "Count": "One digit"
+      },
+      "main": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+        "name": "Ergasis / Projects / TX-045 / Project unread badge",
+        "type": "board",
+        "width": 16,
+        "height": 16,
+        "x": 100,
+        "y": 30
+      },
+      "texts": [
+        [
+          "3",
+          "JetBrains Mono",
+          "10",
+          "600",
+          false,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7cc56f68e",
+      "name": "Project unread badge",
+      "path": "Ergasis / Projects / TX-045",
+      "variant": {
+        "Count": "Four digits"
+      },
+      "main": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7cc4dd064",
+        "name": "Ergasis / Projects / TX-045 / Project unread badge",
+        "type": "board",
+        "width": 30,
+        "height": 16,
+        "x": 170,
+        "y": 30
+      },
+      "texts": [
+        [
+          "9999",
+          "JetBrains Mono",
+          "10",
+          "600",
+          false,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7ede281b5",
+      "name": "Project context menu",
+      "path": "Ergasis / Projects / TX-046",
+      "variant": {
+        "Project": "Selected",
+        "Read": "Enabled",
+        "Focus": "Read"
+      },
+      "main": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7edc5d7f7",
+        "name": "Ergasis / Projects / TX-046 / Project context menu",
+        "type": "board",
+        "width": 150,
+        "height": 66,
+        "x": 30,
+        "y": 30
+      },
+      "texts": [
+        [
+          "Mark as read",
+          "Golos Text",
+          "12",
+          "400",
+          false,
+          null
+        ],
+        [
+          "Delete",
+          "Golos Text",
+          "12",
+          "400",
+          false,
+          0.45
+        ]
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7edf71050",
+      "name": "Project context menu",
+      "path": "Ergasis / Projects / TX-046",
+      "variant": {
+        "Project": "Background",
+        "Read": "Enabled",
+        "Focus": "None"
+      },
+      "main": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7ede3bee6",
+        "name": "Ergasis / Projects / TX-046 / Project context menu",
+        "type": "board",
+        "width": 150,
+        "height": 66,
+        "x": 200,
+        "y": 30
+      },
+      "texts": [
+        [
+          "Mark as read",
+          "Golos Text",
+          "12",
+          "400",
+          false,
+          null
+        ],
+        [
+          "Delete",
+          "Golos Text",
+          "12",
+          "400",
+          false,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7ee0d5994",
+      "name": "Project context menu",
+      "path": "Ergasis / Projects / TX-046",
+      "variant": {
+        "Project": "Selected",
+        "Read": "Disabled",
+        "Focus": "None"
+      },
+      "main": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7edf8081f",
+        "name": "Ergasis / Projects / TX-046 / Project context menu",
+        "type": "board",
+        "width": 150,
+        "height": 66,
+        "x": 370,
+        "y": 30
+      },
+      "texts": [
+        [
+          "Mark as read",
+          "Golos Text",
+          "12",
+          "400",
+          false,
+          0.45
+        ],
+        [
+          "Delete",
+          "Golos Text",
+          "12",
+          "400",
+          false,
+          0.45
+        ]
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7ee2331c4",
+      "name": "Project context menu",
+      "path": "Ergasis / Projects / TX-046",
+      "variant": {
+        "Project": "Background",
+        "Read": "Disabled",
+        "Focus": "None"
+      },
+      "main": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7ee0e770c",
+        "name": "Ergasis / Projects / TX-046 / Project context menu",
+        "type": "board",
+        "width": 150,
+        "height": 66,
+        "x": 540,
+        "y": 30
+      },
+      "texts": [
+        [
+          "Mark as read",
+          "Golos Text",
+          "12",
+          "400",
+          false,
+          0.45
+        ],
+        [
+          "Delete",
+          "Golos Text",
+          "12",
+          "400",
+          false,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7ee3a37f0",
+      "name": "Project context menu",
+      "path": "Ergasis / Projects / TX-046",
+      "variant": {
+        "Project": "Selected",
+        "Read": "Enabled",
+        "Focus": "None"
+      },
+      "main": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7ee24235c",
+        "name": "Ergasis / Projects / TX-046 / Project context menu",
+        "type": "board",
+        "width": 150,
+        "height": 66,
+        "x": 710,
+        "y": 30
+      },
+      "texts": [
+        [
+          "Mark as read",
+          "Golos Text",
+          "12",
+          "400",
+          false,
+          null
+        ],
+        [
+          "Delete",
+          "Golos Text",
+          "12",
+          "400",
+          false,
+          0.45
+        ]
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd7ee533de4",
+      "name": "Project read error",
+      "path": "Ergasis / Projects / TX-046",
+      "variant": null,
+      "main": {
+        "id": "1b306f7e-85a7-8023-8009-1dd7ee3b6dcf",
+        "name": "Ergasis / Projects / TX-046 / Project read error",
+        "type": "board",
+        "width": 184,
+        "height": 88,
+        "x": 294,
+        "y": -30
+      },
+      "texts": [
+        [
+          "SpaceTake",
+          "Golos Text",
+          "12",
+          "600",
+          false,
+          null
+        ],
+        [
+          "Could not save read status.",
+          "Golos Text",
+          "11",
+          "400",
+          false,
+          null
+        ],
+        [
+          "Try again.",
+          "Golos Text",
+          "11",
+          "400",
+          false,
+          null
+        ],
+        [
+          "Mark as read in project menu",
+          "Golos Text",
+          "11",
+          "400",
+          false,
+          null
+        ]
+      ]
+    }
+  ],
+  "boards": [
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd86d911023",
+      "name": "TX-046 · Menu states · native",
+      "type": "board",
+      "width": 642,
+      "height": 342,
+      "x": -30,
+      "y": 340,
+      "texts": 29,
+      "images": 0,
+      "instances": [
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd88423c24a",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 16,
+          "height": 16,
+          "x": 25,
+          "y": 69,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "overrides": [
+            "3"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd88429b592",
+          "name": "Ergasis / Projects / TX-046 / Project context menu",
+          "type": "board",
+          "width": 150,
+          "height": 66,
+          "x": 60,
+          "y": 97,
+          "component": "1b306f7e-85a7-8023-8009-1dd7ede281b5",
+          "overrides": [
+            "Mark as read",
+            "Delete"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd8844927d7",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 16,
+          "height": 16,
+          "x": 346,
+          "y": 69,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "overrides": [
+            "2"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd8844daf76",
+          "name": "Ergasis / Projects / TX-046 / Project context menu",
+          "type": "board",
+          "width": 150,
+          "height": 66,
+          "x": 381,
+          "y": 97,
+          "component": "1b306f7e-85a7-8023-8009-1dd7edf71050",
+          "overrides": [
+            "Mark as read",
+            "Delete"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd884710472",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 16,
+          "height": 16,
+          "x": 25,
+          "y": 210,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+          "overrides": [
+            "0"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd884745e7a",
+          "name": "Ergasis / Projects / TX-046 / Project context menu",
+          "type": "board",
+          "width": 150,
+          "height": 66,
+          "x": 60,
+          "y": 238,
+          "component": "1b306f7e-85a7-8023-8009-1dd7ee0d5994",
+          "overrides": [
+            "Mark as read",
+            "Delete"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd88493f7d5",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 16,
+          "height": 16,
+          "x": 346,
+          "y": 210,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+          "overrides": [
+            "0"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd884975770",
+          "name": "Ergasis / Projects / TX-046 / Project context menu",
+          "type": "board",
+          "width": 150,
+          "height": 66,
+          "x": 381,
+          "y": 238,
+          "component": "1b306f7e-85a7-8023-8009-1dd7ee2331c4",
+          "overrides": [
+            "Mark as read",
+            "Delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd8849b2043",
+      "name": "TX-046 · Pinned failure · native sidebar crop",
+      "type": "board",
+      "width": 204,
+      "height": 202,
+      "x": 656,
+      "y": 340,
+      "texts": 14,
+      "images": 0,
+      "instances": [
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd884be9f6c",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 16,
+          "height": 16,
+          "x": 10,
+          "y": 11,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "overrides": [
+            "3"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd884dcb4ba",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 16,
+          "height": 16,
+          "x": 10,
+          "y": 59,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "overrides": [
+            "2"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd884e02007",
+          "name": "Ergasis / Projects / TX-046 / Project read error",
+          "type": "board",
+          "width": 184,
+          "height": 88,
+          "x": 10,
+          "y": 104,
+          "component": "1b306f7e-85a7-8023-8009-1dd7ee533de4",
+          "overrides": [
+            "SpaceTake",
+            "Could not save read status.",
+            "Try again.",
+            "Mark as read in project menu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd8c5e1ddb0",
+      "name": "TX-045 · One digit · native sidebar crop",
+      "type": "board",
+      "width": 248,
+      "height": 98,
+      "x": -30,
+      "y": 754,
+      "texts": 9,
+      "images": 0,
+      "instances": [
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd8c5f5cf09",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 16,
+          "height": 16,
+          "x": 10,
+          "y": 6,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "overrides": [
+            "3"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd8c6125fd2",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 16,
+          "height": 16,
+          "x": 10,
+          "y": 54,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "overrides": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd8c626fafa",
+      "name": "TX-045 · Four digits and zero · native sidebar crop",
+      "type": "board",
+      "width": 204,
+      "height": 98,
+      "x": 251,
+      "y": 754,
+      "texts": 9,
+      "images": 0,
+      "instances": [
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd8c6347852",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 30,
+          "height": 16,
+          "x": 3,
+          "y": 6,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc56f68e",
+          "overrides": [
+            "9999"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd8c65338ad",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 16,
+          "height": 16,
+          "x": 10,
+          "y": 54,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+          "overrides": [
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1b306f7e-85a7-8023-8009-1dd8c669ea38",
+      "name": "TX-046 · Unfocused · native sidebar crop",
+      "type": "board",
+      "width": 204,
+      "height": 110,
+      "x": 656,
+      "y": 598,
+      "texts": 6,
+      "images": 0,
+      "instances": [
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd8c684367f",
+          "name": "Ergasis / Projects / TX-045 / Project unread badge",
+          "type": "board",
+          "width": 16,
+          "height": 16,
+          "x": 9,
+          "y": 8,
+          "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+          "overrides": [
+            "3"
+          ]
+        },
+        {
+          "id": "1b306f7e-85a7-8023-8009-1dd8c6881dda",
+          "name": "Ergasis / Projects / TX-046 / Project context menu",
+          "type": "board",
+          "width": 150,
+          "height": 66,
+          "x": 44,
+          "y": 36,
+          "component": "1b306f7e-85a7-8023-8009-1dd7ee3a37f0",
+          "overrides": [
+            "Mark as read",
+            "Delete"
+          ]
+        }
+      ]
+    }
+  ]
+}

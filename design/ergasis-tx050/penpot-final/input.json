@@ -1,0 +1,246 @@
+{
+  "frames": {
+    "board-1360-ordinary": {
+      "key": "board-1360-ordinary",
+      "name": "TX-050 · 01 · board-1360-ordinary",
+      "x": 0,
+      "y": 0,
+      "w": 1360,
+      "h": 850,
+      "drawer": "table-1360-ordinary"
+    },
+    "board-1360-pinned": {
+      "key": "board-1360-pinned",
+      "name": "TX-050 · 02 · board-1360-pinned",
+      "x": 1500,
+      "y": 0,
+      "w": 1360,
+      "h": 850,
+      "drawer": "table-1360-pinned"
+    },
+    "table-1360-ordinary": {
+      "key": "table-1360-ordinary",
+      "name": "TX-050 · 03 · table-1360-ordinary",
+      "x": 3000,
+      "y": 0,
+      "w": 1360,
+      "h": 850,
+      "drawer": "table-1360-ordinary"
+    },
+    "table-1360-pinned": {
+      "key": "table-1360-pinned",
+      "name": "TX-050 · 04 · table-1360-pinned",
+      "x": 4500,
+      "y": 0,
+      "w": 1360,
+      "h": 850,
+      "drawer": "table-1360-pinned"
+    },
+    "board-1024-ordinary": {
+      "key": "board-1024-ordinary",
+      "name": "TX-050 · 05 · board-1024-ordinary",
+      "x": 0,
+      "y": 1000,
+      "w": 1024,
+      "h": 850,
+      "drawer": "table-1024-ordinary"
+    },
+    "board-1024-pinned": {
+      "key": "board-1024-pinned",
+      "name": "TX-050 · 06 · board-1024-pinned",
+      "x": 1500,
+      "y": 1000,
+      "w": 1024,
+      "h": 850,
+      "drawer": "table-1024-pinned"
+    },
+    "table-1024-ordinary": {
+      "key": "table-1024-ordinary",
+      "name": "TX-050 · 07 · table-1024-ordinary",
+      "x": 3000,
+      "y": 1000,
+      "w": 1024,
+      "h": 850,
+      "drawer": "table-1024-ordinary"
+    },
+    "table-1024-pinned": {
+      "key": "table-1024-pinned",
+      "name": "TX-050 · 08 · table-1024-pinned",
+      "x": 4500,
+      "y": 1000,
+      "w": 1024,
+      "h": 850,
+      "drawer": "table-1024-pinned"
+    },
+    "board-810-ordinary": {
+      "key": "board-810-ordinary",
+      "name": "TX-050 · 09 · board-810-ordinary",
+      "x": 0,
+      "y": 2000,
+      "w": 810,
+      "h": 550,
+      "drawer": "table-810-ordinary"
+    },
+    "board-810-pinned": {
+      "key": "board-810-pinned",
+      "name": "TX-050 · 10 · board-810-pinned",
+      "x": 1500,
+      "y": 2000,
+      "w": 810,
+      "h": 550,
+      "drawer": "table-810-pinned"
+    },
+    "table-810-ordinary": {
+      "key": "table-810-ordinary",
+      "name": "TX-050 · 11 · table-810-ordinary",
+      "x": 3000,
+      "y": 2000,
+      "w": 810,
+      "h": 550,
+      "drawer": "table-810-ordinary"
+    },
+    "table-810-pinned": {
+      "key": "table-810-pinned",
+      "name": "TX-050 · 12 · table-810-pinned",
+      "x": 4500,
+      "y": 2000,
+      "w": 810,
+      "h": 550,
+      "drawer": "table-810-pinned"
+    },
+    "board-1360-pinned-stress": {
+      "key": "board-1360-pinned-stress",
+      "name": "TX-050 · 13 · board-1360-pinned-stress",
+      "x": 0,
+      "y": 3000,
+      "w": 1360,
+      "h": 850,
+      "drawer": "table-1360-pinned"
+    },
+    "board-1024-pinned-stress": {
+      "key": "board-1024-pinned-stress",
+      "name": "TX-050 · 14 · board-1024-pinned-stress",
+      "x": 1500,
+      "y": 3000,
+      "w": 1024,
+      "h": 850,
+      "drawer": "table-1024-pinned"
+    },
+    "board-810-pinned-stress": {
+      "key": "board-810-pinned-stress",
+      "name": "TX-050 · 15 · board-810-pinned-stress",
+      "x": 3000,
+      "y": 3000,
+      "w": 810,
+      "h": 550,
+      "drawer": "table-810-pinned"
+    },
+    "table-810-pinned-scroll": {
+      "key": "table-810-pinned-scroll",
+      "name": "TX-050 · 16 · table-810-pinned-scroll",
+      "x": 4500,
+      "y": 3000,
+      "w": 810,
+      "h": 550,
+      "drawer": "table-810-pinned-scroll"
+    },
+    "table-1360-pinned-expand": {
+      "key": "table-1360-pinned-expand",
+      "name": "TX-050 · 17 · table-1360-pinned-expand",
+      "x": 0,
+      "y": 4000,
+      "w": 1360,
+      "h": 850,
+      "drawer": "table-1360-pinned-expand"
+    },
+    "table-1024-pinned-expand": {
+      "key": "table-1024-pinned-expand",
+      "name": "TX-050 · 18 · table-1024-pinned-expand",
+      "x": 1500,
+      "y": 4000,
+      "w": 1024,
+      "h": 850,
+      "drawer": "table-1024-pinned-expand"
+    },
+    "table-810-pinned-expand": {
+      "key": "table-810-pinned-expand",
+      "name": "TX-050 · 19 · table-810-pinned-expand",
+      "x": 3000,
+      "y": 4000,
+      "w": 810,
+      "h": 550,
+      "drawer": "table-810-pinned-expand"
+    },
+    "board-810-pinned-focus": {
+      "key": "board-810-pinned-focus",
+      "name": "TX-050 · 20 · board-810-pinned-focus",
+      "x": 4500,
+      "y": 4000,
+      "w": 810,
+      "h": 550,
+      "drawer": "table-810-pinned"
+    },
+    "table-1024-ordinary__guard": {
+      "key": "table-1024-ordinary__guard",
+      "name": "TX-050 · 21 · table-1024-ordinary · guard",
+      "x": 0,
+      "y": 5000,
+      "w": 1024,
+      "h": 850,
+      "drawer": "table-1024-ordinary"
+    },
+    "table-1024-ordinary__return": {
+      "key": "table-1024-ordinary__return",
+      "name": "TX-050 · 22 · table-1024-ordinary · return",
+      "x": 1500,
+      "y": 5000,
+      "w": 1024,
+      "h": 850,
+      "drawer": null
+    },
+    "board-1360-pinned__menu": {
+      "key": "board-1360-pinned__menu",
+      "name": "TX-050 · 23 · board-1360-pinned · menu",
+      "x": 3000,
+      "y": 5000,
+      "w": 1360,
+      "h": 850,
+      "drawer": "table-1360-pinned"
+    },
+    "board-1360-other": {
+      "key": "board-1360-other",
+      "name": "TX-050 · 24 · board-1360-other",
+      "x": 4500,
+      "y": 5000,
+      "w": 1360,
+      "h": 850,
+      "drawer": "board-1360-other"
+    }
+  },
+  "sources": {
+    "screens/board-1360-ordinary.svg": "185cb324ce7b70a8a2fec4838a2d1c443d96a99a89ce2496c778cc93fb534399",
+    "screens/board-1360-pinned.svg": "5a73741e898d2c697edc2f857a3d701c8fec90d9b517a6ec489813f623d888de",
+    "screens/table-1360-ordinary.svg": "09ef9615022249cbc36862e534f34cc1b9759a767347e75abc31c11ee4403341",
+    "screens/table-1360-pinned.svg": "0f0af046af1fdb1e1f2aded97669b385f078649d5021439e4043d82e49f5169c",
+    "screens/board-1024-ordinary.svg": "3965cc58b34dda92575076d928fc60be182a850b12a5ee961b252e9044e059ea",
+    "screens/board-1024-pinned.svg": "6d2fa027fe1a0ca4df4d5731c4adf7702807acb6ef2a13d55b0090aef07dd04d",
+    "screens/table-1024-ordinary.svg": "90b298466115b59dfd8c75a84c0c9a85c966ad94b09bfafe5cfb921cb24facaf",
+    "screens/table-1024-pinned.svg": "44eeb36e4778a6bebd0f0b33eadc24a9ecdaf7d07249398244922e297d40243f",
+    "screens/board-810-ordinary.svg": "1319457914f8f92dea0b32704a052ae26b434fcea86eea643324de75f0e719a6",
+    "screens/board-810-pinned.svg": "f41f6713d88230b397e4132ecce7e80ff35df5ae8bed83a192ff728daa10aa7c",
+    "screens/table-810-ordinary.svg": "ae0aa92ef3934a29fdab8e5efcf6d44101940a287f459968eb468afe0b708aee",
+    "screens/table-810-pinned.svg": "ed8ee1a854bf6d624274eb5e31c55592ba55863b50b461f249019422874f0d6a",
+    "screens/board-1360-pinned-stress.svg": "732e4acbc3c222864348d4bf9a2161dac61079198d1b17ce9e43dc911d87828f",
+    "screens/board-1024-pinned-stress.svg": "f28cf845b7450b0431eee2127256119121496b8baa9f7d0fdb3217f0b5e82529",
+    "screens/board-810-pinned-stress.svg": "f8f9640ee5e32f1e4d911366e44eebf43f930fc6a4be805cba2094826caff665",
+    "screens/table-810-pinned-scroll.svg": "f4966bb60a704553bdc2d633036b2e4e27ab3ad78fba669d398494e15ad5fc47",
+    "screens/table-1360-pinned-expand.svg": "076ffdff406e7d2c0012342f499e58a1077dd1e42529a07525aca10bd78e7c0c",
+    "screens/table-1024-pinned-expand.svg": "df3e979c9d263f96571f678d0bd00481355c549932f7865131601526f3d3d5f8",
+    "screens/table-810-pinned-expand.svg": "fe6a79919b381df706787717398d6cd509945b3021708eb0b5227509b362389c",
+    "screens/board-810-pinned-focus.svg": "7e611e659c9a9375b6b9e0a391afb1d965223654d2afab9e70133577b3c39e20",
+    "screens/table-1024-ordinary__guard.svg": "d4310a3471704c96596a3974c127bc4bab45bd7c44c499c58855b0c9d5fd64d0",
+    "screens/table-1024-ordinary__return.svg": "d1a24aa284f42086b0c3aaa7202a3b2f5e99b8c0229f284e9ac02c587f9576ed",
+    "screens/board-1360-pinned__menu.svg": "9e38a566293de54f350b85f20305eccf7460d7230c620e23745e2e499136b204",
+    "screens/board-1360-other.svg": "7d1b531abed5dbf1f14c1ee8ddbeb491f782ced2c9748f038f7afe357b76ec11"
+  }
+}

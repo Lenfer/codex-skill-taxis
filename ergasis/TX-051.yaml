@@ -6,7 +6,7 @@ tags:
 id: TX-051
 caption: Сохранить шапку Board и добавить такую же шапку Table со счётчиком активных задач
 description: "Внутри Board оставить заголовок Board, число активных задач и разделительную линию. Над заголовками столбцов Table добавить аналогичную шапку с названием Table, тем же счётчиком и линией под шапкой. Согласовать отступы и типографику обеих шапок.\n\nПроверить на проекте с семью активными задачами. На доске видно Board и 7 active, в таблице — Table и 7 active. Значение вычисляется по тем же правилам, обновляется при изменении задач и совпадает в обоих видах, включая пустой проект. Сохранить действующее поведение поиска."
-status: planned
+status: completed
 meta:
   history:
     - actor: ИИ
@@ -16,3 +16,72 @@ meta:
       action: status_changed
       at: 2026-12-17T09:00:43Z
       detail: Planned
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-050 · TX-051
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-051 · TX-052
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-051 · TX-053
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T20:24:03Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T22:28:37Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T22:28:37Z
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T23:42:26Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-19T07:38:51Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-19T08:06:42Z
+      detail: Владелец явно принял TX-051. 15/15 SHA, три native группы PASS на точном e8d0f35, merge 6f1411d в TX050, Git tree dd31b525 идентично и чисто.
+links:
+  parent: TX-050
+  children:
+    - TX-052
+    - TX-053
+comments:
+  - id: 1151e351-55e9-4e7c-a601-4ec32a83ff34
+    actor: Владелец
+    at: 2026-12-18T20:24:03Z
+    body: "Концепция визуальных дополнений TX-051–053 принята: одинаковые шапки, Changes, Mark all as read, адаптация 412/228. Перенести в Penpot после общей оболочки TX-059, итоговая дизайн-приёмка и приёмка реализации отдельно."
+  - id: e1417e9f-0aaf-49fb-8635-85fc71fcd121
+    actor: ИИ
+    at: 2026-12-18T22:28:37Z
+    body: Ветка от codex/feature/TX-050 3f265fe. Принятые Penpot TX-051–053 и D050; средства визуального согласования и новая модальная оболочка учтены. Реализуем шапки до запуска 052/053.
+  - id: 32c9c2a6-4edc-409c-883e-34696d8249d0
+    actor: Владелец
+    at: 2026-12-18T23:42:26Z
+    body: Владелец принял общие шапки и счётчик TX-051 в чате. Промежуточный коммит 7824ecb точных 7 файлов, итоговое слияние после TX-052 и TX-053.
+git:
+  branch: codex/feature/TX-051
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Итоговая группа TX051/052/053: все собственные результаты приняты, чистый e8d0f35, три нативные целевые группы PASS, 15 файлов диапазона от 3f265fe, 5 ожидаемых commits. Слияние TX051 → TX050."
+    requested_by: ИИ
+    requested_at: 2026-12-19T07:38:51Z
+    files:
+      ergasis/TX-051/final/result.md: 1c0badba41b3a8bc02c8c710e5884c2cb5b95dcaa8645750b0222836ce2fb3a3
+      ergasis/TX-051/final/files.sha256: a1803ecbd44c62fdc81ddfd2b30ce38bea27d80fead9840e99e3afa30d403c99
+      ergasis/TX-051/final/candidate.patch: 8ca66e3c11e9a92ad785213a4a6ec41f344910f89d7f95ba6dc1eb93023e5417
+      ergasis/TX-051/final/commits.txt: 2f3d1f5e4fd0bf6519158b28563e77f42ac80cbe2f2dc50051a2d3cc78d5cc93
+    report_format: markdown-v1
+    report_sha256: 1569cbb75187d4184b316188b4a14752eead63d03df1807afa89d976e50b3d57
+    decision_by: Владелец
+    decision_at: 2026-12-19T08:06:42Z
+    note: Владелец явно принял TX-051. 15/15 SHA, три native группы PASS на точном e8d0f35, merge 6f1411d в TX050, Git tree dd31b525 идентично и чисто.

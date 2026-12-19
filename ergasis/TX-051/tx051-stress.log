@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/Users/lenfer/.codex/worktrees/tx051/codex-skill-taxis/src/ergasis/tests/test_workspace_headers.py", line 44, in <module>
+    run(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), "--stress" in sys.argv[3:])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lenfer/.codex/worktrees/tx051/codex-skill-taxis/src/ergasis/tests/test_workspace_headers.py", line 38, in run
+    subprocess.run([str(binary), str(sample), str(captures), "--workspace-headers"],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   env=dict(os.environ, QT_QUICK_BACKEND="software"), check=True,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   timeout=360 if stress else 120)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/private/tmp/tx051-build/ergasis-smoke', '/private/var/folders/6t/vc5_l1hd1dx5x3wzjx4cyphm0000gn/T/ergasis-headers-1n6_yju5', '/private/tmp/tx051-stress', '--workspace-headers']' died with <Signals.SIGTERM: 15>.

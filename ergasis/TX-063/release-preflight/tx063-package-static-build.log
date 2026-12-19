@@ -1,0 +1,99 @@
+[  3%] Running qmlimportscanner for ergasis
+[  3%] Copying ergasis qml resources into build dir
+[  3%] Copying ergasis qml sources into build dir
+[  4%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/contrib/graphbuilderadapter.cpp.o
+[  5%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/contrib/graphbuilder.cpp.o
+[  5%] Built target ergasis_copy_res
+[  5%] Built target ergasis_copy_qml
+[  7%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/convert.cpp.o
+[  8%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/binary.cpp.o
+[  8%] Built target ergasis_qmlimportscan
+[  9%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/depthguard.cpp.o
+[ 10%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/directives.cpp.o
+[ 11%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/emit.cpp.o
+[ 12%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/emitfromevents.cpp.o
+[ 14%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/emitter.cpp.o
+[ 15%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/emitterstate.cpp.o
+[ 16%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/emitterutils.cpp.o
+[ 16%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/exceptions.cpp.o
+[ 17%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/exp.cpp.o
+[ 18%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/memory.cpp.o
+[ 20%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/node.cpp.o
+[ 21%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/node_data.cpp.o
+[ 22%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/nodebuilder.cpp.o
+[ 23%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/nodeevents.cpp.o
+[ 24%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/null.cpp.o
+[ 25%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/ostream_wrapper.cpp.o
+[ 27%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/parse.cpp.o
+[ 28%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/parser.cpp.o
+[ 29%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/regex_yaml.cpp.o
+[ 30%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/scanner.cpp.o
+[ 31%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/scanscalar.cpp.o
+[ 32%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/scantag.cpp.o
+[ 34%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/scantoken.cpp.o
+[ 35%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/simplekey.cpp.o
+[ 36%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/singledocparser.cpp.o
+[ 37%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/stream.cpp.o
+[ 38%] Building CXX object _deps/yaml_cpp-build/CMakeFiles/yaml-cpp.dir/src/tag.cpp.o
+[ 40%] Linking CXX static library libyaml-cpp.a
+[ 40%] Built target yaml-cpp
+[ 40%] Built target ergasis-cli_autogen_timestamp_deps
+[ 40%] Built target ergasis_autogen_timestamp_deps
+[ 42%] Automatic MOC for target ergasis-cli
+[ 42%] Automatic MOC for target ergasis
+[ 42%] Built target ergasis-cli_autogen
+[ 44%] Building CXX object CMakeFiles/ergasis-cli.dir/project.cpp.o
+[ 44%] Building CXX object CMakeFiles/ergasis-cli.dir/ergasis-cli_autogen/mocs_compilation.cpp.o
+[ 45%] Building CXX object CMakeFiles/ergasis-cli.dir/cli.cpp.o
+[ 45%] Built target ergasis_autogen
+[ 47%] Running AUTOMOC file extraction for target ergasis
+[ 48%] Running rcc for resource qmake_Ergasis
+[ 49%] Running rcc for resource ergasis_raw_qml_0
+[ 50%] Running rcc for resource qmake_Ergasis_copy
+[ 51%] Generating .rcc/qmlcache/ergasis_qmlcache_loader.cpp
+[ 52%] Generating ergasis.icns
+[ 54%] Automatic RCC for ergasis.qrc
+[ 55%] Running moc --collect-json for target ergasis
+[ 56%] Generating meta_types/qt6ergasis_release_metatypes.json
+[ 57%] Automatic QML type registration for target ergasis
+[ 58%] Generating .rcc/qmlcache/ergasis_ActionMenu_qml.cpp, .rcc/qmlcache/ergasis_ActionMenu_qml.cpp.aotstats
+[ 60%] Generating .rcc/qmlcache/ergasis_BoardDraggingPreview_qml.cpp, .rcc/qmlcache/ergasis_BoardDraggingPreview_qml.cpp.aotstats
+[ 61%] Generating .rcc/qmlcache/ergasis_BoardLaneList_qml.cpp, .rcc/qmlcache/ergasis_BoardLaneList_qml.cpp.aotstats
+[ 62%] Generating .rcc/qmlcache/ergasis_BoardPlanningDrag_qml.cpp, .rcc/qmlcache/ergasis_BoardPlanningDrag_qml.cpp.aotstats
+[ 63%] Generating .rcc/qmlcache/ergasis_Card_qml.cpp, .rcc/qmlcache/ergasis_Card_qml.cpp.aotstats
+[ 64%] Generating .rcc/qmlcache/ergasis_LinkMenu_qml.cpp, .rcc/qmlcache/ergasis_LinkMenu_qml.cpp.aotstats
+[ 65%] Generating .rcc/qmlcache/ergasis_Main_qml.cpp, .rcc/qmlcache/ergasis_Main_qml.cpp.aotstats
+[ 67%] Generating .rcc/qmlcache/ergasis_ProjectRemovalDialog_qml.cpp, .rcc/qmlcache/ergasis_ProjectRemovalDialog_qml.cpp.aotstats
+[ 68%] Generating .rcc/qmlcache/ergasis_ReviewGallery_qml.cpp, .rcc/qmlcache/ergasis_ReviewGallery_qml.cpp.aotstats
+[ 69%] Generating .rcc/qmlcache/ergasis_ReviewReport_qml.cpp, .rcc/qmlcache/ergasis_ReviewReport_qml.cpp.aotstats
+[ 70%] Building CXX object CMakeFiles/ergasis.dir/main.cpp.o
+[ 71%] Building CXX object CMakeFiles/ergasis.dir/card.cpp.o
+[ 71%] Building CXX object CMakeFiles/ergasis.dir/ergasis_autogen/mocs_compilation.cpp.o
+[ 72%] Building CXX object CMakeFiles/ergasis.dir/workspace.cpp.o
+[ 74%] Building CXX object CMakeFiles/ergasis.dir/workspace_diff.cpp.o
+[ 75%] Building CXX object CMakeFiles/ergasis.dir/workspace_changes.cpp.o
+[ 76%] Linking CXX executable ergasis-cli
+[ 76%] Built target ergasis-cli
+[ 77%] Building CXX object CMakeFiles/ergasis.dir/workspace_capture.cpp.o
+[ 78%] Building CXX object CMakeFiles/ergasis.dir/workspace_watch.cpp.o
+[ 80%] Building CXX object CMakeFiles/ergasis.dir/workspace_remove.cpp.o
+[ 81%] Building CXX object CMakeFiles/ergasis.dir/project.cpp.o
+[ 82%] Building CXX object CMakeFiles/ergasis.dir/ergasis_qmltyperegistrations.cpp.o
+[ 83%] Building CXX object CMakeFiles/ergasis.dir/.qt/rcc/qrc_qmake_Ergasis.cpp.o
+[ 84%] Building CXX object CMakeFiles/ergasis.dir/.qt/rcc/qrc_qmake_Ergasis_copy.cpp.o
+[ 85%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_qmlcache_loader.cpp.o
+[ 87%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_Main_qml.cpp.o
+[ 88%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_BoardPlanningDrag_qml.cpp.o
+[ 89%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_BoardDraggingPreview_qml.cpp.o
+[ 90%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_BoardLaneList_qml.cpp.o
+[ 91%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_Card_qml.cpp.o
+[ 92%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_ActionMenu_qml.cpp.o
+[ 94%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_LinkMenu_qml.cpp.o
+[ 94%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_ReviewGallery_qml.cpp.o
+[ 95%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_ReviewReport_qml.cpp.o
+[ 96%] Building CXX object CMakeFiles/ergasis.dir/.rcc/qmlcache/ergasis_ProjectRemovalDialog_qml.cpp.o
+[ 97%] Building CXX object CMakeFiles/ergasis.dir/.qt/rcc/qrc_ergasis_raw_qml_0.cpp.o
+[ 98%] Building CXX object CMakeFiles/ergasis.dir/ergasis_autogen/EWIEGA46WW/qrc_ergasis.cpp.o
+Copying OS X content ergasis.app/Contents/Resources/ergasis.icns
+[100%] Linking CXX executable ergasis.app/Contents/MacOS/ergasis
+[100%] Built target ergasis

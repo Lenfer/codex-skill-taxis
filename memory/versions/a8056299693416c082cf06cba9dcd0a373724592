@@ -1,0 +1,69 @@
+type: feature
+tags:
+  - Эргазис
+id: TX-065
+caption: Проекты и непрочитанные события
+description: Собрать и проверить TX-045, TX-046, TX-047, включая фоновые проекты и Dock.
+status: in_review
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-18T15:59:45Z
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-065
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-065 · TX-045
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-065 · TX-046
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-065 · TX-047
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:00:50Z
+      detail: Planned
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:00:50Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:00:50Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-18T21:17:08Z
+      detail: 1
+links:
+  parent: TX-063
+  children:
+    - TX-045
+    - TX-046
+    - TX-047
+git:
+  branch: codex/feature/TX-065
+comments:
+  - id: 5f9882ae-0f84-4adf-b133-1965c7c2d724
+    actor: ИИ
+    at: 2026-12-18T16:00:50Z
+    body: Ветка codex/feature/TX-065 от codex/epic/TX-063.
+reviews:
+  - round: 1
+    state: pending
+    summary: Объединение TX-045/046/047, все дочерние результаты приняты. 89-файловый диапазон c 7bb75b7, 6 ожидаемых commit/merge, точный чистый parent 602ca0e, свежая сборка и 4 целевые группы PASS; native identical child PASS. Слияние TX-065 в TX-063. Интеграционный релиз позже.
+    requested_by: ИИ
+    requested_at: 2026-12-18T21:17:08Z
+    files:
+      ergasis/TX-065/result.md: 09d860ff1ca4148eb3b755046853bfe4c60b8937dbc13b048572a6326418d7e0
+      ergasis/TX-065/manifest.sha256: 73b7cd9ef9fa79ad124f311ead050196de06abec82cb205e8a0a49aca474edf0
+      ergasis/TX-065/review.patch: b9d27d35096953b79c279de3199812831dc5671890bda21b46c8529ecbfa22e0
+      ergasis/TX-065/target.log: 81701f9da09c694bc07667feb1a6d57140f80980cd202632f6ba10aff0f88668
+    report_format: markdown-v1
+    report_sha256: 762384f39d45af0d12e704bdf7744df13e2441518a45130367d213a8f7f88af1

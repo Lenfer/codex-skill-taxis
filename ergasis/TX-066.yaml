@@ -1,0 +1,74 @@
+type: feature
+tags:
+  - Эргазис
+id: TX-066
+caption: Поведение доски
+description: Собрать и совместно проверить TX-044 и TX-049.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-18T15:59:45Z
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-066
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-066 · TX-044
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-066 · TX-049
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:00:50Z
+      detail: Planned
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:00:50Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:00:50Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-18T21:13:29Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-18T21:15:32Z
+      detail: Владелец принял TX-066. Commit 8fe745a, merge 368efd9 в TX-063, 3/3 SHA совпали, Git tree идентичен принятой ветке; целевые проверки 17.36 s. Дополнительный точный offscreen-прогон 20 PASS сохранён отдельно, нативный итоговый релиз ещё предстоит.
+links:
+  parent: TX-063
+  children:
+    - TX-044
+    - TX-049
+git:
+  branch: codex/feature/TX-066
+comments:
+  - id: 9a29355a-6a66-4a35-b55c-6227669efdbf
+    actor: ИИ
+    at: 2026-12-18T16:00:50Z
+    body: Ветка codex/feature/TX-066 от codex/epic/TX-063.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Совместный блок TX-044 и TX-049, принятые дочерние коммиты включены. Дополнительное проверенное исправление 3 файлов: detached task snapshot; 200 задач 17,36 с вместо тайм-аута 360 с, оба точных anchor и 25 пар жеста PASS, Goldfish LGTM. Ветка codex/feature/TX-066 → codex/epic/TX-063; полный интеграционный релизный прогон позже."
+    requested_by: ИИ
+    requested_at: 2026-12-18T21:13:29Z
+    files:
+      ergasis/TX-066/result.md: 15069c52d1b6d5599db193746528523edd10d389bd0e342c2dee0da1005da2fb
+      ergasis/TX-066/manifest.sha256: ef33c78508474cdfdc342a69100acd88472da5df7fea324316171b9a059ae8b8
+      ergasis/TX-066/review.patch: 4d6a241d05eb80ff137a5638c51f2ba6d0f7d427cf67a40c2be963bf8f3ef866
+      ergasis/TX-066/egm-review.md: a820b9d800c3bf6189dcd100e1ca4ab8d268fc2e53e958fe84c2592747ea6236
+      ergasis/TX-066/scroll.log: aec5af7756d6e264601c4da9d6fd5ad54db4b527aec1b0814bf0bd71a2c051cd
+      ergasis/TX-066/drag-anchors.log: 5ec6117ccc97ae6f5d97f5a3bfc2ce7590e79c2aa183c66cbaa377baad01170b
+      ergasis/TX-066/planning.log: 4d2e07e91484f29f27db416c65d1cfbbcd6dacc1c0a00801fc42ec42ae47fc38
+    report_format: markdown-v1
+    report_sha256: c8548a1b34c2b4461ba72bf4152254d023ea2c0188602de0729068df4e9a6e4a
+    decision_by: Владелец
+    decision_at: 2026-12-18T21:15:32Z
+    note: Владелец принял TX-066. Commit 8fe745a, merge 368efd9 в TX-063, 3/3 SHA совпали, Git tree идентичен принятой ветке; целевые проверки 17.36 s. Дополнительный точный offscreen-прогон 20 PASS сохранён отдельно, нативный итоговый релиз ещё предстоит.

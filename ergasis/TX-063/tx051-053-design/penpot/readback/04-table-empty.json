@@ -1,0 +1,204 @@
+{
+  "key": "04-table-empty",
+  "id": "02fadef8-3a79-8028-8009-1e033dc400b9",
+  "bounds": [
+    4500,
+    0,
+    810,
+    550
+  ],
+  "checks": {
+    "titleOffset": true,
+    "actionPositions": true,
+    "drawer": true,
+    "rowText": true,
+    "frame": true,
+    "text": true,
+    "native": true,
+    "links": true,
+    "header": true,
+    "tabs": true,
+    "logo": true,
+    "badges": true,
+    "mark": true,
+    "focus": true,
+    "due": true,
+    "sort": true,
+    "columns": true,
+    "viewport": true,
+    "rowGeometry": true,
+    "counts": true,
+    "pan": true,
+    "clean": true
+  },
+  "missing": [],
+  "extra": [],
+  "missingPositions": [],
+  "allTexts": 30,
+  "native": [
+    "Search project",
+    "K",
+    "Projects",
+    "Taxis",
+    "–",
+    "–",
+    "OD",
+    "Oddssund",
+    "–",
+    "2",
+    "2",
+    "FO",
+    "FoodTrack",
+    "1",
+    "–",
+    "Add project",
+    "Completed  0/0",
+    "Board",
+    "Table",
+    "Table",
+    "0 active",
+    "Open tasks 0",
+    "Due: All",
+    "ID",
+    "Task",
+    "Status",
+    "Due",
+    "No tasks yet"
+  ],
+  "paths": 48,
+  "links": [
+    {
+      "key": "home",
+      "id": "02fadef8-3a79-8028-8009-1e033dd62f20",
+      "component": "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+      "bounds": [
+        27,
+        6,
+        150,
+        50
+      ]
+    },
+    {
+      "key": "search204Idle",
+      "id": "02fadef8-3a79-8028-8009-1e033de00ae5",
+      "component": "5aaf6a70-6328-807c-8009-1ddd4b39b56a",
+      "bounds": [
+        14,
+        64,
+        176,
+        36
+      ]
+    },
+    {
+      "key": "badge0",
+      "id": "02fadef8-3a79-8028-8009-1e033e34d686",
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+      "bounds": [
+        11,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "key": "row204Background",
+      "id": "02fadef8-3a79-8028-8009-1e033e39aef0",
+      "component": "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+      "bounds": [
+        0,
+        188,
+        204,
+        43
+      ]
+    },
+    {
+      "id": "02fadef8-3a79-8028-8009-1e033e39aefe",
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+      "bounds": [
+        11,
+        189,
+        16,
+        16
+      ]
+    },
+    {
+      "key": "row204Read",
+      "id": "02fadef8-3a79-8028-8009-1e033e41a969",
+      "component": "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+      "bounds": [
+        0,
+        236,
+        204,
+        43
+      ]
+    },
+    {
+      "key": "badge0",
+      "id": "02fadef8-3a79-8028-8009-1e033e41a977",
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+      "bounds": [
+        11,
+        237,
+        16,
+        16
+      ]
+    },
+    {
+      "key": "tabBoardRest",
+      "id": "02fadef8-3a79-8028-8009-1e033e6b0035",
+      "component": "aa7e9159-ccb3-80f1-8009-1df8f081ea14",
+      "bounds": [
+        218,
+        0,
+        108,
+        32
+      ]
+    },
+    {
+      "key": "tabTableActive",
+      "id": "02fadef8-3a79-8028-8009-1e033e6f18bd",
+      "component": "aa7e9159-ccb3-80f1-8009-1df8f0e482bd",
+      "bounds": [
+        330,
+        0,
+        108,
+        32
+      ]
+    },
+    {
+      "key": "summaryTable",
+      "id": "02fadef8-3a79-8028-8009-1e033ea813b7",
+      "component": "02fadef8-3a79-8028-8009-1e0314f86ba8",
+      "bounds": [
+        220,
+        46,
+        164,
+        30
+      ]
+    },
+    {
+      "key": "openEmpty",
+      "id": "02fadef8-3a79-8028-8009-1e033eb4bfca",
+      "component": "5aaf6a70-6328-807c-8009-1ddd5763404b",
+      "bounds": [
+        674,
+        46,
+        120,
+        28
+      ]
+    },
+    {
+      "key": "dueAll",
+      "id": "02fadef8-3a79-8028-8009-1e033ebd8aff",
+      "component": "5aaf6a70-6328-807c-8009-1ddd52351982",
+      "bounds": [
+        550,
+        46,
+        116,
+        28
+      ]
+    }
+  ],
+  "rows": [],
+  "rev": 357
+}

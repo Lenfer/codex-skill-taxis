@@ -1,0 +1,3 @@
+qt.qpa.fonts: Populating font family aliases took 89 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+Search shortcut state true QVariant(QString, "") true
+PASS TX050 workspace tabs, Due ordering and filters, explicit pins, discard guard, all-size modal and focus, Board viewport, Tab trap and wheel

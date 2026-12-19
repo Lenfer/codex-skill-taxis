@@ -1,5 +1,210 @@
 [
   {
+    "id": "d063",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d063-final-cascade.md",
+    "fact": "Владелец принял итоговый TX-063 и явно разрешил завершающий коммит проверенного каскада и слияние в локальный dev."
+  },
+  {
+    "id": "f063-release",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-063/final-release/result.md",
+    "fact": "На точном кандидате TX-063 пройдены 37 нативных проверок, стресс на 10 000 карточках, CLI, пакет и независимый Goldfish.",
+    "quote": "Полный нативный набор: 37 PASS за 183,27 с, включая все объединённые сценарии, Dock, перенос, прокрутку, модаль, Due и Changes. Нагрузочный тест 10 000 карточек, 9 999 активных, три ширины — PASS за 40,59 с."
+  },
+  {
+    "id": "f063",
+    "category": "fact",
+    "status": "superseded",
+    "source": "ergasis/TX-063.yaml",
+    "fact": "Фактические родительские слияния TX-065/066/064 завершены; TX-063 проходит итоговую интеграционную приёмку.",
+    "superseded_by": "d063"
+  },
+  {
+    "id": "f064",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-064.yaml",
+    "fact": "Владелец принял TX-064, TX-051/050/064 объединены по проверенному дереву и влиты в TX-063."
+  },
+  {
+    "id": "d050",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d050-full-height-modal.md",
+    "fact": "Владелец вернул TX-050 на доработку: полно-высотная модальная карточка на всех размерах перекрывает вкладки, серый фон слева по нажатию убирает карточку."
+  },
+  {
+    "id": "f065",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-065.yaml",
+    "fact": "Владелец принял проверенный объединённый блок TX-045/046/047 для интеграции в TX-063."
+  },
+  {
+    "id": "f066",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-066.yaml",
+    "fact": "TX-066 объединяет TX-044/049; проверенный кандидат исправления производительности передан владельцу на приёмку."
+  },
+  {
+    "id": "f053",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-053.yaml",
+    "fact": "Владелец принял концепцию визуальных дополнений TX-051–053 для Penpot."
+  },
+  {
+    "id": "f052",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-052.yaml",
+    "fact": "Владелец принял концепцию визуальных дополнений TX-051–053 для Penpot."
+  },
+  {
+    "id": "f051",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-051.yaml",
+    "fact": "Владелец принял концепцию визуальных дополнений TX-051–053 для Penpot."
+  },
+  {
+    "id": "d051",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d051-053-table-refinements.md",
+    "fact": "Владелец принял концепцию одинаковых шапок, Changes, Mark all as read и компактной адаптации Table для переноса в Penpot."
+  },
+  {
+    "id": "f047",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-047.yaml",
+    "fact": "Владелец принял концепцию Remove from list, дополнительное подтверждение удаления черновика и пропуск недоступной доски."
+  },
+  {
+    "id": "d059f",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d059f-tab-proportion.md",
+    "fact": "Владелец принял пропорции обеих вкладок 108×32 для переноса всей оболочки TX-059 в Penpot."
+  },
+  {
+    "id": "d049b",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d049b-transition-accepted.md",
+    "fact": "Владелец принял переходный дизайн TX-049 в Penpot для реализации."
+  },
+  {
+    "id": "d047",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d047-remove-project.md",
+    "fact": "Владелец принял концепцию Remove from list. Неотправленные черновики удаляются только с дополнительным подтверждением и после успешного отключения; автоматический поиск пропускает недоступные доски."
+  },
+  {
+    "id": "d059e",
+    "category": "milestone",
+    "status": "superseded",
+    "source": "memory/decisions/d059e-tab-padding.md",
+    "fact": "Владелец требует свободных горизонтальных полей обеих вкладок Board и Table; 108×32 предложены дизайнером для приёмки.",
+    "superseded_by": "d059f"
+  },
+  {
+    "id": "d059d",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d059d-view-icons.md",
+    "fact": "Владелец требует пиктограммы Board и Table. Механика Planned TX-049 визуально одобрена, общую шапку синхронизировать с дизайном TX-059 в Penpot."
+  },
+  {
+    "id": "d046",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d046-project-read-menu.md",
+    "fact": "TX-046 принят после независимого визуального Design-аудита Astra Max: двойная галочка и Mark as read первым, disabled при нуле, ошибка у конкретного проекта."
+  },
+  {
+    "id": "f046",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-046.yaml",
+    "quote": "Владелец условно принял дизайн: если он прошёл Skill Design",
+    "fact": "Условная приёмка TX-046 подтверждена независимым Design-аудитом."
+  },
+  {
+    "id": "d059c",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d059c-sidebar-placement.md",
+    "fact": "Верхняя полоса TX-059 32 px и прямые вкладки приняты как направление. Логотип вернуть 138×38, центрировать в левой панели, поиск и проекты опустить; весь экран повторно вычитать по Design."
+  },
+  {
+    "id": "d049",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d049-drag-feedback.md",
+    "fact": "Владелец вернул макет TX-049: убрать Drop to plan, увеличить отступы обводки Planned и переработать запрещённый курсор. Повторный визуальный Design-проход."
+  },
+  {
+    "id": "f049",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-049.yaml",
+    "quote": "Убрать историю и подпись Drop to plan",
+    "fact": "Владелец потребовал убрать Drop to plan в TX-049."
+  },
+  {
+    "id": "d059b",
+    "category": "milestone",
+    "status": "superseded",
+    "source": "memory/decisions/d059b-compact-navigation.md",
+    "fact": "В TX-059 владелец вернул первый макет: компактная верхняя полоса, примерно вдвое меньше логотип, вкладки от верхней кромки с прямыми верхними углами.",
+    "superseded_by": "d059c"
+  },
+  {
+    "id": "d045",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d045-project-badges.md",
+    "fact": "Макет TX-045 принят. Бейдж внутри Эргазиса у верхнего левого угла логотипа, а вид Dock badge рисует macOS по переданному числу."
+  },
+  {
+    "id": "f045",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-045.yaml",
+    "quote": "вид Dock badge определяет macOS, а приложение передаёт только число",
+    "fact": "Владелец согласовал системный вид Dock badge."
+  },
+  {
+    "id": "d059",
+    "category": "milestone",
+    "status": "active",
+    "source": "memory/decisions/d059-navigation.md",
+    "fact": "В TX-059 меню Open tasks сохраняет только закреплённые карточки. В окне 810×550 подробности открываются поверх большей части рабочей области, сохраняя боковую панель и доску под собой. Timeline заменяется сортировкой и выборкой Due в Table, включая задачи без срока и завершённые в поиске."
+  },
+  {
+    "id": "f059",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-059.yaml",
+    "quote": "Сохранять только явно закреплённые карточки в меню Open tasks; обычная карточка заменяется следующей",
+    "fact": "Владелец выбрал сохранение только явно закреплённых карточек в Open tasks."
+  },
+  {
+    "id": "f059-due",
+    "category": "fact",
+    "status": "active",
+    "source": "ergasis/TX-050.yaml",
+    "quote": "В Table сделать сортировку/выборку по Due, включая задачи без срока и завершённые при поиске",
+    "fact": "Владелец выбрал сортировку и выборку Due в Table взамен Timeline."
+  },
+  {
     "id": "d060",
     "category": "milestone",
     "status": "active",

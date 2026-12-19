@@ -1,0 +1,14 @@
+FAIL D050 drawer geometry
+Traceback (most recent call last):
+  File "/private/tmp/tx063-052-preflight/source/src/ergasis/tests/test_workspace_shell.py", line 35, in <module>
+    run(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tx063-052-preflight/source/src/ergasis/tests/test_workspace_shell.py", line 30, in run
+    subprocess.run([str(binary), str(sample), str(captures), "--workspace-shell"],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   env=dict(os.environ, QT_QUICK_BACKEND="software"), check=True, timeout=90)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/private/tmp/tx063-052-preflight/build/ergasis-smoke', '/private/var/folders/6t/vc5_l1hd1dx5x3wzjx4cyphm0000gn/T/ergasis-workspace-zxx7jtcd', '/private/tmp/tx063-052-preflight/shots/native-shell', '--workspace-shell']' returned non-zero exit status 1.

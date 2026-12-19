@@ -1,0 +1,289 @@
+--- a/src/ergasis/BoardLaneList.qml
++++ b/src/ergasis/BoardLaneList.qml
+@@ -9,6 +9,7 @@
+     required property var anchorStore
+     readonly property string anchorKey: JSON.stringify([projectPath, laneId])
+     readonly property alias scrollbar: verticalBar
++    property bool explicitVerticalWheel: false
+     property bool ready: false
+     property bool restoring: false
+     property bool manualScroll: false
+@@ -37,8 +38,19 @@
+     }
+     WheelHandler {
+         target: null
+-        blocking: false
+-        onWheel: laneList.beginManualScroll()
++        orientation: Qt.Vertical
++        blocking: laneList.explicitVerticalWheel
++        onWheel: event => {
++            laneList.beginManualScroll()
++            if (!laneList.explicitVerticalWheel) return
++            // A horizontally clipped board must still dispatch pure vertical
++            // wheel input to its lane after a modal disable/enable cycle.
++            // The default native lane moves 72 px per notch with three wheel
++            // scroll lines. Preserve that line step, use exact trackpad pixels.
++            const delta = event.pixelDelta.y || event.angleDelta.y / 120 * Qt.styleHints.wheelScrollLines * 24
++            const maximum = laneList.originY + Math.max(0, laneList.contentHeight - laneList.height)
++            laneList.contentY = Math.max(laneList.originY, Math.min(maximum, laneList.contentY - delta))
++        }
+     }
+ 
+     function rememberPosition() {
+--- a/src/ergasis/Main.qml
++++ b/src/ergasis/Main.qml
+@@ -1307,6 +1307,7 @@
+                             }
+                             BoardLaneList {
+                                 id: cardsInLane
++                                explicitVerticalWheel: columns.contentWidth > columns.width
+                                 projectPath: workspace.current
+                                 laneId: lane.modelData.id
+                                 anchorStore: window.boardScrollAnchors
+--- a/src/ergasis/tests/board_scroll.hpp
++++ b/src/ergasis/tests/board_scroll.hpp
+@@ -137,6 +137,32 @@
+     check(window->grabWindow().save(shots.filePath("scroll-return.png")), "return scroll capture");
+     savedBacklog = firstVisible(backlog);
+     savedPlanned = firstVisible(planned);
++    // On the same narrow retained board, the first wheel after modal Close must work.
++    const auto narrowBefore = firstVisible(backlog);
++    wheelLane(window, backlog);
++    savedBacklog = firstVisible(backlog);
++    check(savedBacklog.id != narrowBefore.id || qAbs(savedBacklog.offset - narrowBefore.offset) > 2,
++          "narrow wheel after modal Close did not scroll");
++    assertAnchor(planned, savedPlanned);
++    const auto point = backlog->mapToScene(QPointF(backlog->width()/2, backlog->height()/2));
++    QWheelEvent pixelWheel(point, window->mapToGlobal(point.toPoint()), QPoint(0, -120), QPoint(),
++                           Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
++    QCoreApplication::sendEvent(window, &pixelWheel);
++    QTest::qWait(250);
++    const auto afterPixel = firstVisible(backlog);
++    check(afterPixel.id != savedBacklog.id || qAbs(afterPixel.offset - savedBacklog.offset) > 2,
++          "narrow pixel wheel did not scroll");
++    savedBacklog = afterPixel;
++    auto *horizontal = needItem(scene, "boardColumns");
++    const auto oldX = horizontal->property("contentX").toDouble();
++    QWheelEvent horizontalWheel(point, window->mapToGlobal(point.toPoint()), QPoint(), QPoint(-360, 0),
++                               Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
++    QCoreApplication::sendEvent(window, &horizontalWheel);
++    QTest::qWait(700);
++    check(horizontal->property("contentX").toDouble() > oldX, "horizontal wheel lost in nested lane");
++    assertAnchor(backlog, savedBacklog);
++    horizontal->setProperty("contentX", oldX);
++    QTest::qWait(100);
+     act(window, "selectView", 1);
+     act(window, "selectView", 0);
+     QTest::qWait(250);
+--- a/src/ergasis/tests/desktop_smoke.cpp
++++ b/src/ergasis/tests/desktop_smoke.cpp
+@@ -1,8 +1,10 @@
+ #include "card.hpp"
+ #include "workspace.hpp"
++#include "dock_badge.hpp"
+ #include <QAccessible>
+ #include <QCryptographicHash>
+ #include <QClipboard>
++#include <QElapsedTimer>
+ #include <QFile>
+ #include <QFileInfo>
+ #include <QFontInfo>
+@@ -603,6 +605,46 @@
+           "comment icon overlaps file count");
+ }
+ 
++// A resize or model replacement can leave a delegate with a provisional layout
++// until Qt Quick polishes the next frames. Sample the intended visible delegate
++// after real rendered frames, without changing the geometry assertions below.
++QQuickItem *waitForStableTile(QQuickWindow *window, const QString &status, const QString &id)
++{
++    QElapsedTimer timeout;
++    timeout.start();
++    QPointer<QQuickItem> previousTile;
++    QList<QRectF> previousGeometry;
++    int stableFrames = 0;
++    const QStringList parts{"tileFileIcon-", "tileFiles-", "tileCommentIcon-", "tileComments-", "tileTags-"};
++    while (timeout.elapsed() < 2500) {
++        QTest::qWait(50);
++        check(!window->grabWindow().isNull(), "could not render a tile frame");
++        auto *lane = item(window->contentItem(), "boardLane-" + status);
++        auto *tile = lane ? item(lane, "boardTask-" + id) : nullptr;
++        QList<QRectF> geometry;
++        if (lane && lane->isVisible() && tile && tile->isVisible()
++                && tile->width() > 0 && tile->height() > 0) {
++            geometry.append(tile->mapRectToItem(lane, tile->boundingRect()));
++            for (const auto &name : parts) {
++                if (auto *part = item(tile, name + id))
++                    geometry.append(part->mapRectToItem(tile, part->boundingRect()));
++            }
++        }
++        if (geometry.size() != parts.size() + 1) {
++            previousTile.clear();
++            previousGeometry.clear();
++            stableFrames = 0;
++            continue;
++        }
++        stableFrames = tile == previousTile && geometry == previousGeometry ? stableFrames + 1 : 1;
++        previousTile = tile;
++        previousGeometry = geometry;
++        if (stableFrames >= 3)
++            return tile;
++    }
++    throw std::runtime_error(qPrintable("tile layout did not settle: " + status + " / " + id));
++}
++
+ void testTileModes(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
+ {
+     auto *scene = window->contentItem();
+@@ -624,8 +666,7 @@
+             if (split)
+                 act(window, "showTask", id);
+             check(!window->property("boardSplit").toBool() && window->property("modalDrawer").toBool() == split, "D050 changed the underlay mode");
+-            auto *lane = needItem(scene, "boardLane-" + QString::fromUtf8(status));
+-            auto *tile = needItem(lane, "boardTask-" + id);
++            auto *tile = waitForStableTile(window, QString::fromUtf8(status), id);
+             testTileCounters(tile, id, "12", "4");
+             auto *flow = needItem(tile, "tileTags-" + id);
+             const QStringList tags{"Финансы", "Отчёты", "Май"};
+@@ -652,8 +693,9 @@
+                 act(window, "closeCard", id);
+         }
+     }
++    waitForStableTile(window, "in_progress", "СВ-32");
++    auto *next = waitForStableTile(window, "in_progress", "СВ-35");
+     auto *first = needItem(scene, "boardTask-СВ-32");
+-    auto *next = needItem(scene, "boardTask-СВ-35");
+     testTileCounters(next, "СВ-35", "0", "0");
+     check(!needItem(next, "tileTags-СВ-35")->isVisible() && first->y() + first->height() <= next->y(),
+           "empty tags or overlapping tiles");
+@@ -1468,7 +1510,7 @@
+         for (const auto [width, pane] : {std::pair{1024, 820}, std::pair{1360, 666}}) {
+             window->resize(width, 850);
+             QTest::qWait(180);
+-            check(splitCard->x() == width - pane && splitCard->width() == pane && splitCard->y() == 0 && splitCard->height() == 850, "D050 drawer geometry");
++            check(splitCard->x() == width - pane && splitCard->width() == pane && splitCard->y() == 0 && splitCard->height() == scene->height(), "D050 drawer geometry");
+             check(window->grabWindow().save(shots.filePath(QString("split-%1.png").arg(width))), "split capture");
+         }
+         auto *closeTask = needItem(splitCard, "closeTask");
+--- a/src/ergasis/tests/workspace_shell.hpp
++++ b/src/ergasis/tests/workspace_shell.hpp
+@@ -87,7 +87,7 @@
+         window->resize(width, height);
+         QTest::qWait(150);
+         check(current->mapToScene(QPointF()) == QPointF(width - drawerWidth, 0)
+-              && current->width() == drawerWidth && current->height() == height, "D050 drawer geometry");
++              && current->width() == drawerWidth && current->height() == scene->height(), "D050 drawer geometry");
+         check(!needItem(scene, "sidebar")->isEnabled() && !surface->isEnabled() && !board->isEnabled()
+               && !table->isEnabled() && tableScroll->width() >= width - (width >= 1200 ? 248 : 204) - 32,
+               "modal overlay allowed covered controls or resized Table");
+@@ -95,7 +95,7 @@
+         check(window->grabWindow().save(shots.filePath(QString("workspace-%1-overlay.png").arg(width))), "overlay screenshot");
+         auto *expand = needItem(current, "expandTask");
+         press(expand);
+-        check(current->x() == (width >= 1200 ? 248 : 0) && current->height() == height
++        check(current->x() == (width >= 1200 ? 248 : 0) && current->height() == scene->height()
+               && !surface->isEnabled(), "expanded modal geometry or accessibility");
+         press(expand);
+         check(current->width() == drawerWidth, "collapse failed to restore normal width");
+--- a/src/ergasis/tests/workspace_table_read.hpp
++++ b/src/ergasis/tests/workspace_table_read.hpp
+@@ -1,4 +1,6 @@
+ #pragma once
++
++#include "workspace_table_read_aggregate.hpp"
+ 
+ void testWorkspaceTableRead(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots, bool restart)
+ {
+@@ -8,6 +10,7 @@
+         check(QTest::qWaitForWindowActive(window), "native table read window inactive");
+     }
+     auto *scene = window->contentItem();
++    bindDockBadge(*qGuiApp, workspace);
+     auto *button = needItem(scene, "tableMarkAllAsRead");
+     auto *boardButton = needItem(scene, "markAllAsRead");
+     auto *board = needItem(scene, "boardButton");
+@@ -61,9 +64,11 @@
+     workspace.refresh();
+     filter(2);
+     check(rows->property("count") == 0 && button->isEnabled(), "empty Due result hid project-level action");
++    checkTableReadAggregate(scene, workspace, 0, 1);
+     capture("empty-due-enabled");
+     clickRead();
+     check(!button->isEnabled() && count("RD-001") == 0, "empty Due read failed");
++    checkTableReadAggregate(scene, workspace, 0, 0);
+     edit("RD-001", "Other", "Other later");
+     workspace.refresh();
+     check(count("RD-001") == 1 && workspace.openProject(primary), "other project event fixture");
+@@ -75,6 +80,7 @@
+     check(button->isEnabled() && boardButton->isEnabled(), "Board and Table availability differ");
+     check(needItem(scene, "tableChangesNumber-RD-001")->property("text") == "1"
+           && needItem(scene, "tableChangesNumber-RD-004")->property("text") == "1", "initial Table active/completed counts");
++    checkTableReadAggregate(scene, workspace, 2, 1);
+     capture("all-unread");
+     filter(2);
+     check(rows->property("count") == 5 && button->isEnabled()
+@@ -139,6 +145,7 @@
+     QTest::keyClick(window, Qt::Key_Return);
+     QTest::qWait(120);
+     checkCleared();
++    checkTableReadAggregate(scene, workspace, 0, 1);
+     check(due->hasActiveFocus(), "keyboard focus did not return to Due after successful read");
+     QTest::keyClick(window, Qt::Key_Tab);
+     check(needItem(scene, "tableOpenTasks")->hasActiveFocus(), "Tab reached disabled Table read action");
+@@ -151,6 +158,7 @@
+         edit(id, id == "RD-040" ? "Initial" : "Updated", "Later");
+     check(QTest::qWaitFor([&] { return count("RD-001") == 1 && count("RD-030") == 1
+               && count("RD-040") == 1; }, 5000), "new active events after read missing");
++    checkTableReadAggregate(scene, workspace, 3, 1);
+     filter(1);
+     rows->setProperty("currentIndex", 24);
+     rows->setProperty("contentY", 1000);
+@@ -178,6 +186,7 @@
+           "failed read did not roll back or preserve focus/view");
+     clickRead();
+     checkCleared();
++    checkTableReadAggregate(scene, workspace, 0, 1);
+     check(stable() && contents(file) == history && workspace.message().isEmpty(), "retry modified selection/view/history or retained error");
+     edit("RD-001", "Later", "After read");
+     check(QTest::qWaitFor([&] { return count("RD-001") == 1; }, 5000)
+--- /dev/null
++++ b/src/ergasis/tests/workspace_table_read_aggregate.hpp
+@@ -0,0 +1,38 @@
++#pragma once
++
++void checkTableReadAggregate(QQuickItem *scene, Workspace &workspace, qint64 primaryCount, qint64 otherCount)
++{
++    const auto verify = [&](const QString &name, qint64 expected) {
++        bool found = false;
++        for (const auto &entry : workspace.projects()) {
++            const auto row = entry.toMap();
++            if (row.value("name") != name) continue;
++            found = true;
++            check(row.value("unreadCount").toLongLong() == expected, "project aggregate count");
++        }
++        if (name == "Other" && !found && expected == 0) return;
++        check(found, "project aggregate missing");
++        auto *badge = needItem(scene, "projectUnread-" + name);
++        check(badge->isVisible() == (expected > 0), "sidebar aggregate visibility");
++        if (expected > 0)
++            check(needItem(badge, "projectUnreadNumber")->property("text").toString() == QString::number(expected),
++                  "sidebar aggregate number");
++    };
++    verify("Primary", primaryCount);
++    verify("Other", otherCount);
++    const auto total = primaryCount + otherCount;
++    check(workspace.totalUnreadCount() == total, "total aggregate count");
++#ifdef Q_OS_MACOS
++    if (QGuiApplication::platformName() == "cocoa") {
++        const auto send = [](id target, const char *method) {
++            return reinterpret_cast<id (*)(id, SEL)>(objc_msgSend)(target, sel_registerName(method));
++        };
++        const auto app = send(reinterpret_cast<id>(objc_getClass("NSApplication")), "sharedApplication");
++        const auto tile = send(app, "dockTile");
++        const auto label = send(tile, "badgeLabel");
++        const auto bytes = label ? reinterpret_cast<const char *(*)(id, SEL)>(objc_msgSend)(label, sel_registerName("UTF8String")) : nullptr;
++        check(QString::fromUtf8(bytes) == (total ? QString::number(total) : QString()), "native Table-triggered Dock aggregate");
++    }
++#endif
++    qInfo() << "PASS TX053 project sidebar/Dock aggregate" << primaryCount << otherCount << total;
++}

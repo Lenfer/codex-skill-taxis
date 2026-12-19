@@ -1,0 +1,1365 @@
+{
+  "version": "TX-059 · 108 × 32 px · final design candidate",
+  "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+  "kit": "5aaf6a70-6328-807c-8009-1ddcd49004b1",
+  "tabs": {
+    "name": "Workspace tab",
+    "container": "aa7e9159-ccb3-80f1-8009-1df8f151f416",
+    "meta": [
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f01f729b",
+        "w": 108,
+        "h": 32,
+        "key": "tabBoardActive"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f081ea14",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f069d772",
+        "w": 108,
+        "h": 32,
+        "key": "tabBoardRest"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f09afcee",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f08439d7",
+        "w": 108,
+        "h": 32,
+        "key": "tabBoardHover"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f0be172a",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f09db299",
+        "w": 108,
+        "h": 32,
+        "key": "tabBoardFocus"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f0e482bd",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f0c0afa0",
+        "w": 108,
+        "h": 32,
+        "key": "tabTableActive"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f0e734fe",
+        "w": 108,
+        "h": 32,
+        "key": "tabTableRest"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f11c249e",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f1028978",
+        "w": 108,
+        "h": 32,
+        "key": "tabTableHover"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f14f3ee5",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f11f1242",
+        "w": 108,
+        "h": 32,
+        "key": "tabTableFocus"
+      }
+    ]
+  },
+  "pages": {
+    "primary": {
+      "id": "aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc",
+      "name": "TX-059 · Primary views · final candidate · 12",
+      "revision": 338,
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc",
+      "size": 12
+    },
+    "states": {
+      "id": "aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0",
+      "name": "TX-059 · Interaction states · final candidate · 30",
+      "revision": 338,
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0",
+      "size": 30
+    }
+  },
+  "screens": [
+    {
+      "key": "board-1360-closed",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df97c563abc",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df97c563abc",
+      "source": "board-1360-closed.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "dc9c9b022ad855c2a597763c16e5f19c633c8db1a0b02e6a5234ed34ef997c30",
+      "nativeTexts": 81,
+      "linkedInstances": 12,
+      "visibleTexts": 80,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "board-1360-open",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df96e3f9fbe",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df96e3f9fbe",
+      "source": "board-1360-open.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "eabe7815f3e7675dce829a6658f60ce2a1e824d2d346784286bd2b81de4c2bee",
+      "nativeTexts": 84,
+      "linkedInstances": 15,
+      "visibleTexts": 83,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    },
+    {
+      "key": "table-1360-closed",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df98343c18e",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df98343c18e",
+      "source": "table-1360-closed.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "6d1bfb375d3790551798e3bb0ba19e9cfb47fd09ddd0010d3b5ffae426980dcc",
+      "nativeTexts": 57,
+      "linkedInstances": 12,
+      "visibleTexts": 56,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "table-1360-open",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df9882a5196",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df9882a5196",
+      "source": "table-1360-open.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "97e731bfff42f59883ccc762959c2a4348251d63001cbfc7a2ff7010070e125a",
+      "nativeTexts": 93,
+      "linkedInstances": 15,
+      "visibleTexts": 92,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    },
+    {
+      "key": "board-1024-closed",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df99e322059",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df99e322059",
+      "source": "board-1024-closed.svg",
+      "size": [
+        1024,
+        850
+      ],
+      "sha256": "9a285168be039130409a38c3592aef79229c02dff6438291215ab1661372ee83",
+      "nativeTexts": 73,
+      "linkedInstances": 12,
+      "visibleTexts": 72,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "board-1024-open",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df9a5c15222",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df9a5c15222",
+      "source": "board-1024-open.svg",
+      "size": [
+        1024,
+        850
+      ],
+      "sha256": "a7d6df0f1b1667b84aebe3f0b4fd656f508a8cb5dece7065e214b5fe2b0d1bd0",
+      "nativeTexts": 75,
+      "linkedInstances": 15,
+      "visibleTexts": 74,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    },
+    {
+      "key": "table-1024-closed",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df9ac561558",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df9ac561558",
+      "source": "table-1024-closed.svg",
+      "size": [
+        1024,
+        850
+      ],
+      "sha256": "345b43ecb791df40006eb89bc648d5621403d98bf3c61b6d209b69395780d41b",
+      "nativeTexts": 57,
+      "linkedInstances": 12,
+      "visibleTexts": 56,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "table-1024-open",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df972b72be1",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df972b72be1",
+      "source": "table-1024-open.svg",
+      "size": [
+        1024,
+        850
+      ],
+      "sha256": "1ab5dad9ea547956eea6962e6f9e0fcdcb62c9020cee2216b738d57c7a8736fc",
+      "nativeTexts": 93,
+      "linkedInstances": 16,
+      "visibleTexts": 92,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    },
+    {
+      "key": "board-810-closed",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df9b4ed1e20",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df9b4ed1e20",
+      "source": "board-810-closed.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "41bdc2b1c29edeaa20084b58c56274d1051c5d52695a5c24f14ef2f4ee43c647",
+      "nativeTexts": 64,
+      "linkedInstances": 12,
+      "visibleTexts": 63,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "board-810-open",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df977ce4577",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df977ce4577",
+      "source": "board-810-open.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "1779bf50ade28dc7766f79450d55997f36e3b5675428a910227f9d271fd843e9",
+      "nativeTexts": 87,
+      "linkedInstances": 14,
+      "visibleTexts": 86,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    },
+    {
+      "key": "table-810-closed",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df9bcf8b247",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df9bcf8b247",
+      "source": "table-810-closed.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "0f7f9a6d52c98bc0b2a42ed452138e83b37315f288096c6840fec0b093ff70f7",
+      "nativeTexts": 57,
+      "linkedInstances": 12,
+      "visibleTexts": 56,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "table-810-open",
+      "page": "primary",
+      "id": "aa7e9159-ccb3-80f1-8009-1df9d3f92fb6",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc&selection=aa7e9159-ccb3-80f1-8009-1df9d3f92fb6",
+      "source": "table-810-open.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "7af839db48a2fdf1140608ed2e56d771231db2a64fee7dc31f13a5d036ba6db0",
+      "nativeTexts": 93,
+      "linkedInstances": 14,
+      "visibleTexts": 92,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    },
+    {
+      "key": "due-desc",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa8b852814",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa8b852814",
+      "source": "due-desc.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "c5f0dfa351e0d5d9f28ad988f1faae07fe1c28ea662ddc558158e75d6c1b8155",
+      "nativeTexts": 57,
+      "linkedInstances": 12,
+      "visibleTexts": 56,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "due-menu",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa1e6ee51c",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa1e6ee51c",
+      "source": "due-menu.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "7316a05099d198963ab05c68b55b81aab8a4fb9e8fb9beb89c11dc37ddf7bb2d",
+      "nativeTexts": 60,
+      "linkedInstances": 13,
+      "visibleTexts": 59,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "due-none",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa91e5b565",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa91e5b565",
+      "source": "due-none.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "887948365dc0a2ab0b5c1d90db03abf81c8d9c834b82d6be453dd2c6030e3705",
+      "nativeTexts": 37,
+      "linkedInstances": 12,
+      "visibleTexts": 36,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "empty",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa966da837",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa966da837",
+      "source": "empty.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "0ece78bb4e33ec05448daa01b9faad2c35a890ea9f47e5326a4d0e5bc50378fa",
+      "nativeTexts": 26,
+      "linkedInstances": 11,
+      "visibleTexts": 24,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "expand",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa600568d9",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa600568d9",
+      "source": "expand.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "29c87ebd32a7791a4dd8bcc2f0bc7b152cf35459f54fec93c3ce83924ee45565",
+      "nativeTexts": 57,
+      "linkedInstances": 10,
+      "visibleTexts": 56,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "load-1024",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa9a2fb5fe",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa9a2fb5fe",
+      "source": "load-1024.svg",
+      "size": [
+        1024,
+        850
+      ],
+      "sha256": "21ea587394da85570dda9a3fbee62a1a739dc56a731b933f4103a492d1d1af6d",
+      "nativeTexts": 153,
+      "linkedInstances": 12,
+      "visibleTexts": 152,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "load-1360",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa4c8854e7",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa4c8854e7",
+      "source": "load-1360.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "b4ef7b230aa3b543eb55acacc56b50d5680ebb41dd69daa0f28f2fce39cc2841",
+      "nativeTexts": 177,
+      "linkedInstances": 12,
+      "visibleTexts": 176,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "load-810",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfaadeeed74",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfaadeeed74",
+      "source": "load-810.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "1552154f54a3d39a3684c3ee740c0f0b91d56c0813b3d94f0339397d5d42adf4",
+      "nativeTexts": 92,
+      "linkedInstances": 12,
+      "visibleTexts": 91,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "narrow-overlay-focus",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfaca65827a",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfaca65827a",
+      "source": "narrow-overlay-focus.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "8dc22012a86c418c1627a9a0b9d4e3f09a8c4e6f3775350eed4320b50a9ab41e",
+      "nativeTexts": 87,
+      "linkedInstances": 14,
+      "visibleTexts": 86,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    },
+    {
+      "key": "narrow-return",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfad1032022",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfad1032022",
+      "source": "narrow-return.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "b6a0e8fbc995e420f1ca2cc8a071b4c413165c34688c33f196f81931991bf228",
+      "nativeTexts": 57,
+      "linkedInstances": 11,
+      "visibleTexts": 56,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "narrow-scroll",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa3f559756",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa3f559756",
+      "source": "narrow-scroll.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "a51780e9d454b6536a0247f9f16ac821e8e265c30bf823635cc4187376647770",
+      "nativeTexts": 93,
+      "linkedInstances": 13,
+      "visibleTexts": 92,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "ordinary-b",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfad7eb707d",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfad7eb707d",
+      "source": "ordinary-b.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "2f648f1e4561866c72740443deba2e02f2a5d1e87ff517ceb84b14518e17951a",
+      "nativeTexts": 96,
+      "linkedInstances": 13,
+      "visibleTexts": 95,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "ordinary-c",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa669dd727",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa669dd727",
+      "source": "ordinary-c.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "a69a39a67f882ca71a853b416ce0f54acf20d9da6eabdc864a6f2d2c81e906d7",
+      "nativeTexts": 84,
+      "linkedInstances": 13,
+      "visibleTexts": 83,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "pin-menu",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa2947f26e",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa2947f26e",
+      "source": "pin-menu.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "2f37d07efc807aa43038c6de900b78ea774bbc981824bf30e36507f94ace3be8",
+      "nativeTexts": 84,
+      "linkedInstances": 13,
+      "visibleTexts": 83,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "project-reset",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfae58bc063",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfae58bc063",
+      "source": "project-reset.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "7ff178dfbd22022d9c327ff77a9b15fc580fae96c576f35ca59c484c1bfca5c7",
+      "nativeTexts": 37,
+      "linkedInstances": 9,
+      "visibleTexts": 36,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "query-1024",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfb149a7622",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfb149a7622",
+      "source": "query-1024.svg",
+      "size": [
+        1024,
+        850
+      ],
+      "sha256": "0510a2e810a34b86b06a81ef2735db74cd74daded126e2e3e795e460e66f47d8",
+      "nativeTexts": 29,
+      "linkedInstances": 11,
+      "visibleTexts": 28,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "query-1360",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa46b7fddb",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa46b7fddb",
+      "source": "query-1360.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "498daa410956b026083ff72db432ed85218c297a05af157eda142ded2891fd25",
+      "nativeTexts": 29,
+      "linkedInstances": 11,
+      "visibleTexts": 28,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "query-810",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfba9786683",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfba9786683",
+      "source": "query-810.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "6a5165b07e639af3946fb382e5d10de2a3a150af94418d1ee3ca637da236e73a",
+      "nativeTexts": 29,
+      "linkedInstances": 11,
+      "visibleTexts": 28,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "search-board",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfbab9bfb7d",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfbab9bfb7d",
+      "source": "search-board.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "92d826a1027a6089917889fbf1de39589b673b1b72f6f9d4e2d361a16e0cd73a",
+      "nativeTexts": 33,
+      "linkedInstances": 10,
+      "visibleTexts": 32,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "search-none",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfbb4f6dca6",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfbb4f6dca6",
+      "source": "search-none.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "7c95895e45f85d43ff5da88f0ceef597d43a3bee57dc46b10ed2ab2cccb6747a",
+      "nativeTexts": 29,
+      "linkedInstances": 11,
+      "visibleTexts": 28,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "search-table",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfbb6a98aa5",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfbb6a98aa5",
+      "source": "search-table.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "d102779edf79b7ff0b3e15465f51cf004f66e8932cb0dd6f6fd4bc16c90416b0",
+      "nativeTexts": 48,
+      "linkedInstances": 11,
+      "visibleTexts": 47,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "single-1024",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfbbdb48243",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfbbdb48243",
+      "source": "single-1024.svg",
+      "size": [
+        1024,
+        850
+      ],
+      "sha256": "13236fa4dba82fc52607697114e3bead8099c4f4202c2506c8ff082837ffd7ca",
+      "nativeTexts": 32,
+      "linkedInstances": 12,
+      "visibleTexts": 31,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "single-1360",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfbbfb054a5",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfbbfb054a5",
+      "source": "single-1360.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "8b8f305039800ed31e5540145948eb4ec344027c0fad3ba626e9077115d784e3",
+      "nativeTexts": 32,
+      "linkedInstances": 12,
+      "visibleTexts": 31,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "single-810",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfbc579db5a",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfbc579db5a",
+      "source": "single-810.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "3068cefed3e37db343e374ec1444805b4cd98e93220f84d9720e6db2f46423af",
+      "nativeTexts": 32,
+      "linkedInstances": 12,
+      "visibleTexts": 31,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "stress-1024",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa17be3eef",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa17be3eef",
+      "source": "stress-1024.svg",
+      "size": [
+        1024,
+        850
+      ],
+      "sha256": "d91f66bad28c1f343bb44e4cfe1358bd16aa390e4976165533a073e6d8c21da0",
+      "nativeTexts": 96,
+      "linkedInstances": 14,
+      "visibleTexts": 95,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    },
+    {
+      "key": "stress-1360",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfbc7b12e3e",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfbc7b12e3e",
+      "source": "stress-1360.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "fdef4f0abf86974d0636bd232f146741a38bdb4ac906282587b2968b2ac1eac8",
+      "nativeTexts": 129,
+      "linkedInstances": 14,
+      "visibleTexts": 128,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    },
+    {
+      "key": "stress-810",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa7f124508",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa7f124508",
+      "source": "stress-810.svg",
+      "size": [
+        810,
+        550
+      ],
+      "sha256": "e8bf10ca2172cc0f57a8b2a144267b14bed14eb9a001117bbe216e6582aeb80c",
+      "nativeTexts": 131,
+      "linkedInstances": 14,
+      "visibleTexts": 130,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    },
+    {
+      "key": "tab-focus",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa2282af25",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfa2282af25",
+      "source": "tab-focus.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "bf5835667957d0433983dc4ba3603a60e597f377d93f0fb6d0fbb8d8518a8e59",
+      "nativeTexts": 81,
+      "linkedInstances": 12,
+      "visibleTexts": 80,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "tab-hover",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfc0586029e",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfc0586029e",
+      "source": "tab-hover.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "dcab13546b601edabd55f660fae4aa6836324ca8962e77236659683910292f3a",
+      "nativeTexts": 57,
+      "linkedInstances": 12,
+      "visibleTexts": 56,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true
+      }
+    },
+    {
+      "key": "task-menu",
+      "page": "states",
+      "id": "aa7e9159-ccb3-80f1-8009-1dfc0b7d51d7",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0&selection=aa7e9159-ccb3-80f1-8009-1dfc0b7d51d7",
+      "source": "task-menu.svg",
+      "size": [
+        1360,
+        850
+      ],
+      "sha256": "378c15d383e8f3f65de603461c56ce5d4e23eea5b87a63392bb76e5f68ca8feb",
+      "nativeTexts": 85,
+      "linkedInstances": 16,
+      "visibleTexts": 84,
+      "checks": {
+        "sourceSHA256": true,
+        "pageAndDimensions": true,
+        "twoTabs": true,
+        "tab0": true,
+        "tab1": true,
+        "linkedLogo": true,
+        "projectBadges": true,
+        "linkedInstances": true,
+        "visibleText": true,
+        "drawerFocus": true,
+        "drawer": true
+      }
+    }
+  ],
+  "exports": [
+    {
+      "file": "board-1360-open.png",
+      "source": "board-1360-open.svg",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "id": "aa7e9159-ccb3-80f1-8009-1df96e3f9fbe",
+      "sha256": "f0634a1f05d61fa3eef4b660e1b0d175aad361453e62b484121c0e911e21c4f2"
+    },
+    {
+      "file": "table-1024-open.png",
+      "source": "table-1024-open.svg",
+      "dimensions": [
+        1024,
+        850
+      ],
+      "id": "aa7e9159-ccb3-80f1-8009-1df972b72be1",
+      "sha256": "2a16a2dc820cb8e2f6a135efaef9b34bacb603449a76b31646652f79537479ae"
+    },
+    {
+      "file": "board-810-open.png",
+      "source": "board-810-open.svg",
+      "dimensions": [
+        810,
+        550
+      ],
+      "id": "aa7e9159-ccb3-80f1-8009-1df977ce4577",
+      "sha256": "29a0f3fb09e3da15eb9fae099c164e46615fb403e68e18386f16814eefa7bfb3"
+    },
+    {
+      "file": "due-menu.png",
+      "source": "due-menu.svg",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa1e6ee51c",
+      "sha256": "be890377f33cbd8660d894b65c5e41b5e7947ca6901d955f7c72806a42cd81b0"
+    },
+    {
+      "file": "pin-menu.png",
+      "source": "pin-menu.svg",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa2947f26e",
+      "sha256": "a71a7ea6a39ce357f4b66219ea6d6008101d23ce59a016e4aea6406d38ec4001"
+    },
+    {
+      "file": "search-table.png",
+      "source": "search-table.svg",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "id": "aa7e9159-ccb3-80f1-8009-1dfbb6a98aa5",
+      "sha256": "4a9e64846ba0f7cbb695d27acb0707bcb7b1703bf45a70b2757cd25dd6800bf1"
+    },
+    {
+      "file": "stress-1024.png",
+      "source": "stress-1024.svg",
+      "dimensions": [
+        1024,
+        850
+      ],
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa17be3eef",
+      "sha256": "91bbbb278a009734fd1bf26ed2944677ddd06f9834331bde1f0675b7d6215802"
+    },
+    {
+      "file": "stress-1360.png",
+      "source": "stress-1360.svg",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "id": "aa7e9159-ccb3-80f1-8009-1dfbc7b12e3e",
+      "sha256": "0cc12a2dcbae4c023ba02fd3005365445871b98200a9842b8a16113cebb2bd28"
+    },
+    {
+      "file": "stress-810.png",
+      "source": "stress-810.svg",
+      "dimensions": [
+        810,
+        550
+      ],
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa7f124508",
+      "sha256": "1513393dee0fe3e882472661a322b00f400236ca70bb60ae2a3cba6c6c6cfdca"
+    },
+    {
+      "file": "tab-focus.png",
+      "source": "tab-focus.svg",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "id": "aa7e9159-ccb3-80f1-8009-1dfa2282af25",
+      "sha256": "a51539fe9f3a922a4a5650bd2f4f538c379bdaa09c1c468bfce6090f8f4763c8"
+    }
+  ],
+  "stats": {
+    "screens": 42,
+    "distinctIDs": 42,
+    "distinctSources": 42,
+    "checks": 431,
+    "passed": 431,
+    "instances": 524,
+    "nativeTexts": 2983,
+    "visibleNativeTexts": 2940,
+    "pngs": 10,
+    "rasterFillsOrImages": 0,
+    "badgeInstances": 126,
+    "tabInstances": 84,
+    "tabVariants": 8
+  },
+  "fileRevision": 338,
+  "kitUrl": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=5aaf6a70-6328-807c-8009-1ddcd49004b1"
+}

@@ -1,0 +1,41 @@
+{
+  "base": "3f265fe291ad73ea492c48ef92c1e3081b87c100",
+  "files": [
+    {
+      "path": "design/ergasis-tx051.md",
+      "sha256": "4503921d5ec5edb8e501634a784a2e5964ef5153d21d2c86125953f986e98245",
+      "status": "new"
+    },
+    {
+      "path": "docs/designs/ergasis-tx051.md",
+      "sha256": "4537299e0ab3b9f0a14ae611b93c0e735f01fe9d806368cad68dc9d1b9bac68b",
+      "status": "new"
+    },
+    {
+      "path": "src/ergasis/Main.qml",
+      "sha256": "380d26cfb883035221df13f40dcb4a3a8822ab87adb6b48366ad884b3130772e",
+      "status": "modified"
+    },
+    {
+      "path": "src/ergasis/tests/desktop_smoke.cpp",
+      "sha256": "99f03dd812da9694b63d74273fedc753ea769e94abf82ca5a51f3921ed4060bd",
+      "status": "modified"
+    },
+    {
+      "path": "src/ergasis/tests/test_desktop.py",
+      "sha256": "545541bc093e563e0261df1c54671b312604d8e0711daab45f9dac35d61995e1",
+      "status": "modified"
+    },
+    {
+      "path": "src/ergasis/tests/test_workspace_headers.py",
+      "sha256": "3ce3e194244b118650b8dd254f0cc7417a6ddb8bd7894d7ea4f02943b67cb267",
+      "status": "new"
+    },
+    {
+      "path": "src/ergasis/tests/workspace_headers.hpp",
+      "sha256": "35eb3e14068e9ae664cc810d09f1e59c847c59df5b66bd2003aecd04648def62",
+      "status": "new"
+    }
+  ],
+  "patch_sha256": "fe42bd991f7cd12fc190c085cb135332e1f48c5aa863055f7e8edbeccab858fb"
+}

@@ -1,4 +1,5 @@
 #include "card.hpp"
+#include <QScopedValueRollback>
 
 #include <QClipboard>
 #include <QDateTime>
@@ -723,6 +724,7 @@ bool CardController::editRelation(const QString &operation, const QString &other
 {
     return perform([&] {
         auto fresh = Project::load(projectPath());
+        fresh.localWriteObserver = project->localWriteObserver;
         if (history->receipt.published) {
             settleLink(*history, fresh);
         } else {
@@ -783,6 +785,7 @@ bool CardController::replay(bool redo)
     return perform([&] {
         auto &h = *history;
         auto fresh = Project::load(projectPath());
+        fresh.localWriteObserver = project->localWriteObserver;
         if (h.receipt.published) {
             settleLink(h, fresh);
             *project = std::move(fresh);
@@ -912,6 +915,8 @@ bool CardController::confirmDeletion(const QString &token)
 
 bool CardController::perform(const std::function<void()> &action, const QString &success)
 {
+    QScopedValueRollback observer(project->localWriteObserver, Project::LocalWriteObserver(
+        [this](const Task &before, const Task *after) { emit localWrite(before, after); }));
     try {
         action();
         feedback = success;

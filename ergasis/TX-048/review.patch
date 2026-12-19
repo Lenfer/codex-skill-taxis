@@ -1,0 +1,340 @@
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index a145354..ace3b97 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -61,11 +61,14 @@ jobs:
+         run: python3 src/ergasis/tests/test_desktop.py ./build/bin/ergasis-smoke
+       - name: Prepare desktop distribution
+         run: cmake --install build --config Release --prefix "${{ github.workspace }}/package"
++      - name: Verify macOS installation rollback and legacy opener
++        if: runner.os == 'macOS'
++        run: python3 src/ergasis/tests/test_macos_install.py
+       - name: Verify the macOS bundle and SVG decoder
+         if: runner.os == 'macOS'
+         run: |
+           env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH -u QML_IMPORT_PATH \
+-            python3 src/ergasis/tests/test_desktop.py ./package/ergasis.app/Contents/MacOS/ergasis --startup
++            python3 src/ergasis/tests/test_desktop.py ./package/Ergazis.app/Contents/MacOS/ergasis --startup
+       - name: Verify the packaged CLI
+         if: runner.os != 'Windows'
+         shell: bash
+diff --git a/README.md b/README.md
+index f08d3c0..b648779 100644
+--- a/README.md
++++ b/README.md
+@@ -201,7 +201,7 @@ cmake --build src/ergasis/_dist --config Release
+ cmake --install src/ergasis/_dist --config Release --prefix src/ergasis/_dist/package
+ ```
+ 
+-The installed macOS bundle is at `src/ergasis/_dist/package/ergasis.app`. To build a Debian 13 package, configure with `-DERGASIS_DEPLOY_QT=OFF`, build and run `cpack --config src/ergasis/_dist/CPackConfig.cmake -G DEB -B src/ergasis/_dist/package`.
++The installed macOS bundle is at `src/ergasis/_dist/package/Ergazis.app`. To build a Debian 13 package, configure with `-DERGASIS_DEPLOY_QT=OFF`, build and run `cpack --config src/ergasis/_dist/CPackConfig.cmake -G DEB -B src/ergasis/_dist/package`.
+ 
+ The [pre-commit hook](src/ergasis/hooks/pre-commit) checks the staged snapshot. Run it manually with `python3 src/ergasis/hooks/pre-commit`. Put `ergasis-cli` on `PATH` or set `ERGASIS_CLI` to its absolute path. CI checks the committed project and runs the [CLI integration tests](src/ergasis/test_cli.py).
+ 
+diff --git a/docs/designs/ergasis.md b/docs/designs/ergasis.md
+index 8e605e6..26eb8e1 100644
+--- a/docs/designs/ergasis.md
++++ b/docs/designs/ergasis.md
+@@ -174,6 +174,20 @@ CLI ищет, читает и меняет карточки по тому же 
+ 
+ Текущая реализация использует C++20, Qt 6 Quick / QML, CMake, YAML и `QTextDocument` через QML `TextEdit`. Файловые контракты и требования совместимости сохраняются. Замеры памяти, нативная визуальная проба и прежние решения компоновки приведены в [материалах эксперимента](ergasis-ui.md#пробы-qt-и-прежние-решения-по-нативному-окну). Проверка редактора и поставки на macOS, Linux и Windows остаётся отдельной технической задачей.
+ 
++### Имя в Dock macOS (TX-048)
++
++При наведении указателя на значок установленного приложения в Dock должна отображаться точная строка `Ergazis`. Оформление подписи определяет система. На macOS в нативной пробе копии установленного приложения изменение `CFBundleDisplayName` и `CFBundleName` при неизменном имени внешней папки `ergasis.app` оставляло подпись Dock `ergasis`. Переименование только внешней папки в `Ergazis.app` при исходных метаданных, идентификаторе и исполняемом файле дало подпись `Ergazis`. Поэтому новая поставка использует `Ergazis.app`. Имена исполняемого файла, CLI, архива релиза, идентификатор пакета, настройки приложения и прочие тексты интерфейса сохраняются.
++
++Поставка с Qt, подпись пакета, RPATH CLI, проверка установленного приложения в CI и документация используют новый путь. Скрипт открытия отдаёт предпочтение `Ergazis.app`, при отсутствии новой версии открывает прежний `ergasis.app`; явный `ERGASIS_APP` приоритетен. Пакет с исходным внутренним именем формируется в уникальном временном каталоге внутри префикса установки. Приложение и CLI сначала устанавливаются в этот каталог. Только после успешного создания, размещения Qt-зависимостей (при включённом деплое) и подписи новая пара публикуется в общий префикс. Существующий ergasis.app не используется в качестве промежуточного каталога и не удаляется. Выкладки в один префикс выполняются последовательно под общей постоянной блокировкой. Повторная установка заменяет Ergazis.app и bin/ergasis-cli согласованно; при сбое выкладки восстанавливаются оба заменяемых объекта, включая прежний CLI при обновлении старой версии. При первом запуске установки сбоем не должны оставаться неполные новые объекты. Проверить установку в отдельный префикс с прежним пакетом, повторную установку, сохранение прежнего комплекта, штатный запуск GUI и CLI по новым путям, работу без Qt-деплоя и искусственно вызванный сбой выкладки первой и повторной установки с сохранением и штатным запуском прежней пары GUI/CLI.
++
++Проверка поставки:
++
++- Собрать и установить пакет в изолированный каталог, проверить метаданные и подпись пакета. При запуске по абсолютному пути убедиться, что PID принадлежит исполняемому файлу проверяемого пакета, и сопоставить наведённый значок Dock с этим процессом. Зафиксировать путь и PID.
++- Завершить первый процесс, подтвердить его завершение, снова открыть этот пакет, зафиксировать путь и PID нового процесса и повторить проверку соответствующего значка Dock. В оба раза подпись должна быть ровно `Ergazis`; существующие экземпляры приложения не должны попадать в результат проверки.
++- Сверить с исходной версией меню приложения, заголовки окон и остальные тексты. Проверить наличие `Ergazis.app` и сохранение `Contents/MacOS/ergasis`, `bin/ergasis-cli` и `local.taxis.ergasis`, имён Qt для приложения, организации и отображаемого имени, действующих настроек и открытия проектов. Запустить штатную проверку CLI и smoke-проверку установленного desktop-приложения.
++
++Проверка значения в Info.plist сама по себе не подтверждает отображение подписи. Нативная проверка 18 декабря 2026 на собранном и установленном пакете macOS arm64 подтвердила подпись Ergazis при обоих независимых запусках. Имя меню приложения осталось Ergasis. Пройдены smoke-тесты приложения и CLI, проверка подписи пакета и восстановление прежней пары при искусственном сбое первой и повторной установки. Параллельные установщики ожидают одну блокировку и публикуют согласованную пару.
++
+ ## Сквозные сценарии приёмки
+ 
+ Обязательные С1–С10 находятся в [бизнес-ТЗ 0.2](ergasis-business.md#5-как-проверить-результат). Следующие пункты дополняют их техническими проверками.
+diff --git a/src/ergasis/CMakeLists.txt b/src/ergasis/CMakeLists.txt
+index 85d5bee..08521d6 100644
+--- a/src/ergasis/CMakeLists.txt
++++ b/src/ergasis/CMakeLists.txt
+@@ -69,7 +69,7 @@ add_executable(ergasis-cli cli.cpp project.cpp)
+ target_compile_features(ergasis-cli PRIVATE cxx_std_20)
+ target_link_libraries(ergasis-cli PRIVATE Qt6::Core Qt6::Gui yaml-cpp::yaml-cpp)
+ if(APPLE)
+-    set_target_properties(ergasis-cli PROPERTIES INSTALL_RPATH "@executable_path/../ergasis.app/Contents/Frameworks")
++    set_target_properties(ergasis-cli PROPERTIES INSTALL_RPATH "@executable_path/../Ergazis.app/Contents/Frameworks")
+ elseif(UNIX)
+     set_target_properties(ergasis ergasis-cli PROPERTIES INSTALL_RPATH "$ORIGIN/../lib")
+ endif()
+@@ -91,6 +91,14 @@ if(ERGASIS_BUILD_DESKTOP_TESTS)
+     )
+ endif()
+ 
++if(APPLE)
++    # Deploy Qt under the build bundle name, then publish the completed pair.
++    install(CODE [[
++        set(ergasis_install_prefix "${CMAKE_INSTALL_PREFIX}")
++        string(RANDOM LENGTH 12 stage_suffix)
++        set(CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}/.ergasis-install-${stage_suffix}")
++    ]])
++endif()
+ install(TARGETS ergasis BUNDLE DESTINATION . RUNTIME DESTINATION bin)
+ install(TARGETS ergasis-cli RUNTIME DESTINATION bin)
+ option(ERGASIS_DEPLOY_QT "Bundle Qt instead of using the system Qt runtime" ON)
+@@ -116,6 +124,9 @@ if(APPLE AND ERGASIS_DEPLOY_QT)
+             "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/ergasis.app" COMMAND_ERROR_IS_FATAL ANY)
+     ]])
+ endif()
++if(APPLE)
++    install(CODE "include(\"${CMAKE_CURRENT_SOURCE_DIR}/publish-macos-bundle.cmake\")")
++endif()
+ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+     install(FILES ergasis.desktop DESTINATION share/applications)
+     install(FILES "${ergasis_icon_source}"
+diff --git a/src/project-structure/scripts/open-ergasis.sh b/src/project-structure/scripts/open-ergasis.sh
+index f4737e5..b8e18b1 100755
+--- a/src/project-structure/scripts/open-ergasis.sh
++++ b/src/project-structure/scripts/open-ergasis.sh
+@@ -1,7 +1,11 @@
+ #!/bin/sh
+ set -eu
+ 
+-bundle=${ERGASIS_APP:-"$HOME/.codex/skills/project-structure/.bin/ergasis.app"}
++install_dir="$HOME/.codex/skills/project-structure/.bin"
++bundle=${ERGASIS_APP:-"$install_dir/Ergazis.app"}
++if [ -z "${ERGASIS_APP:-}" ] && [ ! -d "$bundle" ] && [ -d "$install_dir/ergasis.app" ]; then
++    bundle="$install_dir/ergasis.app"
++fi
+ if [ ! -d "$bundle" ]; then
+     printf 'Ergasis is not installed at %s\n' "$bundle" >&2
+     exit 1
+diff --git a/src/ergasis/publish-macos-bundle.cmake b/src/ergasis/publish-macos-bundle.cmake
+new file mode 100644
+index 0000000..c4c2dde
+--- /dev/null
++++ b/src/ergasis/publish-macos-bundle.cmake
+@@ -0,0 +1,63 @@
++# The install prefix was redirected before installing and deploying both targets.
++set(stage_prefix "${CMAKE_INSTALL_PREFIX}")
++set(stage "$ENV{DESTDIR}${stage_prefix}")
++set(CMAKE_INSTALL_PREFIX "${ergasis_install_prefix}")
++set(destination "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}")
++set(staged_bundle "${stage}/ergasis.app")
++set(bundle "${destination}/Ergazis.app")
++set(staged_cli "${stage}/bin/ergasis-cli")
++set(cli "${destination}/bin/ergasis-cli")
++
++if(NOT IS_DIRECTORY "${staged_bundle}" OR NOT EXISTS "${staged_cli}")
++    message(FATAL_ERROR "Incomplete staged Ergazis installation: ${stage}")
++endif()
++# Keep a stable lock file across installations: removing it would let waiters
++# lock different inodes and interleave publication of the app and CLI.
++file(LOCK "${destination}/.ergasis-install.lock" GUARD PROCESS)
++file(MAKE_DIRECTORY "${destination}/bin")
++
++set(published_paths)
++set(backed_up_paths)
++foreach(target IN ITEMS bundle cli)
++    set(target_path "${${target}}")
++    set(staged_path "${staged_${target}}")
++    set(backup_path "${stage}/previous-${target}")
++    if(EXISTS "${target_path}" OR IS_SYMLINK "${target_path}")
++        file(RENAME "${target_path}" "${backup_path}" RESULT result)
++        if(NOT result STREQUAL "0")
++            break()
++        endif()
++        list(APPEND backed_up_paths "${target}")
++    endif()
++    file(RENAME "${staged_path}" "${target_path}" RESULT result)
++    if(NOT result STREQUAL "0")
++        break()
++    endif()
++    list(APPEND published_paths "${target}")
++endforeach()
++
++if(NOT result STREQUAL "0")
++    foreach(target IN LISTS published_paths)
++        file(RENAME "${${target}}" "${staged_${target}}" RESULT rollback_result)
++        if(NOT rollback_result STREQUAL "0")
++            message(FATAL_ERROR "Ergazis installation failed (${result}); rollback failed: ${rollback_result}. Backup: ${stage}")
++        endif()
++    endforeach()
++    foreach(target IN LISTS backed_up_paths)
++        file(RENAME "${stage}/previous-${target}" "${${target}}" RESULT rollback_result)
++        if(NOT rollback_result STREQUAL "0")
++            message(FATAL_ERROR "Ergazis installation failed (${result}); rollback failed: ${rollback_result}. Backup: ${stage}")
++        endif()
++    endforeach()
++    message(FATAL_ERROR "Ergazis installation failed and previous files were restored: ${result}")
++endif()
++
++# CMake records staged paths while installing. Record their published locations.
++set(manifest)
++foreach(path IN LISTS CMAKE_INSTALL_MANIFEST_FILES)
++    string(REPLACE "${stage_prefix}/ergasis.app/" "${CMAKE_INSTALL_PREFIX}/Ergazis.app/" path "${path}")
++    string(REPLACE "${stage_prefix}/bin/ergasis-cli" "${CMAKE_INSTALL_PREFIX}/bin/ergasis-cli" path "${path}")
++    list(APPEND manifest "${path}")
++endforeach()
++set(CMAKE_INSTALL_MANIFEST_FILES "${manifest}")
++file(REMOVE_RECURSE "${stage}")
+diff --git a/src/ergasis/tests/test_macos_install.py b/src/ergasis/tests/test_macos_install.py
+new file mode 100644
+index 0000000..3f33917
+--- /dev/null
++++ b/src/ergasis/tests/test_macos_install.py
+@@ -0,0 +1,152 @@
++#!/usr/bin/env python3
++"""Check macOS package publication and the old installation's launch path."""
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import time
++import unittest
++
++
++SOURCE = Path(__file__).resolve().parents[1]
++PUBLISH = SOURCE / "publish-macos-bundle.cmake"
++OPEN = SOURCE.parent / "project-structure/scripts/open-ergasis.sh"
++
++
++class MacOSInstallTest(unittest.TestCase):
++    def setUp(self):
++        self.directory = tempfile.TemporaryDirectory()
++        self.addCleanup(self.directory.cleanup)
++        self.root = Path(self.directory.name)
++        (self.root / "bin").mkdir()
++        (self.root / "ergasis.app").mkdir()
++        (self.root / "ergasis.app/version").write_text("legacy")
++        (self.root / "bin/ergasis-cli").write_text("legacy")
++
++    def stage_package(self, version):
++        stage = self.root / (".stage-" + version)
++        (stage / "ergasis.app").mkdir(parents=True)
++        (stage / "ergasis.app/version").write_text(version)
++        (stage / "bin").mkdir()
++        (stage / "bin/ergasis-cli").write_text(version)
++        return stage
++
++    def publish_command(self, stage):
++        return ["cmake", f"-Dergasis_install_prefix={self.root}",
++                f"-DCMAKE_INSTALL_PREFIX={stage}", "-P", str(PUBLISH)]
++
++    def publish(self, version, fail=False):
++        stage = self.stage_package(version)
++        bin_dir = self.root / "bin"
++        if fail:
++            bin_dir.chmod(0o555)
++        try:
++            result = subprocess.run(
++                self.publish_command(stage),
++                capture_output=True, text=True,
++                env=dict(os.environ, DESTDIR=""),
++            )
++        finally:
++            bin_dir.chmod(0o755)
++        self.assertEqual(result.returncode != 0, fail, result.stderr)
++        self.assertEqual((self.root / "ergasis.app/version").read_text(), "legacy")
++        if not fail:
++            self.assertFalse(stage.exists())
++
++    def test_package_pair_survives_failed_migration_and_reinstall(self):
++        self.publish("failed-migration", fail=True)
++        self.assertFalse((self.root / "Ergazis.app").exists())
++        self.assertEqual((self.root / "bin/ergasis-cli").read_text(), "legacy")
++
++        self.publish("first")
++        self.publish("second")
++        self.publish("failed-update", fail=True)
++        self.assertEqual((self.root / "Ergazis.app/version").read_text(), "second")
++        self.assertEqual((self.root / "bin/ergasis-cli").read_text(), "second")
++
++    def test_concurrent_installers_share_a_persistent_prefix_lock(self):
++        first = self.stage_package("concurrent-a")
++        second = self.stage_package("concurrent-b")
++        lock = self.root / ".ergasis-install.lock"
++        ready = self.root / "lock-ready"
++        release = self.root / "lock-release"
++        holder_script = self.root / "hold-lock.cmake"
++        holder_script.write_text(
++            'file(LOCK "${lock}" GUARD PROCESS)\n'
++            'file(WRITE "${ready}" "")\n'
++            'while(NOT EXISTS "${release}")\n'
++            '    execute_process(COMMAND "${CMAKE_COMMAND}" -E sleep 0.05)\n'
++            'endwhile()\n'
++        )
++        env = dict(os.environ, DESTDIR="")
++        holder = subprocess.Popen(
++            ["cmake", f"-Dlock={lock}", f"-Dready={ready}",
++             f"-Drelease={release}", "-P", str(holder_script)], env=env,
++        )
++        publishers = []
++        try:
++            deadline = time.monotonic() + 10
++            while not ready.exists() and time.monotonic() < deadline:
++                self.assertIsNone(holder.poll())
++                time.sleep(0.05)
++            self.assertTrue(ready.exists())
++            lock_inode = lock.stat().st_ino
++
++            for stage in (first, second):
++                publishers.append(subprocess.Popen(
++                    self.publish_command(stage), env=env,
++                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++                ))
++            time.sleep(0.25)
++            self.assertTrue(all(process.poll() is None for process in publishers))
++            self.assertFalse((self.root / "Ergazis.app").exists())
++            self.assertEqual((self.root / "bin/ergasis-cli").read_text(), "legacy")
++            release.touch()
++            self.assertEqual(holder.wait(timeout=10), 0)
++            for process in publishers:
++                stdout, stderr = process.communicate(timeout=10)
++                self.assertEqual(process.returncode, 0, (stdout, stderr))
++        finally:
++            release.touch()
++            for process in [holder, *publishers]:
++                if process.poll() is None:
++                    process.kill()
++                process.communicate()
++
++        version = (self.root / "Ergazis.app/version").read_text()
++        self.assertIn(version, ("concurrent-a", "concurrent-b"))
++        self.assertEqual((self.root / "bin/ergasis-cli").read_text(), version)
++        self.assertEqual((self.root / "ergasis.app/version").read_text(), "legacy")
++        self.assertFalse(first.exists())
++        self.assertFalse(second.exists())
++        self.assertEqual(lock.stat().st_ino, lock_inode)
++
++    def test_opener_prefers_new_bundle_but_accepts_legacy_and_override(self):
++        install = self.root / ".codex/skills/project-structure/.bin"
++        install.mkdir(parents=True)
++        stub = self.root / "bin/open"
++        stub.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
++        stub.chmod(0o755)
++        env = dict(os.environ, HOME=str(self.root),
++                   PATH=f"{stub.parent}:{os.environ['PATH']}")
++        env.pop("ERGASIS_APP", None)
++        legacy = install / "ergasis.app"
++        current = install / "Ergazis.app"
++        override = self.root / "custom.app"
++        legacy.mkdir()
++
++        def bundle():
++            result = subprocess.run(["sh", str(OPEN)], env=env,
++                                    check=True, capture_output=True, text=True)
++            return Path(result.stdout.splitlines()[-1])
++
++        self.assertEqual(bundle(), legacy)
++        current.mkdir()
++        self.assertEqual(bundle(), current)
++        override.mkdir()
++        env["ERGASIS_APP"] = str(override)
++        self.assertEqual(bundle(), override)
++
++
++if __name__ == "__main__":
++    unittest.main()

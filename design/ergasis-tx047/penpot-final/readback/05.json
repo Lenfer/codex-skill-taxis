@@ -1,0 +1,614 @@
+{
+  "id": "aa7e9159-ccb3-80f1-8009-1dfe10a44293",
+  "name": "TX-047 · 05 · Save failed · draft kept",
+  "kind": "board",
+  "box": [
+    0,
+    2580,
+    810,
+    550
+  ],
+  "links": [
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe10fa994e",
+      "name": "Ergasis / Projects / TX-045 / Project unread badge",
+      "box": [
+        14,
+        2655,
+        16,
+        16
+      ],
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+      "main": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5"
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1116ae4b",
+      "name": "Ergasis / Projects / TX-045 / Project unread badge",
+      "box": [
+        14,
+        2703,
+        16,
+        16
+      ],
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+      "main": "1b306f7e-85a7-8023-8009-1dd7cc25fe62"
+    }
+  ],
+  "texts": [
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe10bef2ca",
+      "s": "QA-001",
+      "box": [
+        199,
+        2592,
+        53,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe10d2caed",
+      "s": "Search project",
+      "box": [
+        570,
+        2604,
+        90,
+        18
+      ],
+      "font": "Golos Text",
+      "size": "12",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe10dc2a66",
+      "s": "K",
+      "box": [
+        767,
+        2604,
+        14,
+        17
+      ],
+      "font": "Golos Text",
+      "size": "11",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe10f435cb",
+      "s": "TA",
+      "box": [
+        24.5,
+        2667,
+        20,
+        16
+      ],
+      "font": "Golos Text",
+      "size": "10",
+      "weight": "700",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe10fa9950",
+      "s": "3",
+      "box": [
+        14,
+        2656,
+        16,
+        14
+      ],
+      "font": "JetBrains Mono",
+      "size": "10",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe10fd7bdf",
+      "s": "Taxis",
+      "box": [
+        54,
+        2666,
+        39,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1106ccaf",
+      "s": "–",
+      "box": [
+        126,
+        2668,
+        13,
+        17
+      ],
+      "font": "JetBrains Mono",
+      "size": "11",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1110667e",
+      "s": "–",
+      "box": [
+        165,
+        2668,
+        13,
+        17
+      ],
+      "font": "JetBrains Mono",
+      "size": "11",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1116ae4d",
+      "s": "0",
+      "box": [
+        14,
+        2704,
+        16,
+        14
+      ],
+      "font": "JetBrains Mono",
+      "size": "10",
+      "weight": "600",
+      "hidden": true
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe111d2c3b",
+      "s": "SP",
+      "box": [
+        24.5,
+        2715,
+        20,
+        16
+      ],
+      "font": "Golos Text",
+      "size": "10",
+      "weight": "700",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1123b713",
+      "s": "Space…",
+      "box": [
+        54,
+        2714,
+        57,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe112d72b8",
+      "s": "–",
+      "box": [
+        126,
+        2716,
+        13,
+        17
+      ],
+      "font": "JetBrains Mono",
+      "size": "11",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe113738db",
+      "s": "–",
+      "box": [
+        165,
+        2716,
+        13,
+        17
+      ],
+      "font": "JetBrains Mono",
+      "size": "11",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe11410924",
+      "s": "Add project",
+      "box": [
+        42,
+        3069,
+        79,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe114836a6",
+      "s": "Completed  1/2",
+      "box": [
+        17,
+        3103,
+        101,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe115c2a8d",
+      "s": "Taxis",
+      "box": [
+        261,
+        2675,
+        39,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe11667730",
+      "s": "task / QA-001",
+      "box": [
+        316,
+        2675,
+        92,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe11726ae3",
+      "s": "Planned",
+      "box": [
+        415,
+        2675,
+        54,
+        18
+      ],
+      "font": "Golos Text",
+      "size": "12",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe119b9511",
+      "s": "Couldn’t save QA-001. Taxis is still in your list.",
+      "box": [
+        240,
+        2706,
+        299,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe11a83970",
+      "s": "Retry",
+      "box": [
+        252.5,
+        2742,
+        41,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe11b54a1d",
+      "s": "Copy draft",
+      "box": [
+        328,
+        2742,
+        73,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe11c28f00",
+      "s": "Discard edit",
+      "box": [
+        434.5,
+        2742,
+        82,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe11d52fb1",
+      "s": "Review the final stop on the route",
+      "box": [
+        240,
+        2694,
+        332,
+        26
+      ],
+      "font": "Golos Text",
+      "size": "20",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe11e25ba3",
+      "s": "New changes · 3",
+      "box": [
+        252,
+        2745,
+        109,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe11ef37bd",
+      "s": "Show",
+      "box": [
+        698.5,
+        2746,
+        39,
+        18
+      ],
+      "font": "Golos Text",
+      "size": "12",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe11f7ffcc",
+      "s": "Status",
+      "box": [
+        240,
+        2795,
+        47,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1200579e",
+      "s": "Planned",
+      "box": [
+        372,
+        2795,
+        58,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1208ba8f",
+      "s": "Due date",
+      "box": [
+        240,
+        2827,
+        62,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1210f59a",
+      "s": "Choose date",
+      "box": [
+        372,
+        2827,
+        85,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe12190c58",
+      "s": "Type",
+      "box": [
+        240,
+        2859,
+        37,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe12213092",
+      "s": "Task",
+      "box": [
+        372,
+        2859,
+        36,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe12298a51",
+      "s": "Tags",
+      "box": [
+        240,
+        2891,
+        37,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1231e86a",
+      "s": "Edit",
+      "box": [
+        372,
+        2891,
+        31,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe123f51fc",
+      "s": "Description",
+      "box": [
+        240,
+        2940,
+        78,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe124df086",
+      "s": "Keep the final stop visible when the route map is resized.",
+      "box": [
+        252,
+        2976,
+        363,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "400",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe125713b5",
+      "s": "Attachments",
+      "box": [
+        240,
+        3060,
+        87,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe12647732",
+      "s": "Comments",
+      "box": [
+        240,
+        3102,
+        74,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "600",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1272e7fe",
+      "s": "Subtasks",
+      "box": [
+        332,
+        3102,
+        65,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe127ba04e",
+      "s": "Dependencies",
+      "box": [
+        415,
+        3102,
+        95,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe1284b3a0",
+      "s": "Activity",
+      "box": [
+        528,
+        3102,
+        55,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    },
+    {
+      "id": "aa7e9159-ccb3-80f1-8009-1dfe128e1312",
+      "s": "Review",
+      "box": [
+        601,
+        3102,
+        52,
+        19
+      ],
+      "font": "Golos Text",
+      "size": "13",
+      "weight": "500",
+      "hidden": false
+    }
+  ],
+  "raster": 0
+}

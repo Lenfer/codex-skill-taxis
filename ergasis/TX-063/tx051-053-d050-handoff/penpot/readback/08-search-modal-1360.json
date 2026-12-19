@@ -1,0 +1,422 @@
+{
+  "key": "08-search-modal-1360",
+  "id": "e438eece-7bcf-8093-8009-1e0c952f1562",
+  "bounds": [
+    0,
+    0,
+    1360,
+    850
+  ],
+  "checks": {
+    "backdrop": true,
+    "stacking": true,
+    "drawerPath": true,
+    "direction": true,
+    "titleOffset": true,
+    "actionPositions": true,
+    "drawer": true,
+    "rowText": true,
+    "frame": true,
+    "text": true,
+    "native": true,
+    "links": true,
+    "header": true,
+    "tabs": true,
+    "logo": true,
+    "badges": true,
+    "mark": true,
+    "firstRow": true,
+    "due": true,
+    "sort": true,
+    "columns": true,
+    "viewport": true,
+    "rowGeometry": true,
+    "counts": true,
+    "selection": true,
+    "clean": true
+  },
+  "missing": [],
+  "extra": [],
+  "missingPositions": [],
+  "backdrop": [
+    0,
+    0,
+    1360,
+    850
+  ],
+  "fill": {
+    "fillColor": "#101010",
+    "fillOpacity": 0.54,
+    "fillColorGradient": null,
+    "fillColorRefFile": null,
+    "fillColorRefId": null,
+    "fillImage": null
+  },
+  "drawer": [
+    694,
+    0,
+    666,
+    850
+  ],
+  "arrowDown": true,
+  "crumb": "Taxis / feature / TX-059",
+  "allTexts": 92,
+  "native": [
+    "TX-0",
+    "Projects",
+    "Taxis",
+    "1",
+    "1",
+    "6",
+    "OD",
+    "Oddssund",
+    "–",
+    "2",
+    "2",
+    "FO",
+    "FoodTrack",
+    "1",
+    "–",
+    "Add project",
+    "Completed  1/8",
+    "Board",
+    "Table",
+    "Search",
+    "Results: 6",
+    "Due: With due",
+    "Open tasks 1",
+    "ID",
+    "Task",
+    "Changes",
+    "Status",
+    "Due",
+    "TX-040",
+    "Improve task editing",
+    "In Review",
+    "01.01.2027",
+    "TX-053",
+    "Mark all as read",
+    "2",
+    "Planned",
+    "23.12.2026",
+    "TX-050",
+    "Board and Table navigation",
+    "1",
+    "Backlog",
+    "21.12.2026",
+    "TX-051",
+    "Workspace headers",
+    "Backlog",
+    "21.12.2026",
+    "TX-059",
+    "Workspace layout",
+    "3",
+    "In Progress",
+    "18.12.2026",
+    "TX-030",
+    "Tags and counters",
+    "Completed",
+    "16.12.2026",
+    "Hide",
+    "Saved",
+    "Taxis / feature / TX-059",
+    "In Progress",
+    "Workspace layout",
+    "New changes · 3",
+    "Show",
+    "Status",
+    "In Progress",
+    "Due date",
+    "18.12.2026",
+    "Type",
+    "Feature",
+    "Tags",
+    "UI",
+    "Edit",
+    "Description",
+    "Move Board and Table to the top edge and keep project search on the left.",
+    "Keep the workspace in place when the details panel opens.",
+    "Attachments",
+    "Comments",
+    "Subtasks",
+    "Dependencies",
+    "Activity",
+    "Review",
+    "AI",
+    "18.12.2026  ·  14:05",
+    "Reply",
+    "The workspace layout is ready for review.",
+    "Owner",
+    "18.12.2026  ·  14:08",
+    "Reply",
+    "Edit",
+    "Keep the project list visible beside the selected task.",
+    "Write a comment…",
+    "Post"
+  ],
+  "paths": 57,
+  "links": [
+    {
+      "key": "home",
+      "id": "e438eece-7bcf-8093-8009-1e0c954f8bd1",
+      "component": "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+      "bounds": [
+        49,
+        6,
+        150,
+        50
+      ]
+    },
+    {
+      "key": "row248Selected",
+      "id": "e438eece-7bcf-8093-8009-1e0c956e0d90",
+      "component": "5aaf6a70-6328-807c-8009-1ddd4e0e91be",
+      "bounds": [
+        0,
+        140,
+        248,
+        43
+      ]
+    },
+    {
+      "id": "e438eece-7bcf-8093-8009-1e0c956ed61b",
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+      "bounds": [
+        11,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "key": "row248Background",
+      "id": "e438eece-7bcf-8093-8009-1e0c9574c717",
+      "component": "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+      "bounds": [
+        0,
+        188,
+        248,
+        43
+      ]
+    },
+    {
+      "id": "e438eece-7bcf-8093-8009-1e0c9575597d",
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+      "bounds": [
+        11,
+        189,
+        16,
+        16
+      ]
+    },
+    {
+      "key": "row248Read",
+      "id": "e438eece-7bcf-8093-8009-1e0c95791d50",
+      "component": "5aaf6a70-6328-807c-8009-1ddd4e561918",
+      "bounds": [
+        0,
+        236,
+        248,
+        43
+      ]
+    },
+    {
+      "id": "e438eece-7bcf-8093-8009-1e0c95799cf0",
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+      "bounds": [
+        11,
+        237,
+        16,
+        16
+      ]
+    },
+    {
+      "key": "tabBoardRest",
+      "id": "e438eece-7bcf-8093-8009-1e0c958b8299",
+      "component": "aa7e9159-ccb3-80f1-8009-1df8f081ea14",
+      "bounds": [
+        262,
+        0,
+        108,
+        32
+      ]
+    },
+    {
+      "key": "tabTableActive",
+      "id": "e438eece-7bcf-8093-8009-1e0c958f8b25",
+      "component": "aa7e9159-ccb3-80f1-8009-1df8f0e482bd",
+      "bounds": [
+        374,
+        0,
+        108,
+        32
+      ]
+    },
+    {
+      "key": "summarySearch",
+      "id": "e438eece-7bcf-8093-8009-1e0c95977ec5",
+      "component": "02fadef8-3a79-8028-8009-1e03150fb381",
+      "bounds": [
+        264,
+        46,
+        164,
+        30
+      ]
+    },
+    {
+      "key": "dueWith due",
+      "id": "e438eece-7bcf-8093-8009-1e0c9599a109",
+      "component": "5aaf6a70-6328-807c-8009-1ddd52455a62",
+      "bounds": [
+        1100,
+        46,
+        116,
+        28
+      ]
+    },
+    {
+      "key": "openPinned",
+      "id": "e438eece-7bcf-8093-8009-1e0c959ce318",
+      "component": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+      "bounds": [
+        1224,
+        46,
+        120,
+        28
+      ]
+    },
+    {
+      "key": "columns1080Asc",
+      "id": "e438eece-7bcf-8093-8009-1e0c95a5f324",
+      "component": "02fadef8-3a79-8028-8009-1e03158a5929",
+      "bounds": [
+        264,
+        100,
+        1080,
+        34
+      ]
+    },
+    {
+      "key": "changes18",
+      "id": "e438eece-7bcf-8093-8009-1e0c95dd7e40",
+      "component": "02fadef8-3a79-8028-8009-1e031527d68b",
+      "bounds": [
+        879,
+        194,
+        18,
+        18
+      ]
+    },
+    {
+      "key": "changes18",
+      "id": "e438eece-7bcf-8093-8009-1e0c9607536f",
+      "component": "02fadef8-3a79-8028-8009-1e031527d68b",
+      "bounds": [
+        879,
+        240,
+        18,
+        18
+      ]
+    },
+    {
+      "key": "changes18",
+      "id": "e438eece-7bcf-8093-8009-1e0c964bcbc8",
+      "component": "02fadef8-3a79-8028-8009-1e031527d68b",
+      "bounds": [
+        879,
+        332,
+        18,
+        18
+      ]
+    },
+    {
+      "key": "scrim",
+      "id": "e438eece-7bcf-8093-8009-1e0c967e7eac",
+      "component": "aa4089db-8bf9-803a-8009-1e094359588b",
+      "bounds": [
+        0,
+        0,
+        1360,
+        850
+      ]
+    },
+    {
+      "key": "table-1360-pinned",
+      "id": "e438eece-7bcf-8093-8009-1e0c9680ff4b",
+      "component": "aa4089db-8bf9-803a-8009-1e09449b007b",
+      "bounds": [
+        694,
+        0,
+        666,
+        850
+      ]
+    },
+    {
+      "id": "e438eece-7bcf-8093-8009-1e0c9680ff4c",
+      "component": "5aaf6a70-6328-807c-8009-1ddd6a379c76",
+      "bounds": [
+        694,
+        0,
+        666,
+        57
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "Row-TX-040",
+      "bounds": [
+        264,
+        134,
+        1080,
+        46
+      ]
+    },
+    {
+      "id": "Row-TX-053",
+      "bounds": [
+        264,
+        180,
+        1080,
+        46
+      ]
+    },
+    {
+      "id": "Row-TX-050",
+      "bounds": [
+        264,
+        226,
+        1080,
+        46
+      ]
+    },
+    {
+      "id": "Row-TX-051",
+      "bounds": [
+        264,
+        272,
+        1080,
+        46
+      ]
+    },
+    {
+      "id": "Row-TX-059",
+      "bounds": [
+        264,
+        318,
+        1080,
+        46
+      ]
+    },
+    {
+      "id": "Row-TX-030",
+      "bounds": [
+        264,
+        364,
+        1080,
+        46
+      ]
+    }
+  ],
+  "rev": 369
+}

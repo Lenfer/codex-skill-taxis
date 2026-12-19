@@ -1,0 +1,10 @@
+qt.qpa.fonts: Populating font family aliases took 92 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS TX053 project sidebar/Dock aggregate 0 1 1
+PASS TX053 project sidebar/Dock aggregate 0 0 0
+PASS TX053 project sidebar/Dock aggregate 2 1 3
+PASS TX053 project sidebar/Dock aggregate 0 1 1
+PASS TX053 project sidebar/Dock aggregate 3 1 4
+PASS TX053 project sidebar/Dock aggregate 0 1 1
+PASS TX053 actual Table and Board scope, empty and hidden Due, search, focus, modality, read rollback and retry, stable viewport, project isolation and new event
+qt.qpa.fonts: Populating font family aliases took 79 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS TX053 checkpoint restart, subsequent event, completed and other-project isolation

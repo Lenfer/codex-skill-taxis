@@ -1,0 +1,18 @@
+{
+  "edge": {
+    "exit": 0,
+    "seconds": 7.315
+  },
+  "scroll": {
+    "exit": 0,
+    "seconds": 14.855
+  },
+  "project-unread": {
+    "exit": 0,
+    "seconds": 13.291
+  },
+  "full": {
+    "exit": 0,
+    "seconds": 108.945
+  }
+}

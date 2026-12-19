@@ -1,0 +1,33 @@
+"boardLane-backlog" expected "SC-007" -46 actual "SC-007" -46
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-backlog" expected "SC-007" -46 actual "SC-007" -46
+"boardLane-backlog" expected "SC-007" -46 actual "SC-007" -46
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-planned" expected "SC-053" -13 actual "SC-053" -13
+"boardLane-backlog" expected "SC-008" -28 actual "SC-008" -28
+"boardLane-planned" expected "SC-053" -13 actual "SC-053" -13
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-backlog" expected "SC-008" -28 actual "SC-008" -28
+"boardLane-planned" expected "SC-053" -13 actual "SC-053" -13
+"boardLane-planned" expected "SC-053" -13 actual "SC-053" -13
+"boardLane-planned" expected "SC-053" -13 actual "SC-053" -13
+"boardLane-backlog" expected "SC-008" -28 actual "SC-008" -28
+"boardLane-planned" expected "SC-053" -13 actual "SC-053" -13
+"boardLane-planned" expected "SC-053" -13 actual "SC-053" -13
+"boardLane-backlog" expected "SC-010" -30 actual "SC-010" -30
+"boardLane-backlog" expected "SC-010" -30 actual "SC-010" -30
+"boardLane-planned" expected "SC-053" -13 actual "SC-053" -13
+"boardLane-backlog" expected "SC-011" -113 actual "SC-011" -113
+"boardLane-backlog" expected "SC-011" -113 actual "SC-011" -113
+"boardLane-backlog" expected "SC-012" -113 actual "SC-012" -100
+"boardLane-planned" expected "SC-053" -13 actual "SC-053" -13
+"boardLane-backlog" expected "SC-035" -189 actual "SC-035" -189
+"boardLane-backlog" expected "SC-035" -189 actual "SC-035" -189
+"boardLane-backlog" expected "SC-035" -189 actual "SC-035" -189
+"boardLane-backlog" expected "SC-001" 0 actual "SC-001" 0
+"boardLane-in_progress" expected "SC-161" 0 actual "SC-161" 0
+"boardLane-in_progress" expected "SC-081" 0 actual "SC-081" 0
+PASS immediate selection snapshots manual position; hidden and visible empty lanes reset
+PASS board scroll independent columns, wheel, drawer and hidden lanes

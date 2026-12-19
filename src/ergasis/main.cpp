@@ -1,4 +1,5 @@
 #include "workspace.hpp"
+#include "dock_badge.hpp"
 
 #include <QDir>
 #include <QFileInfo>
@@ -50,6 +51,7 @@ int main(int argc, char **argv)
         args.removeAt(1);
     }
     Workspace workspace;
+    bindDockBadge(app, workspace);
     bool openedRequestedProjects = true;
     const auto roots = args.sliced(1);
     for (const auto &root : roots)
@@ -77,7 +79,8 @@ int main(int argc, char **argv)
                 qInfo("PASS packaged Ergasis window and legacy board opened");
             else
                 qCritical("Packaged Ergasis did not show a window with tasks from the legacy board");
-            app.exit(ready ? 0 : 1);
+            if (!ready || !qEnvironmentVariableIsSet("ERGASIS_SMOKE_KEEP_RUNNING"))
+                app.exit(ready ? 0 : 1);
         });
     }
     return app.exec();

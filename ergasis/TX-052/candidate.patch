@@ -1,0 +1,457 @@
+diff --git a/src/ergasis/Main.qml b/src/ergasis/Main.qml
+index 10c0790..41686b9 100644
+--- a/src/ergasis/Main.qml
++++ b/src/ergasis/Main.qml
+@@ -463,25 +463,19 @@ ApplicationWindow {
+             anchors.verticalCenter: parent.verticalCenter
+         }
+     }
+-    component Unread: Rectangle {
+-        id: unreadDot
+-        property bool unread: false
+-        width: 8; height: 8; radius: 4
+-        visible: unread
+-        color: "#83e6a9"
+-        SequentialAnimation on opacity {
+-            loops: Animation.Infinite
+-            running: unread && visible && !workspace.reducedMotion
+-            NumberAnimation { from: 1; to: 0.55; duration: 950; easing.type: Easing.InOutSine }
+-            NumberAnimation { from: 0.55; to: 1; duration: 950; easing.type: Easing.InOutSine }
+-            onStopped: unreadDot.opacity = 1
+-        }
+-    }
+     function tableMetrics(width) {
+-        const id = width >= 640 ? 88 : 65
+-        const status = width >= 640 ? Math.round(width * 0.20) : 79
+-        const due = width >= 640 ? Math.round(width * 0.18) : 80
+-        return {id: id, task: width - id - status - due, status: status, due: due}
++        const anchors = [
++            [476, 65, 84, 112, 84],
++            [574, 82, 80, 115, 98],
++            [788, 100, 96, 158, 134],
++            [1080, 100, 112, 216, 184]
++        ]
++        const upper = width <= 574 ? 1 : width <= 788 ? 2 : 3
++        const low = anchors[upper - 1], high = anchors[upper]
++        const fraction = Math.max(0, Math.min(1, (width - low[0]) / (high[0] - low[0])))
++        const [id, changes, status, due] = high.slice(1).map((value, index) =>
++            Math.round(low[index + 1] + (value - low[index + 1]) * fraction))
++        return {id: id, task: width - id - changes - status - due, changes: changes, status: status, due: due}
+     }
+     component TaskRow: ItemDelegate {
+         id: row
+@@ -493,6 +487,7 @@ ApplicationWindow {
+         Keys.onReturnPressed: window.showTask(task.id)
+         Keys.onEnterPressed: window.showTask(task.id)
+         Accessible.name: task.id + " " + task.caption
++        Accessible.description: task.changeCount + " unread changes"
+         background: Rectangle {
+             color: row.hovered || row.activeFocus || window.shownId === row.task.id ? "#283344" : window.panel
+             Rectangle { color: window.edge; anchors.bottom: parent.bottom; width: parent.width; height: 1 }
+@@ -501,12 +496,34 @@ ApplicationWindow {
+             spacing: 0
+             Label { text: row.task.id; color: window.muted; width: row.columns.id; height: parent.height
+                 leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
+-            Item {
++            Label {
++                objectName: "tableCaption-" + row.task.id
+                 width: row.columns.task; height: parent.height
+-                Label { anchors { left: parent.left; right: unreadMark.left; verticalCenter: parent.verticalCenter }
+-                    leftPadding: row.inset; rightPadding: 6; text: row.task.caption; elide: Text.ElideRight }
+-                Unread { id: unreadMark; anchors.right: parent.right; anchors.rightMargin: 8
+-                    anchors.verticalCenter: parent.verticalCenter; unread: row.task.unread }
++                leftPadding: row.inset; rightPadding: 6; text: row.task.caption
++                font.weight: Font.Medium; wrapMode: Text.Wrap; maximumLineCount: 2
++                elide: Text.ElideRight
++            }
++            Item {
++                width: row.columns.changes; height: parent.height
++                Rectangle {
++                    id: changesBadge
++                    objectName: "tableChanges-" + row.task.id
++                    property int count: row.task.changeCount
++                    anchors.centerIn: parent
++                    visible: count > 0; height: 18; radius: height / 2
++                    width: Math.max(height, Math.ceil(changesNumber.implicitWidth) + 10)
++                    color: window.accent
++                    Accessible.ignored: true
++                    Label {
++                        id: changesNumber
++                        objectName: "tableChangesNumber-" + row.task.id
++                        anchors.centerIn: parent
++                        text: changesBadge.count > 0 ? String(changesBadge.count).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : ""
++                        color: "#101010"; font.family: window.monoFontFamily
++                        font.pixelSize: 11; font.weight: Font.DemiBold
++                        Accessible.ignored: true
++                    }
++                }
+             }
+             Label { text: row.task.statusLabel; color: window.tones[row.task.status] || window.muted
+                 width: row.columns.status; height: parent.height; leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
+@@ -1139,7 +1156,7 @@ ApplicationWindow {
+             id: table
+             objectName: "table"
+             spacing: 12
+-            readonly property bool compact: width < 380
++            readonly property bool compact: width < 476
+             Flow {
+                 id: tableToolbar
+                 Layout.fillWidth: true
+@@ -1182,7 +1199,7 @@ ApplicationWindow {
+                 id: tableScroll
+                 objectName: "tableScroll"
+                 Layout.fillWidth: true; Layout.fillHeight: true
+-                contentWidth: Math.max(width, 380); contentHeight: height
++                contentWidth: Math.max(width, 476); contentHeight: height
+                 clip: true; flickableDirection: Flickable.HorizontalFlick
+                 ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
+                 ColumnLayout {
+@@ -1194,6 +1211,11 @@ ApplicationWindow {
+                         Layout.fillWidth: true; Layout.preferredHeight: 34
+                         Label { text: "ID"; width: tableHeader.columns.id; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
+                         Label { text: "Task"; width: tableHeader.columns.task; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
++                        Label {
++                            objectName: "tableChangesHeader"
++                            text: "Changes"; width: tableHeader.columns.changes; height: parent.height
++                            horizontalAlignment: Text.AlignHCenter; color: window.muted
++                        }
+                         Label { text: "Status"; width: tableHeader.columns.status; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
+                         Action {
+                             id: dueHeading
+@@ -1208,7 +1230,28 @@ ApplicationWindow {
+                         id: rowsView
+                         objectName: "tableRows"
+                         Layout.fillWidth: true; Layout.fillHeight: true
+-                        clip: true; model: window.tableRows
++                        clip: true; model: []
++                        property string modelContext: ""
++                        function refreshRows() {
++                            const next = window.tableRows
++                            const context = JSON.stringify([String(workspace.current), search.text.trim().toLocaleLowerCase(),
++                                window.dueFilter, window.dueAscending])
++                            const preserve = modelContext === context && model.length === next.length
++                                && model.every((task, index) => task.id === next[index].id)
++                            const previousIndex = currentIndex, previousY = contentY
++                            modelContext = context
++                            model = next
++                            if (preserve) {
++                                currentIndex = previousIndex
++                                forceLayout()
++                                contentY = Math.max(originY, Math.min(previousY, originY + Math.max(0, contentHeight - height)))
++                            }
++                        }
++                        Component.onCompleted: refreshRows()
++                        Connections {
++                            target: window
++                            function onTableRowsChanged() { rowsView.refreshRows() }
++                        }
+                         ScrollBar.vertical: ScrollBar {}
+                         delegate: TaskRow {
+                             required property var modelData
+diff --git a/src/ergasis/tests/desktop_smoke.cpp b/src/ergasis/tests/desktop_smoke.cpp
+index 87f79dc..42db433 100644
+--- a/src/ergasis/tests/desktop_smoke.cpp
++++ b/src/ergasis/tests/desktop_smoke.cpp
+@@ -1304,6 +1304,7 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
+ 
+ #include "workspace_shell.hpp"
+ #include "workspace_headers.hpp"
++#include "workspace_changes_table.hpp"
+ 
+ int main(int argc, char **argv)
+ {
+@@ -1312,11 +1313,12 @@ int main(int argc, char **argv)
+         const auto args = app.arguments();
+         const bool boardRead = args.value(3) == "--board-read" || args.value(3) == "--board-restart";
+         const bool gallery = args.value(3).startsWith("--gallery");
++        const bool changesTable = args.value(3) == "--workspace-changes-table";
+         // Exercise keyboard navigation independently of the Mac user's text-fields-only setting.
+-        if (boardRead || gallery || args.value(3) == "--links-preview" || args.value(3) == "--workspace-shell" || args.value(3) == "--workspace-headers")
++        if (changesTable || boardRead || gallery || args.value(3) == "--links-preview" || args.value(3) == "--workspace-shell" || args.value(3) == "--workspace-headers")
+             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
+         check(args.size() == 3 || (args.size() == 4
+-            && (boardRead || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
++            && (changesTable || boardRead || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
+                 || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--workspace-shell" || args[3] == "--workspace-headers")), "test usage");
+         const QDir root(args[1]);
+         const QDir shots(args[2]);
+@@ -1338,6 +1340,10 @@ int main(int argc, char **argv)
+         check(!engine.rootObjects().isEmpty(), "can't load production QML");
+         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().front());
+         check(window, "no production window");
++        if (changesTable) {
++            testWorkspaceChangesTable(window, workspace, root, shots);
++            return 0;
++        }
+         if (args.value(3) == "--workspace-headers") {
+             testWorkspaceHeaders(window, workspace, root, shots);
+             return 0;
+diff --git a/src/ergasis/tests/test_desktop.py b/src/ergasis/tests/test_desktop.py
+index 2c8cad9..dbf793f 100644
+--- a/src/ergasis/tests/test_desktop.py
++++ b/src/ergasis/tests/test_desktop.py
+@@ -351,6 +351,8 @@ if __name__ == "__main__":
+                 run_workspace_shell(binary, captures)
+                 from test_workspace_headers import run as run_workspace_headers
+                 run_workspace_headers(binary, captures)
++                from test_workspace_changes_table import run as run_workspace_changes_table
++                run_workspace_changes_table(binary, captures)
+                 from test_gallery import run as run_gallery
+                 cli = binary.with_name("ergasis-cli" + binary.suffix)
+                 run_gallery(cli, binary, captures, captures)
+diff --git a/design/ergasis-tx052.md b/design/ergasis-tx052.md
+new file mode 100644
+index 0000000..2b13380
+--- /dev/null
++++ b/design/ergasis-tx052.md
+@@ -0,0 +1,10 @@
++# TX-052 · принятый столбец Changes
++
++Владелец принял 12 редактируемых экранов D051–053, затем полноразмерную модальную оболочку D050. TX-052 использует принятый столбец Changes без добавления команды TX-053. Точные визуальные источники:
++
++- [05 Changes, 1360×850](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e033f52e090)
++- [07 Due scope](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e03532949b2)
++- [09 Cleared](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e03611a8811)
++- [D050 Table modal 1360/1024/810](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=e438eece-7bcf-8093-8009-1e0c8c8db3f1). Три полноразмерных состояния сохраняют исходные координаты столбцов и блокируют подложку.
++
++В 1360×850 внутренний canvas 1080: ID 100, Task 468, Changes 112, Status 216, Due 184. В 1024×850 canvas 788: 100/300/96/158/134. В 810×550 canvas 574: 82/199/80/115/98. Бейдж высотой 18 px, #ff6363, JetBrains Mono 11 DemiBold, #101010, ширина увеличивается по полному числу, при нуле пустая область. Заголовок и число центрированы. Двухстрочная подпись Task — Golos Text 13 Medium. Предыдущие открытые split 412/228 заменены D050; общая горизонтальная прокрутка применяется по физической ширине области при необходимости. Исходники, readback, контрольные суммы и протоколы находятся в `ergasis/TX-063/tx051-053-design/penpot` и `ergasis/TX-063/tx051-053-d050-handoff/penpot` общего checkout.
+diff --git a/docs/designs/ergasis-tx052.md b/docs/designs/ergasis-tx052.md
+new file mode 100644
+index 0000000..58d8ec7
+--- /dev/null
++++ b/docs/designs/ergasis-tx052.md
+@@ -0,0 +1,21 @@
++# TX-052 — числовой столбец Changes в Table
++
++База `7824ecb` (TX-051, TX-050 и D050). Карточка TX-052 требует существующее число непрочитанных событий в отдельном столбце, 0 — пустая ячейка, единственный индикатор в Changes, прежнее действие на всю строку. Окончательные 12 экранов D051–053 приняты владельцем; D050 заменяет открытые split-состояния полноразмерной неподвижной подложкой.
++
++## Контракт
++
++- Table использует `task.changeCount` из `Workspace::tasks()` — то же число, что Board, включая существующие события completed в Table. Статус, In Review и количество комментариев не определяют значение. При нуле нет видимого бейджа. Существующее `task.unread` и API чтения сохраняются. Никаких новых моделей событий или команд чтения.
++- Разместить Changes между Task и Status, общий расчёт геометрии заголовка и строки, центрированный заголовок и бейдж. Бейдж красный #ff6363, цифры #101010, JetBrains Mono 11 DemiBold, высота 18, ширина не меньше 18 с дополнением по содержимому; 99999 без сокращения. Положительная ячейка пассивна, нет отдельного клика/Tab. Accessible.description всей строки сообщает число изменений. Двухстрочный Task (Golos Text 13 Medium, max 2, elide) заменяет прежний текст с индикатором; full caption доступен через Accessible.name. Сохранить row 46, selection, hover, click и keyboard. Удалить прежний единственный Unread-компонент и дублирующий индикатор у названия.
++- Для 1360/1024/810 закрытых окон ширины внутренней области 1080/788/574. Колонки ID/Task/Changes/Status/Due соответственно 100/468/112/216/184; 100/300/96/158/134; 82/199/80/115/98. Интерполяция не-Task ширин между якорями, остаток Task. Минимальный canvas 476 (65/131/84/112/84). При меньшем viewport один горизонтальный Flickable для заголовка и строк, компактная команда Due доступна. При большей ширине растёт Task. Сортировка Due не меняет выравнивание. В открытой карточке D050 геометрия и позиция Table сохраняются; фон блокирует все действия под ним.
++- При внешних изменениях и одиночном прочтении видимые значения обновляются от существующего списка. При неизменном порядке строк сохранить selected row/viewport/filter. Проверить реальным нативным сценарием; если массив QML сбрасывает viewport при обновлении, исправить минимально для неизменного упорядоченного набора ID, не изменив реакцию на поиск/сортировку/смену проекта.
++- TX-051 общие шапки, счётчики, поиск и Due остаются прежними. TX-053 Table Mark all as read выполняется отдельной задачей. Существующая Board команда чтения сохраняется.
++
++## Воздействие и проверка
++
++`src/ergasis/Main.qml`: tableMetrics, TaskRow, tableHeader и tableScroll. `Workspace::tasks()` уже содержит числовой `changeCount`; backend и логика чтения за рамками изменения. Новая точная нативная фикстура в текущем `desktop_smoke` и Python runner, запуск общим `test_desktop.py`. Проверить фактические события 0/1/несколько, паритет Board, completed, индивидуальное прочтение, новое внешнее событие, поиск/дату/сортировку и выбор/прокрутку, клики в нуле и ненуле, клавиатуру, размеры и D050. Проверить 99999 визуальным стрессом с временным synthetic UI count (отдельно от фактических событий). Проверки TX-051 workspace_headers и TX-050 workspace_shell. Сохранить native PNG wide/medium/narrow и отчёт точной версии без коммита. Интеграция с родительскими TX-045/046 и TX-044/049 проверяется в полном дереве.
++
++## Источники
++
++Принятые Penpot `02fadef8-3a79-8028-8009-1e0307113379` 05 Changes `02fadef8-3a79-8028-8009-1e033f52e090`, 06 Mark all `02fadef8-3a79-8028-8009-1e03448b1bc3`, 07 Due scope `02fadef8-3a79-8028-8009-1e03532949b2`, 09 Cleared `02fadef8-3a79-8028-8009-1e03611a8811`. D050 page `e438eece-7bcf-8093-8009-1e0c8c8db3f1`, 10/11/12-table-modal. Root evidence `ergasis/TX-063/tx051-053-design/penpot/{readback,exports}`, `tx051-053-d050-handoff/penpot/{readback,exports}`, `tx052-053-implementation-plan.md`, `tx052-053-implementation-goldfish.md`. Design skill handoff current; library status 7 sources up-to-date. Implementation does not propose new visuals.
++
++Независимый Goldfish согласовал EGM до реализации. Длинные значения отображаются с группировкой тысяч обычным пробелом в соответствии с D050: `99 999`, `9 999`. События по-прежнему представлены точным числом.
+diff --git a/src/ergasis/tests/test_workspace_changes_table.py b/src/ergasis/tests/test_workspace_changes_table.py
+new file mode 100644
+index 0000000..ad8a0a4
+--- /dev/null
++++ b/src/ergasis/tests/test_workspace_changes_table.py
+@@ -0,0 +1,35 @@
++#!/usr/bin/env python3
++"""TX-052: real external task events with dated, undated and completed rows."""
++import os
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++
++def run(binary, captures):
++    with tempfile.TemporaryDirectory(prefix="ergasis-table-changes-") as directory:
++        project = Path(directory).resolve()
++        cards = project / "ergasis"
++        cards.mkdir()
++        captures.mkdir(parents=True, exist_ok=True)
++        statuses = ("backlog", "planned", "in_progress", "completed", "in_review", "blocked")
++        index = ["schema_version: 1", "project: {name: Changes, prefix: CH}", "next_number: 29", "tasks:"]
++        for number in range(1, 29):
++            key = f"CH-{number:03}"
++            index.append(f"  {key}: ergasis/{key}.yaml")
++            status = statuses[(number - 1) % len(statuses)]
++            caption = f"Initial task {number}"
++            if number == 2:
++                caption += " with a long caption spanning two lines in narrow windows and preserving the whole task title"
++            data = f"id: {key}\ncaption: {caption}\nstatus: {status}\n"
++            if number < 25:
++                data += f"due_date: 2027-01-{number:02}\n"
++            (cards / f"{key}.yaml").write_text(data)
++        (project / "ergasis.yaml").write_text("\n".join(index) + "\n")
++        subprocess.run([str(binary), str(project), str(captures), "--workspace-changes-table"],
++                       env=dict(os.environ, QT_QUICK_BACKEND="software"), check=True, timeout=120)
++
++
++if __name__ == "__main__":
++    run(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
+diff --git a/src/ergasis/tests/workspace_changes_table.hpp b/src/ergasis/tests/workspace_changes_table.hpp
+new file mode 100644
+index 0000000..6e30147
+--- /dev/null
++++ b/src/ergasis/tests/workspace_changes_table.hpp
+@@ -0,0 +1,166 @@
++#pragma once
++
++// TX-052: real model events, passive badges, geometry and unchanged row navigation.
++void testWorkspaceChangesTable(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
++{
++    check(QTest::qWaitForWindowExposed(window), "table window not exposed");
++    if (QGuiApplication::platformName() != "offscreen") {
++        window->requestActivate();
++        check(QTest::qWaitForWindowActive(window), "native table window inactive");
++    }
++    auto *scene = window->contentItem();
++    auto *board = needItem(scene, "boardButton");
++    auto *table = needItem(scene, "tableButton");
++    auto *rows = needItem(scene, "tableRows");
++    auto *scroll = needItem(scene, "tableScroll");
++    const auto badge = [&](const QString &id) { return needItem(scene, "tableChanges-" + id); };
++    const auto number = [&](const QString &id) { return needItem(scene, "tableChangesNumber-" + id); };
++    const auto capture = [&](const QString &name) {
++        check(window->grabWindow().save(shots.filePath(name + ".png")), "Changes screenshot failed");
++    };
++    const auto verifyCount = [&](const QString &id, int count) {
++        check(workspace.taskChanges(id).size() == count && badge(id)->property("count").toInt() == count,
++              "model and Table Changes count differ");
++        check(badge(id)->isVisible() == (count > 0)
++              && number(id)->property("text").toString() == (count ? QString::number(count) : QString()),
++              "Table zero or numeric cell incorrect");
++        if (count) {
++            const auto font = number(id)->property("font").value<QFont>();
++            check(number(id)->width() + 6 <= badge(id)->width() && badge(id)->height() == 18
++                  && (count >= 10 || badge(id)->width() == 18)
++                  && QFontInfo(font).family() == "JetBrains Mono" && font.pixelSize() == 11
++                  && badge(id)->property("color").value<QColor>() == QColor("#ff6363"), "numeric capsule styling");
++        }
++    };
++    const auto edit = [&](const QString &id, const QByteArray &from, const QByteArray &to) {
++        const auto path = root.filePath("ergasis/" + id + ".yaml");
++        auto data = contents(path);
++        check(data.contains(from), "invalid edit fixture");
++        replace(path, data.replace(from, to));
++    };
++    window->resize(1360, 850);
++    press(table);
++    verifyCount("CH-001", 0);
++    verifyCount("CH-002", 0);
++    edit("CH-001", "Initial", "Updated");
++    edit("CH-002", "Initial", "Updated");
++    edit("CH-004", "Initial", "Updated");
++    const auto second = root.filePath("ergasis/CH-002.yaml");
++    replace(second, contents(second) + "description: New detail\ncomments: [{body: New comment}]\n");
++    check(QTest::qWaitFor([&] { return workspace.taskChanges("CH-002").size() == 3; }, 5000),
++          "external events not detected");
++    verifyCount("CH-001", 1);
++    verifyCount("CH-002", 3);
++    verifyCount("CH-003", 0);
++    verifyCount("CH-004", 1);
++    press(board);
++    for (const auto &id : {QString("CH-001"), QString("CH-002")})
++        check(needItem(scene, "events-" + id)->property("text").toInt() == workspace.taskChanges(id).size(),
++              "Board and Table value mismatch");
++    press(table);
++    const auto clickCell = [&](const QString &id) {
++        auto *cell = badge(id)->parentItem();
++        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, cell->mapToScene(cell->boundingRect().center()).toPoint());
++        QTest::qWait(160);
++        check(window->property("shownId") == id, "Changes cell did not open ordinary task");
++    };
++    for (const auto &id : {QString("CH-001"), QString("CH-003")}) {
++        const auto before = workspace.taskChanges(id).size();
++        clickCell(id);
++        check(workspace.taskChanges(id).size() == before, "ordinary row click marked events read");
++        act(window, "closeCard", id);
++    }
++    auto *row = needItem(scene, "tableTask-CH-002");
++    auto *accessible = QAccessible::queryAccessibleInterface(row);
++    check(accessible && accessible->text(QAccessible::Name).contains("long caption")
++          && accessible->text(QAccessible::Description).contains("3 unread changes"), "row accessibility");
++    row->forceActiveFocus(Qt::TabFocusReason);
++    QTest::keyClick(window, Qt::Key_Return);
++    QTest::qWait(160);
++    check(window->property("shownId") == "CH-002", "row keyboard activation");
++    act(window, "closeCard", "CH-002");
++    // Real individual disclosure clears one task while other task counts survive.
++    press(board);
++    press(needItem(scene, "events-CH-001"));
++    QTest::qWait(200);
++    check(workspace.taskChanges("CH-001").isEmpty(), "Board disclosure did not mark task read");
++    act(window, "closeCard", "CH-001");
++    press(table);
++    verifyCount("CH-001", 0);
++    verifyCount("CH-002", 3);
++    verifyCount("CH-004", 1);
++    edit("CH-001", "Updated", "New event");
++    check(QTest::qWaitFor([&] { return badge("CH-001")->property("count").toInt() == 1; }, 5000), "new event missing after read");
++    press(board);
++    check(needItem(scene, "events-CH-001")->property("text") == "1", "Board new event parity");
++    press(table);
++    const QList<QList<int>> sizes = {{1360, 1080, 100, 468, 112, 216, 184},
++                                    {1024, 788, 100, 300, 96, 158, 134},
++                                    {810, 574, 82, 199, 80, 115, 98}};
++    for (const auto &size : sizes) {
++        window->resize(size[0], size[0] == 810 ? 550 : 850);
++        QTest::qWait(160);
++        auto *header = needItem(scene, "tableChangesHeader");
++        auto *caption = needItem(scene, "tableCaption-CH-002");
++        auto *cell = badge("CH-002")->parentItem();
++        qInfo() << "columns" << size << "scroll" << scroll->width() << "caption" << caption->width()
++                << "header" << header->width() << header->mapToScene(QPointF()) << "cell" << cell->width() << cell->mapToScene(QPointF())
++                << "badge center" << badge("CH-002")->mapToScene(badge("CH-002")->boundingRect().center())
++                << "header center" << header->mapToScene(header->boundingRect().center());
++        check(scroll->width() == size[1] && header->width() == size[4] && caption->width() == size[3]
++              && header->mapToScene(QPointF()).x() == scroll->mapToScene(QPointF()).x() + size[2] + size[3]
++              && header->mapToScene(QPointF()).x() == cell->mapToScene(QPointF()).x()
++              && cell->width() == size[4] && needItem(scene, "sortDue")->width() == size[6]
++              && qAbs(badge("CH-002")->mapToScene(badge("CH-002")->boundingRect().center()).x()
++                  - header->mapToScene(header->boundingRect().center()).x()) <= 0.5, "column geometry or alignment");
++        verifyCount("CH-001", 1);
++        verifyCount("CH-002", 3);
++        capture(QString("table-changes-%1").arg(size[0]));
++        // Bounded synthetic stress of the same native capsule, followed by a real model refresh.
++        badge("CH-002")->setProperty("count", 99999);
++        QTest::qWait(60);
++        check(number("CH-002")->property("text") == "99 999" && number("CH-002")->width() + 6 <= badge("CH-002")->width()
++              && badge("CH-002")->width() <= cell->width(), "99 999 synthetic count clipped");
++        capture(QString("table-changes-stress-%1").arg(size[0]));
++        badge("CH-002")->setProperty("count", 3);
++        QTest::qWait(60);
++        const auto headerPosition = header->mapToScene(QPointF());
++        const auto scrollSize = scroll->size();
++        clickCell("CH-002");
++        check(!header->isEnabled() && header->mapToScene(QPointF()) == headerPosition && scroll->size() == scrollSize,
++              "modal altered Changes underlay");
++        capture(QString("table-changes-modal-%1").arg(size[0]));
++        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, QPoint(100, 82));
++        QTest::qWait(160);
++        check(window->property("shownId").toString().isEmpty() && header->isEnabled(), "modal backdrop did not close");
++    }
++    auto *search = needItem(scene, "search");
++    search->setProperty("text", "Updated");
++    window->setProperty("dueFilter", 1);
++    QTest::qWait(120);
++    verifyCount("CH-004", 1);
++    press(needItem(scene, "sortDue"));
++    check(badge("CH-004")->parentItem()->mapToScene(QPointF()).x() == needItem(scene, "tableChangesHeader")->mapToScene(QPointF()).x(),
++          "sort changed Changes alignment");
++    press(needItem(scene, "sortDue"));
++    search->setProperty("text", "");
++    QTest::qWait(130);
++    rows->setProperty("currentIndex", 15);
++    rows->setProperty("contentY", 500);
++    QTest::qWait(120);
++    const double y = rows->property("contentY").toDouble();
++    edit("CH-016", "Initial", "External");
++    check(QTest::qWaitFor([&] { return workspace.taskChanges("CH-016").size() == 1; }, 5000), "scrolled event not detected");
++    qInfo() << "pre/post refresh view" << y << rows->property("contentY") << rows->property("currentIndex");
++    verifyCount("CH-016", 1);
++    check(rows->property("currentIndex") == 15 && qAbs(rows->property("contentY").toDouble() - y) < 1
++          && window->property("dueFilter") == 1, "external event moved viewport or selection");
++    clickCell("CH-016");
++    press(needItem(scene, "showChanges"));
++    check(workspace.taskChanges("CH-016").isEmpty(), "card disclosure did not read events");
++    act(window, "closeCard", "CH-016");
++    verifyCount("CH-016", 0);
++    check(rows->property("currentIndex") == 15 && qAbs(rows->property("contentY").toDouble() - y) < 1,
++          "individual read moved viewport or selection");
++    qInfo("PASS TX052 real 0/1/3 and completed counts, Board parity, passive row click/keyboard, external read/new events, viewport, sort, search and three D050 sizes; 99999 synthetic badge stress");
++}

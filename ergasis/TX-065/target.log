@@ -1,0 +1,10 @@
+qt.qpa.fonts: Populating font family aliases took 131 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS project counts, native Dock, checkpoints, completion, background errors and retry
+PASS project mark: duplicate names/IDs, identity, failure/cutoff, completion, restart, pinned menu and draft
+Same-backend fresh QSettings probe after permissions restored: QSettings::NoError
+PASS failed active removal without fallback, exact same-backend rollback
+
+PASS process restart preserves failed removal, retry succeeds on same backend
+
+PASS project removal fallback, failure rollback and restart
+PASS local merged writes, mirrored links, undo/redo and immediate deletion counts

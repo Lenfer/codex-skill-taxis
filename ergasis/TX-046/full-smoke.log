@@ -1,0 +1,17 @@
+PASS native mirrored links, cycle rejection, deletion refusal, confirmed ownership-safe deletion and journal recovery
+PASS split widths, project isolation, board/table/timeline, search, old YAML and files, tabs, field merge, review, and change sets
+PASS badge boundaries in both modes at 1 scale
+PASS board read in five lanes, search, split, mouse, history, new event and keyboard
+PASS board checkpoint across process restart and project isolation
+PASS project counts, native Dock, checkpoints, completion, background errors and retry
+PASS project mark: duplicate names/IDs, identity, failure/cutoff, completion, restart, pinned menu and draft
+PASS local merged writes, mirrored links, undo/redo and immediate deletion counts
+PASS board tags, counters, accessible names, statuses and both panel modes
+PASS compact board links, keyboard, mouse, deletion, scroll and both widths
+PASS screenshots 0
+PASS screenshots 1
+PASS screenshots 2
+PASS screenshots 3
+PASS screenshots 12
+PASS ordered copies, PNG validation, approval guard, 0/1/2/3/12 and history
+PASS TX-018 read-only, Markdown, references, tampering, discussion, return and approval

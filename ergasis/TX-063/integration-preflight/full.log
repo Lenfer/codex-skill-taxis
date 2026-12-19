@@ -1,0 +1,53 @@
+PASS native mirrored links, cycle rejection, deletion refusal, confirmed ownership-safe deletion and journal recovery
+PASS split widths, project isolation, board/table/timeline, search, old YAML and files, tabs, field merge, review, and change sets
+QUnifiedTimer::stopAnimationDriver: driver is not running
+PASS badge boundaries in both modes at 1 scale
+PASS board read in five lanes, search, split, mouse, history, new event and keyboard
+PASS board checkpoint across process restart and project isolation
+PASS project counts, native Dock, checkpoints, completion, background errors and retry
+PASS project mark: duplicate names/IDs, identity, failure/cutoff, completion, restart, pinned menu and draft
+PASS local merged writes, mirrored links, undo/redo and immediate deletion counts
+PASS board tags, counters, accessible names, statuses and both panel modes
+PASS compact board links, keyboard, mouse, deletion, scroll and both widths
+qt.qpa.fonts: Populating font family aliases took 188 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+"boardLane-backlog" expected "SC-007" -46 actual "SC-007" -46
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-backlog" expected "SC-007" -156 actual "SC-007" -156
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-007" -156 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-backlog" expected "SC-007" -100 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-007" -100 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-007" -100 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-008" -66 actual "SC-008" -66
+"boardLane-backlog" expected "SC-008" -66 actual "SC-008" -66
+"boardLane-backlog" expected "SC-009" -66 actual "SC-009" -66
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-036" -27 actual "SC-036" -27
+"boardLane-backlog" expected "SC-036" -27 actual "SC-036" -27
+"boardLane-backlog" expected "SC-036" -27 actual "SC-036" -27
+"boardLane-backlog" expected "SC-001" 0 actual "SC-001" 0
+"boardLane-in_progress" expected "SC-161" 0 actual "SC-161" 0
+"boardLane-in_progress" expected "SC-081" 0 actual "SC-081" 0
+PASS immediate selection snapshots manual position; hidden and visible empty lanes reset
+PASS board scroll independent columns, wheel, drawer and hidden lanes
+PASS screenshots 0
+QUnifiedTimer::stopAnimationDriver: driver is not running
+PASS screenshots 1
+QUnifiedTimer::stopAnimationDriver: driver is not running
+PASS screenshots 2
+QUnifiedTimer::stopAnimationDriver: driver is not running
+PASS screenshots 3
+QUnifiedTimer::stopAnimationDriver: driver is not running
+PASS screenshots 12
+QUnifiedTimer::stopAnimationDriver: driver is not running
+PASS ordered copies, PNG validation, approval guard, 0/1/2/3/12 and history
+PASS TX-018 read-only, Markdown, references, tampering, discussion, return and approval

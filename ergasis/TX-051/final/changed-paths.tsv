@@ -1,0 +1,15 @@
+A	design/ergasis-tx051.md
+A	design/ergasis-tx052.md
+A	design/ergasis-tx053.md
+A	docs/designs/ergasis-tx051.md
+A	docs/designs/ergasis-tx052.md
+A	docs/designs/ergasis-tx053.md
+M	src/ergasis/Main.qml
+M	src/ergasis/tests/desktop_smoke.cpp
+M	src/ergasis/tests/test_desktop.py
+A	src/ergasis/tests/test_workspace_changes_table.py
+A	src/ergasis/tests/test_workspace_headers.py
+A	src/ergasis/tests/test_workspace_table_read.py
+A	src/ergasis/tests/workspace_changes_table.hpp
+A	src/ergasis/tests/workspace_headers.hpp
+A	src/ergasis/tests/workspace_table_read.hpp

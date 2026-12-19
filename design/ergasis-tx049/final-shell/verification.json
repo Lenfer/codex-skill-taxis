@@ -1,0 +1,879 @@
+{
+  "date": "2026-12-18",
+  "driver": "BrowserOS Neo MCP",
+  "url": "file:///private/tmp/tx049-astradesign/final-shell/index.html?frame=wide-hover",
+  "action": "show(frame), measure SVG and capture @2x. drag_at from TX-049 card on each control frame. Read main[data-preview-result] after release. Check Workspace-tabs and open-editor placement.",
+  "metricsFields": [
+    "frame",
+    "cssWidth",
+    "cssHeight",
+    "viewportWidth",
+    "viewportHeight",
+    "targetOutlineBounds",
+    "editorContentBounds",
+    "tile49Bounds",
+    "temporaryPanel",
+    "cursor",
+    "preview",
+    "fontStatus",
+    "plannedBaseline"
+  ],
+  "rectNotes": "Bounds are [x,y,width,height], before stroke expansion or parent clipping. For visible editor size see tabChecks.",
+  "metrics": [
+    [
+      "wide-control",
+      1440,
+      900,
+      1020,
+      746,
+      null,
+      null,
+      [
+        264.5,
+        136.5,
+        221,
+        153
+      ],
+      null,
+      null,
+      null,
+      "loaded",
+      "116"
+    ],
+    [
+      "wide-hover",
+      1440,
+      900,
+      1020,
+      746,
+      [
+        493,
+        125,
+        232,
+        755
+      ],
+      null,
+      [
+        264.5,
+        136.5,
+        221,
+        153
+      ],
+      null,
+      [
+        510,
+        206,
+        32,
+        32
+      ],
+      [
+        553.5,
+        238.5,
+        183,
+        61
+      ],
+      "loaded",
+      "116"
+    ],
+    [
+      "wide-invalid",
+      1440,
+      900,
+      1020,
+      746,
+      [
+        492.5,
+        124.5,
+        233,
+        756
+      ],
+      null,
+      [
+        264.5,
+        136.5,
+        221,
+        153
+      ],
+      null,
+      [
+        767,
+        337,
+        28,
+        40
+      ],
+      [
+        800.5,
+        358.5,
+        183,
+        61
+      ],
+      "loaded",
+      "116"
+    ],
+    [
+      "wide-occupied",
+      1440,
+      900,
+      1020,
+      746,
+      [
+        493,
+        125,
+        232,
+        755
+      ],
+      null,
+      [
+        264.5,
+        136.5,
+        221,
+        153
+      ],
+      null,
+      [
+        510,
+        483,
+        32,
+        32
+      ],
+      [
+        553.5,
+        515.5,
+        183,
+        61
+      ],
+      "loaded",
+      "116"
+    ],
+    [
+      "split-control",
+      1360,
+      850,
+      1020,
+      746,
+      null,
+      [
+        660,
+        32,
+        700,
+        818
+      ],
+      [
+        264.5,
+        164.5,
+        183,
+        153
+      ],
+      null,
+      null,
+      null,
+      "loaded",
+      null
+    ],
+    [
+      "split-eligible",
+      1360,
+      850,
+      1020,
+      746,
+      [
+        454.5,
+        152.5,
+        195,
+        678
+      ],
+      [
+        660,
+        32,
+        700,
+        818
+      ],
+      [
+        264.5,
+        164.5,
+        183,
+        153
+      ],
+      null,
+      [
+        322,
+        209,
+        32,
+        32
+      ],
+      [
+        365.5,
+        241.5,
+        183,
+        61
+      ],
+      "loaded",
+      "144"
+    ],
+    [
+      "split-412",
+      1360,
+      850,
+      1020,
+      746,
+      [
+        455,
+        153,
+        194,
+        677
+      ],
+      [
+        660,
+        32,
+        700,
+        818
+      ],
+      [
+        264.5,
+        164.5,
+        183,
+        153
+      ],
+      null,
+      [
+        472,
+        336,
+        32,
+        32
+      ],
+      [
+        515.5,
+        368.5,
+        183,
+        61
+      ],
+      "loaded",
+      "144"
+    ],
+    [
+      "split-occupied",
+      1360,
+      850,
+      1020,
+      746,
+      [
+        455,
+        153,
+        194,
+        677
+      ],
+      [
+        660,
+        32,
+        700,
+        818
+      ],
+      [
+        264.5,
+        164.5,
+        183,
+        153
+      ],
+      null,
+      [
+        472,
+        511,
+        32,
+        32
+      ],
+      [
+        515.5,
+        543.5,
+        183,
+        61
+      ],
+      "loaded",
+      "144"
+    ],
+    [
+      "narrow-control",
+      1024,
+      850,
+      1020,
+      746,
+      null,
+      [
+        432,
+        32,
+        592,
+        818
+      ],
+      [
+        220.5,
+        262.5,
+        195,
+        153
+      ],
+      null,
+      null,
+      null,
+      "loaded",
+      null
+    ],
+    [
+      "narrow-eligible",
+      1024,
+      850,
+      1020,
+      746,
+      [
+        422.5,
+        250.5,
+        207,
+        580
+      ],
+      [
+        432,
+        32,
+        592,
+        818
+      ],
+      [
+        220.5,
+        262.5,
+        195,
+        153
+      ],
+      [
+        416,
+        214,
+        224,
+        636
+      ],
+      [
+        278,
+        307,
+        32,
+        32
+      ],
+      [
+        321.5,
+        339.5,
+        183,
+        61
+      ],
+      "loaded",
+      "242"
+    ],
+    [
+      "narrow-228",
+      1024,
+      850,
+      1020,
+      746,
+      [
+        423,
+        251,
+        206,
+        579
+      ],
+      [
+        432,
+        32,
+        592,
+        818
+      ],
+      [
+        220.5,
+        262.5,
+        195,
+        153
+      ],
+      [
+        416,
+        214,
+        224,
+        636
+      ],
+      [
+        440,
+        434,
+        32,
+        32
+      ],
+      [
+        483.5,
+        466.5,
+        183,
+        61
+      ],
+      "loaded",
+      "242"
+    ],
+    [
+      "narrow-occupied",
+      1024,
+      850,
+      1020,
+      746,
+      [
+        423,
+        251,
+        206,
+        579
+      ],
+      [
+        432,
+        32,
+        592,
+        818
+      ],
+      [
+        220.5,
+        262.5,
+        195,
+        153
+      ],
+      [
+        416,
+        214,
+        224,
+        636
+      ],
+      [
+        440,
+        609,
+        32,
+        32
+      ],
+      [
+        483.5,
+        641.5,
+        183,
+        61
+      ],
+      "loaded",
+      "242"
+    ],
+    [
+      "minimum-control",
+      810,
+      550,
+      1020,
+      746,
+      null,
+      null,
+      [
+        220.5,
+        136.5,
+        182,
+        153
+      ],
+      null,
+      null,
+      null,
+      "loaded",
+      "116"
+    ],
+    [
+      "minimum-hover",
+      810,
+      550,
+      1020,
+      746,
+      [
+        410,
+        125,
+        193,
+        405
+      ],
+      null,
+      [
+        220.5,
+        136.5,
+        182,
+        153
+      ],
+      null,
+      [
+        427,
+        308,
+        32,
+        32
+      ],
+      [
+        470.5,
+        340.5,
+        183,
+        61
+      ],
+      "loaded",
+      "116"
+    ],
+    [
+      "minimum-invalid",
+      810,
+      550,
+      1020,
+      746,
+      [
+        409.5,
+        124.5,
+        194,
+        406
+      ],
+      null,
+      [
+        220.5,
+        136.5,
+        182,
+        153
+      ],
+      null,
+      [
+        645,
+        337,
+        28,
+        40
+      ],
+      [
+        438.5,
+        358.5,
+        183,
+        61
+      ],
+      "loaded",
+      "116"
+    ],
+    [
+      "minimum-open",
+      810,
+      550,
+      1020,
+      746,
+      null,
+      [
+        190,
+        32,
+        620,
+        668
+      ],
+      [
+        220.5,
+        136.5,
+        182,
+        153
+      ],
+      null,
+      null,
+      null,
+      "loaded",
+      "116"
+    ]
+  ],
+  "tabChecksFields": [
+    "frame",
+    "sidebarWidth",
+    "iconAndLabelMetrics",
+    "visibleEditorRect"
+  ],
+  "tabChecks": [
+    [
+      "wide-hover",
+      248,
+      [
+        {
+          "alignment": -0.41015625,
+          "gap": 8,
+          "leftMargin": 23,
+          "name": "Board",
+          "rightMargin": 23.8203125
+        },
+        {
+          "alignment": -0.31640625,
+          "gap": 8,
+          "leftMargin": 24,
+          "name": "Table",
+          "rightMargin": 24.6328125
+        }
+      ],
+      null
+    ],
+    [
+      "split-412",
+      248,
+      [
+        {
+          "alignment": -0.41015625,
+          "gap": 8,
+          "leftMargin": 23,
+          "name": "Board",
+          "rightMargin": 23.8203125
+        },
+        {
+          "alignment": -0.31640625,
+          "gap": 8,
+          "leftMargin": 24,
+          "name": "Table",
+          "rightMargin": 24.6328125
+        }
+      ],
+      [
+        660,
+        32,
+        700,
+        818
+      ]
+    ],
+    [
+      "narrow-228",
+      204,
+      [
+        {
+          "alignment": -0.41015625,
+          "gap": 8,
+          "leftMargin": 23,
+          "name": "Board",
+          "rightMargin": 23.8203125
+        },
+        {
+          "alignment": -0.31640625,
+          "gap": 8,
+          "leftMargin": 24,
+          "name": "Table",
+          "rightMargin": 24.6328125
+        }
+      ],
+      [
+        432,
+        32,
+        592,
+        818
+      ]
+    ],
+    [
+      "minimum-hover",
+      204,
+      [
+        {
+          "alignment": -0.41015625,
+          "gap": 8,
+          "leftMargin": 23,
+          "name": "Board",
+          "rightMargin": 23.8203125
+        },
+        {
+          "alignment": -0.31640625,
+          "gap": 8,
+          "leftMargin": 24,
+          "name": "Table",
+          "rightMargin": 24.6328125
+        }
+      ],
+      null
+    ],
+    [
+      "minimum-open",
+      204,
+      [
+        {
+          "alignment": -0.41015625,
+          "gap": 8,
+          "leftMargin": 23,
+          "name": "Board",
+          "rightMargin": 23.8203125
+        },
+        {
+          "alignment": -0.31640625,
+          "gap": 8,
+          "leftMargin": 24,
+          "name": "Table",
+          "rightMargin": 24.6328125
+        }
+      ],
+      [
+        190,
+        32,
+        620,
+        518
+      ]
+    ]
+  ],
+  "gestures": [
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 203,
+      "endX": 596,
+      "endY": 357,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 203,
+      "endX": 610,
+      "endY": 109,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 203,
+      "endX": 805,
+      "endY": 335,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 203,
+      "endX": 488,
+      "endY": 338,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 203,
+      "endX": 398,
+      "endY": 470,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "wide-control",
+      "startX": 320,
+      "startY": 203,
+      "endX": 347,
+      "endY": 16,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "split-control",
+      "startX": 290,
+      "startY": 218,
+      "endX": 483,
+      "endY": 358,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "split-control",
+      "startX": 290,
+      "startY": 218,
+      "endX": 687,
+      "endY": 383,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "split-control",
+      "startX": 290,
+      "startY": 218,
+      "endX": 457,
+      "endY": 95,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "narrow-control",
+      "startX": 265,
+      "startY": 306,
+      "endX": 484,
+      "endY": 363,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "narrow-control",
+      "startX": 265,
+      "startY": 306,
+      "endX": 482,
+      "endY": 240,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "narrow-control",
+      "startX": 265,
+      "startY": 306,
+      "endX": 419,
+      "endY": 353,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "narrow-control",
+      "startX": 265,
+      "startY": 306,
+      "endX": 650,
+      "endY": 323,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "narrow-control",
+      "startX": 265,
+      "startY": 306,
+      "endX": 330,
+      "endY": 166,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "minimum-control",
+      "startX": 265,
+      "startY": 206,
+      "endX": 444,
+      "endY": 332,
+      "want": "planned",
+      "actual": "planned",
+      "ok": true
+    },
+    {
+      "frame": "minimum-control",
+      "startX": 265,
+      "startY": 206,
+      "endX": 680,
+      "endY": 332,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "minimum-control",
+      "startX": 265,
+      "startY": 206,
+      "endX": 551,
+      "endY": 537,
+      "want": "cancelled",
+      "actual": "cancelled",
+      "ok": true
+    },
+    {
+      "frame": "minimum-open",
+      "startX": 265,
+      "startY": 206,
+      "endX": 444,
+      "endY": 332,
+      "want": "none",
+      "actual": "none",
+      "ok": true
+    }
+  ]
+}

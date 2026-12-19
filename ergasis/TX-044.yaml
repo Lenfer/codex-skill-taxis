@@ -6,7 +6,7 @@ tags:
 id: TX-044
 caption: Сохранять прокрутку каждого столбца при выборе карточки
 description: "## Как воспроизвести\nНа доске с большим количеством карточек прокрутить несколько столбцов на разную глубину. Выбрать карточку в нижней части одного из списков.\n\nПо наблюдению владельца, список возвращается к началу. Чтобы продолжить работу, приходится снова прокручивать его вниз.\n\n## Критерии приёмки\n- При выборе карточки ни один столбец не прокручивается автоматически. Каждый сохраняет свою позицию независимо.\n- Проверить первое открытие боковой панели, выбор другой карточки и закрытие панели. Временно скрытые столбцы при возвращении сохраняют своё место.\n- Если ширина столбцов и высота карточек изменились, сохранить верхнюю видимую карточку и её смещение в пределах доступной прокрутки.\n- После ручной прокрутки сохранять последнюю позицию каждого столбца. Повторить проверку на длинных списках в середине и у конца доски."
-status: planned
+status: completed
 meta:
   history:
     - actor: ИИ
@@ -16,3 +16,63 @@ meta:
       action: status_changed
       at: 2026-12-17T08:51:02Z
       detail: Planned
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-066 · TX-044
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:05:20Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:05:20Z
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T16:06:10Z
+      detail: TX-049 · TX-044
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-18T16:38:42Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-18T16:58:18Z
+      detail: Владелец принял TX-044 в чате. Коммит 4652ea5 слит в TX-066 c839ea6. На точном SHA повторно PASS app/CLI/smoke, scroll, board-read/restart, links, tiles и полный desktop smoke.
+links:
+  parent: TX-066
+  blocks:
+    - TX-049
+git:
+  branch: codex/bug/TX-044
+comments:
+  - id: a62f0b9a-7508-4407-8662-321f7fd17478
+    actor: ИИ
+    at: 2026-12-18T16:05:20Z
+    body: Ветка codex/bug/TX-044 от codex/feature/TX-066. TX-049 последует после проверки прокрутки.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Исправлено независимое сохранение прокрутки Board при выборе карточки, скрытии и возврате колонок, изменении размера, активном ручном вводе, изменениях данных, поиске и смене проекта. Сохраняется ID верхней видимой карточки и допустимое смещение; падение на прежнем коде воспроизведено. Независимые Goldfish спецификации и итогового кода LGTM. Собраны app, CLI, smoke; нативный scroll test, board-read/restart, links-preview, tiles и общий desktop smoke PASS. Рабочая ветка codex/bug/TX-044, слияние в codex/feature/TX-066. Девять файлов зафиксированы точным приложенным патчем. Ограничения: тест Qt offscreen на macOS, физический тачпад и другие ОС отдельно не проверялись. Полностью пройден более тяжёлый вариант второго проекта; сохранённый runner уменьшил его до 15 совпадающих ID.\n\n![Полная доска](screenshot:1)\n\n![Открыта карточка](screenshot:2)\n\n![Возврат](screenshot:3)"
+    requested_by: ИИ
+    requested_at: 2026-12-18T16:38:42Z
+    files:
+      ergasis/TX-044/review.patch: 80e1e0aab966f7f35eb3ff97695a411942c41e2e634e85d1b37fedc4b7fe1397
+      ergasis/TX-044/result.md: 4c75fe5692d1b82201da06169f9f9fdc252b30a8a1778e152fc19e83e4ea34a7
+      ergasis/TX-044/goldfish.md: cf93f6756920d520af69ba12a9ba97e11e1437c01a61bd78beeb0297ea3d2b2a
+      ergasis/TX-044/native-test.log: 5b05e0ff572ed37ef6ba62623a0cc7d22db2f953aacd3fa52846e91fffef2ce6
+      ergasis/TX-044/TX-044-round-1-1.png: 7311e0b61f67b19d885f4b946ee21765c46277c87fcb94bfd757ba5d8f2c66c2
+      ergasis/TX-044/TX-044-round-1-2.png: f51bf6df5e1323cf5c20d5a873b48e1ffcddd9587e1a08f47c9c07338e1c2fcb
+      ergasis/TX-044/TX-044-round-1-3.png: 35553e319fe3f66cd552d70c7a924ef539b0f4c388fdef572965070d661a8eea
+    screenshots:
+      - path: ergasis/TX-044/TX-044-round-1-1.png
+        caption: Полная доска
+      - path: ergasis/TX-044/TX-044-round-1-2.png
+        caption: Открыта карточка
+      - path: ergasis/TX-044/TX-044-round-1-3.png
+        caption: Возврат
+    report_format: markdown-v1
+    report_sha256: a2e8738f449cb2588c55f91554d1843fa6f9d561f9e82f309e3888c5d6c3d045
+    decision_by: Владелец
+    decision_at: 2026-12-18T16:58:18Z
+    note: Владелец принял TX-044 в чате. Коммит 4652ea5 слит в TX-066 c839ea6. На точном SHA повторно PASS app/CLI/smoke, scroll, board-read/restart, links, tiles и полный desktop smoke.

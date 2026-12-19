@@ -219,6 +219,25 @@ Task taskFrom(const QString &path, const QByteArray &bytes)
             values(data["tags"]), digest(bytes), data, QString::fromUtf8(bytes)};
 }
 
+void notifyTaskWrites(const Project &writer, const Project &before, const QList<Change> &changes)
+{
+    if (!writer.localWriteObserver)
+        return;
+    for (const auto &change : changes) {
+        for (const auto &task : before.tasks) {
+            if (task.relativePath != change.path || change.guard)
+                continue;
+            if (change.after) {
+                const auto after = taskFrom(change.path, *change.after);
+                writer.localWriteObserver(task, &after);
+            } else {
+                writer.localWriteObserver(task, nullptr);
+            }
+            break;
+        }
+    }
+}
+
 } // namespace
 
 QString value(const YAML::Node &node)
@@ -424,6 +443,8 @@ Task Project::saveUnlocked(const Task &before, YAML::Node updated, bool legacyTy
         if (const auto error = taskTypeError(after.data); !error.isEmpty())
             fail(error);
     writeAtomically(path, bytes);
+    if (localWriteObserver)
+        localWriteObserver(before, &after);
     return after;
 }
 
@@ -820,12 +841,25 @@ void Project::syncIndex(const QMap<QString, QString> &missing) const
 
 Task Project::changeStatus(const Task &before, const QString &target, const QString &branch, const QString &actor) const
 {
+    return changeStatusChecked(before, target, branch, actor, false);
+}
+
+Task Project::planBacklog(const Task &before) const
+{
+    return changeStatusChecked(before, "planned", {}, "Владелец", true);
+}
+
+Task Project::changeStatusChecked(const Task &before, const QString &target, const QString &branch,
+                                  const QString &actor, bool boardPlanning) const
+{
     const auto journal = transactionPath(root);
     QLockFile lock(journal + ".lock");
     takeLock(lock);
     recover(root, journal);
     const auto fresh = loadUnlocked(root.absolutePath());
     const auto &task = confirmedTask(fresh, before.id, before.revision);
+    if (boardPlanning && fresh.visibleStatus(task) != "backlog")
+        fail("Only a visible Backlog task can be planned from the board.");
     if (target == task.status)
         return task;
     const bool planning = task.status == "backlog" || task.status == "planned";
@@ -1119,6 +1153,8 @@ Task Project::requestReview(const Task &before, const QString &summary, const QS
     const auto after = taskFrom(task.relativePath, bytes);
     copies.append({task.relativePath, task.revision, bytes});
     transact(root, journal, copies);
+    if (localWriteObserver)
+        localWriteObserver(task, &after);
     return after;
 }
 
@@ -1230,7 +1266,16 @@ void Project::editRelation(const QString &id, const QByteArray &revision, const 
     } else {
         fail("Unknown link operation.");
     }
-    transact(root, journal, relationChanges(fresh, modified, "relations_changed", id + " · " + other, actor), receipt);
+    const auto changes = relationChanges(fresh, modified, "relations_changed", id + " · " + other, actor);
+    try {
+        transact(root, journal, changes, receipt);
+    } catch (...) {
+        // A published receipt represents a durable local transaction, even if recovery must finish it.
+        if (receipt && receipt->published)
+            notifyTaskWrites(*this, fresh, changes);
+        throw;
+    }
+    notifyTaskWrites(*this, fresh, changes);
 }
 
 TaskDeletion Project::planDeletion(const QString &id, const QByteArray &revision) const
@@ -1267,6 +1312,7 @@ void Project::deleteTask(const QString &id, const QByteArray &revision, const QS
     if (confirmation.isEmpty() || operation.preview.token != confirmation)
         fail("The deletion plan changed. Review it and confirm again.");
     transact(root, journal, operation.changes);
+    notifyTaskWrites(*this, fresh, operation.changes);
 }
 
 QByteArray Project::reviewImage(const YAML::Node &review, const QString &path) const

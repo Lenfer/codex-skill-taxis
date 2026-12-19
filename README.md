@@ -69,7 +69,7 @@ YAML
 
 Open the scratch project in a fresh Codex chat and give it this task.
 
-> $project-structure Check which temporary exports we can remove. Create a task on the Field Notes board. Save a cleanup report, explain what still uses each file and tell me what you couldn't check. Leave every file in place. Do not commit, merge or push, even after approval. Send the report to Ergasis for review and give me the card ID and report path.
+> $project-structure Check now which temporary exports we can remove. Create a task on the Field Notes board. Save a cleanup report, explain what still uses each file and tell me what you couldn't check. Leave every file in place. Do not commit, merge or push, even after approval. Send the report to Ergasis for review and give me the card ID and report path.
 
 An example reply for this board would be:
 
@@ -122,7 +122,7 @@ The local Codex configuration selected Astra (`gpt-6.3-astra`, medium reasoning)
 
 ## Ergasis task board
 
-A question stays in chat. Give Codex a task and it looks for an existing card before creating one. If you'd prefer to work without a card, say so. You can also accept a particular result in chat. Codex records your decision on the board once it verifies the version.
+A question stays in chat. Give Codex a task and it looks for an existing card before creating one. It shows you the card ID and asks whether to start now or leave it for later, unless you already specified when to start. A Planned card waits for the owner’s decision. Goal, the work branch and implementation begin only at the authorized time. If you'd prefer to work without a card, say so. You can also accept a particular result in chat. Codex records your decision on the board once it verifies the version.
 
 When you have a choice to make, [LPlan](src/project-structure/references/planning.md) brings it back to the chat. Should teachers be able to download the logbook without signing in? You can expand the reasoning behind a recommendation with the optional Visualize plugin or read the same choices in plain text. Reply in chat. Agreeing to a plan leaves the finished work open for review.
 
@@ -201,13 +201,13 @@ cmake --build src/ergasis/_dist --config Release
 cmake --install src/ergasis/_dist --config Release --prefix src/ergasis/_dist/package
 ```
 
-The installed macOS bundle is at `src/ergasis/_dist/package/ergasis.app`. To build a Debian 13 package, configure with `-DERGASIS_DEPLOY_QT=OFF`, build and run `cpack --config src/ergasis/_dist/CPackConfig.cmake -G DEB -B src/ergasis/_dist/package`.
+The installed macOS bundle is at `src/ergasis/_dist/package/Ergazis.app`. To build a Debian 13 package, configure with `-DERGASIS_DEPLOY_QT=OFF`, build and run `cpack --config src/ergasis/_dist/CPackConfig.cmake -G DEB -B src/ergasis/_dist/package`.
 
 The [pre-commit hook](src/ergasis/hooks/pre-commit) checks the staged snapshot. Run it manually with `python3 src/ergasis/hooks/pre-commit`. Put `ergasis-cli` on `PATH` or set `ERGASIS_CLI` to its absolute path. CI checks the committed project and runs the [CLI integration tests](src/ergasis/test_cli.py).
 
 ### Branches and releases
 
-Give each task its own branch named `codex/<type>/<ID>`, such as `codex/bug/TX-042`. Branch from `dev` or the immediate parent branch. If the owner asks to work without a card, use a short name in place of the ID and record both branches in the report.
+Once the owner authorizes execution, give each task its own branch named `codex/<type>/<ID>`, such as `codex/bug/TX-042`. Branch from `dev` or the immediate parent branch. If the owner asks to work without a card, use a short name in place of the ID and record both branches in the report.
 
 Once the owner accepts the final version, merge it back into the immediate parent, subject to any explicit restrictions. The parent needs its own acceptance before you merge it into its base. Push only when authorized.
 

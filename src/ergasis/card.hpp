@@ -69,6 +69,7 @@ public:
 signals:
     void changed();
     void committed();
+    void localWrite(const Task &before, const Task *after);
     void reloadRequested();
     void removed();
 

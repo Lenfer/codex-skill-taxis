@@ -1,0 +1,2 @@
+qt.qpa.fonts: Populating font family aliases took 88 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS combined same-ID project switch cancels held drag; project mark does not affect selected unread; active removal clears planning notice and preserves files

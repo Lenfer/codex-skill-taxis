@@ -1,0 +1,844 @@
+{
+  "task": "TX-059",
+  "branch": "codex/task/TX-059",
+  "head": "7bb75b712573bb182222d6554b0bbdb5056c6c49",
+  "stats": {
+    "total": 135,
+    "modified": 2,
+    "added": 133,
+    "bytes": 9510714,
+    "byType": {
+      ".md": 7,
+      ".svg": 44,
+      ".py": 5,
+      ".html": 1,
+      ".json": 17,
+      ".png": 60,
+      ".txt": 1
+    },
+    "links": 89,
+    "verifiedRefs": 41,
+    "svg": 42,
+    "html": true,
+    "check": true,
+    "reverseCheck": true,
+    "patchRoundtripFiles": 135
+  },
+  "patch": {
+    "file": "TX-059.patch",
+    "bytes": 10569266,
+    "sha256": "ed2b3fd1d7e9686655ad011e8a7980a79a74d9015ed4400c204f6d4af92970d4"
+  },
+  "files": [
+    {
+      "path": "design/README.md",
+      "status": "M",
+      "size": 68881,
+      "sha256": "a030bb2b4fbb400185a835b0e761198867253c1a82fe4b50678ae2e942a48fc2"
+    },
+    {
+      "path": "design/assets/ergasis/tab-board.svg",
+      "status": "A",
+      "size": 457,
+      "sha256": "880aa294a59949aea7b700327c2e4bf22690a5db276ccdec108ac295f5e425b7"
+    },
+    {
+      "path": "design/assets/ergasis/tab-table.svg",
+      "status": "A",
+      "size": 341,
+      "sha256": "61cf7219c22081cc7398f765fb41a0d69ab8c53d06fee8c9ba57e41222088fec"
+    },
+    {
+      "path": "design/ergasis-tx059/README.md",
+      "status": "A",
+      "size": 7755,
+      "sha256": "188063dc135f5ab2866dd330ecf83ff7dc74e8ec3e8b5872f5a524c2c8c31824"
+    },
+    {
+      "path": "design/ergasis-tx059/content.py",
+      "status": "A",
+      "size": 5972,
+      "sha256": "acfca49629678068134d25db9a5ade4f51c8fb24195d66c684e88ee031621e1d"
+    },
+    {
+      "path": "design/ergasis-tx059/detail.py",
+      "status": "A",
+      "size": 5069,
+      "sha256": "c81f86b9891c69888a6361ad0e2110c81dda07f16d01e84e2bf0598168bd7ba6"
+    },
+    {
+      "path": "design/ergasis-tx059/generate.py",
+      "status": "A",
+      "size": 5148,
+      "sha256": "0cfb23afc55bdc413af21571d274442d9ec06cafa3ec882bc20a5d12e90e6055"
+    },
+    {
+      "path": "design/ergasis-tx059/geometry.py",
+      "status": "A",
+      "size": 11057,
+      "sha256": "2dbf0695e3752f17f376936dc8fa1aea0b448be42803b2e61b52a93ccd2c4ed3"
+    },
+    {
+      "path": "design/ergasis-tx059/index.html",
+      "status": "A",
+      "size": 1510735,
+      "sha256": "dfee561f4aee2806f91f4233a61da7baf351da1d74216a3bea7c9a44e198e992"
+    },
+    {
+      "path": "design/ergasis-tx059/manifest.json",
+      "status": "A",
+      "size": 20101,
+      "sha256": "f5f8e151fad1295767d67135aeb6b80ca44090025fc7a74b343b8c72b7c0f300"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/board-1360-open.png",
+      "status": "A",
+      "size": 105992,
+      "sha256": "f0634a1f05d61fa3eef4b660e1b0d175aad361453e62b484121c0e911e21c4f2"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/board-810-open.png",
+      "status": "A",
+      "size": 58358,
+      "sha256": "29a0f3fb09e3da15eb9fae099c164e46615fb403e68e18386f16814eefa7bfb3"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/components.json",
+      "status": "A",
+      "size": 5849,
+      "sha256": "1dd2bdafb58f7b704069aaf94db19d1905ba436b98d77bf23aee3384cb9f3124"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/due-menu.png",
+      "status": "A",
+      "size": 66005,
+      "sha256": "be890377f33cbd8660d894b65c5e41b5e7947ca6901d955f7c72806a42cd81b0"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/native-text-primary.json",
+      "status": "A",
+      "size": 15311,
+      "sha256": "32964aef674ead902cf714c8f1aefbe72b456362e99df4594e04ddb94a4acaea"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/native-text-states.json",
+      "status": "A",
+      "size": 33265,
+      "sha256": "1da31d58e912de14e42f4413fe5a3d4216bb926cdb0bad0e5594fe930c28b23b"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/penpot.json",
+      "status": "A",
+      "size": 47695,
+      "sha256": "451726bc4193e4218dda37aa13f3580e5ca8b418a4c2d66356572842cebc51b0"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/pin-menu.png",
+      "status": "A",
+      "size": 73755,
+      "sha256": "a71a7ea6a39ce357f4b66219ea6d6008101d23ce59a016e4aea6406d38ec4001"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/protocol.md",
+      "status": "A",
+      "size": 8553,
+      "sha256": "1785494ab679531911e22b6be004de2b4a709e4ada98dfadc5f857ba97f0eadd"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/readback-primary.json",
+      "status": "A",
+      "size": 21167,
+      "sha256": "ddc97d2a54f7cd24f1c3600c4a8eefd61b8c89b3fbed4a180e1007023b17b41d"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/readback-states.json",
+      "status": "A",
+      "size": 49125,
+      "sha256": "d94d80d1b9f4e64f7f432f9a443db6c7def11bcca9bc010839fbc13c136c564c"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/search-table.png",
+      "status": "A",
+      "size": 58406,
+      "sha256": "4a9e64846ba0f7cbb695d27acb0707bcb7b1703bf45a70b2757cd25dd6800bf1"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/snapshot.json",
+      "status": "A",
+      "size": 12613,
+      "sha256": "af0d3cff717873a253c330f3fe28448cb14ab6e1e65703459c938e02d3776f32"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/stress-1024.png",
+      "status": "A",
+      "size": 115180,
+      "sha256": "91bbbb278a009734fd1bf26ed2944677ddd06f9834331bde1f0675b7d6215802"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/stress-1360.png",
+      "status": "A",
+      "size": 145301,
+      "sha256": "0cc12a2dcbae4c023ba02fd3005365445871b98200a9842b8a16113cebb2bd28"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/stress-810.png",
+      "status": "A",
+      "size": 60500,
+      "sha256": "1513393dee0fe3e882472661a322b00f400236ca70bb60ae2a3cba6c6c6cfdca"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/tab-focus.png",
+      "status": "A",
+      "size": 70794,
+      "sha256": "a51539fe9f3a922a4a5650bd2f4f538c379bdaa09c1c468bfce6090f8f4763c8"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/table-1024-open.png",
+      "status": "A",
+      "size": 100338,
+      "sha256": "2a16a2dc820cb8e2f6a135efaef9b34bacb603449a76b31646652f79537479ae"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/text-checks.json",
+      "status": "A",
+      "size": 3396,
+      "sha256": "c2c44a96038d62e411af239bbea7f1e41a6ab3abf683d59fab2df4f8eb5a7b41"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-final/verify.py",
+      "status": "A",
+      "size": 7319,
+      "sha256": "47255a99ab953d741bbe30517f777eff2d2f84f052e14cc2b231a42582a36aa7"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-kit/compact.png",
+      "status": "A",
+      "size": 87028,
+      "sha256": "3a2f790d35bd8b4ba15bdfefc815f1b1ab68362cd7b96fd7afb9dfedf901e24e"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-kit/drawers.png",
+      "status": "A",
+      "size": 102793,
+      "sha256": "0d14d35496ef8a0a775d52f7bab399acf69f90e815e72ac97770d0cb7129562a"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-kit/exports.json",
+      "status": "A",
+      "size": 644,
+      "sha256": "9ca62f24c247cf9c0ee9b586393724825f67e4501881a39fdd5af2514511839e"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-kit/headings.png",
+      "status": "A",
+      "size": 55121,
+      "sha256": "d95a313f55936f9a7f7d147a9c678eee8fbd0cc5f06003a683aea7fb2b151c9c"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-kit/penpot.json",
+      "status": "A",
+      "size": 27862,
+      "sha256": "06c16e104801ead305fb01991005d999138756e4bbaa977a6416bd5c2778acd9"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-kit/projects.png",
+      "status": "A",
+      "size": 46927,
+      "sha256": "68ee1e2a3059b376c4728dc0c3e7a84308dbd341132f5d03ead7bacc007fb49b"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-kit/protocol.md",
+      "status": "A",
+      "size": 13394,
+      "sha256": "ff75480947ec3edd969a5433cdcc8b2769a82e09aaa369a55cc3da6eb6530d30"
+    },
+    {
+      "path": "design/ergasis-tx059/penpot-kit/readback.json",
+      "status": "A",
+      "size": 80025,
+      "sha256": "5a85e8cb1cc0e499796b695fb781953836772b55551e7baca259a9688ec18c02"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/board-1024-closed.png",
+      "status": "A",
+      "size": 111802,
+      "sha256": "060078ec15192e9ef69824dcd9de6efe340b564426e870f4cfe2f7636267989d"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/board-1024-open.png",
+      "status": "A",
+      "size": 173067,
+      "sha256": "a9976643064820b7ecabd12a183157dc7f2c0761e926d7568c5bc9089de263cd"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/board-1360-closed.png",
+      "status": "A",
+      "size": 122655,
+      "sha256": "cc33d5674a4fa3aed1bb1ed61d09c4634c08a6080c68710acea5ff1da27d2182"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/board-1360-open-tabs.png",
+      "status": "A",
+      "size": 2990,
+      "sha256": "9703b24bb80696d9cd12452cbb215c7989f6be3baab4dd487077b0f7fe16e816"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/board-1360-open.png",
+      "status": "A",
+      "size": 190600,
+      "sha256": "42a37c8cf74a529e76139c1d5f5029a3225f6b41e156e409519bfa8891c939d7"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/board-810-closed.png",
+      "status": "A",
+      "size": 96105,
+      "sha256": "8138d99a896010488527384307cc90a9ab4b7bfe5a8767fce7d8d736248ce3f0"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/board-810-open.png",
+      "status": "A",
+      "size": 102999,
+      "sha256": "a36e46b9a8f1429a0ae2733c64d1e2ae5dbe5c640fd7ddc96ea52b9423cdc9df"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/due-desc.png",
+      "status": "A",
+      "size": 111002,
+      "sha256": "4507b9f5578c8334c64ea7a9da0c5a30d30d8c71dc6f313488c7cbf3a6ab40ae"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/due-menu.png",
+      "status": "A",
+      "size": 113034,
+      "sha256": "8413c6cb76d9943fad4fff13ebeab6b1cee1239db1742aff83941de289991df8"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/due-none.png",
+      "status": "A",
+      "size": 70899,
+      "sha256": "73a84da053ff08636c3fe225f32e61712b48a301f2d62a0ba4de438579eba0a2"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/empty.png",
+      "status": "A",
+      "size": 58916,
+      "sha256": "6bab13889285bfba1f46c969f3d58bf28b8f2ced2e93ff388cbfd4a2f8a2ee36"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/expand.png",
+      "status": "A",
+      "size": 146145,
+      "sha256": "f50a819fccbf2d5f259fd51bcf50201f753105b8f2083600c5c5b55db4a735ad"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/load-1024.png",
+      "status": "A",
+      "size": 217564,
+      "sha256": "f5456ecd7209a0df4c0f12b774c9f1a894c3ba3704936b6952eb388a80545e2a"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/load-1360.png",
+      "status": "A",
+      "size": 236426,
+      "sha256": "67119628f682495d0d3287b5fa5d65c0890692f3f70a81dbfa9df0df17e7060b"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/load-810.png",
+      "status": "A",
+      "size": 120578,
+      "sha256": "0f9b2088b47136b6d16df64bf3d9921af0c28a495b34d5c7026650b18008affd"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/narrow-overlay-focus.png",
+      "status": "A",
+      "size": 103660,
+      "sha256": "68e142524e28305988eb4aa6867ca62c0cc4f019e83dc081b6ce9890f70c644e"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/narrow-return.png",
+      "status": "A",
+      "size": 103833,
+      "sha256": "70696ab6b4d331fdc5c7e8c780d6acc81b435890a24cc19bea92218a68649722"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/narrow-scroll.png",
+      "status": "A",
+      "size": 115647,
+      "sha256": "cb740f395d13af60dd714a40da68c3dba6604816c3cefe487c3e8dc926d4b307"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/ordinary-b.png",
+      "status": "A",
+      "size": 208771,
+      "sha256": "7745a816853b25dfca127f414e164abf6aa1f7fbb3eed42eb456cc2071cf02a3"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/ordinary-c.png",
+      "status": "A",
+      "size": 167387,
+      "sha256": "13d7a20618d363253edbf13350e06e966b702372d077d19d71453e69a7a073d6"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/pin-menu.png",
+      "status": "A",
+      "size": 127574,
+      "sha256": "ce24d5946fd7059dd99b72bf17cdd37b962f827419da15b932e64ee0b7f11562"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/project-reset.png",
+      "status": "A",
+      "size": 72724,
+      "sha256": "612b20f79ed3157117009e88bfa4c16ded2ceb2d98d85e0768e36c1910abe37b"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/query-1024.png",
+      "status": "A",
+      "size": 60372,
+      "sha256": "e9c603216234333005d0556ecab98e91ee1dca6f007f6a57246148e008ad73c1"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/query-1360.png",
+      "status": "A",
+      "size": 64264,
+      "sha256": "0fd9752799b26d82b49aa46a93c2c3446878ff2ab420a681ade5224a12c2dc55"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/query-810.png",
+      "status": "A",
+      "size": 56655,
+      "sha256": "e091314f947dd0c5fe736499b84d9b57942bb5ca04e7260b1d1b442eeed868cb"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/search-board.png",
+      "status": "A",
+      "size": 87270,
+      "sha256": "4c1debd4c42d1b8f9a796661bf8f9396967d0e841133bd0f0a953e191aa92d93"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/search-none.png",
+      "status": "A",
+      "size": 61061,
+      "sha256": "d8a15214cf2e15e0dcb0d2622b8f8da9fcc37893a06e086cd9e1f3c5afee6a21"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/search-table.png",
+      "status": "A",
+      "size": 99682,
+      "sha256": "cdf2dfb2b4d8038492be336612ca8e852b909c21381cb8ec896be4d1682ecaa0"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/single-1024.png",
+      "status": "A",
+      "size": 62923,
+      "sha256": "0fc9117f0cef99883e905902d0b872070e0b495717251d3be05d446e5422472e"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/single-1360.png",
+      "status": "A",
+      "size": 65514,
+      "sha256": "b8cf963e0805c77b10ac13df736f180c69bfa53405ece8027c95cd4b982dac9a"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/single-810.png",
+      "status": "A",
+      "size": 59080,
+      "sha256": "9c5e78e5aa3843f67c94e554e9a9fa0a6fee006c528c65f5844eb96d4036b89e"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/stress-1024.png",
+      "status": "A",
+      "size": 205286,
+      "sha256": "9c6834cbdcc96fa446ae8c43d0fa5da118f508204ffd33ee5ece23af42ad93c7"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/stress-1360.png",
+      "status": "A",
+      "size": 257951,
+      "sha256": "a04db64ec71b7ac667ea66c8a402216375426e415f37987867d2e74f25d6fa72"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/stress-810.png",
+      "status": "A",
+      "size": 107930,
+      "sha256": "6522806ef54d7799712ebdee1f6383fe9275f3146d68dbba111f52da50e32cab"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/tab-focus-tabs.png",
+      "status": "A",
+      "size": 3081,
+      "sha256": "183d085603df6e1e3e536237941a44192c3b9a4b66351a439a003c105aa16acb"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/tab-focus.png",
+      "status": "A",
+      "size": 123085,
+      "sha256": "bdd762d9ab635d366d2a21c2edb775620e1516d9cf88326cacad79e53ea6d59a"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/tab-hover-tabs.png",
+      "status": "A",
+      "size": 3035,
+      "sha256": "63dea788a7a3c28458083f21a1bac651c7762d26cf1e1fbcce428041f7b13c25"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/tab-hover.png",
+      "status": "A",
+      "size": 110956,
+      "sha256": "5d7e85d83465d6acbc0308596a65a7bfcac27691be101dd9cb4db73e88845d1a"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/table-1024-closed.png",
+      "status": "A",
+      "size": 107719,
+      "sha256": "587709a32866b225afe60df67dd5ce3d7568ef582794dac0ecd360bd2cec52d9"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/table-1024-open.png",
+      "status": "A",
+      "size": 181369,
+      "sha256": "8a9716532e67ae2e087903723d9a259f254471164861e766c6bef3f2bb7e834d"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/table-1360-closed.png",
+      "status": "A",
+      "size": 110929,
+      "sha256": "83d932e1019e8358dfcf9c856438c5d68831a52264fe178d31c46ebb4ec74cd9"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/table-1360-open.png",
+      "status": "A",
+      "size": 207174,
+      "sha256": "b8fdeea748f7ca5e30e412a6213a93fd69ccef6fc13d016def7e15276132b72c"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/table-810-closed.png",
+      "status": "A",
+      "size": 103357,
+      "sha256": "00677107ff547aecb0f295b2a2370f1719b117e376cf6c02a9c322d83b477437"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/table-810-open-tabs.png",
+      "status": "A",
+      "size": 3016,
+      "sha256": "df69b1847805c88c0a8606ddaafc74e0ea1564f83a59cff2aaf351f1ad5a082d"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/table-810-open.png",
+      "status": "A",
+      "size": 103137,
+      "sha256": "9997a8facf81da95664ecec8b4aff3bb00a1e88cc832bc6850d6f614e97b8f99"
+    },
+    {
+      "path": "design/ergasis-tx059/previews/task-menu.png",
+      "status": "A",
+      "size": 194429,
+      "sha256": "0aea448d651990b01f23db88576fc9c54e9866f2a539f69a799ccc8cb5701f12"
+    },
+    {
+      "path": "design/ergasis-tx059/reports/before-tabs.json",
+      "status": "A",
+      "size": 3769,
+      "sha256": "361c8752b4aaf4ecb9401e8b6bcdc7e4bb53fd95e7e7008a3f33f66105345111"
+    },
+    {
+      "path": "design/ergasis-tx059/reports/goldfish-v3.md",
+      "status": "A",
+      "size": 5803,
+      "sha256": "ca2bbbe23b8cf7d7d537a0c096c355d1c2dbd6ac0d0794ca1354cb75a6a49c1f"
+    },
+    {
+      "path": "design/ergasis-tx059/reports/neo-bounds.json",
+      "status": "A",
+      "size": 26778,
+      "sha256": "2a748989ce280b7dd567e4469acc48c45911e193674c0c548157ce65b3c5cd5a"
+    },
+    {
+      "path": "design/ergasis-tx059/reports/neo-tabs-108.json",
+      "status": "A",
+      "size": 24843,
+      "sha256": "cf81db0498ac82d0386e234eb3b088ddf9b34f3c9fb078fc89df09ae6b5ffb62"
+    },
+    {
+      "path": "design/ergasis-tx059/reports/neo-tabs.json",
+      "status": "A",
+      "size": 24842,
+      "sha256": "0c6e4d209e894368a2f8ca26c561f8a0f2d34728e4ffc87ede57fc829e317c28"
+    },
+    {
+      "path": "design/ergasis-tx059/reports/tabs-verified.json",
+      "status": "A",
+      "size": 9859,
+      "sha256": "ea60fec48fbe50a752c7d80c2ab20845dc71ac2a49159a4d017de8a569fe899c"
+    },
+    {
+      "path": "design/ergasis-tx059/review.md",
+      "status": "A",
+      "size": 12326,
+      "sha256": "ef13a1fbad15889481d9678b4e8f9c7c9c4b98726900d4802e66bfaa4e3fa522"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/board-1024-closed.svg",
+      "status": "A",
+      "size": 24208,
+      "sha256": "9a285168be039130409a38c3592aef79229c02dff6438291215ab1661372ee83"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/board-1024-open.svg",
+      "status": "A",
+      "size": 25395,
+      "sha256": "a7d6df0f1b1667b84aebe3f0b4fd656f508a8cb5dece7065e214b5fe2b0d1bd0"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/board-1360-closed.svg",
+      "status": "A",
+      "size": 25918,
+      "sha256": "dc9c9b022ad855c2a597763c16e5f19c633c8db1a0b02e6a5234ed34ef997c30"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/board-1360-open.svg",
+      "status": "A",
+      "size": 27394,
+      "sha256": "eabe7815f3e7675dce829a6658f60ce2a1e824d2d346784286bd2b81de4c2bee"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/board-810-closed.svg",
+      "status": "A",
+      "size": 22215,
+      "sha256": "41bdc2b1c29edeaa20084b58c56274d1051c5d52695a5c24f14ef2f4ee43c647"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/board-810-open.svg",
+      "status": "A",
+      "size": 28281,
+      "sha256": "1779bf50ade28dc7766f79450d55997f36e3b5675428a910227f9d271fd843e9"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/due-desc.svg",
+      "status": "A",
+      "size": 19434,
+      "sha256": "c5f0dfa351e0d5d9f28ad988f1faae07fe1c28ea662ddc558158e75d6c1b8155"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/due-menu.svg",
+      "status": "A",
+      "size": 20173,
+      "sha256": "7316a05099d198963ab05c68b55b81aab8a4fb9e8fb9beb89c11dc37ddf7bb2d"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/due-none.svg",
+      "status": "A",
+      "size": 15442,
+      "sha256": "887948365dc0a2ab0b5c1d90db03abf81c8d9c834b82d6be453dd2c6030e3705"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/empty.svg",
+      "status": "A",
+      "size": 12957,
+      "sha256": "0ece78bb4e33ec05448daa01b9faad2c35a890ea9f47e5326a4d0e5bc50378fa"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/expand.svg",
+      "status": "A",
+      "size": 20961,
+      "sha256": "29c87ebd32a7791a4dd8bcc2f0bc7b152cf35459f54fec93c3ce83924ee45565"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/load-1024.svg",
+      "status": "A",
+      "size": 43798,
+      "sha256": "21ea587394da85570dda9a3fbee62a1a739dc56a731b933f4103a492d1d1af6d"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/load-1360.svg",
+      "status": "A",
+      "size": 49583,
+      "sha256": "b4ef7b230aa3b543eb55acacc56b50d5680ebb41dd69daa0f28f2fce39cc2841"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/load-810.svg",
+      "status": "A",
+      "size": 29406,
+      "sha256": "1552154f54a3d39a3684c3ee740c0f0b91d56c0813b3d94f0339397d5d42adf4"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/narrow-overlay-focus.svg",
+      "status": "A",
+      "size": 28380,
+      "sha256": "8dc22012a86c418c1627a9a0b9d4e3f09a8c4e6f3775350eed4320b50a9ab41e"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/narrow-return.svg",
+      "status": "A",
+      "size": 19398,
+      "sha256": "b6a0e8fbc995e420f1ca2cc8a071b4c413165c34688c33f196f81931991bf228"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/narrow-scroll.svg",
+      "status": "A",
+      "size": 28950,
+      "sha256": "a51780e9d454b6536a0247f9f16ac821e8e265c30bf823635cc4187376647770"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/ordinary-b.svg",
+      "status": "A",
+      "size": 30623,
+      "sha256": "2f648f1e4561866c72740443deba2e02f2a5d1e87ff517ceb84b14518e17951a"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/ordinary-c.svg",
+      "status": "A",
+      "size": 27590,
+      "sha256": "a69a39a67f882ca71a853b416ce0f54acf20d9da6eabdc864a6f2d2c81e906d7"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/pin-menu.svg",
+      "status": "A",
+      "size": 26925,
+      "sha256": "2f37d07efc807aa43038c6de900b78ea774bbc981824bf30e36507f94ace3be8"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/project-reset.svg",
+      "status": "A",
+      "size": 15517,
+      "sha256": "7ff178dfbd22022d9c327ff77a9b15fc580fae96c576f35ca59c484c1bfca5c7"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/query-1024.svg",
+      "status": "A",
+      "size": 14086,
+      "sha256": "0510a2e810a34b86b06a81ef2735db74cd74daded126e2e3e795e460e66f47d8"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/query-1360.svg",
+      "status": "A",
+      "size": 14098,
+      "sha256": "498daa410956b026083ff72db432ed85218c297a05af157eda142ded2891fd25"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/query-810.svg",
+      "status": "A",
+      "size": 14083,
+      "sha256": "6a5165b07e639af3946fb382e5d10de2a3a150af94418d1ee3ca637da236e73a"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/search-board.svg",
+      "status": "A",
+      "size": 14474,
+      "sha256": "92d826a1027a6089917889fbf1de39589b673b1b72f6f9d4e2d361a16e0cd73a"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/search-none.svg",
+      "status": "A",
+      "size": 14063,
+      "sha256": "7c95895e45f85d43ff5da88f0ceef597d43a3bee57dc46b10ed2ab2cccb6747a"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/search-table.svg",
+      "status": "A",
+      "size": 17640,
+      "sha256": "d102779edf79b7ff0b3e15465f51cf004f66e8932cb0dd6f6fd4bc16c90416b0"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/single-1024.svg",
+      "status": "A",
+      "size": 14712,
+      "sha256": "13236fa4dba82fc52607697114e3bead8099c4f4202c2506c8ff082837ffd7ca"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/single-1360.svg",
+      "status": "A",
+      "size": 14727,
+      "sha256": "8b8f305039800ed31e5540145948eb4ec344027c0fad3ba626e9077115d784e3"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/single-810.svg",
+      "status": "A",
+      "size": 14709,
+      "sha256": "3068cefed3e37db343e374ec1444805b4cd98e93220f84d9720e6db2f46423af"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/stress-1024.svg",
+      "status": "A",
+      "size": 30635,
+      "sha256": "d91f66bad28c1f343bb44e4cfe1358bd16aa390e4976165533a073e6d8c21da0"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/stress-1360.svg",
+      "status": "A",
+      "size": 38324,
+      "sha256": "fdef4f0abf86974d0636bd232f146741a38bdb4ac906282587b2968b2ac1eac8"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/stress-810.svg",
+      "status": "A",
+      "size": 39168,
+      "sha256": "e8bf10ca2172cc0f57a8b2a144267b14bed14eb9a001117bbe216e6582aeb80c"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/tab-focus.svg",
+      "status": "A",
+      "size": 26017,
+      "sha256": "bf5835667957d0433983dc4ba3603a60e597f377d93f0fb6d0fbb8d8518a8e59"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/tab-hover.svg",
+      "status": "A",
+      "size": 19502,
+      "sha256": "dcab13546b601edabd55f660fae4aa6836324ca8962e77236659683910292f3a"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/table-1024-closed.svg",
+      "status": "A",
+      "size": 19401,
+      "sha256": "345b43ecb791df40006eb89bc648d5621403d98bf3c61b6d209b69395780d41b"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/table-1024-open.svg",
+      "status": "A",
+      "size": 29113,
+      "sha256": "1ab5dad9ea547956eea6962e6f9e0fcdcb62c9020cee2216b738d57c7a8736fc"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/table-1360-closed.svg",
+      "status": "A",
+      "size": 19434,
+      "sha256": "6d1bfb375d3790551798e3bb0ba19e9cfb47fd09ddd0010d3b5ffae426980dcc"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/table-1360-open.svg",
+      "status": "A",
+      "size": 28707,
+      "sha256": "97e731bfff42f59883ccc762959c2a4348251d63001cbfc7a2ff7010070e125a"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/table-810-closed.svg",
+      "status": "A",
+      "size": 19398,
+      "sha256": "0f7f9a6d52c98bc0b2a42ed452138e83b37315f288096c6840fec0b093ff70f7"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/table-810-open.svg",
+      "status": "A",
+      "size": 28911,
+      "sha256": "7af839db48a2fdf1140608ed2e56d771231db2a64fee7dc31f13a5d036ba6db0"
+    },
+    {
+      "path": "design/ergasis-tx059/screens/task-menu.svg",
+      "status": "A",
+      "size": 27910,
+      "sha256": "378c15d383e8f3f65de603461c56ce5d4e23eea5b87a63392bb76e5f68ca8feb"
+    },
+    {
+      "path": "design/ergasis-tx059/states.txt",
+      "status": "A",
+      "size": 701,
+      "sha256": "4d32d57ef96c954fa008882f972ccf9852e360c2b0f10db645819dd62686e516"
+    },
+    {
+      "path": "docs/designs/ergasis.md",
+      "status": "M",
+      "size": 78248,
+      "sha256": "baff6b0752c9217a9dcac1aa506377814a1d90a63e37257fa94e96708daaeb0d"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+PASS native mirrored links, cycle rejection, deletion refusal, confirmed ownership-safe deletion and journal recovery
+PASS split widths, project isolation, board/table/timeline, search, old YAML and files, tabs, field merge, review, and change sets
+PASS badge boundaries in both modes at 1 scale
+PASS board read in five lanes, search, split, mouse, history, new event and keyboard
+PASS board checkpoint across process restart and project isolation
+PASS project counts, native Dock, checkpoints, completion, background errors and retry
+PASS project mark: duplicate names/IDs, identity, failure/cutoff, completion, restart, pinned menu and draft
+PASS local merged writes, mirrored links, undo/redo and immediate deletion counts
+FAIL counter overlap or clipping
+Traceback (most recent call last):
+  File "/Users/lenfer/.codex/worktrees/tx065/codex-skill-taxis/src/ergasis/tests/test_desktop.py", line 350, in <module>
+    links_preview(binary, scratch / "links", captures)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/lenfer/.codex/worktrees/tx065/codex-skill-taxis/src/ergasis/tests/test_desktop.py", line 302, in links_preview
+    subprocess.run([str(binary), str(sample), str(captures), "--links-preview"],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   env=env, check=True, timeout=90)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/private/tmp/tx046-parent-verification/build/ergasis-smoke', '/private/var/folders/6t/vc5_l1hd1dx5x3wzjx4cyphm0000gn/T/ergasis-desktop-test-ostd8bqe/links', '/private/tmp/tx046-parent-verification/shots-full-retry', '--links-preview']' returned non-zero exit status 1.

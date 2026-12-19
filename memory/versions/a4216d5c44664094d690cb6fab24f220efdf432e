@@ -1,0 +1,73 @@
+type: feature
+tags:
+  - Эргазис
+  - UI
+  - Таблица
+id: TX-052
+caption: Показывать непрочитанные изменения в столбце Changes таблицы
+description: "Сейчас у строки таблицы есть индикатор непрочитанного без собственного заголовка. Выделить для него столбец Changes. Показывать количество непрочитанных событий задачи по тем же данным, что на карточке Board. При нуле оставить ячейку пустой. Не дублировать индикатор у названия задачи. Changes не зависит от статуса In Review.\n\nПроверить строки без изменений, с одним и несколькими событиями. Значения выровнены под заголовком, обновляются после появления и прочтения событий, совпадают с Board при переключении представлений. Клик по строке по-прежнему открывает задачу."
+status: in_review
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-17T09:00:47Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-17T09:00:51Z
+      detail: Planned
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-051 · TX-052
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T20:24:03Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T23:42:26Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T23:42:26Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-18T23:53:16Z
+      detail: 1
+links:
+  parent: TX-051
+comments:
+  - id: 66a70ad8-7ecd-4e9e-acee-9d6473c2b100
+    actor: Владелец
+    at: 2026-12-18T20:24:03Z
+    body: "Концепция визуальных дополнений TX-051–053 принята: одинаковые шапки, Changes, Mark all as read, адаптация 412/228. Перенести в Penpot после общей оболочки TX-059, итоговая дизайн-приёмка и приёмка реализации отдельно."
+  - id: 9a593415-db82-4c61-b2df-b28ded50e187
+    actor: ИИ
+    at: 2026-12-18T23:42:26Z
+    body: Ветка от codex/feature/TX-051 7824ecb. Приняты Penpot TX-051–053 и D050, начинаю отдельный столбец Changes.
+git:
+  branch: codex/feature/TX-052
+reviews:
+  - round: 1
+    state: pending
+    summary: Отдельная колонка Changes, пусто при 0, числа и Board parity, сохранение индекса/прокрутки при обновлении, 810/1024/1360, exact native target/TX051/Board read PASS, Goldfish LGTM. TX050 shell native mismatch h840 vs requested850 reproduced baseline, offscreen PASS. 7 файлов codex/feature/TX-052 → TX-051.
+    requested_by: ИИ
+    requested_at: 2026-12-18T23:53:16Z
+    files:
+      ergasis/TX-052/result.md: e83c1bf9b00e56ae8007eaa102429a510e6efab716b68156cf0e1250b7358665
+      ergasis/TX-052/goldfish.md: ca3cde9df730f2e1556fc07a32ec65814603836fa170181627df937094cfce7b
+      ergasis/TX-052/files.sha256: 9c299e9053c368164d705769f89a7938f25a2da7ad12ce4f96400af3e38df562
+      ergasis/TX-052/candidate.patch: f686870a8f7b51c59e3e36b0a2b342ac8f54867be0e99cc39a626c5d19308780
+      ergasis/TX-052/tx052-native.log: f098549352b92710d909ffca086cf1408fe16d5cbb8ae1f185c2e227c03122b7
+      ergasis/TX-052/TX-052-round-1-1.png: 947d5e956302d67e0a58ca5c07ca0b6d2a0f4d831c67fdd2c853cbd4293f1f86
+      ergasis/TX-052/TX-052-round-1-2.png: a737c40722911ac56e8964bf5a472626a21328c88245f942a28cfd5bcd1998d9
+      ergasis/TX-052/TX-052-round-1-3.png: 0d4f6fab97a6486ee597aa36ecb106658f1bc1f39d5020f4b9669d78c1df3855
+    screenshots:
+      - path: ergasis/TX-052/TX-052-round-1-1.png
+        caption: Changes в широкой Table
+      - path: ergasis/TX-052/TX-052-round-1-2.png
+        caption: Changes в узкой Table
+      - path: ergasis/TX-052/TX-052-round-1-3.png
+        caption: Пятизначный счётчик
+    report_format: markdown-v1
+    report_sha256: 5d264ee54a3080da30b8bb8a14bffbb0ecbfe88b2958b569fe1178296c74be3b

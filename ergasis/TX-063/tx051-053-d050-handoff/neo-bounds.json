@@ -1,0 +1,370 @@
+[
+  {
+    "activeQuery": "#08-search-modal-1360",
+    "allHeights": true,
+    "backdrop": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "badges": [
+      888,
+      888,
+      888
+    ],
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "changesAxis": 888,
+    "due": [
+      1100.5,
+      46.5,
+      115,
+      27
+    ],
+    "editor": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "firstRow": [
+      264,
+      134,
+      1080,
+      46
+    ],
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "headerLabels": [
+      "Search",
+      "Results: 6",
+      "Due: With due",
+      "Open tasks 1"
+    ],
+    "hit": [
+      "backdrop",
+      "backdrop",
+      "modal",
+      "backdrop"
+    ],
+    "mark": null,
+    "name": "08-search-modal-1360",
+    "opacity": "0.54",
+    "open": [
+      1224.5,
+      46.5,
+      119,
+      27
+    ],
+    "overlaps": [],
+    "rows": 6,
+    "selected": [
+      264,
+      318,
+      1080,
+      46
+    ],
+    "table": [
+      264,
+      100,
+      1080,
+      727
+    ],
+    "texts": 91,
+    "viewport": [
+      1020,
+      746,
+      2
+    ],
+    "workspaceDisabled": true
+  },
+  {
+    "activeQuery": "#10-table-modal-1360",
+    "allHeights": true,
+    "backdrop": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "badges": [
+      888,
+      888,
+      888,
+      888,
+      888
+    ],
+    "canvas": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "changesAxis": 888,
+    "due": [
+      976.5,
+      46.5,
+      115,
+      27
+    ],
+    "editor": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "firstRow": [
+      264,
+      134,
+      1080,
+      46
+    ],
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "headerLabels": [
+      "Table",
+      "9 999 active",
+      "Due: All",
+      "Mark all as read",
+      "Open tasks 1"
+    ],
+    "hit": [
+      "backdrop",
+      "backdrop",
+      "modal",
+      "backdrop"
+    ],
+    "mark": [
+      1100.5,
+      46.5,
+      115,
+      27
+    ],
+    "name": "10-table-modal-1360",
+    "opacity": "0.54",
+    "open": [
+      1224.5,
+      46.5,
+      119,
+      27
+    ],
+    "overlaps": [],
+    "rows": 16,
+    "selected": [
+      264,
+      180,
+      1080,
+      46
+    ],
+    "table": [
+      264,
+      100,
+      1080,
+      727
+    ],
+    "texts": 135,
+    "viewport": [
+      1020,
+      746,
+      2
+    ],
+    "workspaceDisabled": true
+  },
+  {
+    "activeQuery": "#11-table-modal-1024",
+    "allHeights": true,
+    "backdrop": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "badges": [
+      668,
+      668,
+      668,
+      668,
+      668
+    ],
+    "canvas": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "changesAxis": 668,
+    "due": [
+      640.5,
+      46.5,
+      115,
+      27
+    ],
+    "editor": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "firstRow": [
+      220,
+      134,
+      788,
+      46
+    ],
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "headerLabels": [
+      "Table",
+      "9 999 active",
+      "Due: All",
+      "Mark all as read",
+      "Open tasks 1"
+    ],
+    "hit": [
+      "backdrop",
+      "backdrop",
+      "modal",
+      "modal"
+    ],
+    "mark": [
+      764.5,
+      46.5,
+      115,
+      27
+    ],
+    "name": "11-table-modal-1024",
+    "opacity": "0.54",
+    "open": [
+      888.5,
+      46.5,
+      119,
+      27
+    ],
+    "overlaps": [],
+    "rows": 16,
+    "selected": [
+      220,
+      180,
+      788,
+      46
+    ],
+    "table": [
+      220,
+      100,
+      788,
+      727
+    ],
+    "texts": 135,
+    "viewport": [
+      1020,
+      746,
+      2
+    ],
+    "workspaceDisabled": true
+  },
+  {
+    "activeQuery": "#12-table-modal-810",
+    "allHeights": true,
+    "backdrop": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "badges": [
+      541,
+      541,
+      541,
+      541,
+      541
+    ],
+    "canvas": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "changesAxis": 541,
+    "due": [
+      426.5,
+      46.5,
+      115,
+      27
+    ],
+    "editor": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "firstRow": [
+      220,
+      134,
+      574,
+      46
+    ],
+    "fonts": [
+      "loaded",
+      "loaded"
+    ],
+    "headerLabels": [
+      "Table",
+      "9 999 active",
+      "Due: All",
+      "Mark all as read",
+      "Open tasks 1"
+    ],
+    "hit": [
+      "backdrop",
+      "backdrop",
+      "modal",
+      "modal"
+    ],
+    "mark": [
+      550.5,
+      46.5,
+      115,
+      27
+    ],
+    "name": "12-table-modal-810",
+    "opacity": "0.54",
+    "open": [
+      674.5,
+      46.5,
+      119,
+      27
+    ],
+    "overlaps": [],
+    "rows": 9,
+    "selected": [
+      220,
+      180,
+      574,
+      46
+    ],
+    "table": [
+      220,
+      100,
+      574,
+      427
+    ],
+    "texts": 107,
+    "viewport": [
+      1020,
+      746,
+      2
+    ],
+    "workspaceDisabled": true
+  }
+]

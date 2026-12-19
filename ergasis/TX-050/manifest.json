@@ -1,0 +1,22 @@
+{
+  "task": "TX-050 (own implementation only)",
+  "branch": "codex/feature/TX-050",
+  "base": "cdd13b421921a69cab21943579c1fe6fb09b3104",
+  "total": 11,
+  "tracked": 7,
+  "added": 4,
+  "patchSha256": "560bf60a684c9b2ae038a2511cc9497891aa7ecf15c3aeb8e02667fbd1b0cc0e",
+  "files": [
+    "design/README.md",
+    "design/assets/ergasis/tab-board-active.svg",
+    "design/assets/ergasis/tab-table-active.svg",
+    "docs/designs/ergasis.md",
+    "src/ergasis/Card.qml",
+    "src/ergasis/Main.qml",
+    "src/ergasis/ergasis.qrc",
+    "src/ergasis/tests/desktop_smoke.cpp",
+    "src/ergasis/tests/test_desktop.py",
+    "src/ergasis/tests/test_workspace_shell.py",
+    "src/ergasis/tests/workspace_shell.hpp"
+  ]
+}

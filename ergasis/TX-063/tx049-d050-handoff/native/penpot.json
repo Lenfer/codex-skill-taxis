@@ -1,0 +1,974 @@
+{
+  "date": "2026-12-19 MSK",
+  "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+  "page": "7b415d39-2196-8089-8009-1e0de37fef67",
+  "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=7b415d39-2196-8089-8009-1e0de37fef67",
+  "name": "TX-049 · Planned drag · D050 · 9",
+  "revisionBefore": 372,
+  "revisionReopened": 376,
+  "newScreens": 9,
+  "existingScreens": 7,
+  "supersededForTX050Only": 9,
+  "directExports": 4,
+  "verification": {
+    "allTexts": 786,
+    "displayedTexts": 777,
+    "linkedInstances": 104,
+    "checks": 144,
+    "matchingReadbacks": true,
+    "priorRootSetsUnchanged": true,
+    "originalRootsByPage": {
+      "aa7e9159-ccb3-80f1-8009-1e000bfd9f21": 17,
+      "5aaf6a70-6328-807c-8009-1ddcd49004b1": 18,
+      "d70e983d-3d82-803a-8009-1ddaab266f74": 18,
+      "aa4089db-8bf9-803a-8009-1e08c9d68f36": 37
+    },
+    "retainedFrameSignaturesMatched": 7,
+    "masterSignaturesMatched": 24,
+    "linksByPage": {
+      "5aaf6a70-6328-807c-8009-1ddcd49004b1": 81,
+      "aa7e9159-ccb3-80f1-8009-1e000bfd9f21": 9,
+      "d70e983d-3d82-803a-8009-1ddaab266f74": 8,
+      "aa4089db-8bf9-803a-8009-1e08c9d68f36": 6
+    }
+  },
+  "retained": {
+    "wide-control": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e00233a870f",
+      "name": "TX-049 · 01 · wide-control",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e00233a870f",
+      "width": 1440,
+      "height": 900,
+      "source": "wide-control.svg",
+      "sha256": "70bce4b89b192424af1bf195fb9fe0f8eb7271c52001ce3068c63e7b6e09ea11"
+    },
+    "wide-hover": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e002d311859",
+      "name": "TX-049 · 02 · wide-hover",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e002d311859",
+      "width": 1440,
+      "height": 900,
+      "source": "wide-hover.svg",
+      "sha256": "aa253db2c0b1ab450924e5b462db9a72e7a471308eda91e91fa568b0869b76b0"
+    },
+    "wide-invalid": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e003037fd10",
+      "name": "TX-049 · 03 · wide-invalid",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e003037fd10",
+      "width": 1440,
+      "height": 900,
+      "source": "wide-invalid.svg",
+      "sha256": "d0bc4b78399a660c584ee12d1b1d009126a584a563295c9bd3ee80db854d78b2"
+    },
+    "wide-occupied": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e003586bc0b",
+      "name": "TX-049 · 04 · wide-occupied",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e003586bc0b",
+      "width": 1440,
+      "height": 900,
+      "source": "wide-occupied.svg",
+      "sha256": "3fa569031bd3f95d81e43171e57ffe5ed3bbf9d8b9f97d0185cacd3293bb08b2"
+    },
+    "minimum-control": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e007d5929a8",
+      "name": "TX-049 · 13 · minimum-control",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e007d5929a8",
+      "width": 810,
+      "height": 550,
+      "source": "minimum-control.svg",
+      "sha256": "56eeeddb8fbe475e6d6c1984b5df018de12b20ce0d77442c73a1546cb0f378d2"
+    },
+    "minimum-hover": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e008a472509",
+      "name": "TX-049 · 14 · minimum-hover",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e008a472509",
+      "width": 810,
+      "height": 550,
+      "source": "minimum-hover.svg",
+      "sha256": "81d65f79e70046445577b151b8c69b13543d321fb9ad941630b6b0fde7c2c9f2"
+    },
+    "minimum-invalid": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e008f8aa3e0",
+      "name": "TX-049 · 15 · minimum-invalid",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e008f8aa3e0",
+      "width": 810,
+      "height": 550,
+      "source": "minimum-invalid.svg",
+      "sha256": "aa8ee20bbb9c1fbfcc9f2be940493b8f920f14ef9152b06119289652f8303102"
+    }
+  },
+  "revised": {
+    "board-1360-control": {
+      "id": "7b415d39-2196-8089-8009-1e0df1de13e7",
+      "name": "TX-049 · D050 · 01 · board-1360-control",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=7b415d39-2196-8089-8009-1e0de37fef67&selection=7b415d39-2196-8089-8009-1e0df1de13e7",
+      "width": 1360,
+      "height": 850,
+      "source": "board-1360-control.svg",
+      "sha256": "05f6c146281d595f76bc560657e33dead11d600a11017484803391b3de85055a",
+      "linkedInstances": 10,
+      "labels": 81,
+      "checks": {
+        "frame": true,
+        "text": true,
+        "components": true,
+        "workspace": true,
+        "source": true,
+        "target": true,
+        "outline": true,
+        "header": true,
+        "preview": true,
+        "cursor": true,
+        "backdrop": true,
+        "modal": true,
+        "toolbar": true,
+        "order": true,
+        "blocked": true,
+        "clean": true
+      },
+      "modal": null,
+      "scrim": null,
+      "planned": {
+        "label": "Planned",
+        "count": "0",
+        "layout": "wide",
+        "mode": "Rest",
+        "bounds": [
+          476,
+          104,
+          218,
+          727
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "nameColor": "#9dc6ff",
+        "countColor": "#b7b7b7",
+        "hidden": true,
+        "outline": [
+          0,
+          20,
+          218,
+          707
+        ],
+        "labelBounds": [
+          6,
+          -2,
+          88,
+          19
+        ],
+        "countBounds": [
+          168,
+          -1,
+          44,
+          18
+        ]
+      },
+      "components": [
+        "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+        "5aaf6a70-6328-807c-8009-1ddd4b12c291",
+        "5aaf6a70-6328-807c-8009-1ddd4e0e91be",
+        "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+        "5aaf6a70-6328-807c-8009-1ddd4e561918",
+        "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+        "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+        "aa7e9159-ccb3-80f1-8009-1e001943cf70"
+      ],
+      "export": {
+        "source": "board-1360-control.png",
+        "sha256": "a71a1775363e24b19f15479379b425d526276ee8bd080a51494e7cc4161423c3",
+        "neo_sha256": "316bdcf93f17a785fd45b2fcd657f4f705b51d953da7fe5d284ce1e867cf2ed7",
+        "max_rgb_delta_below_16_percent": 98.612,
+        "mean_abs_channel_delta": 0.822
+      }
+    },
+    "board-1360-hover": {
+      "id": "7b415d39-2196-8089-8009-1e0dfc635875",
+      "name": "TX-049 · D050 · 02 · board-1360-hover",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=7b415d39-2196-8089-8009-1e0de37fef67&selection=7b415d39-2196-8089-8009-1e0dfc635875",
+      "width": 1360,
+      "height": 850,
+      "source": "board-1360-hover.svg",
+      "sha256": "b04daa9a29cbd16c9821b8c783adf7468de8e645efa52c39f547588a7083e67f",
+      "linkedInstances": 12,
+      "labels": 83,
+      "checks": {
+        "frame": true,
+        "text": true,
+        "components": true,
+        "workspace": true,
+        "source": true,
+        "target": true,
+        "outline": true,
+        "header": true,
+        "preview": true,
+        "cursor": true,
+        "backdrop": true,
+        "modal": true,
+        "toolbar": true,
+        "order": true,
+        "blocked": true,
+        "clean": true
+      },
+      "modal": null,
+      "scrim": null,
+      "planned": {
+        "label": "Planned",
+        "count": "0",
+        "layout": "wide",
+        "mode": "Hover",
+        "bounds": [
+          476,
+          104,
+          218,
+          727
+        ],
+        "stroke": 2,
+        "color": "#7dd9d0",
+        "fill": "#161c1c",
+        "nameColor": "#7dd9d0",
+        "countColor": "#7dd9d0",
+        "hidden": false,
+        "outline": [
+          0,
+          20,
+          218,
+          707
+        ],
+        "labelBounds": [
+          6,
+          -2,
+          88,
+          19
+        ],
+        "countBounds": [
+          168,
+          -1,
+          44,
+          18
+        ]
+      },
+      "components": [
+        "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+        "5aaf6a70-6328-807c-8009-1ddd4b12c291",
+        "5aaf6a70-6328-807c-8009-1ddd4e0e91be",
+        "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+        "5aaf6a70-6328-807c-8009-1ddd4e561918",
+        "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+        "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+        "aa7e9159-ccb3-80f1-8009-1e0019538f71",
+        "d70e983d-3d82-803a-8009-1ddb031d040c",
+        "d70e983d-3d82-803a-8009-1ddb052a40b4"
+      ]
+    },
+    "board-1360-invalid": {
+      "id": "7b415d39-2196-8089-8009-1e0dff6ff9b5",
+      "name": "TX-049 · D050 · 03 · board-1360-invalid",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=7b415d39-2196-8089-8009-1e0de37fef67&selection=7b415d39-2196-8089-8009-1e0dff6ff9b5",
+      "width": 1360,
+      "height": 850,
+      "source": "board-1360-invalid.svg",
+      "sha256": "c7d908dccbcdfa7cd762331583834d071ec5512a0e0251bd337f2f045a6c7377",
+      "linkedInstances": 12,
+      "labels": 83,
+      "checks": {
+        "frame": true,
+        "text": true,
+        "components": true,
+        "workspace": true,
+        "source": true,
+        "target": true,
+        "outline": true,
+        "header": true,
+        "preview": true,
+        "cursor": true,
+        "backdrop": true,
+        "modal": true,
+        "toolbar": true,
+        "order": true,
+        "blocked": true,
+        "clean": true
+      },
+      "modal": null,
+      "scrim": null,
+      "planned": {
+        "label": "Planned",
+        "count": "0",
+        "layout": "wide",
+        "mode": "Eligible",
+        "bounds": [
+          476,
+          104,
+          218,
+          727
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "nameColor": "#7dd9d0",
+        "countColor": "#7dd9d0",
+        "hidden": false,
+        "outline": [
+          0,
+          20,
+          218,
+          707
+        ],
+        "labelBounds": [
+          6,
+          -2,
+          88,
+          19
+        ],
+        "countBounds": [
+          168,
+          -1,
+          44,
+          18
+        ]
+      },
+      "components": [
+        "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+        "5aaf6a70-6328-807c-8009-1ddd4b12c291",
+        "5aaf6a70-6328-807c-8009-1ddd4e0e91be",
+        "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+        "5aaf6a70-6328-807c-8009-1ddd4e561918",
+        "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+        "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+        "aa7e9159-ccb3-80f1-8009-1e001963a203",
+        "d70e983d-3d82-803a-8009-1ddb031d040c",
+        "d70e983d-3d82-803a-8009-1ddb055de5a0"
+      ]
+    },
+    "board-1360-modal": {
+      "id": "7b415d39-2196-8089-8009-1e0e04e735b2",
+      "name": "TX-049 · D050 · 04 · board-1360-modal",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=7b415d39-2196-8089-8009-1e0de37fef67&selection=7b415d39-2196-8089-8009-1e0e04e735b2",
+      "width": 1360,
+      "height": 850,
+      "source": "board-1360-modal.svg",
+      "sha256": "340f2ee7556a477e93bb4480cfcbde61ac42890596b4f9ba0bffb9b81d2bd06b",
+      "linkedInstances": 12,
+      "labels": 117,
+      "checks": {
+        "frame": true,
+        "text": true,
+        "components": true,
+        "workspace": true,
+        "source": true,
+        "target": true,
+        "outline": true,
+        "header": true,
+        "preview": true,
+        "cursor": true,
+        "backdrop": true,
+        "modal": true,
+        "toolbar": true,
+        "order": true,
+        "blocked": true,
+        "clean": true
+      },
+      "modal": [
+        694,
+        0,
+        666,
+        850
+      ],
+      "scrim": [
+        0,
+        0,
+        1360,
+        850
+      ],
+      "planned": {
+        "label": "Planned",
+        "count": "0",
+        "layout": "wide",
+        "mode": "Rest",
+        "bounds": [
+          476,
+          104,
+          218,
+          727
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "nameColor": "#9dc6ff",
+        "countColor": "#b7b7b7",
+        "hidden": true,
+        "outline": [
+          0,
+          20,
+          218,
+          707
+        ],
+        "labelBounds": [
+          6,
+          -2,
+          88,
+          19
+        ],
+        "countBounds": [
+          168,
+          -1,
+          44,
+          18
+        ]
+      },
+      "components": [
+        "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+        "5aaf6a70-6328-807c-8009-1ddd4b12c291",
+        "5aaf6a70-6328-807c-8009-1ddd4e0e91be",
+        "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+        "5aaf6a70-6328-807c-8009-1ddd4e561918",
+        "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+        "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+        "aa7e9159-ccb3-80f1-8009-1e001943cf70",
+        "aa4089db-8bf9-803a-8009-1e094359588b",
+        "aa4089db-8bf9-803a-8009-1e09449b007b"
+      ],
+      "export": {
+        "source": "board-1360-modal.png",
+        "sha256": "71dc97fa854fb5a651c3e2a0152f13aab25f3624251fc1dfeea71f0f7f017aca",
+        "neo_sha256": "cce54653c61c360362168cd0890659168a9c099d6ccf4a095e94f90a84a32898",
+        "max_rgb_delta_below_16_percent": 98.16,
+        "mean_abs_channel_delta": 1.004
+      }
+    },
+    "board-1024-control": {
+      "id": "7b415d39-2196-8089-8009-1e0e19c628ce",
+      "name": "TX-049 · D050 · 05 · board-1024-control",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=7b415d39-2196-8089-8009-1e0de37fef67&selection=7b415d39-2196-8089-8009-1e0e19c628ce",
+      "width": 1024,
+      "height": 850,
+      "source": "board-1024-control.svg",
+      "sha256": "a36c842c34a4f0c4efc72c61f978d7ad90ab30b3e110aecab1d970bd4cf8f1f4",
+      "linkedInstances": 10,
+      "labels": 72,
+      "checks": {
+        "frame": true,
+        "text": true,
+        "components": true,
+        "workspace": true,
+        "source": true,
+        "target": true,
+        "outline": true,
+        "header": true,
+        "preview": true,
+        "cursor": true,
+        "backdrop": true,
+        "modal": true,
+        "toolbar": true,
+        "order": true,
+        "blocked": true,
+        "clean": true
+      },
+      "modal": null,
+      "scrim": null,
+      "planned": {
+        "label": "Planned",
+        "count": "0",
+        "layout": "wide",
+        "mode": "Rest",
+        "bounds": [
+          414,
+          104,
+          200,
+          727
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "nameColor": "#9dc6ff",
+        "countColor": "#b7b7b7",
+        "hidden": true,
+        "outline": [
+          0,
+          20,
+          200,
+          707
+        ],
+        "labelBounds": [
+          6,
+          -2,
+          88,
+          19
+        ],
+        "countBounds": [
+          150,
+          -1,
+          44,
+          18
+        ]
+      },
+      "components": [
+        "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+        "5aaf6a70-6328-807c-8009-1ddd4b39b56a",
+        "5aaf6a70-6328-807c-8009-1ddd4ea8bdff",
+        "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+        "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+        "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+        "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+        "aa7e9159-ccb3-80f1-8009-1e001943cf70"
+      ]
+    },
+    "board-1024-hover": {
+      "id": "7b415d39-2196-8089-8009-1e0e1dc48515",
+      "name": "TX-049 · D050 · 06 · board-1024-hover",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=7b415d39-2196-8089-8009-1e0de37fef67&selection=7b415d39-2196-8089-8009-1e0e1dc48515",
+      "width": 1024,
+      "height": 850,
+      "source": "board-1024-hover.svg",
+      "sha256": "d4190756af218418507f28bac13252635132413c595229f056ecccafe190fcbd",
+      "linkedInstances": 12,
+      "labels": 74,
+      "checks": {
+        "frame": true,
+        "text": true,
+        "components": true,
+        "workspace": true,
+        "source": true,
+        "target": true,
+        "outline": true,
+        "header": true,
+        "preview": true,
+        "cursor": true,
+        "backdrop": true,
+        "modal": true,
+        "toolbar": true,
+        "order": true,
+        "blocked": true,
+        "clean": true
+      },
+      "modal": null,
+      "scrim": null,
+      "planned": {
+        "label": "Planned",
+        "count": "0",
+        "layout": "wide",
+        "mode": "Hover",
+        "bounds": [
+          414,
+          104,
+          200,
+          727
+        ],
+        "stroke": 2,
+        "color": "#7dd9d0",
+        "fill": "#161c1c",
+        "nameColor": "#7dd9d0",
+        "countColor": "#7dd9d0",
+        "hidden": false,
+        "outline": [
+          0,
+          20,
+          200,
+          707
+        ],
+        "labelBounds": [
+          6,
+          -2,
+          88,
+          19
+        ],
+        "countBounds": [
+          150,
+          -1,
+          44,
+          18
+        ]
+      },
+      "components": [
+        "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+        "5aaf6a70-6328-807c-8009-1ddd4b39b56a",
+        "5aaf6a70-6328-807c-8009-1ddd4ea8bdff",
+        "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+        "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+        "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+        "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+        "aa7e9159-ccb3-80f1-8009-1e0019538f71",
+        "d70e983d-3d82-803a-8009-1ddb031d040c",
+        "d70e983d-3d82-803a-8009-1ddb052a40b4"
+      ],
+      "export": {
+        "source": "board-1024-hover.png",
+        "sha256": "2b712ba457216bf3d2857db567f1ad25a0002d16840a99073399f9ac142827cd",
+        "neo_sha256": "a518fcd20fde4e3e42fa27b51b68cf42b318e19f70d2e69fb909523813e03abc",
+        "max_rgb_delta_below_16_percent": 97.9,
+        "mean_abs_channel_delta": 1.073
+      }
+    },
+    "board-1024-invalid": {
+      "id": "7b415d39-2196-8089-8009-1e0e23b7901c",
+      "name": "TX-049 · D050 · 07 · board-1024-invalid",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=7b415d39-2196-8089-8009-1e0de37fef67&selection=7b415d39-2196-8089-8009-1e0e23b7901c",
+      "width": 1024,
+      "height": 850,
+      "source": "board-1024-invalid.svg",
+      "sha256": "4c9e0e67abf4d092a01da8c0eb1e315409051695d02ec951be757aba4e53915c",
+      "linkedInstances": 12,
+      "labels": 74,
+      "checks": {
+        "frame": true,
+        "text": true,
+        "components": true,
+        "workspace": true,
+        "source": true,
+        "target": true,
+        "outline": true,
+        "header": true,
+        "preview": true,
+        "cursor": true,
+        "backdrop": true,
+        "modal": true,
+        "toolbar": true,
+        "order": true,
+        "blocked": true,
+        "clean": true
+      },
+      "modal": null,
+      "scrim": null,
+      "planned": {
+        "label": "Planned",
+        "count": "0",
+        "layout": "wide",
+        "mode": "Eligible",
+        "bounds": [
+          414,
+          104,
+          200,
+          727
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "nameColor": "#7dd9d0",
+        "countColor": "#7dd9d0",
+        "hidden": false,
+        "outline": [
+          0,
+          20,
+          200,
+          707
+        ],
+        "labelBounds": [
+          6,
+          -2,
+          88,
+          19
+        ],
+        "countBounds": [
+          150,
+          -1,
+          44,
+          18
+        ]
+      },
+      "components": [
+        "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+        "5aaf6a70-6328-807c-8009-1ddd4b39b56a",
+        "5aaf6a70-6328-807c-8009-1ddd4ea8bdff",
+        "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+        "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+        "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+        "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+        "aa7e9159-ccb3-80f1-8009-1e001963a203",
+        "d70e983d-3d82-803a-8009-1ddb031d040c",
+        "d70e983d-3d82-803a-8009-1ddb055de5a0"
+      ]
+    },
+    "board-1024-modal": {
+      "id": "7b415d39-2196-8089-8009-1e0e2ff074d4",
+      "name": "TX-049 · D050 · 08 · board-1024-modal",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=7b415d39-2196-8089-8009-1e0de37fef67&selection=7b415d39-2196-8089-8009-1e0e2ff074d4",
+      "width": 1024,
+      "height": 850,
+      "source": "board-1024-modal.svg",
+      "sha256": "42435923dcae691dbf4d60283d73de4d91e59523206bc1c4ea620d4512f681f1",
+      "linkedInstances": 12,
+      "labels": 108,
+      "checks": {
+        "frame": true,
+        "text": true,
+        "components": true,
+        "workspace": true,
+        "source": true,
+        "target": true,
+        "outline": true,
+        "header": true,
+        "preview": true,
+        "cursor": true,
+        "backdrop": true,
+        "modal": true,
+        "toolbar": true,
+        "order": true,
+        "blocked": true,
+        "clean": true
+      },
+      "modal": [
+        204,
+        0,
+        820,
+        850
+      ],
+      "scrim": [
+        0,
+        0,
+        1024,
+        850
+      ],
+      "planned": {
+        "label": "Planned",
+        "count": "0",
+        "layout": "wide",
+        "mode": "Rest",
+        "bounds": [
+          414,
+          104,
+          200,
+          727
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "nameColor": "#9dc6ff",
+        "countColor": "#b7b7b7",
+        "hidden": true,
+        "outline": [
+          0,
+          20,
+          200,
+          707
+        ],
+        "labelBounds": [
+          6,
+          -2,
+          88,
+          19
+        ],
+        "countBounds": [
+          150,
+          -1,
+          44,
+          18
+        ]
+      },
+      "components": [
+        "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+        "5aaf6a70-6328-807c-8009-1ddd4b39b56a",
+        "5aaf6a70-6328-807c-8009-1ddd4ea8bdff",
+        "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+        "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+        "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+        "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+        "aa7e9159-ccb3-80f1-8009-1e001943cf70",
+        "aa4089db-8bf9-803a-8009-1e094359588b",
+        "aa4089db-8bf9-803a-8009-1e0997ff0ae4"
+      ]
+    },
+    "board-810-modal": {
+      "id": "7b415d39-2196-8089-8009-1e0e35a73df7",
+      "name": "TX-049 · D050 · 09 · board-810-modal",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=7b415d39-2196-8089-8009-1e0de37fef67&selection=7b415d39-2196-8089-8009-1e0e35a73df7",
+      "width": 810,
+      "height": 550,
+      "source": "board-810-modal.svg",
+      "sha256": "91c7c0ae5643b25889785ffd984a769cda5ddc3968b415f204f4a69347712c5d",
+      "linkedInstances": 12,
+      "labels": 85,
+      "checks": {
+        "frame": true,
+        "text": true,
+        "components": true,
+        "workspace": true,
+        "source": true,
+        "target": true,
+        "outline": true,
+        "header": true,
+        "preview": true,
+        "cursor": true,
+        "backdrop": true,
+        "modal": true,
+        "toolbar": true,
+        "order": true,
+        "blocked": true,
+        "clean": true
+      },
+      "modal": [
+        204,
+        0,
+        606,
+        550
+      ],
+      "scrim": [
+        0,
+        0,
+        810,
+        550
+      ],
+      "planned": {
+        "label": "Planned",
+        "count": "0",
+        "layout": "minimum",
+        "mode": "Rest",
+        "bounds": [
+          409,
+          104,
+          195,
+          427
+        ],
+        "stroke": 1,
+        "color": "#4f847e",
+        "fill": null,
+        "nameColor": "#9dc6ff",
+        "countColor": "#b7b7b7",
+        "hidden": true,
+        "outline": [
+          0,
+          20,
+          195,
+          407
+        ],
+        "labelBounds": [
+          6,
+          -2,
+          88,
+          19
+        ],
+        "countBounds": [
+          145,
+          -1,
+          44,
+          18
+        ]
+      },
+      "components": [
+        "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+        "5aaf6a70-6328-807c-8009-1ddd4b39b56a",
+        "5aaf6a70-6328-807c-8009-1ddd4ea8bdff",
+        "5aaf6a70-6328-807c-8009-1ddd4ed136b0",
+        "5aaf6a70-6328-807c-8009-1ddd4efb73e7",
+        "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+        "5aaf6a70-6328-807c-8009-1ddd5a3f9c28",
+        "aa7e9159-ccb3-80f1-8009-1e0019b80d3d",
+        "aa4089db-8bf9-803a-8009-1e094359588b",
+        "aa4089db-8bf9-803a-8009-1e099c528c48"
+      ],
+      "export": {
+        "source": "board-810-modal.png",
+        "sha256": "fa7c785c6698967eaf48db7d6611ad170ee2bd2589a4e080b04d8110a899e9f3",
+        "neo_sha256": "a5bfee0134c0f864a56c7f2245a37a97cddd7f7ee7f0b897f382dd90bfd9268a",
+        "max_rgb_delta_below_16_percent": 96.839,
+        "mean_abs_channel_delta": 2.013
+      }
+    }
+  },
+  "superseded": {
+    "split-control": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e0041f0e265",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e0041f0e265",
+      "replacement_set": [
+        "board-1360-control",
+        "board-1360-hover",
+        "board-1360-invalid",
+        "board-1360-modal"
+      ]
+    },
+    "split-eligible": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e004549348b",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e004549348b",
+      "replacement_set": [
+        "board-1360-control",
+        "board-1360-hover",
+        "board-1360-invalid",
+        "board-1360-modal"
+      ]
+    },
+    "split-412": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e00493f72e2",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e00493f72e2",
+      "replacement_set": [
+        "board-1360-control",
+        "board-1360-hover",
+        "board-1360-invalid",
+        "board-1360-modal"
+      ]
+    },
+    "split-occupied": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e0052a62ec7",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e0052a62ec7",
+      "replacement_set": [
+        "board-1360-control",
+        "board-1360-hover",
+        "board-1360-invalid",
+        "board-1360-modal"
+      ]
+    },
+    "narrow-control": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e0057be0b75",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e0057be0b75",
+      "replacement_set": [
+        "board-1024-control",
+        "board-1024-hover",
+        "board-1024-invalid",
+        "board-1024-modal"
+      ]
+    },
+    "narrow-eligible": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e005dbffbf1",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e005dbffbf1",
+      "replacement_set": [
+        "board-1024-control",
+        "board-1024-hover",
+        "board-1024-invalid",
+        "board-1024-modal"
+      ]
+    },
+    "narrow-228": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e006b5e0e59",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e006b5e0e59",
+      "replacement_set": [
+        "board-1024-control",
+        "board-1024-hover",
+        "board-1024-invalid",
+        "board-1024-modal"
+      ]
+    },
+    "narrow-occupied": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e00720e599d",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e00720e599d",
+      "replacement_set": [
+        "board-1024-control",
+        "board-1024-hover",
+        "board-1024-invalid",
+        "board-1024-modal"
+      ]
+    },
+    "minimum-open": {
+      "id": "aa7e9159-ccb3-80f1-8009-1e0095f28958",
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1e000bfd9f21&selection=aa7e9159-ccb3-80f1-8009-1e0095f28958",
+      "replacement_set": [
+        "board-810-modal"
+      ]
+    }
+  }
+}

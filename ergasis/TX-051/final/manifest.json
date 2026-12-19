@@ -1,0 +1,24 @@
+{
+  "base": "3f265fe291ad73ea492c48ef92c1e3081b87c100",
+  "target": "e8d0f35f459e2f582c9c298208f7a1fed4f0a4c7",
+  "tree": "dd31b525ef1ec06097a1558669ee458f05ea51a8",
+  "total": 15,
+  "patch_sha256": "8ca66e3c11e9a92ad785213a4a6ec41f344910f89d7f95ba6dc1eb93023e5417",
+  "files": {
+    "design/ergasis-tx051.md": "4503921d5ec5edb8e501634a784a2e5964ef5153d21d2c86125953f986e98245",
+    "design/ergasis-tx052.md": "f9215ce506b94108c948f20b1ea2117270919279f71ea83a988d652c4d57b345",
+    "design/ergasis-tx053.md": "642c560ceb3f015cfca110e6a6bdd4cba585186fd884fe014043fe74358678c9",
+    "docs/designs/ergasis-tx051.md": "4537299e0ab3b9f0a14ae611b93c0e735f01fe9d806368cad68dc9d1b9bac68b",
+    "docs/designs/ergasis-tx052.md": "852f4ac614df02dabebdc847069f8e9dc3396b463ebf069a1d684fb16984270b",
+    "docs/designs/ergasis-tx053.md": "b4c48e4721a4c06d7edcc022b2679f30e7d675ef7ce1a5766a415c32824bdfd0",
+    "src/ergasis/Main.qml": "6eadd886e8dd56286c15685707a50527a12a922679a47a0365bffcb212b56d4c",
+    "src/ergasis/tests/desktop_smoke.cpp": "b90d55f0083c86ef78206a1dd07e21e993a57232c09d508aa341cb3c8276d418",
+    "src/ergasis/tests/test_desktop.py": "c60a8d771231013bab7be658c414c76ab6774be48c160a30dc43aa8c54cb25b2",
+    "src/ergasis/tests/test_workspace_changes_table.py": "685adda54bd92b4e7732ff8d0b18dd4eb1ffb00c93e37df6bdeee949cfe0ae50",
+    "src/ergasis/tests/test_workspace_headers.py": "3ce3e194244b118650b8dd254f0cc7417a6ddb8bd7894d7ea4f02943b67cb267",
+    "src/ergasis/tests/test_workspace_table_read.py": "cc1a69d34359027199740a5b4ed1f7ff5f947cba61928d253b6c013e2647b85b",
+    "src/ergasis/tests/workspace_changes_table.hpp": "a339b58725558582f28bb94e9166b089301c56b0a9b583d9603327d80dec3757",
+    "src/ergasis/tests/workspace_headers.hpp": "baa02f414c7a48bb4daaa91e0b2b5bbc72cb4a64ded0c65e3576a67abc47f755",
+    "src/ergasis/tests/workspace_table_read.hpp": "2b8524447cce569c9b52623a951c18bd83acb717bc192d6242384919d94dca28"
+  }
+}

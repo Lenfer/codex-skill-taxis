@@ -1,0 +1,3 @@
+PASS badge boundaries in both modes at 2 scale
+PASS board read in five lanes, search, split, mouse, history, new event and keyboard
+PASS board checkpoint across process restart and project isolation

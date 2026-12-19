@@ -1,0 +1,19 @@
+# Independent Goldfish pre-production review — TX-052 and TX-053
+
+Verdict: **LGTM for sequential implementation.** Review covers the plan, not production diffs or native outcomes.
+
+## Verified evidence
+
+- Proposal `/private/tmp/tx052-053-candidate/plan.md`, root cards `ergasis/TX-052.yaml`, `ergasis/TX-053.yaml`, accepted decision `memory/decisions/d051-053-table-refinements.md` and D050 full-height modal decision.
+- TX-051 candidate `Main.qml` current code (`tableMetrics`, `TaskRow`, `tableRows`, `WorkspaceSummary`, `tableView`, `Mark all as read`) and `workspace.cpp` `tasks`, `markChangesRead`, `markBoardChangesRead`.
+- Readbacks `ergasis/TX-063/tx051-053-design/penpot/readback/{05-changes,06-mark-all,07-due-scope,09-cleared,10-split-412,11-split-228,12-split-228-changes}.json`, accepted D050 supplement. Due / Mark / Open positions match three accepted closed-size states. Obsolete split states clarify caption and horizontal-pan mechanics only; D050 retains full closed-state viewport.
+
+## Conclusions and implementation checks
+
+- TX-052 can bind numeric `changeCount` without changing notification or task models. Existing Board read count comes from the same field. Preserve completed rows and their event counts in Table. Positive capsule is a passive visual inside the existing row hit area, zero empty, full task click semantics preserved, accessible count and caption. The width anchors sum to their whole inner widths; shared header/delegate metrics and fixed 46 px rows preserve alignment. Validate wide numeric capsule width, including 99999 if approximated with a bounded actual UI probe; report synthetic vs actual event evidence separately.
+- TX-053 can use `markBoardChangesRead()` without a new backend API. TX-051 base removes pending events for all non-completed tasks in current project, persists a checkpoint with synchronous rollback on failure, and emits `changed`. The stronger accepted TX-046 backend is incorporated upon root merge. The new action must not derive enabled or target scope from `tableRows`, which excludes some active tasks under Due. Normal empty Due results still permit the project-level command when unread exists, while nonempty trimmed query hides the command. Tooltip/accessibility communicates full project scope. Completed events remain untouched, project boundaries and restart persistence rely on current backend.
+- Model replacement risk: `tableRows` is a rebuilt JavaScript array on workspace changes. Native tests should explicitly verify row identity, viewport position, current selection and filter preservation upon single read, bulk read, or count-only external edits and failure/retry. A failure here is a concrete regression to address before acceptance. Preserve intentional ordering changes from status/due edits. Move focus from now-disabled Mark to Due only after success and only when current Table/project and no modal. Keep the existing failure feedback and retry available.
+- Scope boundaries are sound. TX-052 adds the column and caption arrangement only; TX-053 adds the scoped existing command only. D050 blocks underlay interaction and preserves full surface geometry. Shared Main.qml and native runners mandate sequential branch work and per-child review, then integrated sibling tests including Dock/project counters. Reuse existing backend; no new notification schema or persistence mechanism is warranted.
+- Tests planned for real counts, zero, individual and bulk reads, hidden rows, Due empty, search, completed, project isolation, persistent restart, subsequent external events, QSettings failure rollback, three window sizes and modality cover the substantive failure modes. The 9999-task CPU-bound baseline stress is separate from these tasks and remains unverified.
+
+No blocker or required pre-production change found. No repository, Git, board or GUI changes made by reviewer.

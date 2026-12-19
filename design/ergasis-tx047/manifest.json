@@ -1,0 +1,247 @@
+{
+  "task": "TX-047",
+  "status": "owner_penpot_accepted_implementation",
+  "base": "7c588bdf25e7224542f1a2431677b2b1b89af447",
+  "acceptedTX046": "a2a9a07885fd5c4b0cfde0956d72affc130396f4",
+  "states": [
+    {
+      "name": "01-menu-active",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "01-menu-active.svg",
+      "sha256": "f831216f20c1dffd51a61b0586866fddaf1f4c03a0237275dc16b30df6b4b1aa",
+      "png": "01-menu-active.png",
+      "pngSha256": "8850865180f0514cd4f998f080b01355551d631cdce45d1ba6eedd2699fed5d1"
+    },
+    {
+      "name": "02-menu-background",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "02-menu-background.svg",
+      "sha256": "53de7f43d97b9e32cae79cc427129324fa9c79e182bf33beb580e8366cfb69fc",
+      "png": "02-menu-background.png",
+      "pngSha256": "808a7fe5504ab85b8eb5612d58b44ebeba379d180a80f4391a00067a1d84aed3"
+    },
+    {
+      "name": "03-confirm-short",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "03-confirm-short.svg",
+      "sha256": "083b2b5bb8208e6b473b1a3a51d6fd5e3ba6f1404f3d81ca71259460662690e0",
+      "png": "03-confirm-short.png",
+      "pngSha256": "9be72c2da3b22efe8ac0b86f43e3b76908470b627d73e868cf76471348b4612d"
+    },
+    {
+      "name": "04-confirm-duplicate",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "04-confirm-duplicate.svg",
+      "sha256": "78eda661c037b500de1cc518451bbb7586700c2e9d5a9d7a06810be874d84a91",
+      "png": "04-confirm-duplicate.png",
+      "pngSha256": "29110decb1e719bbc14607e157c84f46167451705de11d5b6c8a887b51d0a3e6"
+    },
+    {
+      "name": "05-save-failure",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "05-save-failure.svg",
+      "sha256": "613def565e7ca37ca2d504ef00dd20586738ed0cf42449eafc2e6ab63ad7aaf4",
+      "png": "05-save-failure.png",
+      "pngSha256": "e903c258493fc9f32082a1810b6dae05384497363650b7a3b6398a563910bc0b"
+    },
+    {
+      "name": "06-last-project",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "06-last-project.svg",
+      "sha256": "35e8d0e11f387a51dea9f4f02a17012cbe7fa8affb3bb88283c977e98924e8d8",
+      "png": "06-last-project.png",
+      "pngSha256": "decfeb8e1cffcc367231e5c57dcc4eef2beeb1c6e7d0cb5e7b6ef11dd13c3fb5"
+    },
+    {
+      "name": "07-draft-comment",
+      "viewport": [
+        1360,
+        850
+      ],
+      "svg": "07-draft-comment.svg",
+      "sha256": "de7283e428f9a650cab96e9ac9739712559532e8d7efe0b9da308ecc432397d6",
+      "png": "07-draft-comment.png",
+      "pngSha256": "bb92c100d0102001c89f8137deb2ff303a3b80740e2ca4531997a2fa64cfa765"
+    },
+    {
+      "name": "08-drafts-duplicate",
+      "viewport": [
+        810,
+        550
+      ],
+      "svg": "08-drafts-duplicate.svg",
+      "sha256": "2d238fa8bd1edf132b6e08f320bd90f62766a80a0179b3ce7faecdfe6cdfaee5",
+      "png": "08-drafts-duplicate.png",
+      "pngSha256": "7e8115385b939f64326cb7f05549263b6f651a95f2375e0138a2f659873ac9e6"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "f95dc793f4c2014d74c2b218b51ecccdb00cf53393c765d0307b872630bd6165"
+    },
+    {
+      "path": "drafts-preview.png",
+      "sha256": "4e4b8b3d207a552b3ef756e19488b8c664350583438103a2e7c2d25d82b736ce"
+    },
+    {
+      "path": "generate.py",
+      "sha256": "f546156c6c3562fe9a9748ff6765347a9584b352b325aa2a3537d6c4379b04a0"
+    },
+    {
+      "path": "index.html",
+      "sha256": "20bab41be78df0879cb5471a0d06c38e248bed7c0d7013419bb69f8f65843d72"
+    },
+    {
+      "path": "neo-bounds.json",
+      "sha256": "e8c533fbf656187ba5bf059d02d9b61545824e37d498be50981d04ba2f0b3b7d"
+    },
+    {
+      "path": "neo-drafts-bounds.json",
+      "sha256": "703256df329fe805240f125dca2cb6486df3a0c979698f22f5e311b47bfec65d"
+    },
+    {
+      "path": "original-six.sha256",
+      "sha256": "6611185d123ffd60ab751592ea229b2dd5ed451f9ef45540ee436a6fa6f21247"
+    },
+    {
+      "path": "review.md",
+      "sha256": "55fcde8700004be4b2cb513d601ee8153167f49249b267704f916e87c7f856f6"
+    },
+    {
+      "path": "shapes.py",
+      "sha256": "6483dce7edca8a5240d3f26af9454ea423b4aa346ce34e42558ee00bcba22414"
+    },
+    {
+      "path": "shell.py",
+      "sha256": "f3641edd65b290a45d9b9141902007ec8df30f066a9903d3cd7ec3252e29dd38"
+    },
+    {
+      "path": "states.json",
+      "sha256": "493ffc0d39dd19f719b261ce119ab682bb47e73920d06d4415ec2889218a5a5b"
+    },
+    {
+      "path": "penpot-final/evidence.sha256",
+      "sha256": "1ece14095d5eb51f753f8e86853fe81f0589ba647542ff1f29ea7c1a3e58cb7f"
+    },
+    {
+      "path": "penpot-final/exports/01-menu-active.png",
+      "sha256": "cc1476ea05bd40aac7dc2f614273467eba212934e5b30d01d40b521a6c737041"
+    },
+    {
+      "path": "penpot-final/exports/02-menu-background.png",
+      "sha256": "d1c7ab3ee6673cc6d78e291839fd0b3ab90c9cc44dee944d5ec4b26daef66f09"
+    },
+    {
+      "path": "penpot-final/exports/03-confirm-short.png",
+      "sha256": "43972c4cdfd5d930c7dcc4d3dddc363a4bf646cbdbad9721c59865c93ee7ed1c"
+    },
+    {
+      "path": "penpot-final/exports/04-confirm-duplicate.png",
+      "sha256": "47065a23e814106e817ba8e9c25de6e9a8100247d6743e91181b4149ddd9949f"
+    },
+    {
+      "path": "penpot-final/exports/05-save-failure.png",
+      "sha256": "4111657bbd9ec587fb91047e864181c98e3349083fe83a79afed988b85ebbb4b"
+    },
+    {
+      "path": "penpot-final/exports/06-last-project.png",
+      "sha256": "c199a2cb878f17f76ccfec621dd23b083dfe283501a536efacf00f0c17116e7b"
+    },
+    {
+      "path": "penpot-final/exports/07-draft-comment.png",
+      "sha256": "cc7db2744a906774bc8bd5c4b13af1bbea99a54becbcd1c9f038f36c9c9c3441"
+    },
+    {
+      "path": "penpot-final/exports/08-drafts-duplicate.png",
+      "sha256": "5f7ed2996dd9e13897f2a42baafd36b11d5f1ac596d06a72fe39ef9ad3a3c403"
+    },
+    {
+      "path": "penpot-final/inspect.json",
+      "sha256": "7f93a5ea30f243f540c49e6222d1e87bf72b6d0e32f6017746a7730a0b5860d3"
+    },
+    {
+      "path": "penpot-final/legacy.json",
+      "sha256": "a967bdc04158b0edc743d77950f3b8e307da1f9dfdb3a0229da451463381fd43"
+    },
+    {
+      "path": "penpot-final/penpot.json",
+      "sha256": "acd0337686508fddbc5ac20e0bbea8ce8f2d00f1eda74e8f62ab4220a387f3db"
+    },
+    {
+      "path": "penpot-final/protocol.md",
+      "sha256": "a6d81dd7a7f43242ce933beb6ff37169ec44866947f3d4403af57ce33fba2077"
+    },
+    {
+      "path": "penpot-final/readback/01.json",
+      "sha256": "ab21aea688dc7bb2e727948f166170ad1885749930d70556cd83d2265855d5f1"
+    },
+    {
+      "path": "penpot-final/readback/02.json",
+      "sha256": "cc720ff991c12a50d8c1466cce1e59529e43c9faf984b2433a610ecfcc05a94c"
+    },
+    {
+      "path": "penpot-final/readback/03.json",
+      "sha256": "28932557459fd138a59c022bccaa90b3c6e952ad2be2ea3eebc2bdb301d2cdc0"
+    },
+    {
+      "path": "penpot-final/readback/04.json",
+      "sha256": "98057fb07e657421f0846101286b665dded91294f25face2b6c1d2e0d2fd5e63"
+    },
+    {
+      "path": "penpot-final/readback/05.json",
+      "sha256": "0c9798da500f367b938d9654a81c8d2a7f5be22256eb996db08d80a8d8eb99a8"
+    },
+    {
+      "path": "penpot-final/readback/06.json",
+      "sha256": "f5c904e3aea6800fbe5fc2182d10ec42a16448b6632221cc07ed8d6a6f86bfe6"
+    },
+    {
+      "path": "penpot-final/readback/07.json",
+      "sha256": "5921ae3d0fa6a40ee4b932854010fe4c740d5a3f4ec01f3a7e756618a6fd10c9"
+    },
+    {
+      "path": "penpot-final/readback/08.json",
+      "sha256": "7ab2f4685d3a105d1d02d2b3587d7a24766270debf5601edfd306aab6457dd81"
+    }
+  ],
+  "validation": {
+    "originalSixHashesVerified": 6,
+    "eightSvgXmlValid": 8,
+    "eightPngViewportMatch": 8,
+    "generatorPreservesEightAcceptedSvgBytes": 8,
+    "generatorHTMLMatchesAcceptedBytes": true,
+    "penpot": "verified"
+  },
+  "penpot": {
+    "page": "aa7e9159-ccb3-80f1-8009-1dfd8f239efd",
+    "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa7e9159-ccb3-80f1-8009-1dfd8f239efd",
+    "revision": 348,
+    "screens": 8,
+    "masters": 6,
+    "instances": 24,
+    "nativeTextLayers": 343,
+    "screenSourceTexts": 336,
+    "protocol": "penpot-final/protocol.md",
+    "registry": "penpot-final/penpot.json",
+    "checksums": "penpot-final/evidence.sha256"
+  }
+}

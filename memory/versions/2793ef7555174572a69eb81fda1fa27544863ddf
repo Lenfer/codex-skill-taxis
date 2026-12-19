@@ -1,0 +1,45 @@
+type: feature
+tags:
+  - Эргазис
+  - UI
+  - Таблица
+id: TX-053
+caption: Добавить Mark all as read для всей таблицы
+description: "В шапке Table разместить Mark all as read по образцу Board. Применять ту же команду для всех незавершённых задач текущего проекта, включая строки за пределами экрана. При отсутствии непрочитанных событий действие недоступно. В поиске повторить поведение Board, чтобы исключить случайное списание событий за пределами выдачи.\n\nПроверить на длинной таблице с непрочитанными событиями в начале и конце. После действия отметки снимаются в Table и Board, связанные счётчики проекта и Dock обновляются при наличии. Другие проекты не затронуты. После перезапуска отметки не возвращаются, последующие события отображаются как новые."
+status: in_progress
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-17T09:00:55Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-17T09:00:59Z
+      detail: Planned
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-051 · TX-053
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T20:24:03Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-19T07:08:24Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-19T07:08:24Z
+links:
+  parent: TX-051
+comments:
+  - id: c2e1eeda-29ea-4914-aa58-0a70b53d9f34
+    actor: Владелец
+    at: 2026-12-18T20:24:03Z
+    body: "Концепция визуальных дополнений TX-051–053 принята: одинаковые шапки, Changes, Mark all as read, адаптация 412/228. Перенести в Penpot после общей оболочки TX-059, итоговая дизайн-приёмка и приёмка реализации отдельно."
+  - id: 7cc37651-e025-465d-877b-c379a9015df1
+    actor: ИИ
+    at: 2026-12-19T07:08:24Z
+    body: Ветка от codex/feature/TX-051 ed56fa5 после TX-052. Принятый дизайн D051/D050; начинаю Mark all as read в Table.
+git:
+  branch: codex/feature/TX-053

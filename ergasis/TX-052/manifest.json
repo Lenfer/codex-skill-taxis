@@ -1,0 +1,9 @@
+{
+  "design/ergasis-tx052.md": "f9215ce506b94108c948f20b1ea2117270919279f71ea83a988d652c4d57b345",
+  "docs/designs/ergasis-tx052.md": "852f4ac614df02dabebdc847069f8e9dc3396b463ebf069a1d684fb16984270b",
+  "src/ergasis/Main.qml": "93a299a9aa26f095290b2739d1479c55c72f8051aba441ba5eaea7c8f6a4f2c6",
+  "src/ergasis/tests/desktop_smoke.cpp": "d81972d056c33e390d092523a70a6e5864ab6da93eebb9f8744625fc614617fb",
+  "src/ergasis/tests/test_desktop.py": "1102b39fd5e13ccfd46ae6af268d696b7b410c11b1063f0a0118afb8400c1900",
+  "src/ergasis/tests/test_workspace_changes_table.py": "685adda54bd92b4e7732ff8d0b18dd4eb1ffb00c93e37df6bdeee949cfe0ae50",
+  "src/ergasis/tests/workspace_changes_table.hpp": "a339b58725558582f28bb94e9166b089301c56b0a9b583d9603327d80dec3757"
+}
