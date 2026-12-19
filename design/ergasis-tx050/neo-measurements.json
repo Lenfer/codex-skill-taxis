@@ -1,0 +1,4032 @@
+[
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "board-810-ordinary",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          224,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          546.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "board-810-ordinary-stress",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis Nav… / feature / TX-050",
+        [
+          224,
+          20.5,
+          188.9296875,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          546.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "board-810-ordinary-focus",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          224,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          546.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "board-810-ordinary-expand",
+    "rect": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          20,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          238.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          546.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "board-810-ordinary-scroll",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          224,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          546.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "board-810-pinned",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          224,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          407.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          498.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          723.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "board-810-pinned-stress",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis… / feature / TX-059",
+        [
+          224,
+          20.5,
+          160.984375,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          407.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          498.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          723.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "board-810-pinned-focus",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          224,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          407.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          498.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          723.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "board-810-pinned-expand",
+    "rect": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          20,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          229.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          498.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          723.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "board-810-pinned-scroll",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          224,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          407.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          498.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          723.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "table-810-ordinary",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          224,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          546.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "table-810-ordinary-stress",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis Nav… / feature / TX-050",
+        [
+          224,
+          20.5,
+          188.9296875,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          546.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "table-810-ordinary-focus",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          224,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          546.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "table-810-ordinary-expand",
+    "rect": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          20,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          238.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          546.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "table-810-ordinary-scroll",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          224,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          546.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "table-810-pinned",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          224,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          407.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          498.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          723.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "table-810-pinned-stress",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis… / feature / TX-059",
+        [
+          224,
+          20.5,
+          160.984375,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          407.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          498.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          723.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "table-810-pinned-focus",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          224,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          407.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          498.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          723.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "table-810-pinned-expand",
+    "rect": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          20,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          229.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          498.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          723.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      606,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      810,
+      550
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      762,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      810,
+      550
+    ],
+    "key": "table-810-pinned-scroll",
+    "rect": [
+      204,
+      0,
+      606,
+      550
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          224,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          407.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          498.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          723.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "board-1024-ordinary",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          224,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          760.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "board-1024-ordinary-stress",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis Nav… / feature / TX-050",
+        [
+          224,
+          20.5,
+          188.9296875,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          760.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "board-1024-ordinary-focus",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          224,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          760.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "board-1024-ordinary-expand",
+    "rect": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          20,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          238.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          760.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "board-1024-pinned",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          224,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          433.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          712.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          937.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "board-1024-pinned-stress",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis Nav… / feature / TX-059",
+        [
+          224,
+          20.5,
+          188.734375,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          433.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          712.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          937.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "board-1024-pinned-focus",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          224,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          433.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          712.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          937.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "board-1024-pinned-expand",
+    "rect": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          20,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          229.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          712.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          937.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "table-1024-ordinary",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          224,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          760.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "table-1024-ordinary-stress",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis Nav… / feature / TX-050",
+        [
+          224,
+          20.5,
+          188.9296875,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          760.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "table-1024-ordinary-focus",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          224,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          442.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          760.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "table-1024-ordinary-expand",
+    "rect": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          20,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          238.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          760.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "table-1024-pinned",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          224,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          433.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          712.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          937.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "table-1024-pinned-stress",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis Nav… / feature / TX-059",
+        [
+          224,
+          20.5,
+          188.734375,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          433.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          712.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          937.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "table-1024-pinned-focus",
+    "rect": [
+      204,
+      0,
+      820,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          224,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          433.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          712.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          937.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      204,
+      0,
+      820,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      976,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1024,
+      850
+    ],
+    "key": "table-1024-pinned-expand",
+    "rect": [
+      0,
+      0,
+      1024,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          20,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          229.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          712.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          937.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "board-1360-ordinary",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          714,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          932.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1096.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "board-1360-ordinary-stress",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis Nav… / feature / TX-050",
+        [
+          714,
+          20.5,
+          188.9296875,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          932.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1096.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "board-1360-ordinary-focus",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          714,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          932.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1096.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "board-1360-ordinary-expand",
+    "rect": [
+      248,
+      0,
+      1112,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          268,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          486.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1096.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "board-1360-pinned",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          714,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          923.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1048.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          1273.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "board-1360-pinned-stress",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis Nav… / feature / TX-059",
+        [
+          714,
+          20.5,
+          188.734375,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          923.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1048.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          1273.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "board-1360-pinned-focus",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          714,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          923.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1048.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          1273.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "board-1360-pinned-expand",
+    "rect": [
+      248,
+      0,
+      1112,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          268,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          477.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1048.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          1273.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "table-1360-ordinary",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          714,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          932.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1096.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "table-1360-ordinary-stress",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis Nav… / feature / TX-050",
+        [
+          714,
+          20.5,
+          188.9296875,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          932.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1096.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "table-1360-ordinary-focus",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          714,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          932.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1096.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "table-1360-ordinary-expand",
+    "rect": [
+      248,
+      0,
+      1112,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-050",
+        [
+          268,
+          20.5,
+          148.9609375,
+          15.5
+        ]
+      ],
+      [
+        "Backlog",
+        [
+          486.5390625,
+          21,
+          46.921875,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1096.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "table-1360-pinned",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          714,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          923.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1048.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          1273.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "table-1360-pinned-stress",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis Nav… / feature / TX-059",
+        [
+          714,
+          20.5,
+          188.734375,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          923.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1048.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          1273.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "table-1360-pinned-focus",
+    "rect": [
+      694,
+      0,
+      666,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          714,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          923.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1048.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          1273.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  },
+  {
+    "bar": [
+      248,
+      0,
+      1112,
+      32
+    ],
+    "bg": [
+      0,
+      0,
+      1360,
+      850
+    ],
+    "checks": {
+      "allfit": true,
+      "bar": true,
+      "bg": true,
+      "controls": true,
+      "edges": true,
+      "flush": true,
+      "focus": true,
+      "fonts": true,
+      "labels": true,
+      "pin": true,
+      "top": true
+    },
+    "close": [
+      1312,
+      14,
+      28,
+      28
+    ],
+    "dims": [
+      1360,
+      850
+    ],
+    "key": "table-1360-pinned-expand",
+    "rect": [
+      248,
+      0,
+      1112,
+      850
+    ],
+    "toolbar": [
+      [
+        "Taxis / feature / TX-059",
+        [
+          268,
+          20.5,
+          148.765625,
+          15.5
+        ]
+      ],
+      [
+        "In Progress",
+        [
+          477.05859375,
+          21,
+          65.8828125,
+          14.531997680664062
+        ]
+      ],
+      [
+        "Saved",
+        [
+          1048.265625,
+          21,
+          35.734375,
+          14.5
+        ]
+      ],
+      [
+        "Hide",
+        [
+          1273.6484375,
+          21,
+          26.703125,
+          14.5
+        ]
+      ]
+    ]
+  }
+]

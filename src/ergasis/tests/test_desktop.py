@@ -347,6 +347,14 @@ if __name__ == "__main__":
             if not startup:
                 board_read(binary, scratch, captures)
                 links_preview(binary, scratch / "links", captures)
+                from test_workspace_shell import run as run_workspace_shell
+                run_workspace_shell(binary, captures)
+                from test_workspace_headers import run as run_workspace_headers
+                run_workspace_headers(binary, captures)
+                from test_workspace_changes_table import run as run_workspace_changes_table
+                run_workspace_changes_table(binary, captures)
+                from test_workspace_table_read import run as run_workspace_table_read
+                run_workspace_table_read(binary, captures)
                 from test_gallery import run as run_gallery
                 cli = binary.with_name("ergasis-cli" + binary.suffix)
                 run_gallery(cli, binary, captures, captures)

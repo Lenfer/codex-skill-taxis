@@ -12,6 +12,10 @@
         <file alias="app-icon.png">../../design/assets/ergasis/helmet-phalanx.png</file>
         <file alias="brand.png">../../design/assets/ergasis/ergasis-phalanx-v2.png</file>
         <file alias="brand-1x.png">../../design/assets/ergasis/ergasis-phalanx-1x.png</file>
+        <file alias="tab-board-active.svg">../../design/assets/ergasis/tab-board-active.svg</file>
+        <file alias="tab-table-active.svg">../../design/assets/ergasis/tab-table-active.svg</file>
+        <file alias="tab-board.svg">../../design/assets/ergasis/tab-board.svg</file>
+        <file alias="tab-table.svg">../../design/assets/ergasis/tab-table.svg</file>
         <file alias="open-task-tab.svg">../../design/assets/ergasis/open-task-tab.svg</file>
         <file alias="links-left.svg">../../design/assets/ergasis/tx020-09-c-left.svg</file>
         <file alias="links-right.svg">../../design/assets/ergasis/tx020-09-c-right.svg</file>
