@@ -351,6 +351,8 @@ if __name__ == "__main__":
                 run_workspace_shell(binary, captures)
                 from test_workspace_headers import run as run_workspace_headers
                 run_workspace_headers(binary, captures)
+                from test_workspace_changes_table import run as run_workspace_changes_table
+                run_workspace_changes_table(binary, captures)
                 from test_gallery import run as run_gallery
                 cli = binary.with_name("ergasis-cli" + binary.suffix)
                 run_gallery(cli, binary, captures, captures)
