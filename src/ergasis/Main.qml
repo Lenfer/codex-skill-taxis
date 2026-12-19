@@ -410,6 +410,43 @@ ApplicationWindow {
             anchors.verticalCenter: parent.verticalCenter
         }
     }
+    component MarkAllRead: ToolButton {
+        id: readAll
+        property Item focusTarget: null
+        property string scopeHint: ""
+        width: 116; height: 28
+        visible: !window.searching && workspace.current !== ""
+        enabled: workspace.tasks.some(task => task.status !== "completed" && task.unread)
+        text: "Mark all as read"
+        Accessible.name: text
+        Accessible.description: scopeHint || "Mark changes in all columns of this project as read"
+        focusPolicy: Qt.StrongFocus
+        activeFocusOnTab: true
+        hoverEnabled: true
+        padding: 0
+        contentItem: Label {
+            text: readAll.text
+            font.pixelSize: 12
+            horizontalAlignment: Text.AlignHCenter
+            color: !readAll.enabled ? "#858585" : readAll.hovered && !readAll.down ? "#a9e9df" : window.mint
+        }
+        background: Rectangle {
+            radius: 5
+            color: !readAll.enabled ? window.panel : readAll.down ? "#16302e" : readAll.hovered ? "#29413e" : "#203230"
+            border.width: readAll.visualFocus ? 2 : 1
+            border.color: readAll.visualFocus ? window.mint : readAll.enabled ? "#41625e" : window.edge
+        }
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+        onClicked: {
+            const restoreFocus = activeFocus && !!focusTarget
+            const project = String(workspace.current)
+            workspace.markBoardChangesRead()
+            if (restoreFocus && !enabled && window.viewIndex === 1 && !window.modalDrawer
+                    && String(workspace.current) === project && focusTarget.visible && focusTarget.enabled)
+                focusTarget.forceActiveFocus(Qt.TabFocusReason)
+        }
+    }
     component Action: Button {
         id: control
         property bool selected: false
@@ -783,35 +820,7 @@ ApplicationWindow {
                     readonly property real availableSpace: boardToolbar.width - boardTitleGroup.width - 120 - (readAll.visible ? 116 : 0) - (readAll.visible ? 24 : 16)
                     visible: availableSpace >= 0; width: Math.max(0, availableSpace); height: 28
                 }
-                ToolButton {
-                    id: readAll
-                    objectName: "markAllAsRead"
-                    width: 116; height: 28
-                    visible: !window.searching && workspace.current !== ""
-                    enabled: workspace.tasks.some(task => task.status !== "completed" && task.unread)
-                    text: "Mark all as read"
-                    Accessible.name: text
-                    Accessible.description: "Mark changes in all columns of this project as read"
-                    focusPolicy: Qt.StrongFocus
-                    activeFocusOnTab: true
-                    hoverEnabled: true
-                    padding: 0
-                    contentItem: Label {
-                        text: readAll.text
-                        font.pixelSize: 12
-                        horizontalAlignment: Text.AlignHCenter
-                        color: !readAll.enabled ? "#858585" : readAll.hovered && !readAll.down ? "#a9e9df" : window.mint
-                    }
-                    background: Rectangle {
-                        radius: 5
-                        color: !readAll.enabled ? window.panel : readAll.down ? "#16302e" : readAll.hovered ? "#29413e" : "#203230"
-                        border.width: readAll.visualFocus ? 2 : 1
-                        border.color: readAll.visualFocus ? window.mint : readAll.enabled ? "#41625e" : window.edge
-                    }
-                    Keys.onReturnPressed: click()
-                    Keys.onEnterPressed: click()
-                    onClicked: workspace.markBoardChangesRead()
-                }
+                MarkAllRead { id: readAll; objectName: "markAllAsRead" }
                 OpenTasks { objectName: "boardOpenTasks"; width: 120; height: 28 }
             }
             Flow {
@@ -1160,6 +1169,8 @@ ApplicationWindow {
             Flow {
                 id: tableToolbar
                 Layout.fillWidth: true
+                // Flow width is assigned by its parent; its spacer must not set the layout size hint.
+                Layout.preferredWidth: 0
                 Layout.preferredHeight: implicitHeight
                 Layout.bottomMargin: 2
                 spacing: 8
@@ -1171,6 +1182,7 @@ ApplicationWindow {
                 Item {
                     readonly property real availableSpace: tableToolbar.width - tableTitleGroup.width
                         - dueControl.width - tableOpenTasks.width - (table.compact ? 34 + 32 : 24)
+                        - (tableReadAll.visible ? tableReadAll.width + tableToolbar.spacing : 0)
                     visible: availableSpace >= 0; width: Math.max(0, availableSpace); height: 28
                 }
                 ComboBox {
@@ -1191,6 +1203,23 @@ ApplicationWindow {
                     labelColor: window.mint
                     background: Rectangle { radius: 5; color: window.surface; border.color: parent.visualFocus ? window.mint : window.edge }
                     onClicked: window.toggleDueSort()
+                }
+                MarkAllRead {
+                    id: tableReadAll
+                    objectName: "tableMarkAllAsRead"
+                    focusTarget: dueControl
+                    scopeHint: "Applies to all active tasks in this project, including tasks hidden by the Due filter."
+                    ToolTip {
+                        id: readScopeTooltip
+                        parent: tableReadAll
+                        text: tableReadAll.scopeHint
+                        visible: tableReadAll.visible && tableReadAll.enabled && (tableReadAll.hovered || tableReadAll.visualFocus)
+                        delay: 450
+                        margins: 8; padding: 12; height: 32
+                        x: tableReadAll.width + 128 - width; y: -height - 6
+                        contentItem: Label { text: readScopeTooltip.text; font.pixelSize: 12 }
+                        background: Rectangle { radius: 6; color: "#272727"; border.color: "#484848" }
+                    }
                 }
                 OpenTasks { id: tableOpenTasks; objectName: "tableOpenTasks"; width: 120; height: 28 }
             }
