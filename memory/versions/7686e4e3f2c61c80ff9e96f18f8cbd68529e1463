@@ -1,0 +1,107 @@
+type: epic
+tags:
+  - Эргазис
+  - Таксис
+id: TX-063
+caption: Обновление Таксиса и Эргазиса
+description: Каскадная реализация и приёмка 12 запланированных задач TX-044–053, TX-058 и TX-059. Группы интерфейса, проектов и доски; итоговая интеграционная проверка и слияние в dev. TX-041 остаётся отдельным эпиком.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-18T15:59:27Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T15:59:35Z
+      detail: In Progress
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-064
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-065
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-066
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-048
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-058
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:00:50Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:06:10Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T17:26:42Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-19T08:37:11Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-19T08:40:09Z
+      detail: Принять TX-063 и слить в dev
+git:
+  branch: codex/epic/TX-063
+links:
+  children:
+    - TX-064
+    - TX-065
+    - TX-066
+    - TX-048
+    - TX-058
+comments:
+  - id: 0d064996-cdbb-498e-92c5-52b26cce4673
+    actor: ИИ
+    at: 2026-12-18T16:00:50Z
+    body: Корневая ветка codex/epic/TX-063 от dev b2a8283.
+  - id: d150bcf0-242c-4206-ae00-acffe626a258
+    actor: ИИ
+    at: 2026-12-18T16:06:10Z
+    body: "Task Router: последовательность при пересечениях TX-045 → TX-046 → TX-047; TX-044 → TX-049; TX-059 → TX-050 → TX-051 → TX-052 → TX-053 (родительские ветки остаются открыты до сборки поддеревьев). Общий код Main.qml интегрируется последовательно. TX-048 и TX-058 имеют независимые рабочие копии."
+  - id: 7e1d5747-9ef0-4bd3-b38f-0697eb8f9715
+    actor: ИИ
+    at: 2026-12-18T17:26:42Z
+    body: "Промежуточный рапорт: TX-058 и TX-048 приняты и слиты в TX-063 (7bb75b7); TX-044 принят, слит в TX-066 c839ea6, точные повторные app/CLI/scroll/desktop PASS; TX-045 принят, слит в TX-065 69166b3, точные app/CLI/unread/local/board/model/startup PASS. TX-049 и TX-046 — проверенная документация и макеты Penpot, ожидают DESIGN приёмку. TX-059 первый макет возвращён, D059B компакт 32px, логотип 69×19, вкладки прямые от y0; 2-й вариант готовится во всех состояниях. TX-041 остаётся Backlog. dev не менялся."
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Техническая приёмка: полный локальный релиз PASS, все 12 задач и три группы приняты; 579 точных файлов в manifest, плюс манифест и ограниченные метаданные текущей приёмки. Разрешение на коммит TX-063 и merge в локальный dev."
+    requested_by: ИИ
+    requested_at: 2026-12-19T08:37:11Z
+    files:
+      ergasis/TX-063/final-release/result.md: 0a744ddc289ac162be42c541ab2ea709942933197a0798efb19f34c0b89be2ec
+      ergasis/TX-063/final-release/manifest.sha256: e2585a758f36a6decd6723887cd3595053a4e72417adb3824c467fd0880b79f6
+      ergasis/TX-063/final-release/root-changes.patch: d1852bce787961c0e83ebb3063bb5d198d0c8f35def2410147d3bbd398d6c218
+      ergasis/TX-063/final-release/native-report.md: 8059091d73aac7be0f8e5e8553d27134fc65221771256b053e6585771f182dfa
+      ergasis/TX-063/final-release/goldfish.md: 2bfbddd9951adddcc083f3071216bb108870f0627f5811a556be083f9291af17
+      ergasis/TX-063/final-release/commits.txt: 77d4dbc70cae7165f7adb3cfc455ffb6fea1b5b89b20e1d33e37171b0f6ab582
+      ergasis/TX-063/TX-063-round-1-1.png: 1938c577002c555c4d74fcacd4ef62319110caa6b5715085ec18c3ebcc0a8b17
+      ergasis/TX-063/TX-063-round-1-2.png: 0691aa1dccbb4b0445522516340e004dd20e13baa1d8e62bb582707b1355a991
+      ergasis/TX-063/TX-063-round-1-3.png: 83960a36b3ed9a7dc7c4a3fb9920d3d0cb9c50bd2ff043ed7b0ec42790ba8e5b
+      ergasis/TX-063/TX-063-round-1-4.png: 931118e38f0993ac0022ee5c27fcf7b65b887a580a66231ea7bf60797ac7d420
+    screenshots:
+      - path: ergasis/TX-063/TX-063-round-1-1.png
+        caption: Board, 1360 px
+      - path: ergasis/TX-063/TX-063-round-1-2.png
+        caption: Table · Changes, 810 px
+      - path: ergasis/TX-063/TX-063-round-1-3.png
+        caption: D050 · карточка от верхней кромки, 1360 px
+      - path: ergasis/TX-063/TX-063-round-1-4.png
+        caption: TX-053 · Mark all as read, 1360 px
+    report_format: markdown-v1
+    report_sha256: 35e590d71ac9a5d215809dade06481e34c3cc15dacd5348f58c03dc9d368f15c
+    decision_by: Владелец
+    decision_at: 2026-12-19T08:40:09Z
+    note: Принять TX-063 и слить в dev

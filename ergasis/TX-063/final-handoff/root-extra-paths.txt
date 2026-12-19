@@ -1,0 +1,7 @@
+src/ergasis/BoardLaneList.qml
+src/ergasis/Main.qml
+src/ergasis/tests/board_scroll.hpp
+src/ergasis/tests/desktop_smoke.cpp
+src/ergasis/tests/workspace_shell.hpp
+src/ergasis/tests/workspace_table_read.hpp
+src/ergasis/tests/workspace_table_read_aggregate.hpp

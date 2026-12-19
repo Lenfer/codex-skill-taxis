@@ -9,6 +9,7 @@ ListView {
     required property var anchorStore
     readonly property string anchorKey: JSON.stringify([projectPath, laneId])
     readonly property alias scrollbar: verticalBar
+    property bool explicitVerticalWheel: false
     property bool ready: false
     property bool restoring: false
     property bool manualScroll: false
@@ -37,8 +38,19 @@ ListView {
     }
     WheelHandler {
         target: null
-        blocking: false
-        onWheel: laneList.beginManualScroll()
+        orientation: Qt.Vertical
+        blocking: laneList.explicitVerticalWheel
+        onWheel: event => {
+            laneList.beginManualScroll()
+            if (!laneList.explicitVerticalWheel) return
+            // A horizontally clipped board must still dispatch pure vertical
+            // wheel input to its lane after a modal disable/enable cycle.
+            // The default native lane moves 72 px per notch with three wheel
+            // scroll lines. Preserve that line step, use exact trackpad pixels.
+            const delta = event.pixelDelta.y || event.angleDelta.y / 120 * Qt.styleHints.wheelScrollLines * 24
+            const maximum = laneList.originY + Math.max(0, laneList.contentHeight - laneList.height)
+            laneList.contentY = Math.max(laneList.originY, Math.min(maximum, laneList.contentY - delta))
+        }
     }
 
     function rememberPosition() {

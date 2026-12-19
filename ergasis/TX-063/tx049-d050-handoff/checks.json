@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-19 MSK",
+  "driver": "BrowserOS Neo MCP",
+  "action": "Open prototype by width. Exercise drag on closed Board. Open TX-059. Repeat drag over the card source and the scrollbar. Hide via backdrop, re-drag and verify keyboard dismissal. Dense cases use independent thumb movements in Backlog and Planned.",
+  "prototype": "index.html",
+  "modal_source_boards": {
+    "board-1360-pinned": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&selection=aa4089db-8bf9-803a-8009-1e09cbd04a7b",
+    "board-1024-pinned": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&selection=aa4089db-8bf9-803a-8009-1e09ec71e268",
+    "board-810-pinned": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&selection=aa4089db-8bf9-803a-8009-1e0a0cf92755"
+  },
+  "backdrop_check": {
+    "810": {
+      "drawer_x": 204,
+      "height": 550,
+      "left_backdrop_max_channel_delta_from_expected": 1,
+      "all_differences_le_2": true,
+      "modal_matches_bottom": true
+    },
+    "1024": {
+      "drawer_x": 204,
+      "height": 850,
+      "left_backdrop_max_channel_delta_from_expected": 1,
+      "all_differences_le_2": true,
+      "modal_matches_bottom": true
+    },
+    "1360": {
+      "drawer_x": 694,
+      "height": 850,
+      "left_backdrop_max_channel_delta_from_expected": 1,
+      "all_differences_le_2": true,
+      "modal_matches_bottom": true
+    }
+  },
+  "scenarios": [
+    {
+      "target": "index.html#810",
+      "dimensions": [
+        810,
+        550
+      ],
+      "checks": {
+        "size": true,
+        "list": true,
+        "header": true,
+        "rejected": true,
+        "modal": true,
+        "attempt drag with modal": true,
+        "attempt scrolling under modal": true,
+        "hide via backdrop": true,
+        "Escape and return": true,
+        "resume": true,
+        "noHints": true,
+        "noLayoutShift": true
+      },
+      "scroll_positions": "0,0",
+      "board_signature": 372220073,
+      "after_backdrop": 372220073,
+      "after_escape": 372220073,
+      "attempted_drag": "blocked",
+      "resumed_drag": "planned"
+    },
+    {
+      "target": "index.html#810-dense",
+      "dimensions": [
+        810,
+        550
+      ],
+      "checks": {
+        "size": true,
+        "scrolled": true,
+        "modal": true,
+        "attempt drag with modal": true,
+        "attempt scrolling under modal": true,
+        "hide via backdrop": true,
+        "Escape and return": true,
+        "resume": true,
+        "noHints": true,
+        "noLayoutShift": true
+      },
+      "scroll_positions": "60,260",
+      "board_signature": -1454577816,
+      "after_backdrop": -1454577816,
+      "after_escape": -1454577816,
+      "attempted_drag": "blocked",
+      "resumed_drag": "planned"
+    },
+    {
+      "target": "index.html#1024",
+      "dimensions": [
+        1024,
+        850
+      ],
+      "checks": {
+        "size": true,
+        "list": true,
+        "header": true,
+        "rejected": true,
+        "modal": true,
+        "attempt drag with modal": true,
+        "attempt scrolling under modal": true,
+        "hide via backdrop": true,
+        "Escape and return": true,
+        "resume": true,
+        "noHints": true,
+        "noLayoutShift": true
+      },
+      "scroll_positions": "0,0",
+      "board_signature": 884301759,
+      "after_backdrop": 884301759,
+      "after_escape": 884301759,
+      "attempted_drag": "blocked",
+      "resumed_drag": "planned"
+    },
+    {
+      "target": "index.html#1024-dense",
+      "dimensions": [
+        1024,
+        850
+      ],
+      "checks": {
+        "size": true,
+        "scrolled": true,
+        "modal": true,
+        "attempt drag with modal": true,
+        "attempt scrolling under modal": true,
+        "hide via backdrop": true,
+        "Escape and return": true,
+        "resume": true,
+        "noHints": true,
+        "noLayoutShift": true
+      },
+      "scroll_positions": "40,120",
+      "board_signature": -1879337392,
+      "after_backdrop": -1879337392,
+      "after_escape": -1879337392,
+      "attempted_drag": "blocked",
+      "resumed_drag": "planned"
+    },
+    {
+      "target": "index.html#1360",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "checks": {
+        "size": true,
+        "list": true,
+        "header": true,
+        "rejected": true,
+        "modal": true,
+        "attempt drag with modal": true,
+        "attempt scrolling under modal": true,
+        "hide via backdrop": true,
+        "Escape and return": true,
+        "resume": true,
+        "noHints": true,
+        "noLayoutShift": true
+      },
+      "scroll_positions": "0,0",
+      "board_signature": -975320760,
+      "after_backdrop": -975320760,
+      "after_escape": -975320760,
+      "attempted_drag": "blocked",
+      "resumed_drag": "planned"
+    },
+    {
+      "target": "index.html#1360-dense",
+      "dimensions": [
+        1360,
+        850
+      ],
+      "checks": {
+        "size": true,
+        "scrolled": true,
+        "modal": true,
+        "attempt drag with modal": true,
+        "attempt scrolling under modal": true,
+        "hide via backdrop": true,
+        "Escape and return": true,
+        "resume": true,
+        "noHints": true,
+        "noLayoutShift": true
+      },
+      "scroll_positions": "40,120",
+      "board_signature": -1626275588,
+      "after_backdrop": -1626275588,
+      "after_escape": -1626275588,
+      "attempted_drag": "blocked",
+      "resumed_drag": "planned"
+    }
+  ],
+  "passed": 66
+}

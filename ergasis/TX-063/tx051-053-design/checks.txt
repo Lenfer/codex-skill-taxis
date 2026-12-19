@@ -1,0 +1,16 @@
+PASS 01-board-seven 1360 850 ['Board', '7 active'] 7 6
+PASS 02-table-seven 1360 850 ['Table', '7 active'] 8 6
+PASS 03-board-empty 810 550 ['Board', '0 active'] 0 0
+PASS 04-table-empty 810 550 ['Table', '0 active'] 0 0
+PASS 05-changes 1360 850 ['Table', '7 active'] 8 6
+PASS 06-mark-all 1360 850 ['Table', '7 active'] 8 6
+PASS 07-due-scope 1024 850 ['Table', '7 active'] 2 6
+PASS 08-search-due 1360 850 ['Search', 'Results: 6'] 6 6
+PASS 09-cleared 810 550 ['Table', '7 active'] 8 0
+PASS 10-split-412 1360 850 ['Table', '9 999 active'] 10000 10006
+PASS 11-split-228 1024 850 ['Table', '9 999 active'] 10000 10006
+PASS 12-split-228-changes 1024 850 ['Table', '9 999 active'] 10000 10006
+101010 ff6363 6.54
+b7b7b7 1e1e1e 8.31
+7dd9d0 203230 8.14
+858585 191919 4.76

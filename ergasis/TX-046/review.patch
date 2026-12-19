@@ -1,0 +1,2178 @@
+diff --git a/design/README.md b/design/README.md
+index 14395d3..705922f 100644
+--- a/design/README.md
++++ b/design/README.md
+@@ -330,3 +330,7 @@ Golos Text 400 используется для основного текста 
+ [Согласованный макет Penpot](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=887511b6-f38f-801f-8009-184456a5014b&selection=76b7b59a-fdd6-80d1-8009-1b1df707e096) · [PNG](ergasis-tx045.png) · [SVG](ergasis-tx045.svg). Владелец согласовал проектные бейджи 18 декабря 2026 года. Системный бейдж Dock показан на макете условно, в macOS используется его штатное оформление. Число проекта помещено у верхнего левого края логотипа или заглушки, высота 16 px, радиус 8 px, ширина по количеству цифр. При нуле скрывается.
+ 
+ 18 декабря 2026 года Qt 6.8.3 проверен на macOS. В отдельном экземпляре собранного приложения с временными настройками фактическое значение `AXStatusLabel` системного Dock менялось 5 → 2 → пусто после прочтения двух проектов через интерфейс. Установленное приложение оставалось запущенным. Нативный `ergasis-smoke --project-unread` проверяет повторный сценарий, фоновые изменения, сохранение checkpoint, недоступность проекта, освобождение блокировки и большие числа в широкой и узкой панели.
++
++## TX-046 · Mark as read в меню проекта
++
++[Макеты состояний и ошибка сохранения](ergasis-tx046/README.md), исходник двойной галочки, экспорты и Penpot IDs. Реализация после явной приёмки дизайна.
+diff --git a/docs/designs/ergasis.md b/docs/designs/ergasis.md
+index 3789035..a5f09fa 100644
+--- a/docs/designs/ergasis.md
++++ b/docs/designs/ergasis.md
+@@ -49,6 +49,36 @@
+ - В macOS установить нативный бейдж Dock из суммы всех подключённых проектов; при нуле убрать. Остальные платформы сохраняют текущее поведение. При отключении проекта немедленно исключить вклад, сохраняя файлы. TX-047 расширяет сценарий отключения, TX-046 добавляет прочтение фонового проекта. TX-052 и TX-053 повторно используют журнал и обновление суммы.
+ - Приёмка: два проекта с разными путями и совпадающими ID задач, 3 и 2 события, Dock 5. Прочитать первый проект существующим действием, его бейдж исчезает, Dock 2; прочитать второй, Dock пуст. В отдельном повторе после исходных 3 и 2 добавить одно внешнее событие на фоне, Dock 6, после прочтения первого проекта Dock 3, затем 0. Перезапуск сохраняет прочитанное; после нового события только новый вклад. Завершить задачу и проверить исключение её событий, вернуть в активный статус и проверить восстановление суммы. Отключить фоновый проект, исключить вклад. При первом подключении существующие данные формируют baseline без исторических событий. Собственная правка не добавляет ложное непрочитанное событие и не снимает прежнее. Проверить это, а также временную недоступность фонового проекта при доступном выбранном и рестарт с тем же состоянием. Сценарий недоступности выбранного при запуске сохраняет прежнее поведение открытия проекта; фоновые счётчики продолжают действовать. Фоновое чтение не восстанавливает pending journal. Освободить удерживаемую блокировку без изменения файлов, проверить автоматический пересчёт и отсутствие записей в проект. Проверить обычный и узкий экран с логотипом и заглушкой, длинное имя, большие счётчики, нативный Dock у проверяемого изолированного пакета. Проверить выбранную карточку и существующие счётчики.
+ 
++### TX-046 · Прочтение проекта из контекстного меню
++
++- Контекстное меню каждой подключённой папки открывается правой кнопкой или прежней клавиатурной командой. Первый пункт — **Mark as read** с двойной галочкой. Второй — существующий **Delete** с корзиной, прежними правилами доступности и удаления подключения. При нулевом числе непрочитанных событий первый пункт остаётся видимым, недоступным. При ненулевом числе он доступен для выбранной и фоновой папки. Открытие папки или меню само по себе не меняет отметок. Меню относится к папке под указателем/в фокусе, даже при совпадающих именах или ID задач.
++- Нажатие отмечает известные на этот момент накопленные события незавершённых задач указанной папки, в том числе за пределами текущей выдачи поиска, Table и Timeline. Команда использует тот же набор задач и checkpoint, что счётчик проекта TX-045. При недоступном источнике с ненулевым последним известным счётчиком прочтение относится к последнему успешно полученному снимку. Оно не требует повторного чтения источника. Внешние изменения, ещё не обнаруженные watcher, будут показаны при следующем успешном чтении; завершённые задачи сохраняют накопленные отметки. Состояние источника, YAML, историю, открытые карточки, черновики, вкладки, поиск, вид, выбранную папку и отметки других папок действие не меняет.
++- Использовать существующий checkpoint по пути папки с общим механизмом Board и контекстного прочтения. Сохранение синхронное. При сбое сохранения восстановить прежние события и checkpoint, оставить счётчики прежними, показать сообщение `Could not save read status. Try again.` с возможностью повторить команду. Сообщение относится к пути конкретной папки и доступно при открытой вкладке карточки. Успешный повтор для той же папки снимает её сообщение; успешное прочтение другой папки и автоматический refresh не снимают его. Когда счётчик целевой папки становится нулевым, убрать сообщение: повтор больше не требуется. При отключении целевой папки убрать её сообщение. Ошибки чтения источника остаются доступны независимо. После успешной записи обновить бейджи карточек, папки, Dock и непрочитанную часть открытого списка изменений; уже раскрытые события, секция и позиция прокрутки сохраняются.
++- Приёмка — см. контрольные сценарии ниже. Параметры состояний меню зафиксировать в Penpot до кода. TX-047 меняет название второго пункта и правила отключения отдельной задачей.
++
++**Технический план.**
++
++1. `Workspace::markBoardChangesRead()` делегирует новому `Q_INVOKABLE markProjectChangesRead(QUrl)` текущий путь; проверять точное членство пути из модели `directories`, локальную URL и наличие baseline. Изменять только `changes[path]`: удалить события, для которых `baselines[path]` содержит задачу со статусом отличным от `completed`. Это в точности фильтр `unreadCount(path)`. Нулевой счётчик и неизвестный/отключённый путь — идемпотентный выход. Не вызывать refresh, openProject, Project::load или preview. GUI-поток выполняет операцию синхронно, watcher доставляет последующее изменение после неё. При сохранении использовать `storeChanges(path, true)` и существующий rollback. При сохранении прежнего checkpoint после сбоя оставить его в кеше QSettings; следующая успешная операция должна сохранять согласованные baseline+unread. Отдельного формата данных не нужно. Сохранить прежний `Workspace(false)` in-memory тестовый режим.
++2. `ActionMenu.qml` — добавить опциональный первый пункт, сохранить прежний API/вид одиночного Delete (потребитель CardView для Delete task), существующий второй пункт с disabledHint и accessible name. `Main.qml` — привязать доступность к `modelData.unreadCount > 0`, передавать путь строки в команду. Сохранить прежний TapHandler/keyboard trigger. `MenuItem` с отдельным objectName и доступным текстом; для двойной галочки SVG в `design/ergasis-tx046/`, добавить ресурс в `ergasis.qrc`. Пункт не использует обработчик переключения проекта, даже когда другое окно карточки содержит черновик.
++3. Проверить видимость ошибки в pinned карточке: существующий `workspace.message` показан внутри `surface` и скрывается при `activeId !== ""`. Для ошибки прочтения сделать сообщение видимым также в контексте карточки через существующий UI поверхности/поле обратной связи с минимальным изменением (сохранить доступность и не закрывать карточку). Согласно принятому макету, закреплённая карточка размещается в области правее панели проектов, сохраняя прежний максимальный размер карточки; на узком экране её ширина ограничена остающимся местом. Режим разделённой доски без панели сохраняет геометрию. Ошибка чтения источника остаётся в `modelData.error`. Хранить ошибки сохранения прочитанного по пути независимо от `feedback`; показывать путь (или имя с путём в доступном описании), удалять запись только при успешной отметке этой папки, снижении её счётчика до нуля либо отключении. Прочтение другой папки и автоматический refresh не очищают ошибку.
++4. Целевые тесты ниже, затем сборка и полный desktop smoke для регрессий Board и одиночного Delete task. После принятия Penpot актуализировать раздел макетов.
++
++**Контрольные сценарии.**
++
++A. C++ `--project-unread`: два проекта A/B с одинаковым QA-001; 3/2 событий; Dock 5. При A текущем вызвать новое действие для B, проверить A=3 B=0 Dock=3, current=A, задачи A и открытый `CardController` остаются прежними. Вызвать для A, A=0 B=0 Dock пуст. Повторить вызов, убедиться в отсутствии побочных изменений/записей. Некорректная URL и неподключённый путь — без эффекта. Повторить с одинаковым отображаемым именем папок и одинаковыми ID задач. Сверить байты YAML. Поменять местами цели, проверить единое действие Board и контекстного пункта. После перезапуска counts=0/0, current=A, добавление нового события отображается только в B. Другое событие B записать на диск непосредственно перед mark без refresh; команда снимает известное событие, после refresh видно только новое. Повторить для A.
++
++B. Завершённая задача с сохранёнными событиями при активной задаче с событиями в этом же проекте: прочитать проект, затем вернуть завершённую в активный статус, проверить накопленные отметки и новое событие смены статуса. Прочесть B при ошибке файлов/транзакции (последнее известное число >0), не открывать B, не восстанавливать журнал; после восстановления показать только обнаруженные изменения. При рестарте с недоступным B восстановить его сохранённую отметку. Проверить повтор после освобождения блокировки, сохранение истории и счётчиков In Progress/In Review.
++
++C. Путь и отказ сохранения `QSettings` (existing desktop smoke fixture с временно недоступным каталогом): сначала проверить A/B с 3/2; пробовать B, счётчики 3/2, current=A, сообщение Try again; Восстановить доступность настроек; сравнить ID событий и точное исходное значение checkpoint до сбоя и после восстановления; события, baseline, checkpoint другой папки и YAML совпадают. По возможности вызвать сбой записи в тот же backend; при прежней подмене каталога QSettings явно подтвердить итоговый checkpoint после восстановления. При ошибке B успешно прочитать A (0/2), выполнить refresh, затем добавить и зарегистрировать новое событие B (0/3); ошибка B и исходные ID сохраняются. Записать ещё одно событие B без refresh, повторить B (0/0), после refresh увидеть ровно один новый ID (0/1), после restart — 0/1. Сообщение B исчезает после успешного повтора; отдельно снизить счётчик B до нуля другим действием без повтора и убедиться, что ошибка исчезла. Сверить C++ feedback и видимость в pinned UI после refresh и успешной команды A. Повторить регрессию прежнего Mark all as read.
++
++D. UI `--project-unread`/desktop smoke на production QML: правый клик A и B открывает меню без смены выбранного проекта и без закрытия карточки, Mark as read первым, Delete вторым, первая галочка и корзина видимы. При 0 команда недоступна мышью/клавиатурой; Delete отдельно доступен только для фонового проекта. Проверить Qt.Key_Menu/Shift+F10 и Enter, клавиатурный focus. При ненулевом фоне подтвердить mark через реальный QML menu click; открыть B и проверить пустой бейдж/список. При ненулевом A с pinned карточкой и черновиком (sidebar виден) mark не закрывает вкладку и сохраняет черновик, бейдж карточки исчезает при прежнем current. В карточке с уже открытым списком изменений меняется только waitingChanges; ранее раскрытые события, секция, прокрутка и черновик сохраняются. Повторить при поиске с исключённой из выдачи активной задачей и в Table/Timeline. Кнопка Board сохраняет поведение при поиске. Сверить 1440×900 и 810×550, левый край меню, нижнее положение, большой счётчик, длинное имя, обе строки без отсечения. Одиночное Delete task с прежним подтверждением не получает Mark as read.
++
++E. Native Dock из существующего `nativeBadge` теста, отдельный изолированный экземпляр приложения на macOS. Проверить 5 → 3 → 0 и новый B=1 после рестарта; события и индикаторы карточки обновляются в тот же момент, при нуле скрываются.
++
++**Согласованная геометрия контекстного меню.**
++
++Текущий эталон `ActionMenu.qml` + TX-029 / TX-040 UI 02, проектные бейджи TX-045. Контекстное меню сохраняет `#282828`, контур `#484848`, радиус 7 px, отступы 3 px. Две строки высотой 30 px, общий размер 150 × 66 px, Golos Text 12 px, без разделителя. Внутри строки радиус 5 px; иконка 13×13, интервал от неё до текста 9 px; базовые линии обеих команд выровнены. Первая команда mint `#7DD9D0` и второй штрих `#A9E9DF`, фон наведения `#29413E`. Disabled opacity 0.45 по существующей схеме, без highlight при недоступности. Delete красный `#FF8888`, hover `#40302F`, корзина прежней формы. Показать четыре комбинации: текущий+ненулевой (Mark active, Delete disabled), фон+ненулевой (оба active), текущий+0 (оба disabled), фон+0 (Mark disabled, Delete active); отдельно состояние фокуса и ошибки сохранения с открытой карточкой. Сохранить popup возле места вызова и попадание полностью в viewport на 810×550. Не добавлять разделитель внутри двух действий, если не потребуется новой группировки по приёмке.
++
+ ### Связи и переходы
+ 
+ **Доска · TX-020, реализовано 16 декабря 2026.** В верхней строке карточки слева от ID открываются родитель и задачи, зависящие от текущей (`parent`, `blocks`). Справа открываются прямые потомки и задачи, от которых зависит текущая (`children`, `depends_on`). Пустые разделы скрыты. Если с одной стороны нет связей, её знак и отступ отсутствуют. Клик по знаку открывает список, выбор строки по ID и названию открывает задачу в панели. Переход не меняет тип связи и статус. [Спецификация и макеты TX-020](../../design/README.md#tx-020--связи-на-доске). Вариант В «Развилка» имеет размер 8 × 7 px. Кнопка и подсветка занимают 14 × 13 px с отступом 3 px со всех сторон. Меню открывается с зазором 4 px, при нехватке места снизу — вверх.
+diff --git a/src/ergasis/ActionMenu.qml b/src/ergasis/ActionMenu.qml
+index 72083b4..6fd4563 100644
+--- a/src/ergasis/ActionMenu.qml
++++ b/src/ergasis/ActionMenu.qml
+@@ -10,24 +10,72 @@ Menu {
+     property bool available: true
+     signal invoked()
+     property string label: "Delete"
+-    width: Math.max(98, deleteProject.contentItem.implicitWidth + 34); padding: 3
+-    background: Rectangle { radius: 7; color: "#282828"; border.color: "#484848" }
++    property bool showReadAction: false
++    property bool readAvailable: false
++    property string readActionName: ""
++    property string readAccessibleLabel: "Mark as read"
++    signal readInvoked()
++    width: showReadAction ? 150 : Math.max(98, deleteProject.contentItem.implicitWidth + 34)
++    padding: 3
++    background: Rectangle {
++        radius: 7; color: "#282828"; border.color: "#484848"
++        MouseArea {
++            id: disabledDeleteHover
++            x: actions.padding; y: actions.padding + 30
++            width: actions.availableWidth; height: 30
++            enabled: actions.showReadAction && !deleteProject.enabled
++            acceptedButtons: Qt.NoButton
++            hoverEnabled: true
++        }
++    }
++    MenuItem {
++        id: readProject
++        objectName: actions.readActionName
++        visible: actions.showReadAction
++        enabled: visible && actions.readAvailable
++        text: "Mark as read"
++        Accessible.name: actions.readAccessibleLabel
++        Accessible.description: enabled ? "Mark known changes in all active tasks as read" : "No unread events"
++        implicitHeight: visible ? 30 : 0
++        leftPadding: 0
++        background: Rectangle {
++            radius: 5
++            color: readProject.enabled && readProject.highlighted ? "#29413e" : "transparent"
++            border.color: readProject.visualFocus || (readProject.activeFocus && !readProject.hovered) ? "#7dd9d0" : "transparent"
++        }
++        contentItem: Row {
++            leftPadding: 9; spacing: 9
++            opacity: readProject.enabled ? 1 : 0.45
++            Image { anchors.verticalCenter: parent.verticalCenter; width: 13; height: 13; source: "qrc:/ergasis/mark-as-read.svg" }
++            Label { anchors.verticalCenter: parent.verticalCenter; text: readProject.text; color: "#7dd9d0"; font.pixelSize: 12 }
++        }
++        onTriggered: actions.readInvoked()
++    }
+     MenuItem {
+         id: deleteProject
+         objectName: actions.actionName
+-        ToolTip.visible: actions.visible && !enabled
++        readonly property bool disabledHintVisible: actions.visible && !enabled && (!actions.showReadAction
++            || activeFocus || hovered || disabledDeleteHover.containsMouse)
++        ToolTip.visible: disabledHintVisible
++        ToolTip.delay: actions.showReadAction ? 450 : 0
+         ToolTip.text: actions.disabledHint
+         enabled: actions.available
+         text: actions.label
+         Accessible.name: actions.accessibleLabel
+         Accessible.description: enabled ? actions.description : actions.disabledHint
+         implicitHeight: 30
+-        background: Rectangle { radius: 5; color: deleteProject.highlighted ? "#40302f" : "transparent" }
++        leftPadding: actions.showReadAction ? 0 : 6
++        background: Rectangle {
++            radius: 5
++            color: deleteProject.enabled && deleteProject.highlighted ? "#40302f" : "transparent"
++            border.color: actions.showReadAction && (deleteProject.visualFocus || (deleteProject.activeFocus && !deleteProject.hovered))
++                ? "#7dd9d0" : "transparent"
++        }
+         contentItem: Row {
+-            spacing: 9
++            leftPadding: actions.showReadAction ? 9 : 0; spacing: 9
+             opacity: deleteProject.enabled ? 1 : 0.45
+             Image { anchors.verticalCenter: parent.verticalCenter; width: 13; height: 13; source: "qrc:/ergasis/delete-project.svg" }
+-            Label { anchors.verticalCenter: parent.verticalCenter; text: deleteProject.text; color: "#ff8888" }
++            Label { anchors.verticalCenter: parent.verticalCenter; text: deleteProject.text; color: "#ff8888"; font.pixelSize: actions.showReadAction ? 12 : actions.font.pixelSize }
+         }
+         onTriggered: actions.invoked()
+     }
+diff --git a/src/ergasis/CMakeLists.txt b/src/ergasis/CMakeLists.txt
+index 12e219e..83558d9 100644
+--- a/src/ergasis/CMakeLists.txt
++++ b/src/ergasis/CMakeLists.txt
+@@ -77,7 +77,7 @@ endif()
+ option(ERGASIS_BUILD_DESKTOP_TESTS "Build the native desktop regression executable" OFF)
+ if(ERGASIS_BUILD_DESKTOP_TESTS)
+     find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
+-    add_executable(ergasis-smoke tests/desktop_smoke.cpp tests/project_unread.cpp tests/local_unread.cpp ${ergasis_desktop_sources})
++    add_executable(ergasis-smoke tests/desktop_smoke.cpp tests/project_unread.cpp tests/project_mark_read.cpp tests/local_unread.cpp ${ergasis_desktop_sources})
+     target_compile_definitions(ergasis-smoke PRIVATE ERGASIS_TEST_FAULTS)
+     target_include_directories(ergasis-smoke PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+     target_compile_features(ergasis-smoke PRIVATE cxx_std_20)
+diff --git a/src/ergasis/Main.qml b/src/ergasis/Main.qml
+index 3e91f63..d9d025b 100644
+--- a/src/ergasis/Main.qml
++++ b/src/ergasis/Main.qml
+@@ -48,6 +48,8 @@ ApplicationWindow {
+         blocked:"#ed9698", in_review:"#c3a9fa", completed:"#a9e9cf"})
+     property int viewIndex: 0
+     property string activeId: ""
++    property var openedProjectMenu: null
++    readonly property bool projectMenuVisible: !!openedProjectMenu && openedProjectMenu.visible
+     property string drawerId: ""
+     readonly property bool boardSplit: viewIndex === 0 && activeId === "" && drawerId !== ""
+     readonly property int boardPaneWidth: width >= 1200 ? 412 : 228
+@@ -523,94 +525,150 @@ ApplicationWindow {
+             ListView {
+                 Layout.fillWidth: true; Layout.fillHeight: true
+                 model: workspace.projects; spacing: 5; clip: true
+-                delegate: ItemDelegate {
+-                    id: projectEntry
++                delegate: Item {
++                    id: projectRow
+                     required property var modelData
+-                    width: ListView.view.width; height: 43
+-                    verticalPadding: 8
+-                    objectName: "project-" + modelData.name
+-                    readonly property string details: modelData.name + " · " + decodeURI(String(modelData.path))
+-                        + (modelData.error ? "\n" + modelData.error : "")
+-                    Accessible.name: details + ", " + progress.title + " " + progress.count
+-                        + ", " + reviewCount.title + " " + reviewCount.count
+-                        + ", Unread events " + (modelData.unreadCount || 0)
+-                    ToolTip.visible: hovered && !projectActions.visible
+-                    ToolTip.text: details
+-                    ToolTip.delay: 450
+-                    onClicked: window.openProject(modelData.path)
+-                    Keys.onPressed: event => {
+-                        if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
+-                            projectActions.popup(12, height)
+-                            event.accepted = true
+-                        }
+-                    }
+-                    TapHandler {
+-                        acceptedButtons: Qt.RightButton
+-                        onTapped: point => {
+-                            projectEntry.forceActiveFocus()
+-                            projectActions.popup(point.position.x, point.position.y)
+-                        }
+-                    }
+-                    ActionMenu {
+-                        id: projectActions
+-                        actionName: "deleteProject-" + projectEntry.modelData.name
+-                        accessibleLabel: "Delete " + projectEntry.modelData.name + " from project list"
+-                        description: "Keep files on disk"
+-                        available: !projectEntry.modelData.selected
+-                        disabledHint: "Switch projects first"
+-                        onInvoked: workspace.disconnectProject(projectEntry.modelData.path)
+-                    }
+-                    background: Rectangle {
+-                        radius: 7
+-                        color: projectEntry.hovered || projectEntry.modelData.selected
+-                            ? "#293746" : "transparent"
+-                    }
+-                    contentItem: RowLayout {
+-                        spacing: 7
+-                        Rectangle {
+-                            width: 25; height: 25; radius: 13
+-                            Layout.leftMargin: projectUnread.visible
+-                                ? Math.max(0, projectUnread.width / 2 - projectEntry.leftPadding) : 0
+-                            color: projectLogo.status === Image.Ready ? "#15242c" : "#32495c"
+-                            Image {
+-                                id: projectLogo
+-                                objectName: "projectLogo-" + projectEntry.modelData.name
+-                                anchors.fill: parent; anchors.margins: 2
+-                                source: projectEntry.modelData.icon
+-                                fillMode: Image.PreserveAspectFit
++                    width: ListView.view.width
++                    height: projectEntry.height + (readError.visible ? readError.height + 5 : 0)
++                    ItemDelegate {
++                        id: projectEntry
++                        readonly property var modelData: projectRow.modelData
++                        width: parent.width; height: 43
++                        verticalPadding: 8
++                        objectName: "project-" + modelData.name
++                        readonly property string details: modelData.name + " · " + decodeURI(String(modelData.path))
++                            + (modelData.error ? "\n" + modelData.error : "")
++                        Accessible.name: details + ", " + progress.title + " " + progress.count
++                            + ", " + reviewCount.title + " " + reviewCount.count
++                            + ", Unread events " + (modelData.unreadCount || 0)
++                        ToolTip.visible: hovered && !window.projectMenuVisible
++                        ToolTip.text: details
++                        ToolTip.delay: 450
++                        onClicked: window.openProject(modelData.path)
++                        Keys.onPressed: event => {
++                            if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
++                                projectActions.popup(12, height)
++                                event.accepted = true
+                             }
+-                            Label {
+-                                anchors.centerIn: parent
+-                                objectName: "projectAvatar-" + projectEntry.modelData.name
+-                                visible: projectLogo.status !== Image.Ready
+-                                text: projectEntry.modelData.avatar
+-                                font.pixelSize: 10; font.bold: true
++                        }
++                        TapHandler {
++                            acceptedButtons: Qt.RightButton
++                            onTapped: point => {
++                                projectEntry.forceActiveFocus()
++                                projectActions.popup(point.position.x, point.position.y)
+                             }
++                        }
++                        ActionMenu {
++                            id: projectActions
++                            onAboutToShow: window.openedProjectMenu = projectActions
++                            onClosed: if (window.openedProjectMenu === projectActions) window.openedProjectMenu = null
++                            showReadAction: true
++                            readAvailable: projectEntry.modelData.unreadCount > 0
++                            readActionName: "markProjectRead-" + projectEntry.modelData.name
++                            readAccessibleLabel: "Mark " + projectEntry.modelData.name + " as read · " + decodeURI(String(projectEntry.modelData.path))
++                            onReadInvoked: workspace.markProjectChangesRead(projectEntry.modelData.path)
++                            actionName: "deleteProject-" + projectEntry.modelData.name
++                            accessibleLabel: "Delete " + projectEntry.modelData.name + " from project list"
++                            description: "Keep files on disk"
++                            available: !projectEntry.modelData.selected
++                            disabledHint: "Switch projects first"
++                            onInvoked: workspace.disconnectProject(projectEntry.modelData.path)
++                        }
++                        background: Rectangle {
++                            radius: 7
++                            color: projectEntry.hovered || projectEntry.modelData.selected
++                                ? "#293746" : "transparent"
++                        }
++                        contentItem: RowLayout {
++                            spacing: 7
+                             Rectangle {
+-                                id: projectUnread
+-                                objectName: "projectUnread-" + projectEntry.modelData.name
+-                                readonly property string count: String(projectEntry.modelData.unreadCount || 0)
+-                                visible: projectEntry.modelData.unreadCount > 0
+-                                x: -width / 2; y: -height / 2; z: 1
+-                                width: count.length < 3 ? 16 : count.length === 3 ? 20
+-                                    : Math.ceil(unreadNumber.implicitWidth / 2) * 2 + 6
+-                                height: 16; radius: 8
+-                                color: window.accent
++                                width: 25; height: 25; radius: 13
++                                Layout.leftMargin: projectUnread.visible
++                                    ? Math.max(0, projectUnread.width / 2 - projectEntry.leftPadding) : 0
++                                color: projectLogo.status === Image.Ready ? "#15242c" : "#32495c"
++                                Image {
++                                    id: projectLogo
++                                    objectName: "projectLogo-" + projectEntry.modelData.name
++                                    anchors.fill: parent; anchors.margins: 2
++                                    source: projectEntry.modelData.icon
++                                    fillMode: Image.PreserveAspectFit
++                                }
+                                 Label {
+-                                    id: unreadNumber
+-                                    objectName: "projectUnreadNumber"
+                                     anchors.centerIn: parent
+-                                    text: projectUnread.count
+-                                    color: "#101010"
+-                                    font.family: window.monoFontFamily
+-                                    font.weight: Font.DemiBold
+-                                    font.pixelSize: text.length === 1 ? 10 : 8
++                                    objectName: "projectAvatar-" + projectEntry.modelData.name
++                                    visible: projectLogo.status !== Image.Ready
++                                    text: projectEntry.modelData.avatar
++                                    font.pixelSize: 10; font.bold: true
++                                }
++                                Rectangle {
++                                    id: projectUnread
++                                    objectName: "projectUnread-" + projectEntry.modelData.name
++                                    readonly property string count: String(projectEntry.modelData.unreadCount || 0)
++                                    visible: projectEntry.modelData.unreadCount > 0
++                                    x: -width / 2; y: -height / 2; z: 1
++                                    width: count.length < 3 ? 16 : count.length === 3 ? 20
++                                        : Math.ceil(unreadNumber.implicitWidth / 2) * 2 + 6
++                                    height: 16; radius: 8
++                                    color: window.accent
++                                    Label {
++                                        id: unreadNumber
++                                        objectName: "projectUnreadNumber"
++                                        anchors.centerIn: parent
++                                        text: projectUnread.count
++                                        color: "#101010"
++                                        font.family: window.monoFontFamily
++                                        font.weight: Font.DemiBold
++                                        font.pixelSize: text.length === 1 ? 10 : 8
++                                    }
+                                 }
+                             }
++                            Label { text: projectEntry.modelData.name; Layout.fillWidth: true; Layout.minimumWidth: 0; elide: Text.ElideRight }
++                            ProjectCount { id: progress; review: false; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
++                            ProjectCount { id: reviewCount; review: true; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
++                        }
++                    }
++                    Rectangle {
++                        id: readError
++                        objectName: "projectReadError-" + projectRow.modelData.name
++                        visible: !!projectRow.modelData.readError
++                        anchors.top: projectEntry.bottom; anchors.topMargin: 5
++                        width: parent.width; height: Math.max(88, errorText.implicitHeight + 16)
++                        color: "#30291d"; border.color: "#625238"; radius: 6
++                        Accessible.role: Accessible.StaticText
++                        Accessible.name: projectRow.modelData.name + ", " + projectRow.modelData.readError
++                        Accessible.description: decodeURI(String(projectRow.modelData.path)) + " — Mark as read in project menu"
++                        activeFocusOnTab: visible
++                        ToolTip.visible: !window.projectMenuVisible && (errorHover.hovered || activeFocus)
++                        ToolTip.delay: 450
++                        ToolTip.text: projectRow.modelData.name + " · " + decodeURI(String(projectRow.modelData.path))
++                        HoverHandler { id: errorHover }
++                        ColumnLayout {
++                            id: errorText
++                            anchors.left: parent.left; anchors.right: parent.right; anchors.margins: 8
++                            anchors.top: parent.top; spacing: 4
++                            RowLayout {
++                                Layout.fillWidth: true; spacing: 6
++                                Image {
++                                    Layout.preferredWidth: 13; Layout.preferredHeight: 13
++                                    source: "qrc:/ergasis/warning-read.svg"
++                                }
++                                Label {
++                                    Layout.fillWidth: true; elide: Text.ElideRight
++                                    text: projectRow.modelData.name
++                                    color: "#f0cc9a"; font.pixelSize: 12; font.weight: Font.DemiBold
++                                }
++                            }
++                            Label {
++                                Layout.fillWidth: true; wrapMode: Text.Wrap
++                                text: (projectRow.modelData.readError || "").replace(" Try again.", "\nTry again.")
++                                color: "#f0cc9a"; font.pixelSize: 11
++                            }
++                            Label {
++                                Layout.fillWidth: true; wrapMode: Text.Wrap
++                                text: "Mark as read in project menu"
++                                color: window.muted; font.pixelSize: 11
++                            }
+                         }
+-                        Label { text: projectEntry.modelData.name; Layout.fillWidth: true; Layout.minimumWidth: 0; elide: Text.ElideRight }
+-                        ProjectCount { id: progress; review: false; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
+-                        ProjectCount { id: reviewCount; review: true; entry: projectEntry.modelData; Layout.minimumWidth: Math.max(32, implicitWidth) }
+                     }
+                 }
+             }
+@@ -657,9 +715,10 @@ ApplicationWindow {
+                 Item { Layout.fillWidth: true }
+             }
+             Label {
+-                visible: workspace.message !== ""
++                visible: text !== ""
+                 Layout.fillWidth: true; color: "#f0cc9a"
+-                text: workspace.message; wrapMode: Text.Wrap
++                text: sidebar.visible ? workspace.sourceMessage : workspace.message
++                wrapMode: Text.Wrap
+             }
+             Loader {
+                 id: surfaceView
+@@ -1137,10 +1196,12 @@ ApplicationWindow {
+             visible: pinned ? window.activeId === taskId : window.activeId === "" && window.drawerId === taskId
+             readonly property bool split: window.boardSplit && !pinned && !full
+             embedded: split
+-            x: split ? window.boardPaneWidth : pinned || full ? (window.contentItem.width - width) / 2 : window.contentItem.width - width - 12
++            readonly property real cardAreaWidth: pinned ? window.contentItem.width - sidebar.width : window.contentItem.width
++            x: split ? window.boardPaneWidth : pinned ? sidebar.width + (cardAreaWidth - width) / 2
++                : full ? (cardAreaWidth - width) / 2 : cardAreaWidth - width - 12
+             y: split ? 0 : pinned || full ? 13 : 53
+             width: split ? window.contentItem.width - window.boardPaneWidth
+-                         : Math.min(window.contentItem.width - 24, full ? 1130 : pinned ? 864 : 620)
++                         : Math.min(cardAreaWidth - 24, full ? 1130 : pinned ? 864 : 620)
+             height: window.contentItem.height - y - (split ? 0 : 12)
+             onPinRequested: window.pin(taskId)
+             onCloseRequested: window.closeCard(taskId)
+diff --git a/src/ergasis/ergasis.qrc b/src/ergasis/ergasis.qrc
+index 1248f07..083ad32 100644
+--- a/src/ergasis/ergasis.qrc
++++ b/src/ergasis/ergasis.qrc
+@@ -8,6 +8,8 @@
+         <file alias="project-review.svg">../../design/assets/ergasis/project-review.svg</file>
+         <file alias="add-project.svg">../../design/assets/ergasis/add-project.svg</file>
+         <file alias="delete-project.svg">../../design/assets/ergasis/delete-project.svg</file>
++        <file alias="mark-as-read.svg">../../design/ergasis-tx046/mark-as-read.svg</file>
++        <file alias="warning-read.svg">../../design/ergasis-tx046/warning-read.svg</file>
+         <file alias="empty-board.svg">../../design/assets/ergasis/empty-board.svg</file>
+         <file alias="app-icon.png">../../design/assets/ergasis/helmet-phalanx.png</file>
+         <file alias="brand.png">../../design/assets/ergasis/ergasis-phalanx-v2.png</file>
+diff --git a/src/ergasis/tests/desktop_smoke.cpp b/src/ergasis/tests/desktop_smoke.cpp
+index 093f9d7..b66d127 100644
+--- a/src/ergasis/tests/desktop_smoke.cpp
++++ b/src/ergasis/tests/desktop_smoke.cpp
+@@ -1282,6 +1282,7 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
+ }
+ 
+ void testProjectUnread(QGuiApplication &app);
++void testProjectMarkRead(QGuiApplication &app);
+ void testLocalUnread();
+ 
+ int main(int argc, char **argv)
+@@ -1291,6 +1292,7 @@ int main(int argc, char **argv)
+         const auto args = app.arguments();
+         if (args.value(1) == "--project-unread") {
+             testProjectUnread(app);
++            testProjectMarkRead(app);
+             testLocalUnread();
+             return 0;
+         }
+diff --git a/src/ergasis/tests/project_unread.cpp b/src/ergasis/tests/project_unread.cpp
+index e446222..452f770 100644
+--- a/src/ergasis/tests/project_unread.cpp
++++ b/src/ergasis/tests/project_unread.cpp
+@@ -123,10 +123,9 @@ void testProjectUnread(QGuiApplication &app)
+         ensure(card && card->setBlockedReason("Own edit"), "local save");
+         counts(w, 3, 2);
+         w.closeCard(card);
+-        w.markBoardChangesRead(); counts(w, 0, 2); nativeBadge(2);
+-        ensure(w.openProject(QUrl::fromLocalFile(b)), "switch for read");
++        w.markProjectChangesRead(QUrl::fromLocalFile(b)); counts(w, 3, 0); nativeBadge(3);
++        ensure(w.current() == a, "background read switched project");
+         w.markBoardChangesRead(); counts(w, 0, 0); nativeBadge(0);
+-        ensure(w.openProject(QUrl::fromLocalFile(a)), "switch for repeat");
+         write(af, task("planned", 4, "Second title"));
+         write(bf, task("planned", 3));
+         w.refresh(); counts(w, 3, 2);
+@@ -188,6 +187,11 @@ void testProjectUnread(QGuiApplication &app)
+                 checkBadge(window, "Taxis", 0);
+             }
+         }
++        ensure(lock.tryLock(), "hold source during mark");
++        write(bf, task("planned", 10002)); w.refresh(); counts(w, 0, 9999);
++        w.markProjectChangesRead(QUrl::fromLocalFile(b)); counts(w, 0, 0); nativeBadge(0);
++        ensure(w.current() == a && w.projects().last().toMap().contains("error"), "unavailable source opened during mark");
++        lock.unlock(); w.refresh(); counts(w, 0, 1);
+         w.disconnectProject(QUrl::fromLocalFile(b));
+         ensure(w.projects().size() == 1 && !w.totalUnreadCount() && QFile::exists(bf), "disconnect");
+         nativeBadge(0);
+diff --git a/src/ergasis/workspace.cpp b/src/ergasis/workspace.cpp
+index 5d4ebb0..80a9865 100644
+--- a/src/ergasis/workspace.cpp
++++ b/src/ergasis/workspace.cpp
+@@ -153,6 +153,7 @@ void Workspace::disconnectProject(const QUrl &folder)
+     if (remember)
+         QSettings().remove(cacheKey(path));
+     changes.remove(path);
++    readFailures.remove(path);
+     feedback.clear();
+     watch();
+     storeProjects();
+diff --git a/src/ergasis/workspace.hpp b/src/ergasis/workspace.hpp
+index 97262cf..6ca6152 100644
+--- a/src/ergasis/workspace.hpp
++++ b/src/ergasis/workspace.hpp
+@@ -5,6 +5,7 @@
+ #include <QFileSystemWatcher>
+ #include <QHash>
+ #include <QObject>
++#include <QSet>
+ #include <QTimer>
+ #include <QVariantList>
+ #include <memory>
+@@ -16,6 +17,7 @@ class Workspace final : public QObject {
+     Q_PROPERTY(QVariantList tasks READ tasks NOTIFY changed)
+     Q_PROPERTY(QString current READ current NOTIFY changed)
+     Q_PROPERTY(QString message READ message NOTIFY changed)
++    Q_PROPERTY(QString sourceMessage READ sourceMessage NOTIFY changed)
+     Q_PROPERTY(bool reducedMotion READ reducedMotion CONSTANT)
+ 
+ public:
+@@ -24,7 +26,8 @@ public:
+     QVariantList tasks() const;
+     qint64 totalUnreadCount() const;
+     QString current() const;
+-    QString message() const { return feedback; }
++    QString message() const;
++    QString sourceMessage() const { return feedback; }
+     bool reducedMotion() const { return qEnvironmentVariableIsSet("ERGASIS_REDUCED_MOTION"); }
+ 
+     Q_INVOKABLE bool openProject(const QUrl &folder);
+@@ -35,6 +38,7 @@ public:
+     Q_INVOKABLE QVariantList taskChanges(const QString &id) const;
+     Q_INVOKABLE void markChangesRead(const QString &id, const QStringList &eventIds);
+     Q_INVOKABLE void markBoardChangesRead();
++    Q_INVOKABLE void markProjectChangesRead(const QUrl &folder);
+     Q_INVOKABLE void refresh();
+ 
+ signals:
+@@ -45,6 +49,7 @@ private:
+     QHash<QString, QHash<QString, std::shared_ptr<EditHistory>>> histories;
+     QVariantList directories;
+     QString feedback;
++    QSet<QString> readFailures;
+     QHash<QString, QHash<QString, QVariantList>> changes;
+     QHash<QString, QVariantMap> baselines;
+     QFileSystemWatcher watcher;
+diff --git a/src/ergasis/workspace_changes.cpp b/src/ergasis/workspace_changes.cpp
+index 76d09e0..f917246 100644
+--- a/src/ergasis/workspace_changes.cpp
++++ b/src/ergasis/workspace_changes.cpp
+@@ -2,6 +2,30 @@
+ 
+ #include <QJsonDocument>
+ #include <QSettings>
++#include <QUrl>
++#include <algorithm>
++
++namespace {
++const QString readFailure = QStringLiteral("Could not save read status. Try again.");
++
++bool activeTask(const QVariantMap &snapshot, const QString &id)
++{
++    return snapshot.contains(id) && snapshot.value(id).toMap().value("status") != "completed";
++}
++}
++
++QString Workspace::message() const
++{
++    if (!feedback.isEmpty())
++        return feedback;
++    for (const auto &entry : directories) {
++        const auto item = entry.toMap();
++        const auto path = item.value("path").toUrl().toLocalFile();
++        if (readFailures.contains(path))
++            return item.value("name").toString() + " · " + path + " — " + readFailure;
++    }
++    return {};
++}
+ 
+ QVariantList Workspace::taskChanges(const QString &id) const
+ {
+@@ -27,25 +51,34 @@ void Workspace::markChangesRead(const QString &id, const QStringList &eventIds)
+ 
+ void Workspace::markBoardChangesRead()
+ {
+-    if (!project)
++    if (project)
++        markProjectChangesRead(QUrl::fromLocalFile(current()));
++}
++
++void Workspace::markProjectChangesRead(const QUrl &folder)
++{
++    const auto path = folder.toLocalFile();
++    const auto connected = std::any_of(directories.cbegin(), directories.cend(), [&](const QVariant &entry) {
++        return entry.toMap().value("path").toUrl() == folder;
++    });
++    if (!folder.isLocalFile() || !connected || !unreadCount(path))
+         return;
+-    const auto path = current();
+     auto &pending = changes[path];
+     const auto previous = pending;
+-    for (const auto &task : project->tasks) {
+-        if (task.status != "completed")
+-            pending.remove(task.id);
++    const auto snapshot = baselines.value(path);
++    for (auto it = pending.begin(); it != pending.end();) {
++        if (activeTask(snapshot, it.key()))
++            it = pending.erase(it);
++        else
++            ++it;
+     }
+-    if (pending.size() == previous.size())
+-        return;
+-    const QString failure = QStringLiteral("Could not save read status. Try again.");
+     if (!storeChanges(path, true)) {
+         pending = previous;
+         // Restore the shared QSettings cache too, in case a delayed write succeeds.
+         storeChanges(path);
+-        feedback = failure;
+-    } else if (feedback == failure) {
+-        feedback.clear();
++        readFailures.insert(path);
++    } else {
++        readFailures.remove(path);
+     }
+     updateUnreadCounts();
+     emit changed();
+@@ -90,7 +123,7 @@ qint64 Workspace::unreadCount(const QString &path) const
+     const auto snapshot = baselines.value(path);
+     const auto pending = changes.value(path);
+     for (auto it = pending.cbegin(); it != pending.cend(); ++it)
+-        if (snapshot.contains(it.key()) && snapshot.value(it.key()).toMap().value("status") != "completed")
++        if (activeTask(snapshot, it.key()))
+             total += it.value().size();
+     return total;
+ }
+@@ -107,7 +140,12 @@ void Workspace::updateUnreadCounts()
+ {
+     for (auto &entry : directories) {
+         auto item = entry.toMap();
+-        item["unreadCount"] = unreadCount(item.value("path").toUrl().toLocalFile());
++        const auto path = item.value("path").toUrl().toLocalFile();
++        const auto count = unreadCount(path);
++        if (!count)
++            readFailures.remove(path);
++        item["unreadCount"] = count;
++        item["readError"] = readFailures.contains(path) ? readFailure : QString();
+         entry = item;
+     }
+ }
+diff --git a/design/ergasis-tx046/README.md b/design/ergasis-tx046/README.md
+new file mode 100644
+index 0000000..a578523
+--- /dev/null
++++ b/design/ergasis-tx046/README.md
+@@ -0,0 +1,3 @@
++# TX-046 · Отметка прочтения проекта
++
++[Два макета Penpot](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=d22595d0-5d7b-808b-8009-1dcee3d36353). Четыре состояния меню: выбранный/фоновый проект, 0/непрочитанные. Пункт Mark as read с двойной галочкой первый, при нуле видимый и недоступный. Второй пункт Delete сохраняет прежние ограничения до TX-047. Узкий pinned-сценарий показывает ошибку сохранения возле нужного проекта без переключения карточки и потери черновика; повторить команду через меню, успешное чтение, нулевой счётчик или отключение проекта снимают уведомление. Экспорты Penpot и исходники SVG сохранены. Исходники иконок — [двойная галочка](mark-as-read.svg) и [предупреждение](warning-read.svg), 13 × 13 px в интерфейсе. Данные макетов смоделированы, реальное поведение и отказы проверяются после приёмки дизайна.
+diff --git a/design/ergasis-tx046/TX-046-menu-states.png b/design/ergasis-tx046/TX-046-menu-states.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..9c1ff18f8064362d6aad3c1fb4949bb3ebc71803
+GIT binary patch
+literal 26959
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/design/ergasis-tx046/TX-046-menu-states.svg b/design/ergasis-tx046/TX-046-menu-states.svg
+new file mode 100644
+index 0000000..cd07d75
+--- /dev/null
++++ b/design/ergasis-tx046/TX-046-menu-states.svg
+@@ -0,0 +1,95 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="642" height="342" viewBox="0 0 642 342" font-family="Golos Text, sans-serif">
++<rect width="642" height="342" rx="8" fill="#101010"/>
++<text x="16" y="23" font-size="15" fill="#FEFEFE">TX-046 · Project context menu</text>
++<text x="16" y="49" font-size="12" fill="#B7B7B7">Selected · 3 unread</text>
++<rect x="16" y="61" width="248" height="110" rx="6" fill="#191919" stroke="none" stroke-width="1"/>
++<rect x="25" y="68" width="230" height="43" rx="7" fill="#293746" stroke="none" stroke-width="1"/>
++<rect x="33" y="77" width="25" height="25" rx="13" fill="#32495C" stroke="none" stroke-width="1"/>
++<text x="38" y="93" font-size="10" fill="#FEFEFE">TA</text>
++<rect x="25" y="69" width="16" height="16" rx="8" fill="#FF6363" stroke="none" stroke-width="1"/>
++<text x="30" y="80" font-size="10" fill="#101010">3</text>
++<text x="65" y="93" font-size="12" fill="#FEFEFE">Taxis</text>
++<text x="200" y="93" font-size="11" fill="#B7B7B7">2  •  1</text>
++<rect x="60" y="97" width="150" height="66" rx="7" fill="#282828" stroke="#484848" stroke-width="1"/>
++<rect x="63" y="100" width="144" height="30" rx="5" fill="#29413E" stroke="#7DD9D0" stroke-width="1"/>
++<g opacity="1">
++<g transform="translate(72 108.5) scale(.722222)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
++<path stroke="#A9E9DF" d="M2 9l4 4 7-8"/>
++<path stroke="#7DD9D0" d="M8.5 11.5L10 13l6-7"/>
++</g>
++<text x="94" y="119" font-size="12" fill="#7DD9D0">Mark as read</text>
++</g>
++<g opacity="0.45">
++<g transform="translate(72 138.5) scale(.722222)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
++<path stroke="#FF8888" d="M2.5 5h13M6 5V2.5h6V5M4 5l1 10.5h8L14 5"/>
++<path stroke="#FDE0DA" d="M7.5 8v5m3-5v5"/>
++</g>
++<text x="94" y="149" font-size="12" fill="#FF8888">Delete</text>
++</g>
++<text x="337" y="49" font-size="12" fill="#B7B7B7">Background · 2 unread</text>
++<rect x="337" y="61" width="248" height="110" rx="6" fill="#191919" stroke="none" stroke-width="1"/>
++<rect x="354" y="77" width="25" height="25" rx="13" fill="#32495C" stroke="none" stroke-width="1"/>
++<text x="359" y="93" font-size="10" fill="#FEFEFE">SP</text>
++<rect x="346" y="69" width="16" height="16" rx="8" fill="#FF6363" stroke="none" stroke-width="1"/>
++<text x="351" y="80" font-size="10" fill="#101010">2</text>
++<text x="386" y="93" font-size="12" fill="#FEFEFE">SpaceTake</text>
++<text x="521" y="93" font-size="11" fill="#B7B7B7">2  •  1</text>
++<rect x="381" y="97" width="150" height="66" rx="7" fill="#282828" stroke="#484848" stroke-width="1"/>
++<g opacity="1">
++<g transform="translate(393 108.5) scale(.722222)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
++<path stroke="#A9E9DF" d="M2 9l4 4 7-8"/>
++<path stroke="#7DD9D0" d="M8.5 11.5L10 13l6-7"/>
++</g>
++<text x="415" y="119" font-size="12" fill="#7DD9D0">Mark as read</text>
++</g>
++<g opacity="1">
++<g transform="translate(393 138.5) scale(.722222)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
++<path stroke="#FF8888" d="M2.5 5h13M6 5V2.5h6V5M4 5l1 10.5h8L14 5"/>
++<path stroke="#FDE0DA" d="M7.5 8v5m3-5v5"/>
++</g>
++<text x="415" y="149" font-size="12" fill="#FF8888">Delete</text>
++</g>
++<text x="16" y="190" font-size="12" fill="#B7B7B7">Selected · 0 unread</text>
++<rect x="16" y="202" width="204" height="110" rx="6" fill="#191919" stroke="none" stroke-width="1"/>
++<rect x="25" y="209" width="186" height="43" rx="7" fill="#293746" stroke="none" stroke-width="1"/>
++<rect x="33" y="218" width="25" height="25" rx="13" fill="#32495C" stroke="none" stroke-width="1"/>
++<text x="38" y="234" font-size="10" fill="#FEFEFE">TA</text>
++<text x="65" y="234" font-size="12" fill="#FEFEFE">Taxis</text>
++<text x="156" y="234" font-size="11" fill="#B7B7B7">2  •  1</text>
++<rect x="60" y="238" width="150" height="66" rx="7" fill="#282828" stroke="#484848" stroke-width="1"/>
++<g opacity="0.45">
++<g transform="translate(72 249.5) scale(.722222)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
++<path stroke="#A9E9DF" d="M2 9l4 4 7-8"/>
++<path stroke="#7DD9D0" d="M8.5 11.5L10 13l6-7"/>
++</g>
++<text x="94" y="260" font-size="12" fill="#7DD9D0">Mark as read</text>
++</g>
++<g opacity="0.45">
++<g transform="translate(72 279.5) scale(.722222)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
++<path stroke="#FF8888" d="M2.5 5h13M6 5V2.5h6V5M4 5l1 10.5h8L14 5"/>
++<path stroke="#FDE0DA" d="M7.5 8v5m3-5v5"/>
++</g>
++<text x="94" y="290" font-size="12" fill="#FF8888">Delete</text>
++</g>
++<text x="337" y="190" font-size="12" fill="#B7B7B7">Background · 0 unread</text>
++<rect x="337" y="202" width="204" height="110" rx="6" fill="#191919" stroke="none" stroke-width="1"/>
++<rect x="354" y="218" width="25" height="25" rx="13" fill="#32495C" stroke="none" stroke-width="1"/>
++<text x="359" y="234" font-size="10" fill="#FEFEFE">SP</text>
++<text x="386" y="234" font-size="12" fill="#FEFEFE">SpaceTake</text>
++<text x="477" y="234" font-size="11" fill="#B7B7B7">2  •  1</text>
++<rect x="381" y="238" width="150" height="66" rx="7" fill="#282828" stroke="#484848" stroke-width="1"/>
++<g opacity="0.45">
++<g transform="translate(393 249.5) scale(.722222)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
++<path stroke="#A9E9DF" d="M2 9l4 4 7-8"/>
++<path stroke="#7DD9D0" d="M8.5 11.5L10 13l6-7"/>
++</g>
++<text x="415" y="260" font-size="12" fill="#7DD9D0">Mark as read</text>
++</g>
++<g opacity="1">
++<g transform="translate(393 279.5) scale(.722222)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
++<path stroke="#FF8888" d="M2.5 5h13M6 5V2.5h6V5M4 5l1 10.5h8L14 5"/>
++<path stroke="#FDE0DA" d="M7.5 8v5m3-5v5"/>
++</g>
++<text x="415" y="290" font-size="12" fill="#FF8888">Delete</text>
++</g>
++</svg>
+\ No newline at end of file
+diff --git a/design/ergasis-tx046/TX-046-pinned-failure.png b/design/ergasis-tx046/TX-046-pinned-failure.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..e62d013a6f682ba1d5330005c1152632794ad806
+GIT binary patch
+literal 32828
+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
+Jp{DK4{{nzc2}A$@
+
+literal 0
+HcmV?d00001
+
+diff --git a/design/ergasis-tx046/TX-046-pinned-failure.svg b/design/ergasis-tx046/TX-046-pinned-failure.svg
+new file mode 100644
+index 0000000..0699f78
+--- /dev/null
++++ b/design/ergasis-tx046/TX-046-pinned-failure.svg
+@@ -0,0 +1,47 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="810" height="550" viewBox="0 0 810 550" font-family="Golos Text,sans-serif">
++  <rect width="810" height="550" fill="#101010"/>
++  <rect width="204" height="550" fill="#191919"/>
++  <rect x="203" width="1" height="550" fill="#2B2B2B"/>
++  <rect x="10" y="10" width="184" height="43" rx="7" fill="#293746"/>
++  <circle cx="30.5" cy="31.5" r="12.5" fill="#32495C"/>
++  <text x="23" y="35" font-size="10" font-weight="600" fill="#FEFEFE">TA</text>
++  <circle cx="18" cy="19" r="8" fill="#FF6363"/>
++  <text x="18" y="22.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#101010">3</text>
++  <text x="49" y="35" font-size="12" fill="#FEFEFE">Taxis</text>
++  <text x="132" y="35" font-size="11" fill="#F2C882">2</text>
++  <text x="165" y="35" font-size="11" fill="#C3A9FA">1</text>
++  <circle cx="30.5" cy="79.5" r="12.5" fill="#32495C"/>
++  <text x="23" y="83" font-size="10" font-weight="600" fill="#FEFEFE">SP</text>
++  <circle cx="18" cy="67" r="8" fill="#FF6363"/>
++  <text x="18" y="70.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#101010">2</text>
++  <text x="49" y="83" font-size="12" fill="#FEFEFE">SpaceTake</text>
++  <text x="132" y="83" font-size="11" fill="#F2C882">1</text>
++  <text x="165" y="83" font-size="11" fill="#C3A9FA">1</text>
++  <rect x="10" y="104" width="184" height="88" rx="6" fill="#30291D" stroke="#625238"/>
++  <path d="M22 116l6 10H16Z" stroke="#F0CC9A" fill="none" stroke-linejoin="round"/>
++  <path d="M22 119v3m0 2v.5" stroke="#F0CC9A" stroke-linecap="round"/>
++  <text x="35" y="124" font-size="12" font-weight="600" fill="#F0CC9A">SpaceTake</text>
++  <text x="18" y="143" font-size="11" fill="#F0CC9A">Could not save read status.</text>
++  <text x="18" y="159" font-size="11" fill="#F0CC9A">Try again.</text>
++  <text x="18" y="177" font-size="11" fill="#B7B7B7">Mark as read in project menu</text>
++  <text x="22" y="500" font-size="12" fill="#FEFEFE">+  Add project</text>
++  <text x="17" y="531" font-size="12" fill="#B7B7B7">Completed  4/16</text>
++  <rect x="204" width="606" height="42" fill="#191919"/>
++  <rect x="218" y="6" width="146" height="30" rx="6" fill="#1E1E1E"/>
++  <text x="228" y="25" font-size="12" fill="#FEFEFE">QA-001 · Local draft</text>
++  <rect x="622" y="6" width="174" height="30" rx="6" fill="#101010" stroke="#2B2B2B"/>
++  <text x="635" y="25" font-size="12" fill="#B7B7B7">Search project</text>
++  <text x="220" y="72" font-size="12" fill="#B7B7B7">QA-001    •    Planned</text>
++  <text x="220" y="103" font-size="23" font-weight="600" fill="#FEFEFE">Local draft</text>
++  <rect x="220" y="123" width="115" height="28" rx="5" fill="#203230" stroke="#41625E"/>
++  <text x="230" y="141" font-size="12" fill="#7DD9D0">Saved</text>
++  <rect x="220" y="167" width="574" height="124" rx="6" fill="#191919" stroke="#2B2B2B"/>
++  <text x="233" y="190" font-size="14" font-weight="600" fill="#FEFEFE">Description</text>
++  <text x="233" y="217" font-size="12" fill="#FEFEFE">Draft text remains available in this tab.</text>
++  <rect x="220" y="307" width="574" height="95" rx="6" fill="#191919" stroke="#2B2B2B"/>
++  <text x="233" y="330" font-size="14" font-weight="600" fill="#FEFEFE">Comments</text>
++  <text x="233" y="356" font-size="12" fill="#FEFEFE">Private draft</text>
++  <rect x="220" y="418" width="574" height="108" rx="6" fill="#191919" stroke="#2B2B2B"/>
++  <text x="233" y="441" font-size="14" font-weight="600" fill="#FEFEFE">Changes</text>
++  <text x="233" y="465" font-size="12" fill="#FEFEFE">Status changed</text>
++</svg>
+diff --git a/design/ergasis-tx046/mark-as-read.svg b/design/ergasis-tx046/mark-as-read.svg
+new file mode 100644
+index 0000000..34ec061
+--- /dev/null
++++ b/design/ergasis-tx046/mark-as-read.svg
+@@ -0,0 +1,4 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
++  <path stroke="#A9E9DF" d="M2 9l4 4 7-8"/>
++  <path stroke="#7DD9D0" d="M8.5 11.5L10 13l6-7"/>
++</svg>
+diff --git a/design/ergasis-tx046/penpot.json b/design/ergasis-tx046/penpot.json
+new file mode 100644
+index 0000000..fd484e5
+--- /dev/null
++++ b/design/ergasis-tx046/penpot.json
+@@ -0,0 +1,18 @@
++{
++  "page": "d22595d0-5d7b-808b-8009-1dcee3d36353",
++  "screens": [
++    {
++      "name": "TX-046-menu-states",
++      "id": "d22595d0-5d7b-808b-8009-1dcef47c0f3d",
++      "w": 642,
++      "h": 342
++    },
++    {
++      "name": "TX-046-pinned-failure",
++      "id": "d22595d0-5d7b-808b-8009-1dcef7224109",
++      "w": 810,
++      "h": 550
++    }
++  ],
++  "penpotFile": "6dcac7ed-b707-8045-8009-1833612d329c"
++}
+diff --git a/design/ergasis-tx046/warning-read.svg b/design/ergasis-tx046/warning-read.svg
+new file mode 100644
+index 0000000..ab7b191
+--- /dev/null
++++ b/design/ergasis-tx046/warning-read.svg
+@@ -0,0 +1,4 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#F0CC9A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
++  <path d="M6.5 1l6 10H.5Z"/>
++  <path d="M6.5 4v3m0 2v.5"/>
++</svg>
+diff --git a/src/ergasis/tests/project_mark_read.cpp b/src/ergasis/tests/project_mark_read.cpp
+new file mode 100644
+index 0000000..a5a6f00
+--- /dev/null
++++ b/src/ergasis/tests/project_mark_read.cpp
+@@ -0,0 +1,199 @@
++#include "workspace.hpp"
++#include "card.hpp"
++#include "project_menu_test.hpp"
++#include <QCryptographicHash>
++#include <QFile>
++#include <QJsonDocument>
++#include <QJSValue>
++#include <QQmlApplicationEngine>
++#include <QQmlContext>
++#include <QQuickItem>
++#include <QQuickWindow>
++#include <QSettings>
++#include <QStandardPaths>
++#include <QTemporaryDir>
++#include <QTest>
++#include <stdexcept>
++
++namespace {
++using namespace ProjectMenuTest;
++void check(bool value, const char *reason)
++{
++    if (!value) throw std::runtime_error(reason);
++}
++void write(const QString &path, const QByteArray &bytes)
++{
++    QFile file(path);
++    check(file.open(QIODevice::WriteOnly | QIODevice::Truncate) && file.write(bytes) == bytes.size(), "fixture write");
++}
++QByteArray read(const QString &path)
++{
++    QFile file(path);
++    check(file.open(QIODevice::ReadOnly), "fixture read");
++    return file.readAll();
++}
++QString fixture(const QDir &root, const QString &name)
++{
++    check(root.mkpath(name + "/ergasis"), "fixture directory");
++    const auto path = root.filePath(name);
++    write(path + "/ergasis.yaml", "schema_version: 1\nproject: {name: Same, prefix: QA}\nnext_number: 3\ntasks: {QA-001: ergasis/QA-001.yaml, QA-002: ergasis/QA-002.yaml}\n");
++    write(path + "/ergasis/QA-001.yaml", "id: QA-001\ncaption: Original\nstatus: backlog\ntype: task\n");
++    write(path + "/ergasis/QA-002.yaml", "id: QA-002\ncaption: Completed\nstatus: completed\ntype: task\n");
++    return QFileInfo(path).canonicalFilePath();
++}
++QByteArray checkpoint(const QString &path)
++{
++    QSettings settings;
++    settings.sync();
++    return settings.value("changeTracking/v1/" + QString::fromLatin1(QCryptographicHash::hash(path.toUtf8(), QCryptographicHash::Sha256).toHex())).toByteArray();
++}
++QStringList ids(const QByteArray &bytes, const QString &task = "QA-001")
++{
++    QStringList result;
++    for (const auto &event : QJsonDocument::fromJson(bytes).toVariant().toMap().value("unread").toMap().value(task).toList())
++        result.append(event.toMap().value("id").toString());
++    return result;
++}
++void counts(Workspace &w, int a, int b)
++{
++    const auto projects = w.projects();
++    check(projects.size() == 2 && projects[0].toMap().value("unreadCount").toInt() == a
++          && projects[1].toMap().value("unreadCount").toInt() == b && w.totalUnreadCount() == a + b, "mark project counts");
++}
++}
++
++void testProjectMarkRead(QGuiApplication &app)
++{
++    Q_UNUSED(app);
++    QTemporaryDir temp;
++    QCoreApplication::setApplicationName("ProjectMarkRead-" + QFileInfo(temp.path()).fileName());
++    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, temp.path());
++    const auto a = fixture(QDir(temp.path()), "Taxis");
++    const auto b = fixture(QDir(temp.path()), "SpaceTake");
++    const auto af = a + "/ergasis/QA-001.yaml", bf = b + "/ergasis/QA-001.yaml", completed = b + "/ergasis/QA-002.yaml";
++    const auto au = QUrl::fromLocalFile(a), bu = QUrl::fromLocalFile(b);
++    {
++        Workspace w;
++        check(w.openProject(au) && w.openProject(bu) && w.openProject(au), "open two equal names");
++        write(af, read(af).replace("Original", "Updated").replace("backlog", "planned") + "comments: [{id: C-1, body: Event}]\n");
++        write(bf, read(bf).replace("Original", "Updated") + "comments: [{id: C-1, body: Event}]\n");
++        write(completed, read(completed).replace("caption: Completed", "caption: Other"));
++        w.refresh(); counts(w, 3, 2);
++        const auto aBefore = checkpoint(a), bBefore = checkpoint(b), bYaml = read(bf);
++        const auto bIds = ids(bBefore), completedIds = ids(bBefore, "QA-002");
++        check(bIds.size() == 2 && completedIds.size() == 1, "fixture identities");
++        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, a + "/ergasis.yaml");
++        w.markProjectChangesRead(bu);
++        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, temp.path());
++        counts(w, 3, 2);
++        check(w.current() == a && w.message().contains("Try again") && checkpoint(a) == aBefore && checkpoint(b) == bBefore, "rollback identity/checkpoint");
++        w.markProjectChangesRead(au); w.refresh(); counts(w, 0, 2);
++        check(w.message().contains("Try again") && checkpoint(b) == bBefore, "other read cleared failure");
++        write(bf, QByteArray(bYaml).replace("Event", "First edit")); w.refresh(); counts(w, 0, 3);
++        const auto captured = ids(checkpoint(b));
++        check(captured.mid(0, 2) == bIds && w.message().contains("Try again"), "captured event IDs or error lost");
++        write(bf, read(bf).replace("First edit", "Second edit"));
++        w.markProjectChangesRead(bu); counts(w, 0, 0);
++        check(w.current() == a && w.message().isEmpty() && ids(checkpoint(b)).isEmpty()
++              && ids(checkpoint(b), "QA-002") == completedIds, "retry scope/completed checkpoint");
++        w.refresh(); counts(w, 0, 1);
++        check(!captured.contains(ids(checkpoint(b)).value(0)), "uncaptured event identity lost");
++        w.markProjectChangesRead(QUrl("https://example.test"));
++        w.markProjectChangesRead(QUrl::fromLocalFile(temp.filePath("unknown"))); counts(w, 0, 1);
++        write(completed, read(completed).replace("status: completed", "status: planned"));
++        w.refresh(); counts(w, 0, 3);
++    }
++    {
++        Workspace w;
++        counts(w, 0, 3); check(w.current() == a, "restart selection/count");
++        write(a + "/ergasis.yaml", read(a + "/ergasis.yaml").replace("name: Same", "name: Taxis"));
++        write(b + "/ergasis.yaml", read(b + "/ergasis.yaml").replace("name: Same", "name: SpaceTake"));
++        write(af, read(af).replace("Updated", "Later")); w.refresh(); counts(w, 1, 3);
++        QQmlApplicationEngine engine;
++        engine.rootContext()->setContextProperty("workspace", &w);
++        engine.load(QUrl("qrc:/ergasis/Main.qml"));
++        check(!engine.rootObjects().isEmpty(), "mark project production QML");
++        auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
++        check(window && QTest::qWaitForWindowExposed(window), "mark project window");
++        window->resize(810, 550);
++        auto *scene = window->contentItem();
++        check(QMetaObject::invokeMethod(window, "showTask", Q_ARG(QVariant, QVariant("QA-001"))), "open pinned card");
++        QTest::qWait(130); click(window, need(scene, "brandButton"));
++        check(QMetaObject::invokeMethod(window, "selectTab", Q_ARG(QVariant, QVariant("QA-001"))), "select pinned tab");
++        QTest::qWait(150);
++        auto *editor = need(need(scene, "card-QA-001"), "commentEditor");
++        editor->forceActiveFocus(); editor->setProperty("text", "Private draft");
++        const auto draftYaml = read(af);
++        check(editor->hasActiveFocus(), "comment draft was not focused");
++        check(editor->property("text").toString().contains("Private draft"), "draft fixture");
++        for (const int width : {1360, 1024, 810}) {
++            window->resize(width, 550); QTest::qWait(150);
++            check(need(scene, "card-QA-001")->x() >= need(scene, "sidebar")->width(), "pinned card occluded project list");
++            check(openMenu(window, "SpaceTake")->isEnabled(), "wide pinned project read");
++            shot(window, "menu-" + QString::number(width)); QTest::keyClick(window, Qt::Key_Escape); QTest::qWait(150);
++        }
++        editor->forceActiveFocus();
++        auto *mark = openMenu(window, "SpaceTake"); shot(window, "background-enabled");
++        check(mark->isEnabled() && need(scene, "deleteProject-SpaceTake")->isEnabled() && w.current() == a, "background menu availability/selection");
++        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, a + "/ergasis.yaml");
++        click(window, mark);
++        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, temp.path());
++        counts(w, 1, 3);
++        check(read(af) == draftYaml && editor->property("text").toString().contains("Private draft"), "focused unposted comment wrote YAML or lost draft");
++        w.refresh(); QTest::qWait(150);
++        shot(window, "pinned-error");
++        check(need(scene, "projectReadError-SpaceTake")->isVisible() && window->property("activeId") == "QA-001", "pinned error missing");
++        mark = openMenu(window, "Taxis", true);
++        check(mark->isEnabled() && !need(scene, "deleteProject-Taxis")->isEnabled(), "current menu availability"); shot(window, "current-enabled");
++        auto *disabledDelete = need(scene, "deleteProject-Taxis");
++        QTest::mouseMove(window, disabledDelete->mapToScene(disabledDelete->boundingRect().center()).toPoint()); QTest::qWait(500);
++        check(disabledDelete->property("disabledHintVisible").toBool(), "disabled Delete hover hint missing");
++        QTest::mouseMove(window, mark->mapToScene(mark->boundingRect().center()).toPoint()); QTest::qWait(100);
++        check(!disabledDelete->property("disabledHintVisible").toBool(), "Delete hint covered read action");
++        QTest::mouseMove(window, QPoint(window->width() - 5, window->height() - 5));
++        QTest::keyClick(window, Qt::Key_Down); QTest::qWait(100); shot(window, "current-keyboard-focus");
++        QTest::keyClick(window, Qt::Key_Return); QTest::qWait(150); counts(w, 0, 3);
++        check(need(scene, "projectReadError-SpaceTake")->isVisible(), "other read cleared error");
++        check(editor->property("text").toString().contains("Private draft"), "other read cleared draft");
++        mark = openMenu(window, "Taxis"); check(!mark->isEnabled() && !need(scene, "deleteProject-Taxis")->isEnabled(), "current zero menu"); shot(window, "current-zero");
++        QTest::keyClick(window, Qt::Key_Escape); QTest::qWait(150);
++        mark = openMenu(window, "SpaceTake", true, Qt::Key_Menu);
++        QTest::keyClick(window, Qt::Key_Escape); QTest::qWait(150);
++        check(need(scene, "project-SpaceTake")->hasActiveFocus(), "Escape did not restore row focus");
++        mark = openMenu(window, "SpaceTake", true); click(window, mark); counts(w, 0, 0);
++        check(w.current() == a && window->property("activeId") == "QA-001" && editor->property("text").toString().contains("Private draft")
++              && !need(scene, "projectReadError-SpaceTake")->isVisible(), "success lost card, draft or error persisted");
++        mark = openMenu(window, "SpaceTake"); check(!mark->isEnabled() && need(scene, "deleteProject-SpaceTake")->isEnabled(), "background zero menu"); shot(window, "background-zero");
++        QTest::keyClick(window, Qt::Key_Escape);
++        auto *card = need(scene, "card-QA-001");
++        auto *caption = need(card, "caption");
++        caption->forceActiveFocus(); caption->setProperty("text", "Autosaved title");
++        mark = openMenu(window, "SpaceTake"); QTest::keyClick(window, Qt::Key_Escape); QTest::qWait(650);
++        check(read(af).contains("Autosaved title"), "existing field autosave regressed");
++        check(editor->property("text").toString().contains("Private draft"), "field autosave lost unposted draft"); counts(w, 0, 0);
++        write(af, read(af).replace("Autosaved title", "Newest")); w.refresh(); counts(w, 1, 0);
++        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, a + "/ergasis.yaml"); w.markProjectChangesRead(au);
++        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, temp.path()); check(w.message().contains("Try again"), "zero case lacks failure");
++        w.markChangesRead("QA-001", {w.taskChanges("QA-001").first().toMap().value("id").toString()}); counts(w, 0, 0);
++        check(w.message().isEmpty(), "zero count retained read error");
++        write(af, read(af).replace("Newest", "Disclosed title")); w.refresh(); QTest::qWait(150);
++        check(QMetaObject::invokeMethod(card, "showChanges"), "disclose feed"); QTest::qWait(150);
++        const auto disclosed = card->property("disclosedChanges").value<QJSValue>().toVariant();
++        check(card->property("changesExpanded").toBool() && disclosed.toList().size() == 1, "disclosed event fixture");
++        write(af, read(af).replace("Disclosed title", "Waiting title")); w.refresh(); QTest::qWait(150);
++        auto *scroll = need(card, "cardScroll"); scroll->setProperty("contentY", 35.0); QTest::qWait(50);
++        const auto scrollBefore = scroll->property("contentY").toDouble();
++        mark = openMenu(window, "Taxis"); click(window, mark); counts(w, 0, 0);
++        check(card->property("disclosedChanges").value<QJSValue>().toVariant() == disclosed && card->property("changesExpanded").toBool()
++              && card->property("section").toInt() == 0 && qAbs(scroll->property("contentY").toDouble() - scrollBefore) < 1.0, "mark changed disclosed history or section/scroll");
++        for (const int view : {0, 1, 2}) {
++            check(QMetaObject::invokeMethod(window, "selectView", Q_ARG(QVariant, QVariant(view))), "select filtered view");
++            auto *search = need(scene, "search"); search->setProperty("text", "No matching tasks");
++            write(af, read(af) + "# external " + QByteArray::number(view) + "\n"); w.refresh(); QTest::qWait(150);
++            counts(w, 1, 0); check(window->property("searching").toBool(), "search fixture");
++            mark = openMenu(window, "Taxis"); click(window, mark); counts(w, 0, 0);
++            check(window->property("viewIndex").toInt() == view && search->property("text") == "No matching tasks", "context read changed view/search");
++        }
++    }
++    qInfo("PASS project mark: duplicate names/IDs, identity, failure/cutoff, completion, restart, pinned menu and draft");
++}
+diff --git a/src/ergasis/tests/project_menu_test.hpp b/src/ergasis/tests/project_menu_test.hpp
+new file mode 100644
+index 0000000..32707ac
+--- /dev/null
++++ b/src/ergasis/tests/project_menu_test.hpp
+@@ -0,0 +1,56 @@
++#pragma once
++
++#include <QDir>
++#include <QQuickItem>
++#include <QQuickWindow>
++#include <QTest>
++#include <stdexcept>
++
++namespace ProjectMenuTest {
++inline void require(bool condition, const char *reason)
++{
++    if (!condition) throw std::runtime_error(reason);
++}
++inline QQuickItem *item(QQuickItem *root, const QString &name)
++{
++    if (root->objectName() == name) return root;
++    for (auto *child : root->childItems())
++        if (auto *found = item(child, name)) return found;
++    return nullptr;
++}
++inline QQuickItem *need(QQuickItem *root, const QString &name)
++{
++    auto *found = item(root, name);
++    require(found, qPrintable("missing item " + name));
++    return found;
++}
++inline void click(QQuickWindow *window, QQuickItem *target, Qt::MouseButton button = Qt::LeftButton)
++{
++    QTest::mouseClick(window, button, Qt::NoModifier, target->mapToScene(target->boundingRect().center()).toPoint());
++    QTest::qWait(150);
++}
++inline QQuickItem *openMenu(QQuickWindow *window, const QString &project, bool keyboard = false, Qt::Key key = Qt::Key_F10)
++{
++    auto *scene = window->contentItem();
++    auto *row = need(scene, "project-" + project);
++    if (keyboard) {
++        row->forceActiveFocus();
++        QTest::keyClick(window, key, key == Qt::Key_F10 ? Qt::ShiftModifier : Qt::NoModifier);
++        QTest::qWait(150);
++    } else {
++        click(window, row, Qt::RightButton);
++    }
++    auto *mark = need(scene, "markProjectRead-" + project);
++    auto *remove = need(scene, "deleteProject-" + project);
++    require(mark->isVisible() && remove->isVisible() && mark->height() == 30 && remove->height() == 30
++          && mark->mapToScene(QPointF()).y() + 30 <= remove->mapToScene(QPointF()).y(), "menu order/geometry");
++    require(mark->mapToScene(QPointF()).x() >= 0 && remove->mapToScene(remove->boundingRect().bottomRight()).x() <= window->width()
++          && remove->mapToScene(remove->boundingRect().bottomRight()).y() <= window->height(), "menu clipped");
++    return mark;
++}
++inline void shot(QQuickWindow *window, const QString &name)
++{
++    const auto dir = qEnvironmentVariable("ERGASIS_PROJECT_READ_SHOTS");
++    if (!dir.isEmpty()) require(window->grabWindow().save(QDir(dir).filePath(name + ".png")), "save screenshot");
++}
++}

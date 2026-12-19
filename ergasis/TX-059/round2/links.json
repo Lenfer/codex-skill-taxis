@@ -1,0 +1,358 @@
+[
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "../../docs/designs/ergasis.md#tx-059--компоновка-рабочей-области-проект-решения"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "../../ergasis/TX-059.yaml"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "index.html#board-1360-open"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "review.md"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "manifest.json"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "states.txt"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "screens/board-1360-open.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "screens/table-1360-closed.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "screens/board-1024-open.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "screens/table-810-open.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "screens/narrow-scroll.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "screens/pin-menu.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "screens/due-menu.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "screens/search-table.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "screens/tab-focus.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "screens/stress-1024.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "../assets/ergasis/tab-board.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "../assets/ergasis/tab-table.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-final/protocol.md"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-final/penpot.json"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-kit/protocol.md"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-kit/penpot.json"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-kit/readback.json"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-kit/exports.json"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-kit/projects.png"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-kit/headings.png"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-kit/drawers.png"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-kit/compact.png"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-final/components.json"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "reports/goldfish-v3.md"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "reports/neo-tabs-108.json"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "reports/tabs-verified.json"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-final/readback-primary.json"
+  },
+  {
+    "path": "design/ergasis-tx059/README.md",
+    "target": "penpot-final/readback-states.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "penpot.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "../../../docs/designs/ergasis.md#tx-059--компоновка-рабочей-области-проект-решения"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "../review.md"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "../manifest.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "../penpot-kit/protocol.md"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "components.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "snapshot.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "stress-1360.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "penpot.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "board-1360-open.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "table-1024-open.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "board-810-open.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "pin-menu.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "due-menu.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "search-table.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "tab-focus.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "stress-1360.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "stress-1024.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "stress-810.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "verify.py"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "readback-primary.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "readback-states.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "snapshot.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "native-text-primary.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "native-text-states.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-final/protocol.md",
+    "target": "text-checks.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-kit/protocol.md",
+    "target": "penpot.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-kit/protocol.md",
+    "target": "readback.json"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-kit/protocol.md",
+    "target": "projects.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-kit/protocol.md",
+    "target": "headings.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-kit/protocol.md",
+    "target": "drawers.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-kit/protocol.md",
+    "target": "compact.png"
+  },
+  {
+    "path": "design/ergasis-tx059/penpot-kit/protocol.md",
+    "target": "exports.json"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "previews/board-1360-open.png"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "previews/table-1360-closed.png"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "previews/board-1024-open.png"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "previews/table-810-open.png"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "previews/narrow-scroll.png"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "previews/stress-1024.png"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "index.html#board-1360-open"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "reports/neo-bounds.json"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "states.txt"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "../assets/ergasis/tab-board.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "../assets/ergasis/tab-table.svg"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "previews/board-1360-open-tabs.png"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "previews/table-810-open-tabs.png"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "reports/tabs-verified.json"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "reports/before-tabs.json"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "reports/neo-tabs.json"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "previews/tab-hover-tabs.png"
+  },
+  {
+    "path": "design/ergasis-tx059/review.md",
+    "target": "previews/tab-focus-tabs.png"
+  },
+  {
+    "path": "design/README.md",
+    "target": "ergasis-tx059/README.md"
+  },
+  {
+    "path": "design/README.md",
+    "target": "ergasis-tx059/penpot-final/protocol.md"
+  },
+  {
+    "path": "design/README.md",
+    "target": "../ergasis/TX-059.yaml"
+  },
+  {
+    "path": "docs/designs/ergasis.md",
+    "target": "../../design/ergasis-tx059/penpot-final/protocol.md"
+  }
+]

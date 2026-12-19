@@ -1,0 +1,17 @@
+qt.qpa.fonts: Populating font family aliases took 94 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+platform "offscreen" active true lines 3
+BASELINE closed
+wheel -120 0 horizontal false Ydelta 72 Xdelta 0
+wheel -360 0 horizontal false Ydelta 0 Xdelta 0
+wheel 0 -120 horizontal false Ydelta 0 Xdelta 0
+wheel -360 0 horizontal true Ydelta 0 Xdelta 0
+BASELINE after modal
+wheel -120 0 horizontal false Ydelta 0 Xdelta 0
+wheel -360 0 horizontal false Ydelta 0 Xdelta 0
+wheel 0 -120 horizontal false Ydelta 0 Xdelta 0
+wheel -360 0 horizontal true Ydelta 0 Xdelta 0
+EXPLICIT after modal
+wheel -120 0 horizontal false Ydelta 66 Xdelta 0
+wheel -360 0 horizontal false Ydelta 198 Xdelta 0
+wheel 0 -120 horizontal false Ydelta 120 Xdelta 0
+wheel -360 0 horizontal true Ydelta 0 Xdelta 0

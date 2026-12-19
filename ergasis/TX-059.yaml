@@ -5,7 +5,7 @@ tags:
 id: TX-059
 caption: Спроектировать верхнюю панель, поиск слева и выезжающую карточку по референсу Notion
 description: "Подготовить дизайн в Penpot для TX-050 и TX-051. Локальный референс владельца — `eisodos/notion-tabs-2026-12-18.png`.\n\nСлева сверху разместить логотип Эргазиса, под ним поиск проекта, ниже список проектов. В верхней полосе рабочей области оставить только Board и Table по нижней кромке. Как на референсе, активная вкладка сливается с рабочей областью, тонкая линия под ней прерывается. Сохранить внутренние заголовки с числом активных задач и линией.\n\nПоказать закрытую и выезжающую справа панель подробностей. Её вертикальный разделитель начинается под верхней полосой, линии стыкуются без удвоения. Показать открытие, закрытие и возврат к открытым задачам без дополнительных вкладок наверху. Проверить узкое и широкое окно и сохранение контекста доски. Передать макеты на согласование. Код в задачу не входит."
-status: planned
+status: completed
 meta:
   history:
     - actor: ИИ
@@ -18,3 +18,131 @@ meta:
     - actor: ИИ
       action: updated
       at: 2026-12-18T09:36:35Z
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-064 · TX-059
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:58Z
+      detail: TX-050 · TX-059
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:03:00Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:03:00Z
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T16:22:31Z
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T16:26:34Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-18T17:06:10Z
+      detail: 1
+    - actor: Владелец
+      action: review_returned
+      at: 2026-12-18T17:11:48Z
+      detail: "Владелец вернул раунд 1 на доработку: «Надо больше прижимать к верху… панель, она слишком сейчас большая», логотип слева сделать примерно вдвое меньше и поднять почти вплотную к верху; вкладки начинаются у самой верхней кромки, с острыми верхними углами. Сохраняются ранее согласованные решения D059 по поведению."
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T17:31:06Z
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T20:22:49Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-18T20:47:45Z
+      detail: 2
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-18T20:54:20Z
+      detail: Владелец принял TX-059 в чате. Commit 58baa1e, parent merge cdd13b4, 135/135 SHA совпали, parent чист, 42 нативных экрана 431/431. Разрешено начать TX-050.
+links:
+  parent: TX-064
+  blocks:
+    - TX-050
+git:
+  branch: codex/task/TX-059
+comments:
+  - id: 363531aa-6494-4abc-af48-8f4e8760ce5d
+    actor: ИИ
+    at: 2026-12-18T16:03:00Z
+    body: Ветка codex/task/TX-059 от codex/feature/TX-064. Дизайн Penpot до реализации TX-050 и TX-051.
+  - id: 2b38cd8b-7453-42fe-9aaa-7ddfda6b1f39
+    actor: Владелец
+    at: 2026-12-18T16:22:31Z
+    body: "Решение владельца в чате от 18 декабря 2026: «Сохранять только явно закреплённые карточки в меню Open tasks; обычная карточка заменяется следующей». «Показывать подробности поверх большей части рабочей области; боковую панель и текущую доску оставлять под ними»."
+  - id: 485a195e-296e-4a34-80f7-93931029ad2a
+    actor: Владелец
+    at: 2026-12-18T16:26:34Z
+    body: "Решение владельца: «В Table сделать сортировку/выборку по Due, включая задачи без срока и завершённые при поиске»."
+  - id: 4d00938e-3066-4a06-8807-5f128c244e03
+    actor: Владелец
+    at: 2026-12-18T17:31:06Z
+    body: "Раунд 2, промежуточная проверка: верхняя полоса и вкладки нормальны. В левой панели вернуть логотип к исходному размеру (вдвое больше прежнего компактного), центрировать горизонтально, Search Project и Projects сдвинуть ниже. Весь экран передать на самостоятельную визуальную проверку по Design."
+  - id: b78f1dde-05c9-4d7c-8db0-7f01c1633788
+    actor: Владелец
+    at: 2026-12-18T20:22:49Z
+    body: Приняты пропорции Board/Table 108×32 с иконками. Перенести всю оболочку в общий Penpot, итоговая приёмка макетов отдельно.
+reviews:
+  - round: 1
+    state: changes_requested
+    summary: "Готов проект новой навигации: логотип и поиск слева, верхняя полоса только Board/Table, активная вкладка продолжает рабочую область. Открываются подробности справа, в 810×550 поверх рабочей области. Open tasks сохраняет только закреплённые карточки. Table имеет Due All/With due/No due, сортировку, поиск с завершёнными задачами. 12 экранов на 1360×850, 1024×850, 810×550; 19 взаимодействий плюс четыре нативных компонента. Goldfish спецификации LGTM, Penpot заново открыт и набор подтверждён. Стрессовое наложение счётчика исправлено. Полные SVG содержат редактируемые исходные тексты, Penpot импортирует группы фигур, отдельный набор новых компонентов с нативным текстом. SVG-рендер использует fallback Arial/Menlo при недоступности Golos/JetBrains. Код в TX-059 не входит. Клавиатура, переходы, сортировка и сохранение контекста подлежат нативным тестам TX-050/TX-051. Ветка codex/task/TX-059, родитель codex/feature/TX-064; точный состав 41 файла и хеши в манифесте.\n\n![Board с карточкой](screenshot:1)\n\n![Table и Due](screenshot:2)\n\n![Узкая карточка](screenshot:3)"
+    requested_by: ИИ
+    requested_at: 2026-12-18T17:06:10Z
+    files:
+      ergasis/TX-059/manifest.sha256: 92c5ea10272690cf4348ad8ee5e9afc3122f6a57ed3f57337198b049f493dd8c
+      ergasis/TX-059/documentation.patch: f88d76b80dcf5e884af7dd17ab26a58902ee16f797971fd74701229b267ef103
+      ergasis/TX-059/penpot.json: 69fb1cc184f223e0e29b2e559946751f0419bfc1788bcf366cb286c63bc98f7d
+      ergasis/TX-059/components.json: d037bb07a3139637b9c7115491e777d4e549be97e42f02b25e6a27f7e7217c38
+      ergasis/TX-059/goldfish.md: 91fe05a3bf99bccd1fedfbe20dfc79fde8e4ae7f497840cae88a44e8b7d421c2
+      ergasis/TX-059/native-kit.png: 83374050067b455b5ee68142db7f707eff96b1677794f8f96ea25bea1686d855
+      ergasis/TX-059/stress.png: c08f66016aa078d3a185b708a5ed1276724fcd1428022e6e3f855d0f4387b88a
+      ergasis/TX-059/TX-059-round-1-1.png: fd401f4f72a52a11121353c23029cb1807f690ad100585f6e9366c91a0306167
+      ergasis/TX-059/TX-059-round-1-2.png: 05b783e2ccc597a8394409d9416f31804efc31a83788e6400f504f7577ddf70d
+      ergasis/TX-059/TX-059-round-1-3.png: 02533a40e4b7eeaf9c71ea51fcdaefaef2e6a87a444b738551818166c3dd2aa7
+    screenshots:
+      - path: ergasis/TX-059/TX-059-round-1-1.png
+        caption: Board с карточкой
+      - path: ergasis/TX-059/TX-059-round-1-2.png
+        caption: Table и Due
+      - path: ergasis/TX-059/TX-059-round-1-3.png
+        caption: Узкая карточка
+    report_format: markdown-v1
+    report_sha256: 194f2c40c31c951f8224adccfc3fe4e391565da437ff0ba2639dbf635546bfba
+    decision_by: Владелец
+    decision_at: 2026-12-18T17:11:48Z
+    note: "Владелец вернул раунд 1 на доработку: «Надо больше прижимать к верху… панель, она слишком сейчас большая», логотип слева сделать примерно вдвое меньше и поднять почти вплотную к верху; вкладки начинаются у самой верхней кромки, с острыми верхними углами. Сохраняются ранее согласованные решения D059 по поведению."
+  - round: 2
+    state: accepted
+    summary: Раунд 2 · финальный дизайн 42 нативных борда, общие компоненты, 431/431 проверка, 10 прямых PNG. Пакет 135 файлов, только документы/дизайн. Ветка codex/task/TX-059 → codex/feature/TX-064. Goldfish согласован, ширина 108×32 принята.
+    requested_by: ИИ
+    requested_at: 2026-12-18T20:47:45Z
+    files:
+      ergasis/TX-059/round2/protocol.md: 1785494ab679531911e22b6be004de2b4a709e4ada98dfadc5f857ba97f0eadd
+      ergasis/TX-059/round2/files.sha256: 23ec0b71cd870518a39d23c97bc8385a92f56eab1c838716ea0fb31de704bb7f
+      ergasis/TX-059/round2/manifest.json: aadeb0f929b17f2145dc3ca98372cfa0cf2184b02dbf6bcb7908bc1c12b1e191
+      ergasis/TX-059/round2/TX-059.patch: ed2b3fd1d7e9686655ad011e8a7980a79a74d9015ed4400c204f6d4af92970d4
+      ergasis/TX-059/round2/goldfish.md: ca2bbbe23b8cf7d7d537a0c096c355d1c2dbd6ac0d0794ca1354cb75a6a49c1f
+      ergasis/TX-059/TX-059-round-2-1.png: f0634a1f05d61fa3eef4b660e1b0d175aad361453e62b484121c0e911e21c4f2
+      ergasis/TX-059/TX-059-round-2-2.png: 2a16a2dc820cb8e2f6a135efaef9b34bacb603449a76b31646652f79537479ae
+      ergasis/TX-059/TX-059-round-2-3.png: 29a0f3fb09e3da15eb9fae099c164e46615fb403e68e18386f16814eefa7bfb3
+      ergasis/TX-059/TX-059-round-2-4.png: 0cc12a2dcbae4c023ba02fd3005365445871b98200a9842b8a16113cebb2bd28
+    screenshots:
+      - path: ergasis/TX-059/TX-059-round-2-1.png
+        caption: Board 1360, открытая карточка
+      - path: ergasis/TX-059/TX-059-round-2-2.png
+        caption: Table 1024
+      - path: ergasis/TX-059/TX-059-round-2-3.png
+        caption: Board 810, наложение
+      - path: ergasis/TX-059/TX-059-round-2-4.png
+        caption: Стресс длинных данных
+    report_format: markdown-v1
+    report_sha256: 3bd4fac8e7a765d12d7bcceb021bef5928e2aae779bc7f9b427798bceca923e5
+    decision_by: Владелец
+    decision_at: 2026-12-18T20:54:20Z
+    note: Владелец принял TX-059 в чате. Commit 58baa1e, parent merge cdd13b4, 135/135 SHA совпали, parent чист, 42 нативных экрана 431/431. Разрешено начать TX-050.

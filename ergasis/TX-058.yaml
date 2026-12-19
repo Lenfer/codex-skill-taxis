@@ -4,7 +4,7 @@ tags:
 id: TX-058
 caption: Спрашивать после создания карточки, запускать задачу сейчас или оставить на потом
 description: "Решение владельца от 18 декабря 2026 года. Сначала найти или создать карточку и показать её ID. Перед началом исполнения спросить «Выполнить сейчас или оставить на потом?» и дождаться явного выбора. Постановка и попадание в Planned сами по себе не запускают задачу.\n\nДо ответа не начинать исследование по существу, создание рабочей ветки, перевод в In Progress, изменение файлов или другие действия по исполнению. При выборе «На потом» сохранить карточку в согласованной колонке. Если владелец уже прямо указал время запуска или запретил исполнение, соблюдать ответ без повторного вопроса. Вопросы и обсуждения по-прежнему не требуют карточки.\n\nСогласовать правило с существующим порядком Таксиса для карточек, Goal и Git Flow. Проверить сценарии записи без запуска, немедленного исполнения, отложенного запуска и продолжения существующей задачи."
-status: planned
+status: completed
 meta:
   history:
     - actor: ИИ
@@ -14,3 +14,52 @@ meta:
       action: status_changed
       at: 2026-12-18T09:33:42Z
       detail: Planned
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-058
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:00:15Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:00:15Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-18T16:15:17Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-18T16:22:32Z
+      detail: Владелец принял раунд 1 в чате. Проверенная версия dce8f84, слияние 8e51e7d в TX-063.
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:24:45Z
+links:
+  parent: TX-063
+git:
+  branch: codex/task/TX-058
+comments:
+  - id: 7d43bfbb-c74a-425d-b4bb-490ed7241b48
+    actor: ИИ
+    at: 2026-12-18T16:00:15Z
+    body: Рабочая ветка codex/task/TX-058 от codex/epic/TX-063. Родитель TX-063. Исполнение согласовано владельцем.
+  - id: fef028ea-1558-48f4-9945-f1a802e8cc47
+    actor: ИИ
+    at: 2026-12-18T16:24:45Z
+    body: "Результат dce8f84 включён в родителя 7bb75b7. Повторно на родителе PASS: check.py, skill-creator quick_validate, test_cleanup.py и проверка доски. Передача TX-063 завершена."
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Реализован обязательный выбор «Сейчас / На потом» до запуска задачи, с сохранением решения, восстановлением существующей карточки, Goal и ветки после отсрочки и ошибок. Уточнены связанные точки входа, README и спецификация. Рабочая ветка codex/task/TX-058, назначение codex/epic/TX-063. Технически приняты 6 файлов: AGENTS.md, README.md, docs/designs/taxis.md, src/project-structure/SKILL.md, references/planning.md и references/cleanup.md. Проверки: пакет и skill-creator PASS, cleanup PASS, git diff --check PASS, независимый Goldfish LGTM, свежие симуляции всех сценариев PASS, изолированный CLI-цикл PASS. Ограничение: поведение LLM-инструментов смоделировано, выполнение в реальном новом чате после активации изменённого навыка не проверено. Приложен точный патч проверенной версии."
+    requested_by: ИИ
+    requested_at: 2026-12-18T16:15:17Z
+    files:
+      ergasis/TX-058/review.patch: a60c74d9e719e1d985a23155b4bc8f20115e67c7b072b204e2dda29c6bfe0c93
+      ergasis/TX-058/goldfish.md: 3975633a55a458270e50d888199dac89b7a15fdf258f47685ac76654a4a86ac4
+      ergasis/TX-058/behavior-review.md: 855457f21fe1556d2fb5d6fb9e301848ec68e7f123c0f98064f897e68dcdee53
+      ergasis/TX-058/cli-evidence.jsonl: ed376df774928fc88e81cb0a113eb35e42c62f0d147722d85486b27c7239a3f0
+    decision_by: Владелец
+    decision_at: 2026-12-18T16:22:32Z
+    note: Владелец принял раунд 1 в чате. Проверенная версия dce8f84, слияние 8e51e7d в TX-063.

@@ -1,0 +1,3 @@
+PASS project counts, native Dock, checkpoints, completion, background errors and retry
+PASS project mark: duplicate names/IDs, identity, failure/cutoff, completion, restart, pinned menu and draft
+PASS local merged writes, mirrored links, undo/redo and immediate deletion counts

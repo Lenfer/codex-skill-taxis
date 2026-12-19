@@ -1,0 +1,34 @@
+qt.qpa.fonts: Populating font family aliases took 87 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+"boardLane-backlog" expected "SC-007" -46 actual "SC-007" -46
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-backlog" expected "SC-007" -46 actual "SC-007" -46
+"boardLane-backlog" expected "SC-007" -46 actual "SC-007" -46
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-planned" expected "SC-053" -12 actual "SC-053" -12
+"boardLane-backlog" expected "SC-008" -73 actual "SC-008" -73
+"boardLane-planned" expected "SC-053" -12 actual "SC-053" -12
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-backlog" expected "SC-008" -73 actual "SC-008" -73
+"boardLane-planned" expected "SC-053" -12 actual "SC-053" -12
+"boardLane-planned" expected "SC-053" -12 actual "SC-053" -12
+"boardLane-planned" expected "SC-053" -12 actual "SC-053" -12
+"boardLane-backlog" expected "SC-008" -73 actual "SC-008" -73
+"boardLane-planned" expected "SC-053" -12 actual "SC-053" -12
+"boardLane-planned" expected "SC-053" -12 actual "SC-053" -12
+"boardLane-backlog" expected "SC-010" -75 actual "SC-010" -75
+"boardLane-backlog" expected "SC-010" -75 actual "SC-010" -75
+"boardLane-planned" expected "SC-053" -12 actual "SC-053" -12
+"boardLane-backlog" expected "SC-011" -158 actual "SC-011" -158
+"boardLane-backlog" expected "SC-011" -158 actual "SC-011" -158
+"boardLane-backlog" expected "SC-012" -158 actual "SC-012" -100
+"boardLane-planned" expected "SC-053" -12 actual "SC-053" -12
+"boardLane-backlog" expected "SC-035" -183 actual "SC-035" -183
+"boardLane-backlog" expected "SC-035" -183 actual "SC-035" -183
+"boardLane-backlog" expected "SC-035" -183 actual "SC-035" -183
+"boardLane-backlog" expected "SC-001" 0 actual "SC-001" 0
+"boardLane-in_progress" expected "SC-161" 0 actual "SC-161" 0
+"boardLane-in_progress" expected "SC-081" 0 actual "SC-081" 0
+PASS immediate selection snapshots manual position; hidden and visible empty lanes reset
+PASS board scroll independent columns, wheel, drawer and hidden lanes

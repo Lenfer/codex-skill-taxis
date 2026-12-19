@@ -1,0 +1,637 @@
+--- /dev/null
++++ b/design/ergasis-tx053.md
+@@ -0,0 +1,11 @@
++# TX-053 · принятый Mark all as read в Table
++
++Используется существующая кнопка Board по принятым D051–053 и D050. Источники:
++
++- [06 Mark all](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e03448b1bc3)
++- [07 Due scope](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e03532949b2)
++- [08 Search](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e0356f13d51)
++- [09 Cleared](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e03611a8811)
++- [D050 полно-высотные состояния](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=e438eece-7bcf-8093-8009-1e0c8c8db3f1)
++
++Due 116×28, Mark 116×28, Open tasks 120×28, промежутки 8 px, y46 в закрытой таблице. Mark имеет текст 12 px, mint и тёмную зелёную подложку в активном состоянии, muted при отсутствии активных событий, выраженный focus. Подсказка полного проектного действия появляется при наведении или клавиатурном фокусе, в текстовом поиске кнопка скрывается. Принятая подложка D050 сохраняет положение всех элементов и блокирует действия до закрытия карточки. Источники, readback, PNG и проверка состояний в `ergasis/TX-063/tx051-053-design/penpot` и `ergasis/TX-063/tx051-053-d050-handoff/penpot` общего checkout.
+--- /dev/null
++++ b/docs/designs/ergasis-tx053.md
+@@ -0,0 +1,17 @@
++# TX-053 — Mark all as read в Table
++
++База `ed56fa5`, принятые TX-050/051/052 и D050/D051. Владелец принял редактируемые макеты D051–053, далее полно-высотную карточку D050. Независимый Goldfish согласовал план TX-052/053 и уточнение TX-053 до реализации.
++
++## Контракт
++
++- Table и Board используют единую команду `Workspace::markBoardChangesRead()` и одинаковый компонент. Видимость при открытом проекте и пустом нормализованном текстовом поиске. Enabled только при существовании непрочитанного активного задания проекта, независимо от текущей строки, Due, прокрутки и числа видимых строк. Скрытые фильтром задачи и пустая выборка Due входят в область действия. Completed и другие проекты сохраняют события. При отказе сохранения существующий backend восстанавливает checkpoint и события, сообщает ошибку и разрешает повтор. После перезапуска прочитанные события не возвращаются, новые события показываются. TX-046 при слиянии дерева использует этот же API для актуализации связанных счётчиков проекта и Dock.
++- В Table кнопка шириной 116 и высотой 28 после Due, перед Open tasks, отступы 8. Текст Mark all as read, стили Board (mint, hover/pressed, контрастный disabled, focus). Доступны мышь, Return/Enter/Space и Tab. Описание и подсказка `Applies to all active tasks in this project, including tasks hidden by the Due filter.` Прежнее описание Board сохраняется. Если фокус был на Table Mark и после команды она стала disabled, вернуть фокус на Due в том же проекте и Table без модальной карточки. При ошибке фокус сохраняется для повтора. Не менять query, Due, view, порядок, выбранный индекс и прокрутку при обновлении числа событий.
++- В закрытых окнах 1360/1024/810, y46, координаты Due/Mark/Open x976/1100/1224, x640/764/888, x426/550/674. При поиске Mark скрыт, Due и Open x=width−260/width−136. Flow сохраняет wrapping и компактную сортировку. D050 полно-высотная карточка блокирует взаимодействие с прежней геометрией подложки, в том числе Mark.
++
++## Воздействие и проверка
++
++`Main.qml`: общий MarkAllRead, Board и Table toolbar, существующее сохранение контекста списка TX-052. Backend API, YAML и схема событий сохраняются. Проверить нативно реальную внешнюю правку событий в обоих проектах, длинную таблицу, фильтры с пустой выдачей и видимыми нулями, completed, отказ хранения и повтор, содержание файлов, точные идентификаторы событий, сохранение выбора/viewport, новые события и перезапуск. Сопоставить Board/Table, доступность, Tab/Enter и мышь, все три размера. Повторить текущие TX-050/051/052 и Board read. После объединения дерева — связанные TX-045/046 проектные/Dock проверки на интегрированной версии.
++
++## Источники
++
++Penpot `02fadef8-3a79-8028-8009-1e0307113379` 06-mark-all `02fadef8-3a79-8028-8009-1e03448b1bc3`, 07-due-scope `02fadef8-3a79-8028-8009-1e03532949b2`, 08-search-due `02fadef8-3a79-8028-8009-1e0356f13d51`, 09-cleared `02fadef8-3a79-8028-8009-1e03611a8811`. D050 page `e438eece-7bcf-8093-8009-1e0c8c8db3f1`, 08-search-modal, 10/11/12-table-modal. Полные первоисточники и принятые результаты `ergasis/TX-063/tx051-053-design/penpot`, `tx051-053-d050-handoff/penpot`, `tx052-053-implementation-plan.md` и `tx052-053-implementation-goldfish.md`. Design library проверена: актуальна; новых визуальных решений нет.
+--- a/src/ergasis/Main.qml
++++ b/src/ergasis/Main.qml
+@@ -587,6 +587,43 @@
+             text: window.searching ? "Results: " + parent.resultCount : window.activeCount + " active"
+             color: window.muted; font.pixelSize: 12
+             anchors.verticalCenter: parent.verticalCenter
++        }
++    }
++    component MarkAllRead: ToolButton {
++        id: readAll
++        property Item focusTarget: null
++        property string scopeHint: ""
++        width: 116; height: 28
++        visible: !window.searching && workspace.current !== ""
++        enabled: window.taskRows.some(task => task.status !== "completed" && task.unread)
++        text: "Mark all as read"
++        Accessible.name: text
++        Accessible.description: scopeHint || "Mark changes in all columns of this project as read"
++        focusPolicy: Qt.StrongFocus
++        activeFocusOnTab: true
++        hoverEnabled: true
++        padding: 0
++        contentItem: Label {
++            text: readAll.text
++            font.pixelSize: 12
++            horizontalAlignment: Text.AlignHCenter
++            color: !readAll.enabled ? "#858585" : readAll.hovered && !readAll.down ? "#a9e9df" : window.mint
++        }
++        background: Rectangle {
++            radius: 5
++            color: !readAll.enabled ? window.panel : readAll.down ? "#16302e" : readAll.hovered ? "#29413e" : "#203230"
++            border.width: readAll.visualFocus ? 2 : 1
++            border.color: readAll.visualFocus ? window.mint : readAll.enabled ? "#41625e" : window.edge
++        }
++        Keys.onReturnPressed: click()
++        Keys.onEnterPressed: click()
++        onClicked: {
++            const restoreFocus = activeFocus && !!focusTarget
++            const project = String(workspace.current)
++            workspace.markBoardChangesRead()
++            if (restoreFocus && !enabled && window.viewIndex === 1 && !window.modalDrawer
++                    && String(workspace.current) === project && focusTarget.visible && focusTarget.enabled)
++                focusTarget.forceActiveFocus(Qt.TabFocusReason)
+         }
+     }
+     component Action: Button {
+@@ -1080,35 +1117,7 @@
+                     readonly property real availableSpace: boardToolbar.width - boardTitleGroup.width - 120 - (readAll.visible ? 116 : 0) - (readAll.visible ? 24 : 16)
+                     visible: availableSpace >= 0; width: Math.max(0, availableSpace); height: 28
+                 }
+-                ToolButton {
+-                    id: readAll
+-                    objectName: "markAllAsRead"
+-                    width: 116; height: 28
+-                    visible: !window.searching && workspace.current !== ""
+-                    enabled: window.taskRows.some(task => task.status !== "completed" && task.unread)
+-                    text: "Mark all as read"
+-                    Accessible.name: text
+-                    Accessible.description: "Mark changes in all columns of this project as read"
+-                    focusPolicy: Qt.StrongFocus
+-                    activeFocusOnTab: true
+-                    hoverEnabled: true
+-                    padding: 0
+-                    contentItem: Label {
+-                        text: readAll.text
+-                        font.pixelSize: 12
+-                        horizontalAlignment: Text.AlignHCenter
+-                        color: !readAll.enabled ? "#858585" : readAll.hovered && !readAll.down ? "#a9e9df" : window.mint
+-                    }
+-                    background: Rectangle {
+-                        radius: 5
+-                        color: !readAll.enabled ? window.panel : readAll.down ? "#16302e" : readAll.hovered ? "#29413e" : "#203230"
+-                        border.width: readAll.visualFocus ? 2 : 1
+-                        border.color: readAll.visualFocus ? window.mint : readAll.enabled ? "#41625e" : window.edge
+-                    }
+-                    Keys.onReturnPressed: click()
+-                    Keys.onEnterPressed: click()
+-                    onClicked: workspace.markBoardChangesRead()
+-                }
++                MarkAllRead { id: readAll; objectName: "markAllAsRead" }
+                 OpenTasks { objectName: "boardOpenTasks"; width: 120; height: 28 }
+             }
+             Flow {
+@@ -1551,6 +1560,8 @@
+             Flow {
+                 id: tableToolbar
+                 Layout.fillWidth: true
++                // Flow width is assigned by its parent; its spacer must not set the layout size hint.
++                Layout.preferredWidth: 0
+                 Layout.preferredHeight: implicitHeight
+                 Layout.bottomMargin: 2
+                 spacing: 8
+@@ -1562,6 +1573,7 @@
+                 Item {
+                     readonly property real availableSpace: tableToolbar.width - tableTitleGroup.width
+                         - dueControl.width - tableOpenTasks.width - (table.compact ? 34 + 32 : 24)
++                        - (tableReadAll.visible ? tableReadAll.width + tableToolbar.spacing : 0)
+                     visible: availableSpace >= 0; width: Math.max(0, availableSpace); height: 28
+                 }
+                 ComboBox {
+@@ -1582,6 +1594,23 @@
+                     labelColor: window.mint
+                     background: Rectangle { radius: 5; color: window.surface; border.color: parent.visualFocus ? window.mint : window.edge }
+                     onClicked: window.toggleDueSort()
++                }
++                MarkAllRead {
++                    id: tableReadAll
++                    objectName: "tableMarkAllAsRead"
++                    focusTarget: dueControl
++                    scopeHint: "Applies to all active tasks in this project, including tasks hidden by the Due filter."
++                    ToolTip {
++                        id: readScopeTooltip
++                        parent: tableReadAll
++                        text: tableReadAll.scopeHint
++                        visible: tableReadAll.visible && tableReadAll.enabled && (tableReadAll.hovered || tableReadAll.visualFocus)
++                        delay: 450
++                        margins: 8; padding: 12; height: 32
++                        x: tableReadAll.width + 128 - width; y: -height - 6
++                        contentItem: Label { text: readScopeTooltip.text; font.pixelSize: 12 }
++                        background: Rectangle { radius: 6; color: "#272727"; border.color: "#484848" }
++                    }
+                 }
+                 OpenTasks { id: tableOpenTasks; objectName: "tableOpenTasks"; width: 120; height: 28 }
+             }
+--- a/src/ergasis/tests/desktop_smoke.cpp
++++ b/src/ergasis/tests/desktop_smoke.cpp
+@@ -1,8 +1,10 @@
+ #include "card.hpp"
+ #include "workspace.hpp"
++#include "dock_badge.hpp"
+ #include <QAccessible>
+ #include <QCryptographicHash>
+ #include <QClipboard>
++#include <QElapsedTimer>
+ #include <QFile>
+ #include <QFileInfo>
+ #include <QFontInfo>
+@@ -603,6 +605,46 @@
+           "comment icon overlaps file count");
+ }
+ 
++// A resize or model replacement can leave a delegate with a provisional layout
++// until Qt Quick polishes the next frames. Sample the intended visible delegate
++// after real rendered frames, without changing the geometry assertions below.
++QQuickItem *waitForStableTile(QQuickWindow *window, const QString &status, const QString &id)
++{
++    QElapsedTimer timeout;
++    timeout.start();
++    QPointer<QQuickItem> previousTile;
++    QList<QRectF> previousGeometry;
++    int stableFrames = 0;
++    const QStringList parts{"tileFileIcon-", "tileFiles-", "tileCommentIcon-", "tileComments-", "tileTags-"};
++    while (timeout.elapsed() < 2500) {
++        QTest::qWait(50);
++        check(!window->grabWindow().isNull(), "could not render a tile frame");
++        auto *lane = item(window->contentItem(), "boardLane-" + status);
++        auto *tile = lane ? item(lane, "boardTask-" + id) : nullptr;
++        QList<QRectF> geometry;
++        if (lane && lane->isVisible() && tile && tile->isVisible()
++                && tile->width() > 0 && tile->height() > 0) {
++            geometry.append(tile->mapRectToItem(lane, tile->boundingRect()));
++            for (const auto &name : parts) {
++                if (auto *part = item(tile, name + id))
++                    geometry.append(part->mapRectToItem(tile, part->boundingRect()));
++            }
++        }
++        if (geometry.size() != parts.size() + 1) {
++            previousTile.clear();
++            previousGeometry.clear();
++            stableFrames = 0;
++            continue;
++        }
++        stableFrames = tile == previousTile && geometry == previousGeometry ? stableFrames + 1 : 1;
++        previousTile = tile;
++        previousGeometry = geometry;
++        if (stableFrames >= 3)
++            return tile;
++    }
++    throw std::runtime_error(qPrintable("tile layout did not settle: " + status + " / " + id));
++}
++
+ void testTileModes(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
+ {
+     auto *scene = window->contentItem();
+@@ -624,8 +666,7 @@
+             if (split)
+                 act(window, "showTask", id);
+             check(!window->property("boardSplit").toBool() && window->property("modalDrawer").toBool() == split, "D050 changed the underlay mode");
+-            auto *lane = needItem(scene, "boardLane-" + QString::fromUtf8(status));
+-            auto *tile = needItem(lane, "boardTask-" + id);
++            auto *tile = waitForStableTile(window, QString::fromUtf8(status), id);
+             testTileCounters(tile, id, "12", "4");
+             auto *flow = needItem(tile, "tileTags-" + id);
+             const QStringList tags{"Финансы", "Отчёты", "Май"};
+@@ -652,8 +693,9 @@
+                 act(window, "closeCard", id);
+         }
+     }
++    waitForStableTile(window, "in_progress", "СВ-32");
++    auto *next = waitForStableTile(window, "in_progress", "СВ-35");
+     auto *first = needItem(scene, "boardTask-СВ-32");
+-    auto *next = needItem(scene, "boardTask-СВ-35");
+     testTileCounters(next, "СВ-35", "0", "0");
+     check(!needItem(next, "tileTags-СВ-35")->isVisible() && first->y() + first->height() <= next->y(),
+           "empty tags or overlapping tiles");
+@@ -1313,6 +1355,7 @@
+ #include "workspace_shell.hpp"
+ #include "workspace_headers.hpp"
+ #include "workspace_changes_table.hpp"
++#include "workspace_table_read.hpp"
+ 
+ void testProjectUnread(QGuiApplication &app);
+ void testProjectMarkRead(QGuiApplication &app);
+@@ -1341,20 +1384,21 @@
+             return 0;
+         }
+         const bool boardRead = args.value(3) == "--board-read" || args.value(3) == "--board-restart";
++        const bool tableRead = args.value(3) == "--table-read" || args.value(3) == "--table-restart";
+         const bool boardPlanning = args.value(3).startsWith("--board-planning");
+         const bool gallery = args.value(3).startsWith("--gallery");
+         const bool changesTable = args.value(3) == "--workspace-changes-table";
+         // Exercise keyboard navigation independently of the Mac user's text-fields-only setting.
+-        if (changesTable || boardRead || boardPlanning || gallery || args.value(3) == "--links-preview" || args.value(3) == "--workspace-shell" || args.value(3) == "--workspace-headers")
++        if (changesTable || boardRead || tableRead || boardPlanning || gallery || args.value(3) == "--links-preview" || args.value(3) == "--workspace-shell" || args.value(3) == "--workspace-headers")
+             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
+         check(args.size() == 3 || (args.size() == 4
+-            && (changesTable || boardRead || boardPlanning || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
++            && (changesTable || boardRead || tableRead || boardPlanning || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
+                 || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--board-scroll" || args[3] == "--board-scroll-edges" || args[3] == "--board-planning" || args[3] == "--workspace-shell" || args[3] == "--workspace-headers")), "test usage");
+         const QDir root(args[1]);
+         const QDir shots(args[2]);
+-        if (boardRead) {
++        if (boardRead || tableRead) {
+             QCoreApplication::setOrganizationName("TaxisTest");
+-            QCoreApplication::setApplicationName("BoardRead");
++            QCoreApplication::setApplicationName(tableRead ? "TableRead" : "BoardRead");
+             QSettings::setDefaultFormat(QSettings::IniFormat);
+             QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, root.filePath("../settings"));
+         }
+@@ -1364,7 +1408,7 @@
+             QSettings::setDefaultFormat(QSettings::IniFormat);
+             QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, root.filePath("settings"));
+         }
+-        Workspace workspace(boardRead || boardPlanning);
++        Workspace workspace(boardRead || tableRead || boardPlanning);
+         check(workspace.openProject(QUrl::fromLocalFile(root.absolutePath())), "opening legacy index");
+         if (args.value(3).startsWith("--model-")) {
+             testSession(workspace, root, args[3] == "--model-restart");
+@@ -1407,6 +1451,10 @@
+         }
+         if (args.value(3) == "--workspace-shell") {
+             testWorkspaceShell(window, shots);
++            return 0;
++        }
++        if (tableRead) {
++            testWorkspaceTableRead(window, workspace, root, shots, args[3] == "--table-restart");
+             return 0;
+         }
+         if (boardRead) {
+@@ -1462,7 +1510,7 @@
+         for (const auto [width, pane] : {std::pair{1024, 820}, std::pair{1360, 666}}) {
+             window->resize(width, 850);
+             QTest::qWait(180);
+-            check(splitCard->x() == width - pane && splitCard->width() == pane && splitCard->y() == 0 && splitCard->height() == 850, "D050 drawer geometry");
++            check(splitCard->x() == width - pane && splitCard->width() == pane && splitCard->y() == 0 && splitCard->height() == scene->height(), "D050 drawer geometry");
+             check(window->grabWindow().save(shots.filePath(QString("split-%1.png").arg(width))), "split capture");
+         }
+         auto *closeTask = needItem(splitCard, "closeTask");
+--- a/src/ergasis/tests/test_desktop.py
++++ b/src/ergasis/tests/test_desktop.py
+@@ -360,6 +360,8 @@
+                 run_workspace_headers(binary, captures)
+                 from test_workspace_changes_table import run as run_workspace_changes_table
+                 run_workspace_changes_table(binary, captures)
++                from test_workspace_table_read import run as run_workspace_table_read
++                run_workspace_table_read(binary, captures)
+                 from test_gallery import run as run_gallery
+                 cli = binary.with_name("ergasis-cli" + binary.suffix)
+                 run_gallery(cli, binary, captures, captures)
+--- /dev/null
++++ b/src/ergasis/tests/test_workspace_table_read.py
+@@ -0,0 +1,39 @@
++#!/usr/bin/env python3
++"""TX-053: persistent project-wide read action in Table, actual external events."""
++import os
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++
++def fixture(project, name, count, all_due=False):
++    cards = project / "ergasis"
++    cards.mkdir(parents=True)
++    index = [f"schema_version: 1\nproject: {{name: {name}, prefix: RD}}", f"next_number: {count + 1}", "tasks:"]
++    statuses = ("backlog", "planned", "in_progress", "blocked", "in_review")
++    for number in range(1, count + 1):
++        key = f"RD-{number:03}"
++        index.append(f"  {key}: ergasis/{key}.yaml")
++        status = "completed" if number == 4 else statuses[(number - 1) % len(statuses)]
++        data = f"id: {key}\ncaption: Initial task {number}\nstatus: {status}\n"
++        if all_due or number <= 35:
++            data += f"due_date: 2027-{1 + (number - 1) // 28:02}-{1 + (number - 1) % 28:02}\n"
++        (cards / f"{key}.yaml").write_text(data)
++    (project / "ergasis.yaml").write_text("\n".join(index) + "\n")
++
++
++def run(binary, captures):
++    with tempfile.TemporaryDirectory(prefix="ergasis-table-read-") as directory:
++        scratch = Path(directory).resolve()
++        project = scratch / "primary"
++        fixture(project, "Primary", 40)
++        fixture(scratch / "other", "Other", 3, all_due=True)
++        captures.mkdir(parents=True, exist_ok=True)
++        for mode in ("--table-read", "--table-restart"):
++            subprocess.run([str(binary), str(project), str(captures), mode],
++                           env=dict(os.environ, QT_QUICK_BACKEND="software"), check=True, timeout=120)
++
++
++if __name__ == "__main__":
++    run(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
+--- a/src/ergasis/tests/workspace_headers.hpp
++++ b/src/ergasis/tests/workspace_headers.hpp
+@@ -39,12 +39,15 @@
+               && open->mapToScene(QPointF()) == QPointF(width - 136, 46)
+               && count->mapToScene(QPointF()).x() + count->width() < open->mapToScene(QPointF()).x(),
+               "header bounds, shared margin or alignment drifted");
+-        auto *lastAction = needItem(scene, view == "board" ? "markAllAsRead" : "dueFilter");
++        auto *lastAction = needItem(scene, view == "board" ? "markAllAsRead" : "tableMarkAllAsRead");
+         if (lastAction->isVisible())
+             check(lastAction->mapToScene(QPointF()) == QPointF(width - 260, 46), "last action misaligned");
+-        if (view == "table")
++        if (view == "table") {
++            check(needItem(scene, "dueFilter")->mapToScene(QPointF()) == QPointF(width - (lastAction->isVisible() ? 384 : 260), 46),
++                  "Due filter alignment drifted");
+             check(needItem(scene, "tableScroll")->mapToScene(QPointF()).y() == 101,
+                   "table column headings not 12 px after the shared divider");
++        }
+     };
+     const int initialCount = window->property("activeCount").toInt();
+     const bool stress = initialCount == 9999;
+--- /dev/null
++++ b/src/ergasis/tests/workspace_table_read.hpp
+@@ -0,0 +1,198 @@
++#pragma once
++
++#include "workspace_table_read_aggregate.hpp"
++
++void testWorkspaceTableRead(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots, bool restart)
++{
++    check(QTest::qWaitForWindowExposed(window), "table read window");
++    if (QGuiApplication::platformName() != "offscreen") {
++        window->requestActivate();
++        check(QTest::qWaitForWindowActive(window), "native table read window inactive");
++    }
++    auto *scene = window->contentItem();
++    bindDockBadge(*qGuiApp, workspace);
++    auto *button = needItem(scene, "tableMarkAllAsRead");
++    auto *boardButton = needItem(scene, "markAllAsRead");
++    auto *board = needItem(scene, "boardButton");
++    auto *table = needItem(scene, "tableButton");
++    auto *due = needItem(scene, "dueFilter");
++    auto *rows = needItem(scene, "tableRows");
++    auto *scroll = needItem(scene, "tableScroll");
++    auto *search = needItem(scene, "search");
++    const auto other = QUrl::fromLocalFile(root.absoluteFilePath("../other"));
++    const auto primary = QUrl::fromLocalFile(root.absolutePath());
++    const auto edit = [&](const QString &id, const QByteArray &from, const QByteArray &to) {
++        const auto path = workspace.current() + "/ergasis/" + id + ".yaml";
++        auto source = contents(path);
++        check(source.contains(from), "table read edit fixture");
++        replace(path, source.replace(from, to));
++    };
++    const auto count = [&](const QString &id) { return workspace.taskChanges(id).size(); };
++    const auto capture = [&](const QString &name) {
++        QTest::qWait(180);
++        check(window->grabWindow().save(shots.filePath("table-read-" + name + ".png")), "table read screenshot");
++    };
++    const auto filter = [&](int value) {
++        window->setProperty("dueFilter", value);
++        QTest::qWait(100);
++    };
++    const auto clickRead = [&] {
++        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, button->mapToScene(button->boundingRect().center()).toPoint());
++        QTest::qWait(160);
++    };
++    const auto checkCleared = [&] {
++        check(!button->isEnabled() && !boardButton->isEnabled() && count("RD-001") == 0
++              && count("RD-030") == 0 && count("RD-040") == 0 && count("RD-004") == 1,
++              "active read scope or completed events incorrect");
++    };
++    window->resize(1360, 850);
++    press(table);
++    if (restart) {
++        check(button->isEnabled() && count("RD-001") == 1 && count("RD-030") == 0
++              && count("RD-040") == 0 && count("RD-004") == 1,
++              "checkpoint restart resurrected cleared events or lost new/completed events");
++        check(needItem(scene, "tableChangesNumber-RD-001")->property("text") == "1", "restart Table count");
++        press(board);
++        check(needItem(scene, "events-RD-001")->property("text") == "1", "restart Board count");
++        check(workspace.openProject(other) && count("RD-001") == 1, "other project lost event across restart");
++        qInfo("PASS TX053 checkpoint restart, subsequent event, completed and other-project isolation");
++        return;
++    }
++    check(button->isVisible() && !button->isEnabled(), "initial Table action");
++    check(workspace.openProject(other), "open other project");
++    edit("RD-001", "Initial", "Other");
++    workspace.refresh();
++    filter(2);
++    check(rows->property("count") == 0 && button->isEnabled(), "empty Due result hid project-level action");
++    checkTableReadAggregate(scene, workspace, 0, 1);
++    capture("empty-due-enabled");
++    clickRead();
++    check(!button->isEnabled() && count("RD-001") == 0, "empty Due read failed");
++    checkTableReadAggregate(scene, workspace, 0, 0);
++    edit("RD-001", "Other", "Other later");
++    workspace.refresh();
++    check(count("RD-001") == 1 && workspace.openProject(primary), "other project event fixture");
++    filter(0);
++    for (const QString &id : {QString("RD-001"), QString("RD-004"), QString("RD-030")})
++        edit(id, "Initial", "Updated");
++    check(QTest::qWaitFor([&] { return count("RD-001") == 1 && count("RD-004") == 1
++              && count("RD-030") == 1; }, 5000), "external Table read events missing");
++    check(button->isEnabled() && boardButton->isEnabled(), "Board and Table availability differ");
++    check(needItem(scene, "tableChangesNumber-RD-001")->property("text") == "1"
++          && needItem(scene, "tableChangesNumber-RD-004")->property("text") == "1", "initial Table active/completed counts");
++    checkTableReadAggregate(scene, workspace, 2, 1);
++    capture("all-unread");
++    filter(2);
++    check(rows->property("count") == 5 && button->isEnabled()
++          && needItem(scene, "tableChanges-RD-040")->property("count") == 0,
++          "Due filter excluded unread scope");
++    auto *accessible = QAccessible::queryAccessibleInterface(button);
++    check(accessible && accessible->text(QAccessible::Name) == "Mark all as read"
++          && accessible->text(QAccessible::Description) == "Applies to all active tasks in this project, including tasks hidden by the Due filter.",
++          "Table action accessible name or scope");
++    for (int width : {1360, 1024, 810}) {
++        window->resize(width, width == 810 ? 550 : 850);
++        QTest::qWait(120);
++        const QPointF position(width - 260, 46);
++        check(button->mapToScene(QPointF()) == position && button->size() == QSizeF(116, 28)
++              && due->mapToScene(QPointF()) == QPointF(width - 384, 46)
++              && needItem(scene, "tableOpenTasks")->mapToScene(QPointF()) == QPointF(width - 136, 46),
++              "Table action header geometry");
++        capture(QString("enabled-%1").arg(width));
++        act(window, "showTask", "RD-040");
++        check(!button->isEnabled() && !due->isEnabled() && button->mapToScene(QPointF()) == position, "modal altered Table action");
++        auto *card = needItem(scene, "card-RD-040");
++        const auto cardFocus = [&] {
++            for (auto *focus = window->activeFocusItem(); focus; focus = focus->parentItem())
++                if (focus == card) return true;
++            return false;
++        };
++        check(cardFocus(), "Table modal did not receive focus");
++        for (int i = 0; i < 8; ++i) {
++            QTest::keyClick(window, Qt::Key_Tab);
++            check(cardFocus(), "Tab escaped Table modal");
++        }
++        for (int i = 0; i < 8; ++i) {
++            QTest::keyClick(window, Qt::Key_Backtab, Qt::ShiftModifier);
++            check(cardFocus(), "Shift-Tab escaped Table modal");
++        }
++        capture(QString("modal-%1").arg(width));
++        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, QPoint(100, 82));
++        QTest::qWait(160);
++        check(window->property("shownId").toString().isEmpty() && button->isEnabled() && count("RD-001") == 1,
++              "modal backdrop read events or did not dismiss");
++    }
++    search->setProperty("text", "  absent  ");
++    QTest::qWait(100);
++    check(!button->isVisible() && !boardButton->isVisible() && rows->property("count") == 0
++          && due->mapToScene(QPointF()) == QPointF(550, 46), "search did not hide Mark correctly");
++    capture("search-hidden");
++    search->setProperty("text", "  ");
++    QTest::qWait(100);
++    check(button->isVisible() && button->isEnabled(), "whitespace search hid action");
++    search->setProperty("text", "");
++    act(window, "showTask", "RD-040");
++    act(window, "pin", "RD-040");
++    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, QPoint(100, 82));
++    QTest::qWait(160);
++    check(needItem(scene, "tableOpenTasks")->isEnabled(), "pinned Open tasks keyboard target missing");
++    // First clear while every visible No due cell contains zero; later clear while scrolled with hidden undated events.
++    due->forceActiveFocus(Qt::TabFocusReason);
++    QTest::keyClick(window, Qt::Key_Tab);
++    check(button->hasActiveFocus(), "Tab skipped enabled Table read action");
++    QTest::qWait(500);
++    capture("scope-focus");
++    QTest::keyClick(window, Qt::Key_Return);
++    QTest::qWait(120);
++    checkCleared();
++    checkTableReadAggregate(scene, workspace, 0, 1);
++    check(due->hasActiveFocus(), "keyboard focus did not return to Due after successful read");
++    QTest::keyClick(window, Qt::Key_Tab);
++    check(needItem(scene, "tableOpenTasks")->hasActiveFocus(), "Tab reached disabled Table read action");
++    capture("cleared");
++    filter(0);
++    check(!needItem(scene, "tableChanges-RD-001")->isVisible()
++          && needItem(scene, "tableChangesNumber-RD-004")->property("text") == "1", "read Table active/completed counts");
++    capture("all-cleared");
++    for (const QString &id : {QString("RD-001"), QString("RD-030"), QString("RD-040")})
++        edit(id, id == "RD-040" ? "Initial" : "Updated", "Later");
++    check(QTest::qWaitFor([&] { return count("RD-001") == 1 && count("RD-030") == 1
++              && count("RD-040") == 1; }, 5000), "new active events after read missing");
++    checkTableReadAggregate(scene, workspace, 3, 1);
++    filter(1);
++    rows->setProperty("currentIndex", 24);
++    rows->setProperty("contentY", 1000);
++    QTest::qWait(180);
++    const auto y = rows->property("contentY");
++    const auto x = scroll->property("contentX");
++    const auto index = rows->property("currentIndex");
++    const auto selected = window->property("tableRows").value<QJSValue>().toVariant().toList().at(index.toInt()).toMap().value("id");
++    const auto events = workspace.taskChanges("RD-001");
++    const auto file = root.filePath("ergasis/RD-001.yaml");
++    const auto history = contents(file);
++    const auto stable = [&] {
++        return rows->property("currentIndex") == index && qAbs(rows->property("contentY").toDouble() - y.toDouble()) < 1
++            && scroll->property("contentX") == x && window->property("dueFilter") == 1
++            && window->property("viewIndex") == 1 && workspace.current() == root.absolutePath()
++            && window->property("tableRows").value<QJSValue>().toVariant().toList().at(index.toInt()).toMap().value("id") == selected;
++    };
++    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, root.filePath("ergasis.yaml"));
++    button->forceActiveFocus(Qt::TabFocusReason);
++    QTest::keyClick(window, Qt::Key_Space);
++    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, root.filePath("../settings"));
++    QTest::qWait(120);
++    check(button->isEnabled() && button->hasActiveFocus() && workspace.taskChanges("RD-001") == events
++          && count("RD-030") == 1 && count("RD-040") == 1 && workspace.message().contains("Try again") && stable(),
++          "failed read did not roll back or preserve focus/view");
++    clickRead();
++    checkCleared();
++    checkTableReadAggregate(scene, workspace, 0, 1);
++    check(stable() && contents(file) == history && workspace.message().isEmpty(), "retry modified selection/view/history or retained error");
++    edit("RD-001", "Later", "After read");
++    check(QTest::qWaitFor([&] { return count("RD-001") == 1; }, 5000)
++          && workspace.taskChanges("RD-001") != events && button->isEnabled() && stable(), "new event identity or viewport after read");
++    press(board);
++    check(boardButton->isEnabled() && needItem(scene, "events-RD-001")->property("text") == "1", "Board parity after Table read");
++    check(workspace.openProject(other) && count("RD-001") == 1 && workspace.openProject(primary), "read affected other project");
++    qInfo("PASS TX053 actual Table and Board scope, empty and hidden Due, search, focus, modality, read rollback and retry, stable viewport, project isolation and new event");
++}
+--- a/src/ergasis/tests/workspace_shell.hpp
++++ b/src/ergasis/tests/workspace_shell.hpp
+@@ -87,7 +87,7 @@
+         window->resize(width, height);
+         QTest::qWait(150);
+         check(current->mapToScene(QPointF()) == QPointF(width - drawerWidth, 0)
+-              && current->width() == drawerWidth && current->height() == height, "D050 drawer geometry");
++              && current->width() == drawerWidth && current->height() == scene->height(), "D050 drawer geometry");
+         check(!needItem(scene, "sidebar")->isEnabled() && !surface->isEnabled() && !board->isEnabled()
+               && !table->isEnabled() && tableScroll->width() >= width - (width >= 1200 ? 248 : 204) - 32,
+               "modal overlay allowed covered controls or resized Table");
+@@ -95,7 +95,7 @@
+         check(window->grabWindow().save(shots.filePath(QString("workspace-%1-overlay.png").arg(width))), "overlay screenshot");
+         auto *expand = needItem(current, "expandTask");
+         press(expand);
+-        check(current->x() == (width >= 1200 ? 248 : 0) && current->height() == height
++        check(current->x() == (width >= 1200 ? 248 : 0) && current->height() == scene->height()
+               && !surface->isEnabled(), "expanded modal geometry or accessibility");
+         press(expand);
+         check(current->width() == drawerWidth, "collapse failed to restore normal width");
+--- /dev/null
++++ b/src/ergasis/tests/workspace_table_read_aggregate.hpp
+@@ -0,0 +1,38 @@
++#pragma once
++
++void checkTableReadAggregate(QQuickItem *scene, Workspace &workspace, qint64 primaryCount, qint64 otherCount)
++{
++    const auto verify = [&](const QString &name, qint64 expected) {
++        bool found = false;
++        for (const auto &entry : workspace.projects()) {
++            const auto row = entry.toMap();
++            if (row.value("name") != name) continue;
++            found = true;
++            check(row.value("unreadCount").toLongLong() == expected, "project aggregate count");
++        }
++        if (name == "Other" && !found && expected == 0) return;
++        check(found, "project aggregate missing");
++        auto *badge = needItem(scene, "projectUnread-" + name);
++        check(badge->isVisible() == (expected > 0), "sidebar aggregate visibility");
++        if (expected > 0)
++            check(needItem(badge, "projectUnreadNumber")->property("text").toString() == QString::number(expected),
++                  "sidebar aggregate number");
++    };
++    verify("Primary", primaryCount);
++    verify("Other", otherCount);
++    const auto total = primaryCount + otherCount;
++    check(workspace.totalUnreadCount() == total, "total aggregate count");
++#ifdef Q_OS_MACOS
++    if (QGuiApplication::platformName() == "cocoa") {
++        const auto send = [](id target, const char *method) {
++            return reinterpret_cast<id (*)(id, SEL)>(objc_msgSend)(target, sel_registerName(method));
++        };
++        const auto app = send(reinterpret_cast<id>(objc_getClass("NSApplication")), "sharedApplication");
++        const auto tile = send(app, "dockTile");
++        const auto label = send(tile, "badgeLabel");
++        const auto bytes = label ? reinterpret_cast<const char *(*)(id, SEL)>(objc_msgSend)(label, sel_registerName("UTF8String")) : nullptr;
++        check(QString::fromUtf8(bytes) == (total ? QString::number(total) : QString()), "native Table-triggered Dock aggregate");
++    }
++#endif
++    qInfo() << "PASS TX053 project sidebar/Dock aggregate" << primaryCount << otherCount << total;
++}

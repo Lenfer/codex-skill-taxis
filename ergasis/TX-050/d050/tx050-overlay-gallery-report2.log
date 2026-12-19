@@ -1,0 +1,19 @@
+qt.qpa.fonts: Populating font family aliases took 88 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS screenshots 0
+qt.qpa.fonts: Populating font family aliases took 87 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS screenshots 1
+qt.qpa.fonts: Populating font family aliases took 88 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+qt.qpa.fonts: Populating font family aliases took 88 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+qt.qpa.fonts: Populating font family aliases took 87 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS screenshots 2
+qt.qpa.fonts: Populating font family aliases took 88 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+qt.qpa.fonts: Populating font family aliases took 87 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS screenshots 3
+qt.qpa.fonts: Populating font family aliases took 87 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS screenshots 12
+qt.qpa.fonts: Populating font family aliases took 88 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+qt.qpa.fonts: Populating font family aliases took 87 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+qt.qpa.fonts: Populating font family aliases took 87 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+qt.qpa.fonts: Populating font family aliases took 97 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS ordered copies, PNG validation, approval guard, 0/1/2/3/12 and history
+PASS TX-018 read-only, Markdown, references, tampering, discussion, return and approval

@@ -1,0 +1,245 @@
+{
+  "key": "02-table-seven",
+  "id": "02fadef8-3a79-8028-8009-1e0320712fc7",
+  "bounds": [
+    1500,
+    0,
+    1360,
+    850
+  ],
+  "checks": {
+    "titleOffset": true,
+    "actionPositions": true,
+    "drawer": true,
+    "rowText": true,
+    "frame": true,
+    "text": true,
+    "native": true,
+    "links": true,
+    "header": true,
+    "tabs": true,
+    "logo": true,
+    "badges": true,
+    "mark": true,
+    "focus": true,
+    "due": true,
+    "sort": true,
+    "columns": true,
+    "viewport": true,
+    "rowGeometry": true,
+    "counts": true,
+    "pan": true,
+    "clean": true
+  },
+  "missing": [],
+  "extra": [],
+  "missingPositions": [],
+  "allTexts": 61,
+  "native": [
+    "Search project",
+    "K",
+    "Projects",
+    "Taxis",
+    "1",
+    "1",
+    "6",
+    "OD",
+    "Oddssund",
+    "–",
+    "2",
+    "2",
+    "FO",
+    "FoodTrack",
+    "1",
+    "–",
+    "Add project",
+    "Completed  1/8",
+    "Board",
+    "Table",
+    "Table",
+    "7 active",
+    "Open tasks 1",
+    "Due: All",
+    "ID",
+    "Task",
+    "Status",
+    "Due",
+    "TX-030",
+    "Tags and counters",
+    "Completed",
+    "16.12.2026",
+    "TX-059",
+    "Workspace layout",
+    "In Progress",
+    "18.12.2026",
+    "TX-050",
+    "Board and Table navigation",
+    "Backlog",
+    "21.12.2026",
+    "TX-051",
+    "Workspace headers",
+    "Backlog",
+    "21.12.2026",
+    "TX-053",
+    "Mark all as read",
+    "Planned",
+    "23.12.2026",
+    "TX-040",
+    "Improve task editing",
+    "In Review",
+    "01.01.2027",
+    "TX-052",
+    "Table actions",
+    "Planned",
+    "—",
+    "TX-058",
+    "Keyboard focus restoration",
+    "Blocked",
+    "—"
+  ],
+  "paths": 48,
+  "links": [
+    {
+      "key": "home",
+      "id": "02fadef8-3a79-8028-8009-1e0320810ccb",
+      "component": "5aaf6a70-6328-807c-8009-1ddd43383fc0",
+      "bounds": [
+        49,
+        6,
+        150,
+        50
+      ]
+    },
+    {
+      "key": "search248Idle",
+      "id": "02fadef8-3a79-8028-8009-1e0320895637",
+      "component": "5aaf6a70-6328-807c-8009-1ddd4b12c291",
+      "bounds": [
+        14,
+        64,
+        220,
+        36
+      ]
+    },
+    {
+      "key": "row248Selected",
+      "id": "02fadef8-3a79-8028-8009-1e0320992189",
+      "component": "5aaf6a70-6328-807c-8009-1ddd4e0e91be",
+      "bounds": [
+        0,
+        140,
+        248,
+        43
+      ]
+    },
+    {
+      "id": "02fadef8-3a79-8028-8009-1e0320994cec",
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+      "bounds": [
+        11,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "key": "row248Background",
+      "id": "02fadef8-3a79-8028-8009-1e0320a208ad",
+      "component": "5aaf6a70-6328-807c-8009-1ddd4e32f0fb",
+      "bounds": [
+        0,
+        188,
+        248,
+        43
+      ]
+    },
+    {
+      "id": "02fadef8-3a79-8028-8009-1e0320a208bb",
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc4d319e",
+      "bounds": [
+        11,
+        189,
+        16,
+        16
+      ]
+    },
+    {
+      "key": "row248Read",
+      "id": "02fadef8-3a79-8028-8009-1e0320a967f9",
+      "component": "5aaf6a70-6328-807c-8009-1ddd4e561918",
+      "bounds": [
+        0,
+        236,
+        248,
+        43
+      ]
+    },
+    {
+      "id": "02fadef8-3a79-8028-8009-1e0320a96807",
+      "component": "1b306f7e-85a7-8023-8009-1dd7cc42bdf0",
+      "bounds": [
+        11,
+        237,
+        16,
+        16
+      ]
+    },
+    {
+      "key": "tabBoardRest",
+      "id": "02fadef8-3a79-8028-8009-1e0320d11df0",
+      "component": "aa7e9159-ccb3-80f1-8009-1df8f081ea14",
+      "bounds": [
+        262,
+        0,
+        108,
+        32
+      ]
+    },
+    {
+      "key": "tabTableActive",
+      "id": "02fadef8-3a79-8028-8009-1e0320d61801",
+      "component": "aa7e9159-ccb3-80f1-8009-1df8f0e482bd",
+      "bounds": [
+        374,
+        0,
+        108,
+        32
+      ]
+    },
+    {
+      "key": "summaryTable",
+      "id": "02fadef8-3a79-8028-8009-1e0320eb76ca",
+      "component": "02fadef8-3a79-8028-8009-1e0314f86ba8",
+      "bounds": [
+        264,
+        46,
+        164,
+        30
+      ]
+    },
+    {
+      "key": "openPinned",
+      "id": "02fadef8-3a79-8028-8009-1e0320f1ffac",
+      "component": "5aaf6a70-6328-807c-8009-1ddd5752a2e2",
+      "bounds": [
+        1224,
+        46,
+        120,
+        28
+      ]
+    },
+    {
+      "key": "dueAll",
+      "id": "02fadef8-3a79-8028-8009-1e0320f9842e",
+      "component": "5aaf6a70-6328-807c-8009-1ddd52351982",
+      "bounds": [
+        1100,
+        46,
+        116,
+        28
+      ]
+    }
+  ],
+  "rows": [],
+  "rev": 357
+}

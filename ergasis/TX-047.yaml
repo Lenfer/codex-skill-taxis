@@ -6,7 +6,7 @@ tags:
 id: TX-047
 caption: Заменить Delete на Remove from list и разрешить отключение активного проекта
 description: "В меню проекта заменить Delete на Remove from list с иконкой корзины. Убрать требование Switch projects first. Команда доступна и для текущего проекта.\n\nВсегда открывать модальное подтверждение с именем проекта. Предупредить, что файлы останутся на диске, а локальная история непрочитанных изменений этого проекта очистится. Кнопки Cancel и Remove, по умолчанию Cancel. Отмена оставляет всё без изменений.\n\nПосле подтверждения отключить проект от списка без изменения его файлов. При отключении фонового проекта оставить текущую доску открытой. Для активного сначала сохранить правки. Если сохранение не удалось, показать ошибку и остановить отключение без потери данных.\n\nОткрыть следующий доступный проект ниже по списку. Если такого нет, искать выше, пропуская недоступные. Если открыть нечего, показать список и Add project. Проверить в том числе отключение последнего проекта."
-status: planned
+status: completed
 meta:
   history:
     - actor: ИИ
@@ -16,3 +16,85 @@ meta:
       action: status_changed
       at: 2026-12-17T08:51:09Z
       detail: Planned
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-065 · TX-047
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T16:06:10Z
+      detail: TX-047 · TX-046
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T20:22:49Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T20:26:18Z
+      detail: In Progress
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T20:26:18Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T20:26:18Z
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T20:54:40Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-18T21:13:17Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-18T21:17:08Z
+      detail: Владелец принял TX-047 в чате. Commit 99f4445, parent merge 602ca0e и 65/65 SHA, деревья идентичны. Свежая parent-сборка целевой offscreen 4 PASS, точный child native 4 PASS. Full release позже.
+links:
+  parent: TX-065
+  depends_on:
+    - TX-046
+comments:
+  - id: 03e3e2c6-4a86-4bef-96fd-582d8c1995bc
+    actor: Владелец
+    at: 2026-12-18T20:22:49Z
+    body: Принята концепция Remove from list. Дополнительное явное подтверждение удаления неотправленного черновика; удалять только после успешного отключения. При автоматическом выборе пропускать временно недоступную доску (без восстановления записи), выбирать следующую доступную.
+  - id: 796b0b52-8341-46d8-85f3-131fb03c1abd
+    actor: Владелец
+    at: 2026-12-18T20:26:18Z
+    body: Дополнительное подтверждение удаления одного или нескольких неотправленных черновиков принято.
+  - id: bbdc1c42-de06-4fe9-96f8-05d87a728462
+    actor: ИИ
+    at: 2026-12-18T20:26:18Z
+    body: Ветка codex/feature/TX-047 от codex/feature/TX-065 7c588bd. TX-046 принята и целевые проверки родительского дерева прошли. EGM и Penpot подготавливаются до реализации.
+  - id: 170509eb-fa01-44f8-935c-e5c598cb9506
+    actor: Владелец
+    at: 2026-12-18T20:54:40Z
+    body: Итоговые 8 редактируемых экранов Penpot приняты для запуска реализации Remove from list.
+git:
+  branch: codex/feature/TX-047
+reviews:
+  - round: 1
+    state: accepted
+    summary: Раунд 1 · 65 точных файлов; Remove from list, Cancel default, второй confirm черновиков, rollback настроек, безопасный выбор следующей доски, restart, прежние Mark read/Dock. Exact native 4 группы PASS, Goldfish LGTM; full smoke ранее остановился на известном нестабильном links-preview, строгие focused links PASS. codex/feature/TX-047 → codex/feature/TX-065.
+    requested_by: ИИ
+    requested_at: 2026-12-18T21:13:16Z
+    files:
+      ergasis/TX-047/result.md: c7ec5fb9497b37d03dbc7f1079d9a0fbfd2ab31c85a1cd7a4a22a2cd42b5207d
+      ergasis/TX-047/goldfish.md: 4a6c1f590e3d8e3341972743419e55d1f4aed8756e5cdc96f99b8d85859d1d2c
+      ergasis/TX-047/manifest.sha256: 1b6a83a68401354fe68cf0929524fe5c6a42c506fbd3a289970f9ae5415fd2f8
+      ergasis/TX-047/review.patch: 1c9fa2dfbdc7385b6c04298a9376e9ec28da32c1823cb6123cbda1e362fd075f
+      ergasis/TX-047/tx047-native-final-exact.log: 48ce046761874f26f9b4dea311740ff49aff6a18c50192175a19abbd9a21720f
+      ergasis/TX-047/TX-047-round-1-1.png: 2274aa4bb5bd15df8bffc02e765ecbe526560c3bad858e814455a7d158bba013
+      ergasis/TX-047/TX-047-round-1-2.png: 0cb357811df3a836e1655ab28a46ec83ff30fde3f32c60ec6c5ff9ef770d5413
+      ergasis/TX-047/TX-047-round-1-3.png: 1a052e70008285ea664be4fb6a6bff04dcb3d9a7182968dd51ad7aede07f7c1f
+    screenshots:
+      - path: ergasis/TX-047/TX-047-round-1-1.png
+        caption: Подтверждение черновика
+      - path: ergasis/TX-047/TX-047-round-1-2.png
+        caption: Сбой и сохранённый черновик
+      - path: ergasis/TX-047/TX-047-round-1-3.png
+        caption: Успешное отключение
+    report_format: markdown-v1
+    report_sha256: a7d3102f6c8afcb8f2d260a4e2b35a0ce86d5e82ba3813419d4c2af8e002be19
+    decision_by: Владелец
+    decision_at: 2026-12-18T21:17:08Z
+    note: Владелец принял TX-047 в чате. Commit 99f4445, parent merge 602ca0e и 65/65 SHA, деревья идентичны. Свежая parent-сборка целевой offscreen 4 PASS, точный child native 4 PASS. Full release позже.

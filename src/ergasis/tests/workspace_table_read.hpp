@@ -1,5 +1,7 @@
 #pragma once
 
+#include "workspace_table_read_aggregate.hpp"
+
 void testWorkspaceTableRead(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots, bool restart)
 {
     check(QTest::qWaitForWindowExposed(window), "table read window");
@@ -8,6 +10,7 @@ void testWorkspaceTableRead(QQuickWindow *window, Workspace &workspace, const QD
         check(QTest::qWaitForWindowActive(window), "native table read window inactive");
     }
     auto *scene = window->contentItem();
+    bindDockBadge(*qGuiApp, workspace);
     auto *button = needItem(scene, "tableMarkAllAsRead");
     auto *boardButton = needItem(scene, "markAllAsRead");
     auto *board = needItem(scene, "boardButton");
@@ -61,9 +64,11 @@ void testWorkspaceTableRead(QQuickWindow *window, Workspace &workspace, const QD
     workspace.refresh();
     filter(2);
     check(rows->property("count") == 0 && button->isEnabled(), "empty Due result hid project-level action");
+    checkTableReadAggregate(scene, workspace, 0, 1);
     capture("empty-due-enabled");
     clickRead();
     check(!button->isEnabled() && count("RD-001") == 0, "empty Due read failed");
+    checkTableReadAggregate(scene, workspace, 0, 0);
     edit("RD-001", "Other", "Other later");
     workspace.refresh();
     check(count("RD-001") == 1 && workspace.openProject(primary), "other project event fixture");
@@ -75,6 +80,7 @@ void testWorkspaceTableRead(QQuickWindow *window, Workspace &workspace, const QD
     check(button->isEnabled() && boardButton->isEnabled(), "Board and Table availability differ");
     check(needItem(scene, "tableChangesNumber-RD-001")->property("text") == "1"
           && needItem(scene, "tableChangesNumber-RD-004")->property("text") == "1", "initial Table active/completed counts");
+    checkTableReadAggregate(scene, workspace, 2, 1);
     capture("all-unread");
     filter(2);
     check(rows->property("count") == 5 && button->isEnabled()
@@ -139,6 +145,7 @@ void testWorkspaceTableRead(QQuickWindow *window, Workspace &workspace, const QD
     QTest::keyClick(window, Qt::Key_Return);
     QTest::qWait(120);
     checkCleared();
+    checkTableReadAggregate(scene, workspace, 0, 1);
     check(due->hasActiveFocus(), "keyboard focus did not return to Due after successful read");
     QTest::keyClick(window, Qt::Key_Tab);
     check(needItem(scene, "tableOpenTasks")->hasActiveFocus(), "Tab reached disabled Table read action");
@@ -151,6 +158,7 @@ void testWorkspaceTableRead(QQuickWindow *window, Workspace &workspace, const QD
         edit(id, id == "RD-040" ? "Initial" : "Updated", "Later");
     check(QTest::qWaitFor([&] { return count("RD-001") == 1 && count("RD-030") == 1
               && count("RD-040") == 1; }, 5000), "new active events after read missing");
+    checkTableReadAggregate(scene, workspace, 3, 1);
     filter(1);
     rows->setProperty("currentIndex", 24);
     rows->setProperty("contentY", 1000);
@@ -178,6 +186,7 @@ void testWorkspaceTableRead(QQuickWindow *window, Workspace &workspace, const QD
           "failed read did not roll back or preserve focus/view");
     clickRead();
     checkCleared();
+    checkTableReadAggregate(scene, workspace, 0, 1);
     check(stable() && contents(file) == history && workspace.message().isEmpty(), "retry modified selection/view/history or retained error");
     edit("RD-001", "Later", "After read");
     check(QTest::qWaitFor([&] { return count("RD-001") == 1; }, 5000)

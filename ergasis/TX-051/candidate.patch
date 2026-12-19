@@ -1,0 +1,406 @@
+diff --git a/src/ergasis/Main.qml b/src/ergasis/Main.qml
+index 796adf0..10c0790 100644
+--- a/src/ergasis/Main.qml
++++ b/src/ergasis/Main.qml
+@@ -393,6 +393,23 @@ ApplicationWindow {
+         font.family: window.monoFontFamily
+         font.weight: Font.DemiBold
+     }
++    component WorkspaceSummary: Row {
++        required property string viewName
++        required property int resultCount
++        height: 28; spacing: 9
++        Heading {
++            objectName: parent.viewName.toLowerCase() + "Heading"
++            text: window.searching ? "Search" : parent.viewName
++            font.pixelSize: 20
++            anchors.verticalCenter: parent.verticalCenter
++        }
++        Label {
++            objectName: parent.viewName.toLowerCase() + "SummaryCount"
++            text: window.searching ? "Results: " + parent.resultCount : window.activeCount + " active"
++            color: window.muted; font.pixelSize: 12
++            anchors.verticalCenter: parent.verticalCenter
++        }
++    }
+     component Action: Button {
+         id: control
+         property bool selected: false
+@@ -733,18 +750,17 @@ ApplicationWindow {
+             objectName: "board"
+             readonly property bool wideSplit: window.boardSplit && window.splitLaneCount === 2
+             readonly property bool narrowSplit: window.boardSplit && !wideSplit
+-            spacing: 10
++            spacing: 12
+             Flow {
+                 id: boardToolbar
+                 Layout.fillWidth: true
+                 Layout.preferredHeight: implicitHeight
++                Layout.bottomMargin: 2
+                 spacing: 8
+-                Row {
++                WorkspaceSummary {
+                     id: boardTitleGroup
+-                    height: 28; spacing: 9
+-                    Heading { objectName: "boardHeading"; text: window.searching ? "Search" : "Board"; font.pixelSize: 20; anchors.verticalCenter: parent.verticalCenter }
+-                    Label { text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"
+-                        anchors.verticalCenter: parent.verticalCenter; color: window.muted; font.pixelSize: 12 }
++                    viewName: "Board"
++                    resultCount: window.visibleTasks.length
+                 }
+                 Item {
+                     readonly property real availableSpace: boardToolbar.width - boardTitleGroup.width - 120 - (readAll.visible ? 116 : 0) - (readAll.visible ? 24 : 16)
+@@ -828,7 +844,7 @@ ApplicationWindow {
+                     }
+                 }
+             }
+-            Rectangle { Layout.fillWidth: true; height: 1; color: window.edge }
++            Rectangle { objectName: "boardHeaderDivider"; Layout.fillWidth: true; height: 1; color: window.edge }
+             ListView {
+                 id: matches
+                 visible: window.searching
+@@ -1122,10 +1138,24 @@ ApplicationWindow {
+         ColumnLayout {
+             id: table
+             objectName: "table"
+-            spacing: 8
++            spacing: 12
+             readonly property bool compact: width < 380
+             Flow {
+-                Layout.fillWidth: true; spacing: 8
++                id: tableToolbar
++                Layout.fillWidth: true
++                Layout.preferredHeight: implicitHeight
++                Layout.bottomMargin: 2
++                spacing: 8
++                WorkspaceSummary {
++                    id: tableTitleGroup
++                    viewName: "Table"
++                    resultCount: window.tableRows.length
++                }
++                Item {
++                    readonly property real availableSpace: tableToolbar.width - tableTitleGroup.width
++                        - dueControl.width - tableOpenTasks.width - (table.compact ? 34 + 32 : 24)
++                    visible: availableSpace >= 0; width: Math.max(0, availableSpace); height: 28
++                }
+                 ComboBox {
+                     id: dueControl
+                     objectName: "dueFilter"; width: 116; height: 28
+@@ -1145,8 +1175,9 @@ ApplicationWindow {
+                     background: Rectangle { radius: 5; color: window.surface; border.color: parent.visualFocus ? window.mint : window.edge }
+                     onClicked: window.toggleDueSort()
+                 }
+-                OpenTasks { objectName: "tableOpenTasks"; width: 120; height: 28 }
++                OpenTasks { id: tableOpenTasks; objectName: "tableOpenTasks"; width: 120; height: 28 }
+             }
++            Rectangle { objectName: "tableHeaderDivider"; Layout.fillWidth: true; height: 1; color: window.edge }
+             Flickable {
+                 id: tableScroll
+                 objectName: "tableScroll"
+diff --git a/src/ergasis/tests/desktop_smoke.cpp b/src/ergasis/tests/desktop_smoke.cpp
+index fc0d4de..87f79dc 100644
+--- a/src/ergasis/tests/desktop_smoke.cpp
++++ b/src/ergasis/tests/desktop_smoke.cpp
+@@ -1303,6 +1303,7 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
+ }
+ 
+ #include "workspace_shell.hpp"
++#include "workspace_headers.hpp"
+ 
+ int main(int argc, char **argv)
+ {
+@@ -1312,11 +1313,11 @@ int main(int argc, char **argv)
+         const bool boardRead = args.value(3) == "--board-read" || args.value(3) == "--board-restart";
+         const bool gallery = args.value(3).startsWith("--gallery");
+         // Exercise keyboard navigation independently of the Mac user's text-fields-only setting.
+-        if (boardRead || gallery || args.value(3) == "--links-preview" || args.value(3) == "--workspace-shell")
++        if (boardRead || gallery || args.value(3) == "--links-preview" || args.value(3) == "--workspace-shell" || args.value(3) == "--workspace-headers")
+             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
+         check(args.size() == 3 || (args.size() == 4
+             && (boardRead || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
+-                || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--workspace-shell")), "test usage");
++                || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--workspace-shell" || args[3] == "--workspace-headers")), "test usage");
+         const QDir root(args[1]);
+         const QDir shots(args[2]);
+         if (boardRead) {
+@@ -1337,6 +1338,10 @@ int main(int argc, char **argv)
+         check(!engine.rootObjects().isEmpty(), "can't load production QML");
+         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().front());
+         check(window, "no production window");
++        if (args.value(3) == "--workspace-headers") {
++            testWorkspaceHeaders(window, workspace, root, shots);
++            return 0;
++        }
+         if (args.value(3) == "--workspace-shell") {
+             testWorkspaceShell(window, shots);
+             return 0;
+diff --git a/src/ergasis/tests/test_desktop.py b/src/ergasis/tests/test_desktop.py
+index 6dabb81..2c8cad9 100644
+--- a/src/ergasis/tests/test_desktop.py
++++ b/src/ergasis/tests/test_desktop.py
+@@ -349,6 +349,8 @@ if __name__ == "__main__":
+                 links_preview(binary, scratch / "links", captures)
+                 from test_workspace_shell import run as run_workspace_shell
+                 run_workspace_shell(binary, captures)
++                from test_workspace_headers import run as run_workspace_headers
++                run_workspace_headers(binary, captures)
+                 from test_gallery import run as run_gallery
+                 cli = binary.with_name("ergasis-cli" + binary.suffix)
+                 run_gallery(cli, binary, captures, captures)
+diff --git a/design/ergasis-tx051.md b/design/ergasis-tx051.md
+new file mode 100644
+index 0000000..e5cbec2
+--- /dev/null
++++ b/design/ergasis-tx051.md
+@@ -0,0 +1,11 @@
++# TX-051 · принятая общая шапка
++
++Владелец принял весь комплект TX-051–053 (12 редактируемых экранов), затем отдельно изменённую модальную оболочку D050. Реализация TX-051 использует вложенные в систему Penpot компоненты шапок; Changes и Table Mark all as read относятся к следующим задачам. Этот документ фиксирует точный визуальный источник для TX-051.
++
++- [01 Board, 7 active, 1360×850](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e031d9f3657)
++- [02 Table, 7 active и 8 строк, 1360×850](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e0320712fc7)
++- [03 Board, 0 active, 810×550](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e0323ba00f5)
++- [04 Table, 0 active, 810×550](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=02fadef8-3a79-8028-8009-1e0307113379&selection=02fadef8-3a79-8028-8009-1e033dc400b9)
++- [D050 — исправленные состояния с открытой панелью, включая Search](https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=e438eece-7bcf-8093-8009-1e0c8c8db3f1). При видимой карточке шапка остаётся на исходных координатах под блокирующим фоном. Прежние открытые split 412/228 заменены D050.
++
++Системная геометрия: рабочая область с внутренними полями 16 px, шапка y46, шрифт заголовка JetBrains Mono 20 DemiBold, счётчик Golos Text 12 Normal, промежуток 9 px, линия y88 толщиной 1 px, следующие заголовки столбцов y101. Кнопки Due и Open tasks в Table шириной 116 и 120 px; Board Mark сохраняет своё место и общие отступы. В 1360×850 левый край x264, кнопки x1100 и x1224. В 1024 и 810 левый край x220. Действующие отступы, цвета и компоненты наследуются из TX-059 и TX-050. Дополнительные исходные состояния, компоненты и контрольные суммы хранятся в общем пакете D051–053 и D050 handoff карточки TX-063.
+diff --git a/docs/designs/ergasis-tx051.md b/docs/designs/ergasis-tx051.md
+new file mode 100644
+index 0000000..4b40bb4
+--- /dev/null
++++ b/docs/designs/ergasis-tx051.md
+@@ -0,0 +1,15 @@
++# TX-051 — общая шапка Board/Table
++
++База `3f265fe`, TX-050, D050. Scope карточки TX-051: обе шапки имеют общий визуальный компонент, названия Board/Table, одинаковый счётчик активных задач и разделитель; сохранение поиска. Владелец принял 12 экранов TX-051–053 в Penpot и позднее D050 на всех размерах. TX-052 (Changes) и TX-053 (Table Mark all as read) идут отдельными дочерними изменениями. Не менять таблицу, сортировку, модель уведомлений и команды чтения здесь.
++
++## Контракт
++- Разрешённые статусы и текущий подсчёт остаются прежними: `activeCount = workspace.tasks.length - finished`, `finished = count(status == completed)`; обе шапки используют один расчёт и обновляются от наблюдаемой модели `workspace.tasks`, в том числе после внешнего обновления, смены проекта, завершения, возврата и добавления задачи. 0/1/7/9999 active, completed присутствуют в обычной Table. Due без query сужает только строки, не activeCount.
++- При непустом trimmed query обе шапки `Search`, `Results: N`; Board считает `visibleTasks`, Table — `tableRows` после query и Due. Сохраняются поиск по ID/caption/tags/description, включение completed, сортировка и пустая выдача. Due сохраняется при переключении вида; он не влияет на Board results.
++- Использовать общий QML-компонент заголовка/счётчика (JetBrains Mono 20, существующий Heading weight, Golos Text 12 muted, gap 9), общую геометрию панели (x workspace +16, y46, 28 высота, линия y88, 1 px и 12 px после линии), единое выравнивание правых команд. В Table Due и Open tasks 116/120 px, 8 px промежуток; TX-053 позже добавит Mark. В Board существующий Mark сохраняется с доступностью и Open tasks. Title/count не интерактивны; кнопки остаются доступны мышью и Tab. При физической ширине, когда заголовок и команды не помещаются в одну строку, строка команд переносится без наложения, compact sort остаётся доступной при width <380. Фактическая минимальная ширина закрытой области 574 px при 810. Направление текста и действия остаются прежними; stable focus, selected row, board scroll. Не добавлять декоративные пустые места для TX-053. Открытые состояния D050 — тот же viewport, шапки на исходном месте, blocked clicks/Tab underlay, overlay full-height.
++- Тестировать точную native Qt сборку: размеры 1360×850, 1024×850, 810×550; Board/Table заголовок, 7 active и 0 active, editable state transitions и внешние изменения, 1 и 9999 через модель/подходящую стресс-фикстуру, completed, query без/с Due, no-match, empty project, контроль line y и alignment, focus цепочка выбора Due/Open tasks; показ/снятие модали без изменений ширины/позиции шапки и viewport, отсутствие клика насквозь. Сохранить прежние native smoke workspace_shell и board scroll checks. Снимки Board/Table wide/medium/narrow для визуальной сверки.
++
++## Источники и воздействие
++- `ergasis/TX-051.yaml` и `ergasis/TX-063/tx050-053-plan.md` в корневом checkout. Penpot `ergasis/TX-063/tx051-053-design/penpot/readback/01-board-seven.json`, `02-table-seven.json`, `03-board-empty.json`, `04-table-empty.json`, `08-search-due.json`; исправленная модальная геометрия `ergasis/TX-063/tx051-053-d050-handoff/penpot/readback/{08-search-modal-1360,10-table-modal-1360,11-table-modal-1024,12-table-modal-810}.json`. Переносить в ветку только документацию/референсы TX-051 дизайна.
++- `src/ergasis/Main.qml` activeCount, visibleTasks/tableRows, Board Flow (около 737), Table Flow (около 1129), действующий Heading, OpenTasks, surface enabled bound to modalDrawer. `tests/workspace_shell.hpp`, `desktop_smoke.cpp`, `test_workspace_shell.py`. Изменения только общих шапок, использование существующих model properties; сохранять публичные objectName у Board и команд. Проверить тесты существующих контрактов TX-050, TX-044 и TX-046/049 в применимых наборах на базе TX050.
++
++Принятая дизайн-поставка и точные ID экранов: [TX-051 Penpot](../../design/ergasis-tx051.md). Независимый Goldfish согласовал эту дельту до реализации.
+diff --git a/src/ergasis/tests/test_workspace_headers.py b/src/ergasis/tests/test_workspace_headers.py
+new file mode 100644
+index 0000000..ca3e4ce
+--- /dev/null
++++ b/src/ergasis/tests/test_workspace_headers.py
+@@ -0,0 +1,44 @@
++#!/usr/bin/env python3
++"""TX-051 fixtures for the shared header and live project count."""
++import os
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++
++def run(binary, captures, stress=False):
++    with tempfile.TemporaryDirectory(prefix="ergasis-headers-") as directory:
++        sample = Path(directory).resolve()
++        cards = sample / "ergasis"
++        cards.mkdir()
++        captures.mkdir(parents=True, exist_ok=True)
++        entries = [
++            ("backlog", "2027-01-01", "Match layout"),
++            ("planned", "", "Match project"),
++            ("in_progress", "2027-01-03", "Workspace navigation"),
++            ("blocked", "2027-01-04", "Resolve dependencies"),
++            ("in_review", "2027-01-05", "Review card"),
++            ("planned", "2027-01-06", "Table controls"),
++            ("backlog", "", "Header count"),
++            ("completed", "2027-01-08", "Match completed"),
++        ]
++        if stress:
++            entries.extend(("backlog", "", f"Stress task {i}") for i in range(9, 10001))
++        index = ["schema_version: 1", "project: {name: Headers, prefix: HS}",
++                 f"next_number: {len(entries) + 1}", "tasks:"]
++        for i, (status, due, title) in enumerate(entries, 1):
++            task = f"HS-{i:03}"
++            index.append(f"  {task}: ergasis/{task}.yaml")
++            data = f"id: {task}\ncaption: {title}\nstatus: {status}\n"
++            if due:
++                data += f"due_date: {due}\n"
++            (cards / f"{task}.yaml").write_text(data)
++        (sample / "ergasis.yaml").write_text("\n".join(index) + "\n")
++        subprocess.run([str(binary), str(sample), str(captures), "--workspace-headers"],
++                       env=dict(os.environ, QT_QUICK_BACKEND="software"), check=True,
++                       timeout=360 if stress else 120)
++
++
++if __name__ == "__main__":
++    run(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), "--stress" in sys.argv[3:])
+diff --git a/src/ergasis/tests/workspace_headers.hpp b/src/ergasis/tests/workspace_headers.hpp
+new file mode 100644
+index 0000000..1f480ec
+--- /dev/null
++++ b/src/ergasis/tests/workspace_headers.hpp
+@@ -0,0 +1,163 @@
++#pragma once
++
++// TX-051: compare both production views against identical live workspace data.
++void testWorkspaceHeaders(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
++{
++    check(QTest::qWaitForWindowExposed(window), "headers window not exposed");
++    if (QGuiApplication::platformName() != "offscreen") {
++        window->requestActivate();
++        check(QTest::qWaitForWindowActive(window), "native headers window inactive");
++    }
++    auto *scene = window->contentItem();
++    auto *board = needItem(scene, "boardButton");
++    auto *table = needItem(scene, "tableButton");
++    auto *search = needItem(scene, "search");
++    const auto countText = [&](const QString &view) {
++        return needItem(scene, view + "SummaryCount")->property("text").toString();
++    };
++    const auto checkCounts = [&](const QString &boardText, const QString &tableText) {
++        check(countText("board") == boardText && countText("table") == tableText,
++              "Board/Table header count differs from the expected live model");
++    };
++    const auto verifyHeader = [&](const QString &view, const QString &title, int width) {
++        auto *heading = needItem(scene, view + "Heading");
++        auto *count = needItem(scene, view + "SummaryCount");
++        auto *line = needItem(scene, view + "HeaderDivider");
++        auto *open = needItem(scene, view + "OpenTasks");
++        const int left = width >= 1200 ? 264 : 220;
++        check(heading->isVisible() && heading->property("text") == title,
++              "view heading is absent or incorrect");
++        const auto headingFont = heading->property("font").value<QFont>();
++        const auto countFont = count->property("font").value<QFont>();
++        check(QFontInfo(headingFont).family() == "JetBrains Mono" && headingFont.pixelSize() == 20
++              && QFontInfo(countFont).family() == "Golos Text" && countFont.pixelSize() == 12,
++              "header typography drifted");
++        check(qAbs(heading->mapToScene(QPointF()).x() - left) < 1
++              && qAbs(count->mapToScene(QPointF()).x() - heading->mapToScene(QPointF()).x() - heading->width() - 9) < 1
++              && line->mapToScene(QPointF()) == QPointF(left, 88) && line->height() == 1
++              && line->width() == width - left - 16
++              && open->mapToScene(QPointF()) == QPointF(width - 136, 46)
++              && count->mapToScene(QPointF()).x() + count->width() < open->mapToScene(QPointF()).x(),
++              "header bounds, shared margin or alignment drifted");
++        auto *lastAction = needItem(scene, view == "board" ? "markAllAsRead" : "dueFilter");
++        if (lastAction->isVisible())
++            check(lastAction->mapToScene(QPointF()) == QPointF(width - 260, 46), "last action misaligned");
++        if (view == "table")
++            check(needItem(scene, "tableScroll")->mapToScene(QPointF()).y() == 101,
++                  "table column headings not 12 px after the shared divider");
++    };
++    const int initialCount = window->property("activeCount").toInt();
++    const bool stress = initialCount == 9999;
++    check(initialCount == 7 || stress, "unexpected headers fixture");
++    const QString initial = QString("%1 active").arg(initialCount);
++    for (const int width : {1360, 1024, 810}) {
++        window->resize(width, width == 810 ? 550 : 850);
++        QTest::qWait(150);
++        const auto save = [&](const QString &view) {
++            check(window->grabWindow().save(shots.filePath(QString("%1-header-%2.png").arg(view).arg(width))), "header screenshot");
++        };
++        press(board);
++        checkCounts(initial, initial);
++        verifyHeader("board", "Board", width);
++        save("board");
++        press(table);
++        verifyHeader("table", "Table", width);
++        save("table");
++        if (stress) continue;
++        auto *heading = needItem(scene, "tableHeading");
++        auto *line = needItem(scene, "tableHeaderDivider");
++        auto *scroll = needItem(scene, "tableScroll");
++        const QPointF headingBefore = heading->mapToScene(QPointF());
++        const QPointF lineBefore = line->mapToScene(QPointF());
++        const QSizeF viewportBefore = scroll->size();
++        act(window, "showTask", "HS-001");
++        check(!heading->isEnabled() && !needItem(scene, "dueFilter")->isEnabled()
++              && heading->mapToScene(QPointF()) == headingBefore && line->mapToScene(QPointF()) == lineBefore
++              && scroll->size() == viewportBefore, "D050 changed or enabled underlay header");
++        save("table-modal");
++        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, QPoint(100, 82));
++        QTest::qWait(150);
++        check(window->property("shownId").toString().isEmpty() && heading->isEnabled()
++              && heading->mapToScene(QPointF()) == headingBefore && scroll->size() == viewportBefore,
++              "modal close changed header/viewport");
++    }
++    if (stress) {
++        qInfo("PASS TX051 9999 active stress count and header geometry at 1360/1024/810");
++        return;
++    }
++    window->setProperty("dueFilter", 2);
++    QTest::qWait(100);
++    checkCounts("7 active", "7 active");
++    check(window->property("tableRows").value<QJSValue>().toVariant().toList().size() == 2,
++          "Due filter did not restrict rows independently of active count");
++    search->setProperty("text", "  match  ");
++    QTest::qWait(100);
++    checkCounts("Results: 3", "Results: 1");
++    verifyHeader("table", "Search", 810);
++    window->setProperty("dueFilter", 1);
++    QTest::qWait(100);
++    checkCounts("Results: 3", "Results: 2");
++    check(window->property("tableRows").value<QJSValue>().toVariant().toList().size() == 2,
++          "query plus Due dropped completed match");
++    press(board);
++    verifyHeader("board", "Search", 810);
++    search->setProperty("text", "absent");
++    QTest::qWait(100);
++    checkCounts("Results: 0", "Results: 0");
++    search->setProperty("text", "");
++    window->setProperty("dueFilter", 0);
++    QTest::qWait(100);
++    checkCounts("7 active", "7 active");
++    act(window, "showTask", "HS-001");
++    act(window, "pin", "HS-001");
++    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, QPoint(100, 82));
++    QTest::qWait(150);
++    press(table);
++    auto *due = needItem(scene, "dueFilter");
++    auto *open = needItem(scene, "tableOpenTasks");
++    due->forceActiveFocus(Qt::TabFocusReason);
++    QTest::keyClick(window, Qt::Key_Tab);
++    check(open->hasActiveFocus(), "Tab did not reach Open tasks from Due");
++    QTest::keyClick(window, Qt::Key_Backtab, Qt::ShiftModifier);
++    check(due->hasActiveFocus(), "Shift-Tab did not return to Due");
++    act(window, "closeCard", "HS-001");
++    // External edits: six active cards are completed, then the final one; both views update.
++    const QStringList statuses = {"backlog", "planned", "in_progress", "blocked", "in_review", "planned"};
++    for (int i = 1; i <= 6; ++i) {
++        const QString path = root.filePath(QString("ergasis/HS-%1.yaml").arg(i, 3, 10, QChar('0')));
++        auto source = contents(path);
++        replace(path, source.replace(("status: " + statuses[i - 1]).toUtf8(), "status: completed"));
++    }
++    check(QTest::qWaitFor([&] { return countText("board") == "1 active" && countText("table") == "1 active"; }, 5000),
++          "external completion did not refresh both summaries");
++    const auto last = root.filePath("ergasis/HS-007.yaml");
++    replace(last, contents(last).replace("status: backlog", "status: completed"));
++    check(QTest::qWaitFor([&] { return countText("board") == "0 active" && countText("table") == "0 active"; }, 5000),
++          "last completion did not refresh both summaries");
++    check(window->property("tableRows").value<QJSValue>().toVariant().toList().size() == 8,
++          "Table dropped completed rows when active count reached zero");
++    replace(last, contents(last).replace("status: completed", "status: backlog"));
++    check(QTest::qWaitFor([&] { return countText("board") == "1 active" && countText("table") == "1 active"; }, 5000),
++          "reopened task did not refresh both summaries");
++    QTemporaryDir empty;
++    check(empty.isValid(), "empty fixture directory");
++    replace(empty.filePath("ergasis.yaml"), "schema_version: 1\nproject: {name: Empty, prefix: EM}\nnext_number: 1\ntasks: {}\n");
++    act(window, "openProject", QUrl::fromLocalFile(empty.path()));
++    check(workspace.tasks().isEmpty(), "empty project switch failed");
++    press(board);
++    checkCounts("0 active", "0 active");
++    verifyHeader("board", "Board", 810);
++    check(window->grabWindow().save(shots.filePath("board-header-empty.png")), "empty Board screenshot");
++    press(table);
++    verifyHeader("table", "Table", 810);
++    check(!needItem(scene, "tableOpenTasks")->isEnabled(), "empty Open tasks enabled");
++    check(window->grabWindow().save(shots.filePath("table-header-empty.png")), "empty Table screenshot");
++    act(window, "openProject", QUrl::fromLocalFile(root.absolutePath()));
++    checkCounts("1 active", "1 active");
++    replace(root.filePath("ergasis/HS-009.yaml"), "id: HS-009\ncaption: Newly created\nstatus: backlog\n");
++    const auto index = root.filePath("ergasis.yaml");
++    replace(index, contents(index).replace("next_number: 9", "next_number: 10") + "  HS-009: ergasis/HS-009.yaml\n");
++    check(QTest::qWaitFor([&] { return countText("board") == "2 active" && countText("table") == "2 active"; }, 5000),
++          "new task did not refresh both summaries");
++    qInfo("PASS TX051 shared active counts 7/1/0/2, completed and query+Due, external update and new task, matching header sizes and D050 underlay, keyboard focus");
++}

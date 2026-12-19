@@ -1,0 +1,79 @@
+PASS native mirrored links, cycle rejection, deletion refusal, confirmed ownership-safe deletion and journal recovery
+PASS split widths, project isolation, board/table/timeline, search, old YAML and files, tabs, field merge, review, and change sets
+PASS badge boundaries in both modes at 1 scale
+PASS board read in five lanes, search, split, mouse, history, new event and keyboard
+PASS board checkpoint across process restart and project isolation
+PASS board tags, counters, accessible names, statuses and both panel modes
+PASS compact board links, keyboard, mouse, deletion, scroll and both widths
+qt.qpa.fonts: Populating font family aliases took 111 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+"boardLane-backlog" expected "SC-007" -46 actual "SC-007" -46
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-backlog" expected "SC-007" -194 actual "SC-007" -194
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-007" -194 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-backlog" expected "SC-007" -100 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-007" -100 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-007" -100 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-008" -69 actual "SC-008" -69
+"boardLane-backlog" expected "SC-008" -69 actual "SC-008" -69
+"boardLane-backlog" expected "SC-009" -69 actual "SC-009" -69
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-036" -27 actual "SC-036" -27
+"boardLane-backlog" expected "SC-036" -27 actual "SC-036" -27
+"boardLane-backlog" expected "SC-036" -27 actual "SC-036" -27
+"boardLane-backlog" expected "SC-001" 0 actual "SC-001" 0
+"boardLane-in_progress" expected "SC-161" 0 actual "SC-161" 0
+"boardLane-in_progress" expected "SC-081" 0 actual "SC-081" 0
+PASS immediate selection snapshots manual position; hidden and visible empty lanes reset
+PASS board scroll independent columns, wheel, drawer and hidden lanes
+qt.qpa.fonts: Populating font family aliases took 116 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+PASS horizontal clipped Planned and restored hit target
+invalid planning "PD-001" "backlog"
+invalid planning "PD-001" "in_progress"
+invalid planning "PD-001" "blocked"
+invalid planning "PD-001" "in_review"
+invalid planning "PD-007" "backlog"
+invalid planning "PD-007" "planned"
+invalid planning "PD-007" "in_progress"
+invalid planning "PD-007" "blocked"
+invalid planning "PD-007" "in_review"
+invalid planning "PD-004" "backlog"
+invalid planning "PD-004" "planned"
+invalid planning "PD-004" "in_progress"
+invalid planning "PD-004" "blocked"
+invalid planning "PD-004" "in_review"
+invalid planning "PD-006" "backlog"
+invalid planning "PD-006" "planned"
+invalid planning "PD-006" "in_progress"
+invalid planning "PD-006" "blocked"
+invalid planning "PD-006" "in_review"
+invalid planning "PD-005" "backlog"
+invalid planning "PD-005" "planned"
+invalid planning "PD-005" "in_progress"
+invalid planning "PD-005" "blocked"
+invalid planning "PD-005" "in_review"
+PASS board planning gestures and atomic backend
+qt.qpa.fonts: Populating font family aliases took 100 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+"boardLane-backlog" expected "EP-001" 0 actual "EP-001" 0
+final focus "boardHeading" window active true
+PASS minimum empty Planned, last Backlog, preserved draft and focus
+PASS screenshots 0
+QUnifiedTimer::stopAnimationDriver: driver is not running
+PASS screenshots 1
+QUnifiedTimer::stopAnimationDriver: driver is not running
+PASS screenshots 2
+QUnifiedTimer::stopAnimationDriver: driver is not running
+PASS screenshots 3
+PASS screenshots 12
+QUnifiedTimer::stopAnimationDriver: driver is not running
+PASS ordered copies, PNG validation, approval guard, 0/1/2/3/12 and history
+PASS TX-018 read-only, Markdown, references, tampering, discussion, return and approval

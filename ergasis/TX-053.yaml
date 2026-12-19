@@ -6,7 +6,7 @@ tags:
 id: TX-053
 caption: Добавить Mark all as read для всей таблицы
 description: "В шапке Table разместить Mark all as read по образцу Board. Применять ту же команду для всех незавершённых задач текущего проекта, включая строки за пределами экрана. При отсутствии непрочитанных событий действие недоступно. В поиске повторить поведение Board, чтобы исключить случайное списание событий за пределами выдачи.\n\nПроверить на длинной таблице с непрочитанными событиями в начале и конце. После действия отметки снимаются в Table и Board, связанные счётчики проекта и Dock обновляются при наличии. Другие проекты не затронуты. После перезапуска отметки не возвращаются, последующие события отображаются как новые."
-status: planned
+status: completed
 meta:
   history:
     - actor: ИИ
@@ -16,3 +16,65 @@ meta:
       action: status_changed
       at: 2026-12-17T09:00:59Z
       detail: Planned
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-051 · TX-053
+    - actor: Владелец
+      action: commented
+      at: 2026-12-18T20:24:03Z
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-19T07:08:24Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-19T07:08:24Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-19T07:22:00Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-19T07:37:29Z
+      detail: Owner explicitly ответил да на итоговое ревью TX-053. Commit e636612, merge e8d0f35 в TX-051, 8/8 SHA, clean parent tree идентичен принятому child; свежая native parent сборка TX051/052/053 целевые PASS. Общая интеграционная проверка отдельно.
+links:
+  parent: TX-051
+comments:
+  - id: c2e1eeda-29ea-4914-aa58-0a70b53d9f34
+    actor: Владелец
+    at: 2026-12-18T20:24:03Z
+    body: "Концепция визуальных дополнений TX-051–053 принята: одинаковые шапки, Changes, Mark all as read, адаптация 412/228. Перенести в Penpot после общей оболочки TX-059, итоговая дизайн-приёмка и приёмка реализации отдельно."
+  - id: 7cc37651-e025-465d-877b-c379a9015df1
+    actor: ИИ
+    at: 2026-12-19T07:08:24Z
+    body: Ветка от codex/feature/TX-051 ed56fa5 после TX-052. Принятый дизайн D051/D050; начинаю Mark all as read в Table.
+git:
+  branch: codex/feature/TX-053
+reviews:
+  - round: 1
+    state: accepted
+    summary: Mark all as read в Table, все известные активные события проекта, включая вне Due, поиск скрывает, ноль disabled, focus/viewport, rollback/restart и Board parity. Native exact target + 48 modal transitions, TX051/052/Board read PASS, Goldfish LGTM. Root aggregate and Dock integrated later. 8 файлов TX-053 → TX-051.
+    requested_by: ИИ
+    requested_at: 2026-12-19T07:22:00Z
+    files:
+      ergasis/TX-053/result.md: 702ccbe1ede642347d18b36bfc33f66d1f15f2a4a943d97c8af37bc5e6f37015
+      ergasis/TX-053/goldfish.md: 8a1293400ab74513815c245bd1e403eaeb7be07db91c6b50043628ef2cd92e36
+      ergasis/TX-053/files.sha256: 610dd70ed691ae922d4a247d6d40d72c7d32f984b281af5420894fd52893eb3c
+      ergasis/TX-053/candidate.patch: e3ef6b7144f3fbaf45dce7ecd0daf2c2345fc26e4236c078a03a945647c5962a
+      ergasis/TX-053/tx053-table-native-exact.log: 213644e1fdc559582435510aba23630b4b452d435ad6d478449eb19754a6a190
+      ergasis/TX-053/TX-053-round-1-1.png: bac51a32b6df7cdd02d691730cd51c40a42d15a62b43ad216c4585e9fd922570
+      ergasis/TX-053/TX-053-round-1-2.png: 68eeca631ae6495d7bc09adeb5631b504966ce5e951f4bdfca7d0ebe7fae1239
+      ergasis/TX-053/TX-053-round-1-3.png: 64a83062afadb16cda063fbddb087148d9ddee1a966c0172926525eeaab5cc03
+    screenshots:
+      - path: ergasis/TX-053/TX-053-round-1-1.png
+        caption: До прочтения
+      - path: ergasis/TX-053/TX-053-round-1-2.png
+        caption: После прочтения
+      - path: ergasis/TX-053/TX-053-round-1-3.png
+        caption: Область команды и фокус
+    report_format: markdown-v1
+    report_sha256: 10c40fb5470ac7080f0ce752d795e62a2bd1125a4cbf3cd94f5ae6fbca961d00
+    decision_by: Владелец
+    decision_at: 2026-12-19T07:37:29Z
+    note: Owner explicitly ответил да на итоговое ревью TX-053. Commit e636612, merge e8d0f35 в TX-051, 8/8 SHA, clean parent tree идентичен принятому child; свежая native parent сборка TX051/052/053 целевые PASS. Общая интеграционная проверка отдельно.

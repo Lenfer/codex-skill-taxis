@@ -1,0 +1,32 @@
+[
+  [
+    "01-menu-active",
+    810,
+    550
+  ],
+  [
+    "02-menu-background",
+    1360,
+    850
+  ],
+  [
+    "03-confirm-short",
+    1360,
+    850
+  ],
+  [
+    "04-confirm-duplicate",
+    810,
+    550
+  ],
+  [
+    "05-save-failure",
+    810,
+    550
+  ],
+  [
+    "06-last-project",
+    810,
+    550
+  ]
+]

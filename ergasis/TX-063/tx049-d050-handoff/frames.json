@@ -1,0 +1,241 @@
+{
+  "wide-control": {
+    "width": 1440,
+    "height": 900,
+    "source": "wide-control.svg",
+    "sha256": "70bce4b89b192424af1bf195fb9fe0f8eb7271c52001ce3068c63e7b6e09ea11",
+    "target": [
+      492,
+      104,
+      726,
+      881
+    ],
+    "board_sha256": "60d47a0bc5539d803a5f818820be1f25ab7ff3fe5f6953dc8e4cf86f03b09a56",
+    "overlay": null
+  },
+  "wide-hover": {
+    "width": 1440,
+    "height": 900,
+    "source": "wide-hover.svg",
+    "sha256": "aa253db2c0b1ab450924e5b462db9a72e7a471308eda91e91fa568b0869b76b0",
+    "target": [
+      492,
+      104,
+      726,
+      881
+    ],
+    "board_sha256": "6a12d30d54da98d0639bc4d7e203ac2647be31a0b326ce9c0860de055ba28988",
+    "overlay": null
+  },
+  "wide-invalid": {
+    "width": 1440,
+    "height": 900,
+    "source": "wide-invalid.svg",
+    "sha256": "d0bc4b78399a660c584ee12d1b1d009126a584a563295c9bd3ee80db854d78b2",
+    "target": [
+      492,
+      104,
+      726,
+      881
+    ],
+    "board_sha256": "974c8a38ac4ba95be8317d4ffcfd308e61d961e8892b3e181b5092873cba2b67",
+    "overlay": null
+  },
+  "wide-occupied": {
+    "width": 1440,
+    "height": 900,
+    "source": "wide-occupied.svg",
+    "sha256": "3fa569031bd3f95d81e43171e57ffe5ed3bbf9d8b9f97d0185cacd3293bb08b2",
+    "target": [
+      492,
+      104,
+      726,
+      881
+    ],
+    "board_sha256": "48ce861d20cbf557b020bffe490ec959ceec7acf45fd254e73787dbe8eb24c1e",
+    "overlay": null
+  },
+  "board-1360-control": {
+    "width": 1360,
+    "height": 850,
+    "source": null,
+    "sha256": "05f6c146281d595f76bc560657e33dead11d600a11017484803391b3de85055a",
+    "target": [
+      476,
+      104,
+      694,
+      831
+    ],
+    "board_sha256": "c4fbd6deb426534609b5dad497885dfe190cd866450671a412d0ab6c0d3526da",
+    "overlay": null
+  },
+  "board-1360-hover": {
+    "width": 1360,
+    "height": 850,
+    "source": null,
+    "sha256": "b04daa9a29cbd16c9821b8c783adf7468de8e645efa52c39f547588a7083e67f",
+    "target": [
+      476,
+      104,
+      694,
+      831
+    ],
+    "board_sha256": "c2d2a40e4f23db334865151fcab596b4e5aaf48df213592ae22a5064d3d1769a",
+    "overlay": null
+  },
+  "board-1360-invalid": {
+    "width": 1360,
+    "height": 850,
+    "source": null,
+    "sha256": "c7d908dccbcdfa7cd762331583834d071ec5512a0e0251bd337f2f045a6c7377",
+    "target": [
+      476,
+      104,
+      694,
+      831
+    ],
+    "board_sha256": "9043278079c809c7d99a88bf322023922b8ac0284a1cfc54e8a682893569bf9d",
+    "overlay": null
+  },
+  "board-1360-modal": {
+    "width": 1360,
+    "height": 850,
+    "source": null,
+    "sha256": "340f2ee7556a477e93bb4480cfcbde61ac42890596b4f9ba0bffb9b81d2bd06b",
+    "target": null,
+    "board_sha256": "c4fbd6deb426534609b5dad497885dfe190cd866450671a412d0ab6c0d3526da",
+    "overlay": {
+      "x": 694,
+      "y": 0,
+      "width": 666,
+      "height": 850,
+      "fill": "#101010",
+      "opacity": 0.54,
+      "master": "board-1360-pinned.svg",
+      "master_sha256": "5a73741e898d2c697edc2f857a3d701c8fec90d9b517a6ec489813f623d888de",
+      "layers_sha256": "1ce27c28529309718cbbb34299c88c46812303122e6e6d03f7ce0883459c8821"
+    }
+  },
+  "board-1024-control": {
+    "width": 1024,
+    "height": 850,
+    "source": null,
+    "sha256": "a36c842c34a4f0c4efc72c61f978d7ad90ab30b3e110aecab1d970bd4cf8f1f4",
+    "target": [
+      414,
+      104,
+      614,
+      831
+    ],
+    "board_sha256": "be532a34780f5688870fae1606a6477409b0bf8f75caef3cdb5500a2bbc40a28",
+    "overlay": null
+  },
+  "board-1024-hover": {
+    "width": 1024,
+    "height": 850,
+    "source": null,
+    "sha256": "d4190756af218418507f28bac13252635132413c595229f056ecccafe190fcbd",
+    "target": [
+      414,
+      104,
+      614,
+      831
+    ],
+    "board_sha256": "f8d95098f96fd9161f711c8d06b91de98051129732c5c0a8655e85ddf66cd512",
+    "overlay": null
+  },
+  "board-1024-invalid": {
+    "width": 1024,
+    "height": 850,
+    "source": null,
+    "sha256": "4c9e0e67abf4d092a01da8c0eb1e315409051695d02ec951be757aba4e53915c",
+    "target": [
+      414,
+      104,
+      614,
+      831
+    ],
+    "board_sha256": "535fa22475cfa78328d8a793bfe7467aea361c99772b3af6ef67b653841dc429",
+    "overlay": null
+  },
+  "board-1024-modal": {
+    "width": 1024,
+    "height": 850,
+    "source": null,
+    "sha256": "42435923dcae691dbf4d60283d73de4d91e59523206bc1c4ea620d4512f681f1",
+    "target": null,
+    "board_sha256": "be532a34780f5688870fae1606a6477409b0bf8f75caef3cdb5500a2bbc40a28",
+    "overlay": {
+      "x": 204,
+      "y": 0,
+      "width": 820,
+      "height": 850,
+      "fill": "#101010",
+      "opacity": 0.54,
+      "master": "board-1024-pinned.svg",
+      "master_sha256": "6d2fa027fe1a0ca4df4d5731c4adf7702807acb6ef2a13d55b0090aef07dd04d",
+      "layers_sha256": "b3d557404f6a9b932a91c53a9818b7f4091363fa2e34699e0e6f1d9cb4d47c5e"
+    }
+  },
+  "minimum-control": {
+    "width": 810,
+    "height": 550,
+    "source": "minimum-control.svg",
+    "sha256": "56eeeddb8fbe475e6d6c1984b5df018de12b20ce0d77442c73a1546cb0f378d2",
+    "target": [
+      409,
+      104,
+      604,
+      531
+    ],
+    "board_sha256": "8b69415e49788b62fb32ac7aa3f20f3f8e3767aeafc8688172d525f21f4747f3",
+    "overlay": null
+  },
+  "minimum-hover": {
+    "width": 810,
+    "height": 550,
+    "source": "minimum-hover.svg",
+    "sha256": "81d65f79e70046445577b151b8c69b13543d321fb9ad941630b6b0fde7c2c9f2",
+    "target": [
+      409,
+      104,
+      604,
+      531
+    ],
+    "board_sha256": "cf068fd2aa996a2dcea94d8a8f20f74e7eda6d5232a11f3a905e164a01abe642",
+    "overlay": null
+  },
+  "minimum-invalid": {
+    "width": 810,
+    "height": 550,
+    "source": "minimum-invalid.svg",
+    "sha256": "aa8ee20bbb9c1fbfcc9f2be940493b8f920f14ef9152b06119289652f8303102",
+    "target": [
+      409,
+      104,
+      604,
+      531
+    ],
+    "board_sha256": "0bc6f2e895c84fd08dd3496d23be1f73ac8252f6d2d626126051d20fe4b723ac",
+    "overlay": null
+  },
+  "board-810-modal": {
+    "width": 810,
+    "height": 550,
+    "source": null,
+    "sha256": "91c7c0ae5643b25889785ffd984a769cda5ddc3968b415f204f4a69347712c5d",
+    "target": null,
+    "board_sha256": "8b69415e49788b62fb32ac7aa3f20f3f8e3767aeafc8688172d525f21f4747f3",
+    "overlay": {
+      "x": 204,
+      "y": 0,
+      "width": 606,
+      "height": 550,
+      "fill": "#101010",
+      "opacity": 0.54,
+      "master": "board-810-pinned.svg",
+      "master_sha256": "f41f6713d88230b397e4132ecce7e80ff35df5ae8bed83a192ff728daa10aa7c",
+      "layers_sha256": "9e95c3d21cc6c157ccb3efa2b2dae2d5f99074094cfbd9c7f7eee494941a59ac"
+    }
+  }
+}

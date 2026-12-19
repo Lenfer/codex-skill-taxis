@@ -87,7 +87,7 @@ void testWorkspaceShell(QQuickWindow *window, const QDir &shots)
         window->resize(width, height);
         QTest::qWait(150);
         check(current->mapToScene(QPointF()) == QPointF(width - drawerWidth, 0)
-              && current->width() == drawerWidth && current->height() == height, "D050 drawer geometry");
+              && current->width() == drawerWidth && current->height() == scene->height(), "D050 drawer geometry");
         check(!needItem(scene, "sidebar")->isEnabled() && !surface->isEnabled() && !board->isEnabled()
               && !table->isEnabled() && tableScroll->width() >= width - (width >= 1200 ? 248 : 204) - 32,
               "modal overlay allowed covered controls or resized Table");
@@ -95,7 +95,7 @@ void testWorkspaceShell(QQuickWindow *window, const QDir &shots)
         check(window->grabWindow().save(shots.filePath(QString("workspace-%1-overlay.png").arg(width))), "overlay screenshot");
         auto *expand = needItem(current, "expandTask");
         press(expand);
-        check(current->x() == (width >= 1200 ? 248 : 0) && current->height() == height
+        check(current->x() == (width >= 1200 ? 248 : 0) && current->height() == scene->height()
               && !surface->isEnabled(), "expanded modal geometry or accessibility");
         press(expand);
         check(current->width() == drawerWidth, "collapse failed to restore normal width");

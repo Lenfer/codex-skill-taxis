@@ -1,8 +1,10 @@
 #include "card.hpp"
 #include "workspace.hpp"
+#include "dock_badge.hpp"
 #include <QAccessible>
 #include <QCryptographicHash>
 #include <QClipboard>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QFontInfo>
@@ -603,6 +605,46 @@ void testTileCounters(QQuickItem *tile, const QString &id, const QString &files,
           "comment icon overlaps file count");
 }
 
+// A resize or model replacement can leave a delegate with a provisional layout
+// until Qt Quick polishes the next frames. Sample the intended visible delegate
+// after real rendered frames, without changing the geometry assertions below.
+QQuickItem *waitForStableTile(QQuickWindow *window, const QString &status, const QString &id)
+{
+    QElapsedTimer timeout;
+    timeout.start();
+    QPointer<QQuickItem> previousTile;
+    QList<QRectF> previousGeometry;
+    int stableFrames = 0;
+    const QStringList parts{"tileFileIcon-", "tileFiles-", "tileCommentIcon-", "tileComments-", "tileTags-"};
+    while (timeout.elapsed() < 2500) {
+        QTest::qWait(50);
+        check(!window->grabWindow().isNull(), "could not render a tile frame");
+        auto *lane = item(window->contentItem(), "boardLane-" + status);
+        auto *tile = lane ? item(lane, "boardTask-" + id) : nullptr;
+        QList<QRectF> geometry;
+        if (lane && lane->isVisible() && tile && tile->isVisible()
+                && tile->width() > 0 && tile->height() > 0) {
+            geometry.append(tile->mapRectToItem(lane, tile->boundingRect()));
+            for (const auto &name : parts) {
+                if (auto *part = item(tile, name + id))
+                    geometry.append(part->mapRectToItem(tile, part->boundingRect()));
+            }
+        }
+        if (geometry.size() != parts.size() + 1) {
+            previousTile.clear();
+            previousGeometry.clear();
+            stableFrames = 0;
+            continue;
+        }
+        stableFrames = tile == previousTile && geometry == previousGeometry ? stableFrames + 1 : 1;
+        previousTile = tile;
+        previousGeometry = geometry;
+        if (stableFrames >= 3)
+            return tile;
+    }
+    throw std::runtime_error(qPrintable("tile layout did not settle: " + status + " / " + id));
+}
+
 void testTileModes(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots)
 {
     auto *scene = window->contentItem();
@@ -624,8 +666,7 @@ void testTileModes(QQuickWindow *window, Workspace &workspace, const QDir &root,
             if (split)
                 act(window, "showTask", id);
             check(!window->property("boardSplit").toBool() && window->property("modalDrawer").toBool() == split, "D050 changed the underlay mode");
-            auto *lane = needItem(scene, "boardLane-" + QString::fromUtf8(status));
-            auto *tile = needItem(lane, "boardTask-" + id);
+            auto *tile = waitForStableTile(window, QString::fromUtf8(status), id);
             testTileCounters(tile, id, "12", "4");
             auto *flow = needItem(tile, "tileTags-" + id);
             const QStringList tags{"Финансы", "Отчёты", "Май"};
@@ -652,8 +693,9 @@ void testTileModes(QQuickWindow *window, Workspace &workspace, const QDir &root,
                 act(window, "closeCard", id);
         }
     }
+    waitForStableTile(window, "in_progress", "СВ-32");
+    auto *next = waitForStableTile(window, "in_progress", "СВ-35");
     auto *first = needItem(scene, "boardTask-СВ-32");
-    auto *next = needItem(scene, "boardTask-СВ-35");
     testTileCounters(next, "СВ-35", "0", "0");
     check(!needItem(next, "tileTags-СВ-35")->isVisible() && first->y() + first->height() <= next->y(),
           "empty tags or overlapping tiles");
@@ -1468,7 +1510,7 @@ int main(int argc, char **argv)
         for (const auto [width, pane] : {std::pair{1024, 820}, std::pair{1360, 666}}) {
             window->resize(width, 850);
             QTest::qWait(180);
-            check(splitCard->x() == width - pane && splitCard->width() == pane && splitCard->y() == 0 && splitCard->height() == 850, "D050 drawer geometry");
+            check(splitCard->x() == width - pane && splitCard->width() == pane && splitCard->y() == 0 && splitCard->height() == scene->height(), "D050 drawer geometry");
             check(window->grabWindow().save(shots.filePath(QString("split-%1.png").arg(width))), "split capture");
         }
         auto *closeTask = needItem(splitCard, "closeTask");

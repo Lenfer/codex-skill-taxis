@@ -1,0 +1,11 @@
+ergasis-cli [--project DIR] COMMAND [ID] [options]
+  find [TEXT] [--executor NAME] [--status VISIBLE_STATUS]  |  show ID [--full | --section FIELD [--round N] | --attachment PATH]
+  create --caption TEXT --description TEXT --type feature|epic|task|bug [--tag TAG ...]
+  update ID [--caption TEXT] [--description TEXT] [--due YYYY-MM-DD|''] [--type TYPE] [--tag TAG ...]
+            [--executor NAME] [--result TEXT] [--revision SHA256]
+  update ID --status backlog|planned|completed | --blocked-reason TEXT | --relation OP --other ID
+  comment ID --body TEXT [--reply-to COMMENT_ID]  |  start ID --branch BRANCH
+  request-review ID --summary TEXT --file PATH [--file PATH ...] [--screenshot PNG --caption TEXT ...]
+  approve ID --round N [--note TEXT]  |  return-to-work ID --round N --note TEXT
+  check  |  sync [--apply]
+  Optional --actor NAME on writes. Command output is JSON.

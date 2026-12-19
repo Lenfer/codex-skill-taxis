@@ -1,0 +1,18 @@
+--- previous-conflict
++++ resolved
+@@ -1283,13 +1283,11 @@
+     qInfo("PASS session, legacy, planning, mirrored links and journal recovery");
+ }
+ 
+-<<<<<<< TX046
++#include "board_scroll.hpp"
++
+ void testProjectUnread(QGuiApplication &app);
+ void testProjectMarkRead(QGuiApplication &app);
+ void testLocalUnread();
+-=======
+-#include "board_scroll.hpp"
+->>>>>>> TX044
+ 
+ int main(int argc, char **argv)
+ {

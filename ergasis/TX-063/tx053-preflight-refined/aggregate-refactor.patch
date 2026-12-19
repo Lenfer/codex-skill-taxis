@@ -1,0 +1,142 @@
+--- a/src/ergasis/tests/workspace_table_read.hpp
++++ b/src/ergasis/tests/workspace_table_read.hpp
+@@ -1,4 +1,6 @@
+ #pragma once
++
++#include "workspace_table_read_aggregate.hpp"
+ 
+ void testWorkspaceTableRead(QQuickWindow *window, Workspace &workspace, const QDir &root, const QDir &shots, bool restart)
+ {
+@@ -9,41 +11,6 @@
+     }
+     auto *scene = window->contentItem();
+     bindDockBadge(*qGuiApp, workspace);
+-    const auto aggregate = [&](qint64 primaryCount, qint64 otherCount) {
+-        const auto verify = [&](const QString &name, qint64 expected) {
+-            bool found = false;
+-            for (const auto &entry : workspace.projects()) {
+-                const auto row = entry.toMap();
+-                if (row.value("name") != name) continue;
+-                found = true;
+-                check(row.value("unreadCount").toLongLong() == expected, "project aggregate count");
+-            }
+-            if (name == "Other" && !found && expected == 0) return;
+-            check(found, "project aggregate missing");
+-            auto *badge = needItem(scene, "projectUnread-" + name);
+-            check(badge->isVisible() == (expected > 0), "sidebar aggregate visibility");
+-            if (expected > 0)
+-                check(needItem(badge, "projectUnreadNumber")->property("text").toString() == QString::number(expected),
+-                      "sidebar aggregate number");
+-        };
+-        verify("Primary", primaryCount);
+-        verify("Other", otherCount);
+-        const auto total = primaryCount + otherCount;
+-        check(workspace.totalUnreadCount() == total, "total aggregate count");
+-#ifdef Q_OS_MACOS
+-        if (QGuiApplication::platformName() == "cocoa") {
+-            const auto send = [](id target, const char *method) {
+-                return reinterpret_cast<id (*)(id, SEL)>(objc_msgSend)(target, sel_registerName(method));
+-            };
+-            const auto app = send(reinterpret_cast<id>(objc_getClass("NSApplication")), "sharedApplication");
+-            const auto tile = send(app, "dockTile");
+-            const auto label = send(tile, "badgeLabel");
+-            const auto bytes = label ? reinterpret_cast<const char *(*)(id, SEL)>(objc_msgSend)(label, sel_registerName("UTF8String")) : nullptr;
+-            check(QString::fromUtf8(bytes) == (total ? QString::number(total) : QString()), "native Table-triggered Dock aggregate");
+-        }
+-#endif
+-        qInfo() << "PASS TX053 project sidebar/Dock aggregate" << primaryCount << otherCount << total;
+-    };
+     auto *button = needItem(scene, "tableMarkAllAsRead");
+     auto *boardButton = needItem(scene, "markAllAsRead");
+     auto *board = needItem(scene, "boardButton");
+@@ -97,11 +64,11 @@
+     workspace.refresh();
+     filter(2);
+     check(rows->property("count") == 0 && button->isEnabled(), "empty Due result hid project-level action");
+-    aggregate(0, 1);
++    checkTableReadAggregate(scene, workspace, 0, 1);
+     capture("empty-due-enabled");
+     clickRead();
+     check(!button->isEnabled() && count("RD-001") == 0, "empty Due read failed");
+-    aggregate(0, 0);
++    checkTableReadAggregate(scene, workspace, 0, 0);
+     edit("RD-001", "Other", "Other later");
+     workspace.refresh();
+     check(count("RD-001") == 1 && workspace.openProject(primary), "other project event fixture");
+@@ -113,7 +80,7 @@
+     check(button->isEnabled() && boardButton->isEnabled(), "Board and Table availability differ");
+     check(needItem(scene, "tableChangesNumber-RD-001")->property("text") == "1"
+           && needItem(scene, "tableChangesNumber-RD-004")->property("text") == "1", "initial Table active/completed counts");
+-    aggregate(2, 1);
++    checkTableReadAggregate(scene, workspace, 2, 1);
+     capture("all-unread");
+     filter(2);
+     check(rows->property("count") == 5 && button->isEnabled()
+@@ -178,7 +145,7 @@
+     QTest::keyClick(window, Qt::Key_Return);
+     QTest::qWait(120);
+     checkCleared();
+-    aggregate(0, 1);
++    checkTableReadAggregate(scene, workspace, 0, 1);
+     check(due->hasActiveFocus(), "keyboard focus did not return to Due after successful read");
+     QTest::keyClick(window, Qt::Key_Tab);
+     check(needItem(scene, "tableOpenTasks")->hasActiveFocus(), "Tab reached disabled Table read action");
+@@ -191,7 +158,7 @@
+         edit(id, id == "RD-040" ? "Initial" : "Updated", "Later");
+     check(QTest::qWaitFor([&] { return count("RD-001") == 1 && count("RD-030") == 1
+               && count("RD-040") == 1; }, 5000), "new active events after read missing");
+-    aggregate(3, 1);
++    checkTableReadAggregate(scene, workspace, 3, 1);
+     filter(1);
+     rows->setProperty("currentIndex", 24);
+     rows->setProperty("contentY", 1000);
+@@ -219,7 +186,7 @@
+           "failed read did not roll back or preserve focus/view");
+     clickRead();
+     checkCleared();
+-    aggregate(0, 1);
++    checkTableReadAggregate(scene, workspace, 0, 1);
+     check(stable() && contents(file) == history && workspace.message().isEmpty(), "retry modified selection/view/history or retained error");
+     edit("RD-001", "Later", "After read");
+     check(QTest::qWaitFor([&] { return count("RD-001") == 1; }, 5000)
+--- /dev/null
++++ b/src/ergasis/tests/workspace_table_read_aggregate.hpp
+@@ -0,0 +1,38 @@
++#pragma once
++
++void checkTableReadAggregate(QQuickItem *scene, Workspace &workspace, qint64 primaryCount, qint64 otherCount)
++{
++    const auto verify = [&](const QString &name, qint64 expected) {
++        bool found = false;
++        for (const auto &entry : workspace.projects()) {
++            const auto row = entry.toMap();
++            if (row.value("name") != name) continue;
++            found = true;
++            check(row.value("unreadCount").toLongLong() == expected, "project aggregate count");
++        }
++        if (name == "Other" && !found && expected == 0) return;
++        check(found, "project aggregate missing");
++        auto *badge = needItem(scene, "projectUnread-" + name);
++        check(badge->isVisible() == (expected > 0), "sidebar aggregate visibility");
++        if (expected > 0)
++            check(needItem(badge, "projectUnreadNumber")->property("text").toString() == QString::number(expected),
++                  "sidebar aggregate number");
++    };
++    verify("Primary", primaryCount);
++    verify("Other", otherCount);
++    const auto total = primaryCount + otherCount;
++    check(workspace.totalUnreadCount() == total, "total aggregate count");
++#ifdef Q_OS_MACOS
++    if (QGuiApplication::platformName() == "cocoa") {
++        const auto send = [](id target, const char *method) {
++            return reinterpret_cast<id (*)(id, SEL)>(objc_msgSend)(target, sel_registerName(method));
++        };
++        const auto app = send(reinterpret_cast<id>(objc_getClass("NSApplication")), "sharedApplication");
++        const auto tile = send(app, "dockTile");
++        const auto label = send(tile, "badgeLabel");
++        const auto bytes = label ? reinterpret_cast<const char *(*)(id, SEL)>(objc_msgSend)(label, sel_registerName("UTF8String")) : nullptr;
++        check(QString::fromUtf8(bytes) == (total ? QString::number(total) : QString()), "native Table-triggered Dock aggregate");
++    }
++#endif
++    qInfo() << "PASS TX053 project sidebar/Dock aggregate" << primaryCount << otherCount << total;
++}

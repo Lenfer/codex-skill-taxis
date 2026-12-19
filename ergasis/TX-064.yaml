@@ -1,0 +1,77 @@
+type: feature
+tags:
+  - Эргазис
+id: TX-064
+caption: Интерфейс и навигация
+description: Собрать и проверить TX-059, TX-050, TX-051, TX-052, TX-053. Дизайн до реализации.
+status: completed
+meta:
+  history:
+    - actor: ИИ
+      action: created
+      at: 2026-12-18T15:59:45Z
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-064
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-064 · TX-059
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:57Z
+      detail: TX-064 · TX-050
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:00:50Z
+      detail: Planned
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:00:50Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:00:50Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-19T07:38:52Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-19T08:27:44Z
+    - actor: ИИ
+      action: commented
+      at: 2026-12-19T08:30:38Z
+links:
+  parent: TX-063
+  children:
+    - TX-059
+    - TX-050
+git:
+  branch: codex/feature/TX-064
+comments:
+  - id: 30e1c55c-212c-4ecf-b1ac-509624fb9b9b
+    actor: ИИ
+    at: 2026-12-18T16:00:50Z
+    body: Ветка codex/feature/TX-064 от codex/epic/TX-063.
+  - id: 5199e392-8d5b-484c-b8cd-132629f77577
+    actor: ИИ
+    at: 2026-12-19T08:30:38Z
+    body: "Принятый TX-064 влит в TX-063: 35f01bb, Git parents 08a14c7 и ffb8f48, 18 разрешений конфликтов и 190 build-input SHA совпали. Отдельные root-поправки проходят собственную приёмку TX-063."
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Итог интерфейсной группы: принятые TX059, 050, 051–053, 196 файлов от 7bb75b7, точное итоговое дерево e8d0f35, дочерние слияния снизу вверх после проверки. Слияние TX064 → TX063 с разрешением конфликтов в пределах принятых функций; итоговая интеграция и релизное ревью TX063 отдельно."
+    requested_by: ИИ
+    requested_at: 2026-12-19T07:38:51Z
+    files:
+      ergasis/TX-051/final/result.md: 1c0badba41b3a8bc02c8c710e5884c2cb5b95dcaa8645750b0222836ce2fb3a3
+      ergasis/TX-064/files.sha256: 163aef7ffede18d6a9c7966f15c45920a4b09ed18e499d592c0dd01bb6c5fb09
+      ergasis/TX-064/candidate.patch: f8383de952cd7913cc2f92bc408f0c4eef69aa5b741fca610c500b32c0e9bee1
+      ergasis/TX-064/commits.txt: af399a0ab58338b8893c2636d4c64ac2cecc13b6279e83d6fba3d73ce150bc27
+    report_format: markdown-v1
+    report_sha256: 3403909c4066c7cb11dbeb8a62ee93c82592fd8e44bd7ad48d687649b9f8afc2
+    decision_by: Владелец
+    decision_at: 2026-12-19T08:27:44Z
+    note: ""

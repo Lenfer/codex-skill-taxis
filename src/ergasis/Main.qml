@@ -1307,6 +1307,7 @@ ApplicationWindow {
                             }
                             BoardLaneList {
                                 id: cardsInLane
+                                explicitVerticalWheel: columns.contentWidth > columns.width
                                 projectPath: workspace.current
                                 laneId: lane.modelData.id
                                 anchorStore: window.boardScrollAnchors

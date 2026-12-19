@@ -1,0 +1,21 @@
+PASS packaged Ergasis window and legacy board opened
+real 0.90
+user 0.34
+sys 0.11
+           181747712  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               16567  page reclaims
+                1824  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   0  messages received
+                   0  signals received
+                 136  voluntary context switches
+                2548  involuntary context switches
+           448375899  instructions retired
+           165609439  cycles elapsed
+            13697528  peak memory footprint

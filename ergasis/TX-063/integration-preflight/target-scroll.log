@@ -1,0 +1,51 @@
+qt.qpa.fonts: Populating font family aliases took 86 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost. 
+"boardLane-backlog" expected "SC-007" -46 actual "SC-007" -46
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-backlog" expected "SC-007" -156 actual "SC-007" -156
+"boardLane-planned" expected "SC-051" -88 actual "SC-051" -88
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-007" -156 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-in_progress" expected "SC-095" -16 actual "SC-095" -16
+"boardLane-backlog" expected "SC-007" -100 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-007" -100 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-007" -100 actual "SC-007" -100
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-008" -76 actual "SC-008" -76
+"boardLane-backlog" expected "SC-008" -76 actual "SC-008" -76
+"boardLane-backlog" expected "SC-009" -76 actual "SC-009" -76
+"boardLane-planned" expected "SC-053" -62 actual "SC-053" -62
+"boardLane-backlog" expected "SC-036" -27 actual "SC-036" -27
+"boardLane-backlog" expected "SC-036" -27 actual "SC-036" -27
+"boardLane-backlog" expected "SC-036" -27 actual "SC-036" -27
+"boardLane-backlog" expected "SC-001" 0 actual "SC-001" 0
+"boardLane-in_progress" expected "SC-161" 0 actual "SC-161" 0
+Traceback (most recent call last):
+  File "/private/tmp/tx063-integration-preflight/source/src/ergasis/tests/test_board_scroll.py", line 45, in <module>
+    run(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), *sys.argv[3:])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/tx063-integration-preflight/source/src/ergasis/tests/test_board_scroll.py", line 40, in run
+    subprocess.run([str(binary), str(sample), str(captures), mode],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   env=env, check=True, timeout=360)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 2179, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1279, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 2076, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/private/tmp/tx063-integration-preflight/build/ergasis-smoke', '/private/var/folders/6t/vc5_l1hd1dx5x3wzjx4cyphm0000gn/T/ergasis-scroll-ozhvzxo_', '/private/tmp/tx063-integration-preflight/shots-scroll', '--board-scroll']' timed out after 360 seconds

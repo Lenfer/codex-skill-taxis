@@ -3,7 +3,7 @@ project:
   name: Таксис
   prefix: TX
   logo: design/assets/taxis-phalanx-mark.svg
-next_number: 63
+next_number: 67
 tasks:
   TX-001: ergasis/TX-001.yaml
   TX-002: ergasis/TX-002.yaml
@@ -63,3 +63,7 @@ tasks:
   TX-060: ergasis/TX-060.yaml
   TX-061: ergasis/TX-061.yaml
   TX-062: ergasis/TX-062.yaml
+  TX-063: ergasis/TX-063.yaml
+  TX-064: ergasis/TX-064.yaml
+  TX-065: ergasis/TX-065.yaml
+  TX-066: ergasis/TX-066.yaml

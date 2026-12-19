@@ -137,6 +137,32 @@ void testBoardScroll(QQuickWindow *window, Workspace &workspace, const QDir &roo
     check(window->grabWindow().save(shots.filePath("scroll-return.png")), "return scroll capture");
     savedBacklog = firstVisible(backlog);
     savedPlanned = firstVisible(planned);
+    // On the same narrow retained board, the first wheel after modal Close must work.
+    const auto narrowBefore = firstVisible(backlog);
+    wheelLane(window, backlog);
+    savedBacklog = firstVisible(backlog);
+    check(savedBacklog.id != narrowBefore.id || qAbs(savedBacklog.offset - narrowBefore.offset) > 2,
+          "narrow wheel after modal Close did not scroll");
+    assertAnchor(planned, savedPlanned);
+    const auto point = backlog->mapToScene(QPointF(backlog->width()/2, backlog->height()/2));
+    QWheelEvent pixelWheel(point, window->mapToGlobal(point.toPoint()), QPoint(0, -120), QPoint(),
+                           Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+    QCoreApplication::sendEvent(window, &pixelWheel);
+    QTest::qWait(250);
+    const auto afterPixel = firstVisible(backlog);
+    check(afterPixel.id != savedBacklog.id || qAbs(afterPixel.offset - savedBacklog.offset) > 2,
+          "narrow pixel wheel did not scroll");
+    savedBacklog = afterPixel;
+    auto *horizontal = needItem(scene, "boardColumns");
+    const auto oldX = horizontal->property("contentX").toDouble();
+    QWheelEvent horizontalWheel(point, window->mapToGlobal(point.toPoint()), QPoint(), QPoint(-360, 0),
+                               Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+    QCoreApplication::sendEvent(window, &horizontalWheel);
+    QTest::qWait(700);
+    check(horizontal->property("contentX").toDouble() > oldX, "horizontal wheel lost in nested lane");
+    assertAnchor(backlog, savedBacklog);
+    horizontal->setProperty("contentX", oldX);
+    QTest::qWait(100);
     act(window, "selectView", 1);
     act(window, "selectView", 0);
     QTest::qWait(250);

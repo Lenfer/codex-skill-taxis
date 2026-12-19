@@ -6,7 +6,7 @@ tags:
 id: TX-048
 caption: Показывать Ergazis при наведении на значок в Dock macOS
 description: "При наведении указателя на значок приложения в Dock macOS показывать ровно Ergazis с заглавной E и буквой z, без других слов, версии или суффиксов.\n\nПроверить подпись установленного приложения в Dock после запуска и повторного открытия. Объём ограничен подписью в Dock. Имена CLI, проекта и прочие тексты интерфейса оставить прежними."
-status: planned
+status: completed
 meta:
   history:
     - actor: ИИ
@@ -16,3 +16,53 @@ meta:
       action: status_changed
       at: 2026-12-17T08:51:11Z
       detail: Planned
+    - actor: ИИ
+      action: relations_changed
+      at: 2026-12-18T15:59:56Z
+      detail: TX-063 · TX-048
+    - actor: ИИ
+      action: status_changed
+      at: 2026-12-18T16:00:15Z
+      detail: In Progress
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:00:15Z
+    - actor: ИИ
+      action: review_requested
+      at: 2026-12-18T16:20:53Z
+      detail: 1
+    - actor: Владелец
+      action: review_accepted
+      at: 2026-12-18T16:22:32Z
+      detail: Владелец принял раунд 1 в чате. Проверенная версия 65c2aef, слияние 7bb75b7 в TX-063.
+    - actor: ИИ
+      action: commented
+      at: 2026-12-18T16:24:45Z
+links:
+  parent: TX-063
+git:
+  branch: codex/task/TX-048
+comments:
+  - id: c4fe3845-74d9-4362-a691-2683a80e8814
+    actor: ИИ
+    at: 2026-12-18T16:00:15Z
+    body: Рабочая ветка codex/task/TX-048 от codex/epic/TX-063. Родитель TX-063. Исполнение согласовано владельцем.
+  - id: e197cd14-c002-414d-a6ba-44df20807c1c
+    actor: ИИ
+    at: 2026-12-18T16:24:45Z
+    body: Результат 65c2aef включён в родителя 7bb75b7. Дерево src/ergasis идентично принятому кандидату; повторно macOS install 3/3, CLI --help, codesign --verify и проверка доски PASS. Передача TX-063 завершена.
+reviews:
+  - round: 1
+    state: accepted
+    summary: "Точная подпись Ergazis в Dock подтверждена двумя запусками реально собранного и подписанного пакета. Внешнее имя каталога Ergazis.app необходимо из-за поведения Dock, остальные имена, executable, CLI, настройки и идентификатор сохранились. Сборки Qt deploy ON/OFF, нативное меню, CLI integration, startup, подпись, миграция, повторная установка, rollback и параллельные установки проверены. Goldfish после исправления гонки LGTM. Рабочая ветка codex/task/TX-048, назначение codex/epic/TX-063. 7 файлов в точном приложенном патче. Глобальная установка не менялась. Windows/Linux и полный release CI не запускались.\n\n![Первый запуск](ergasis/TX-048/dock-first.png)\n\n![Повторный запуск](ergasis/TX-048/dock-reopen.png)"
+    requested_by: ИИ
+    requested_at: 2026-12-18T16:20:53Z
+    files:
+      ergasis/TX-048/review.patch: 4d51522da70579fc93e39c7d46bb6e97a0709fd7c416418208154fff371a1b4f
+      ergasis/TX-048/result.md: 61a348fdd124b84531d462ac4020b2297a5212a07835c0236d56a56c2b87379e
+      ergasis/TX-048/goldfish.md: 0b1d8f4322b4548e7b88bcc1b94ae4685601a5a9fe9d38ab48cb1befa12a2081
+      ergasis/TX-048/dock-first.png: cd071d940e13c219a05e1d540e7ef084379956c2a574226cbca046584b36e487
+      ergasis/TX-048/dock-reopen.png: aed46df032962775dff9f1dfbc3a9297f0bfc525fd45649d8d9789ddf3e0fc5c
+    decision_by: Владелец
+    decision_at: 2026-12-18T16:22:32Z
+    note: Владелец принял раунд 1 в чате. Проверенная версия 65c2aef, слияние 7bb75b7 в TX-063.

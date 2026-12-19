@@ -1,0 +1,28 @@
+35f01bb31f39d0d2dd959a34b0c1b84c54997520 Merge TX-064: Workspace navigation and table changes
+ffb8f48ec5400a85578fa26c2cb2c6a19e7d598b Merge TX-050: Workspace shell and Table refinements
+6f1411db3a0b450ba42080e727022bc0beca2497 Merge TX-051: Board and Table headings and changes
+e8d0f35f459e2f582c9c298208f7a1fed4f0a4c7 Merge TX-053: Table mark all as read
+e636612af58e4cdf37ed1a58acfc980cbdf34697 TX-053: Mark all table changes as read
+ed56fa5773f16d706410ba8d2b124a500556171d Merge TX-052: Table Changes column
+c152428e5d5d6aa8dc48736bdb9eb9c9200dca11 TX-052: Show unread change counts in Table
+7824ecbd936c383984a7dd584c1bc55d3e481a13 TX-051: Unify Board and Table headings
+3f265fe291ad73ea492c48ef92c1e3081b87c100 TX-050: Implement workspace shell and full-height modal card
+08a14c7287026e914f3d673d97b383f7ca3a442c Merge TX-065: Project badges, reading and safe removal
+368efd98757b5d26a0faa5d6680d5d9a8d18b9df Merge TX-066: Board scroll and planning
+602ca0e8436e1cd784b990bcc2a73cacee495667 Merge TX-047: Safe project removal
+8fe745a0f40b2926aa83a255b441c2b12fabe5dd TX-066: Optimize board task snapshot
+99f44453a74d16408ebfd37b485536d611ad808c TX-047: Safely remove projects from list
+c674897d42ea5b90d893564ba361d7cb46d5fef9 Merge TX-049: Drag Backlog tasks into Planned
+60d7c8817d8bd7aed07ded9a00d35b612bde32de TX-049: Drag Backlog tasks into Planned
+cdd13b421921a69cab21943579c1fe6fb09b3104 Merge TX-059: Accepted workspace design
+58baa1e1ec8ef9063e18c2971c5dd64c9d824cce TX-059: Accept unified workspace design
+7c588bdf25e7224542f1a2431677b2b1b89af447 Merge TX-046: Mark project changes as read
+a2a9a07885fd5c4b0cfde0956d72affc130396f4 TX-046: Mark project changes as read
+69166b34c9050a39c0778b57caf6f1c5b67268f8 Merge TX-045 into TX-065
+97a0dc5f19ab066d4f2418aa56c8fb99f6b4c5cc TX-045: показывать непрочитанные события проектов и Dock
+c839ea663abcb28dda96dbaf6c66e9ef33e2a409 Merge TX-044 into TX-066
+4652ea57330cecb61afc287f0535f1b18126bb98 TX-044: сохранять прокрутку столбцов доски
+7bb75b712573bb182222d6554b0bbdb5056c6c49 Merge TX-048 into TX-063
+8e51e7dc3613075ef3682ef31d4b1a00a91521d1 Merge TX-058 into TX-063
+65c2aef4db9c8a7c9f4122812624d1dd23b631f8 TX-048: показывать Ergazis в Dock macOS
+dce8f840c81b2151e8646e59b6457075c7a4e320 TX-058: согласовывать время запуска задачи
