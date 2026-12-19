@@ -1,0 +1,334 @@
+{
+  "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+  "page": "aa4089db-8bf9-803a-8009-1e08c9d68f36",
+  "rev": 368,
+  "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36",
+  "total": 417,
+  "passCount": 417,
+  "exports": 4,
+  "native": 2637,
+  "instances": 359,
+  "images": 0,
+  "screens": [
+    {
+      "key": "board-1360-ordinary",
+      "id": "aa4089db-8bf9-803a-8009-1e094f71d209",
+      "size": [
+        1360,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e094f71d209",
+      "source": "screens/board-1360-ordinary.svg",
+      "sourceSha256": "185cb324ce7b70a8a2fec4838a2d1c443d96a99a89ce2496c778cc93fb534399",
+      "native": 117,
+      "instances": 15,
+      "export": "board-1360-ordinary.png",
+      "exportSha256": "f8f12394380ab2332dbea465f76965a64e55562bbc0d731cdc14642792c8ec6f"
+    },
+    {
+      "key": "board-1360-pinned",
+      "id": "aa4089db-8bf9-803a-8009-1e09cbd04a7b",
+      "size": [
+        1360,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e09cbd04a7b",
+      "source": "screens/board-1360-pinned.svg",
+      "sourceSha256": "5a73741e898d2c697edc2f857a3d701c8fec90d9b517a6ec489813f623d888de",
+      "native": 117,
+      "instances": 15
+    },
+    {
+      "key": "table-1360-ordinary",
+      "id": "aa4089db-8bf9-803a-8009-1e09d16a62b3",
+      "size": [
+        1360,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e09d16a62b3",
+      "source": "screens/table-1360-ordinary.svg",
+      "sourceSha256": "09ef9615022249cbc36862e534f34cc1b9759a767347e75abc31c11ee4403341",
+      "native": 97,
+      "instances": 15
+    },
+    {
+      "key": "table-1360-pinned",
+      "id": "aa4089db-8bf9-803a-8009-1e09d6735915",
+      "size": [
+        1360,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e09d6735915",
+      "source": "screens/table-1360-pinned.svg",
+      "sourceSha256": "0f0af046af1fdb1e1f2aded97669b385f078649d5021439e4043d82e49f5169c",
+      "native": 97,
+      "instances": 15
+    },
+    {
+      "key": "board-1024-ordinary",
+      "id": "aa4089db-8bf9-803a-8009-1e09e53af113",
+      "size": [
+        1024,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e09e53af113",
+      "source": "screens/board-1024-ordinary.svg",
+      "sourceSha256": "3965cc58b34dda92575076d928fc60be182a850b12a5ee961b252e9044e059ea",
+      "native": 109,
+      "instances": 15
+    },
+    {
+      "key": "board-1024-pinned",
+      "id": "aa4089db-8bf9-803a-8009-1e09ec71e268",
+      "size": [
+        1024,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e09ec71e268",
+      "source": "screens/board-1024-pinned.svg",
+      "sourceSha256": "6d2fa027fe1a0ca4df4d5731c4adf7702807acb6ef2a13d55b0090aef07dd04d",
+      "native": 109,
+      "instances": 15
+    },
+    {
+      "key": "table-1024-ordinary",
+      "id": "aa4089db-8bf9-803a-8009-1e09f54493e4",
+      "size": [
+        1024,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e09f54493e4",
+      "source": "screens/table-1024-ordinary.svg",
+      "sourceSha256": "90b298466115b59dfd8c75a84c0c9a85c966ad94b09bfafe5cfb921cb24facaf",
+      "native": 97,
+      "instances": 15
+    },
+    {
+      "key": "table-1024-pinned",
+      "id": "aa4089db-8bf9-803a-8009-1e09ba7eda5d",
+      "size": [
+        1024,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e09ba7eda5d",
+      "source": "screens/table-1024-pinned.svg",
+      "sourceSha256": "44eeb36e4778a6bebd0f0b33eadc24a9ecdaf7d07249398244922e297d40243f",
+      "native": 97,
+      "instances": 15,
+      "export": "table-1024-pinned.png",
+      "exportSha256": "d9df7376a119bd0b230ef80eda4866b30e586b1b015f8bed742587b3d0d96b6a"
+    },
+    {
+      "key": "board-810-ordinary",
+      "id": "aa4089db-8bf9-803a-8009-1e0a05bee84d",
+      "size": [
+        810,
+        550
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0a05bee84d",
+      "source": "screens/board-810-ordinary.svg",
+      "sourceSha256": "1319457914f8f92dea0b32704a052ae26b434fcea86eea643324de75f0e719a6",
+      "native": 100,
+      "instances": 15
+    },
+    {
+      "key": "board-810-pinned",
+      "id": "aa4089db-8bf9-803a-8009-1e0a0cf92755",
+      "size": [
+        810,
+        550
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0a0cf92755",
+      "source": "screens/board-810-pinned.svg",
+      "sourceSha256": "f41f6713d88230b397e4132ecce7e80ff35df5ae8bed83a192ff728daa10aa7c",
+      "native": 100,
+      "instances": 15
+    },
+    {
+      "key": "table-810-ordinary",
+      "id": "aa4089db-8bf9-803a-8009-1e0a1644877a",
+      "size": [
+        810,
+        550
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0a1644877a",
+      "source": "screens/table-810-ordinary.svg",
+      "sourceSha256": "ae0aa92ef3934a29fdab8e5efcf6d44101940a287f459968eb468afe0b708aee",
+      "native": 97,
+      "instances": 15
+    },
+    {
+      "key": "table-810-pinned",
+      "id": "aa4089db-8bf9-803a-8009-1e09bce7be05",
+      "size": [
+        810,
+        550
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e09bce7be05",
+      "source": "screens/table-810-pinned.svg",
+      "sourceSha256": "ed8ee1a854bf6d624274eb5e31c55592ba55863b50b461f249019422874f0d6a",
+      "native": 97,
+      "instances": 15,
+      "export": "table-810-pinned.png",
+      "exportSha256": "cc90135f5de77c545f08257f6d1a3f9af7347ed74af3cb67b0e57a56f48cd82a"
+    },
+    {
+      "key": "board-1360-pinned-stress",
+      "id": "aa4089db-8bf9-803a-8009-1e0a253525fe",
+      "size": [
+        1360,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0a253525fe",
+      "source": "screens/board-1360-pinned-stress.svg",
+      "sourceSha256": "732e4acbc3c222864348d4bf9a2161dac61079198d1b17ce9e43dc911d87828f",
+      "native": 213,
+      "instances": 15
+    },
+    {
+      "key": "board-1024-pinned-stress",
+      "id": "aa4089db-8bf9-803a-8009-1e0a44fc260b",
+      "size": [
+        1024,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0a44fc260b",
+      "source": "screens/board-1024-pinned-stress.svg",
+      "sourceSha256": "f28cf845b7450b0431eee2127256119121496b8baa9f7d0fdb3217f0b5e82529",
+      "native": 189,
+      "instances": 15
+    },
+    {
+      "key": "board-810-pinned-stress",
+      "id": "aa4089db-8bf9-803a-8009-1e0a72f9a85c",
+      "size": [
+        810,
+        550
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0a72f9a85c",
+      "source": "screens/board-810-pinned-stress.svg",
+      "sourceSha256": "f8f9640ee5e32f1e4d911366e44eebf43f930fc6a4be805cba2094826caff665",
+      "native": 128,
+      "instances": 15
+    },
+    {
+      "key": "table-810-pinned-scroll",
+      "id": "aa4089db-8bf9-803a-8009-1e0a9d55ca14",
+      "size": [
+        810,
+        550
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0a9d55ca14",
+      "source": "screens/table-810-pinned-scroll.svg",
+      "sourceSha256": "f4966bb60a704553bdc2d633036b2e4e27ab3ad78fba669d398494e15ad5fc47",
+      "native": 97,
+      "instances": 15
+    },
+    {
+      "key": "table-1360-pinned-expand",
+      "id": "aa4089db-8bf9-803a-8009-1e0aa62af1b9",
+      "size": [
+        1360,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0aa62af1b9",
+      "source": "screens/table-1360-pinned-expand.svg",
+      "sourceSha256": "076ffdff406e7d2c0012342f499e58a1077dd1e42529a07525aca10bd78e7c0c",
+      "native": 97,
+      "instances": 15
+    },
+    {
+      "key": "table-1024-pinned-expand",
+      "id": "aa4089db-8bf9-803a-8009-1e0ab0237f94",
+      "size": [
+        1024,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0ab0237f94",
+      "source": "screens/table-1024-pinned-expand.svg",
+      "sourceSha256": "df3e979c9d263f96571f678d0bd00481355c549932f7865131601526f3d3d5f8",
+      "native": 97,
+      "instances": 15
+    },
+    {
+      "key": "table-810-pinned-expand",
+      "id": "aa4089db-8bf9-803a-8009-1e09c05ce6ca",
+      "size": [
+        810,
+        550
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e09c05ce6ca",
+      "source": "screens/table-810-pinned-expand.svg",
+      "sourceSha256": "fe6a79919b381df706787717398d6cd509945b3021708eb0b5227509b362389c",
+      "native": 97,
+      "instances": 15,
+      "export": "table-810-pinned-expand.png",
+      "exportSha256": "003f37af908ec2530816542f59dc632f0c62b509c3b9537c44652012648fcc11"
+    },
+    {
+      "key": "board-810-pinned-focus",
+      "id": "aa4089db-8bf9-803a-8009-1e0ac03ee721",
+      "size": [
+        810,
+        550
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0ac03ee721",
+      "source": "screens/board-810-pinned-focus.svg",
+      "sourceSha256": "7e611e659c9a9375b6b9e0a391afb1d965223654d2afab9e70133577b3c39e20",
+      "native": 100,
+      "instances": 15
+    },
+    {
+      "key": "table-1024-ordinary__guard",
+      "id": "aa4089db-8bf9-803a-8009-1e0acb2df0cd",
+      "size": [
+        1024,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0acb2df0cd",
+      "source": "screens/table-1024-ordinary__guard.svg",
+      "sourceSha256": "d4310a3471704c96596a3974c127bc4bab45bd7c44c499c58855b0c9d5fd64d0",
+      "native": 101,
+      "instances": 16
+    },
+    {
+      "key": "table-1024-ordinary__return",
+      "id": "aa4089db-8bf9-803a-8009-1e0ad611ad16",
+      "size": [
+        1024,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0ad611ad16",
+      "source": "screens/table-1024-ordinary__return.svg",
+      "sourceSha256": "d1a24aa284f42086b0c3aaa7202a3b2f5e99b8c0229f284e9ac02c587f9576ed",
+      "native": 61,
+      "instances": 12
+    },
+    {
+      "key": "board-1360-pinned__menu",
+      "id": "aa4089db-8bf9-803a-8009-1e0ae7861eab",
+      "size": [
+        1360,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0ae7861eab",
+      "source": "screens/board-1360-pinned__menu.svg",
+      "sourceSha256": "9e38a566293de54f350b85f20305eccf7460d7230c620e23745e2e499136b204",
+      "native": 118,
+      "instances": 16
+    },
+    {
+      "key": "board-1360-other",
+      "id": "aa4089db-8bf9-803a-8009-1e0af7f7ff5b",
+      "size": [
+        1360,
+        850
+      ],
+      "url": "https://penpot.nykhord.tech/?screen=workspace&team-id=cfce75c2-8676-8005-8008-c92d325f39d2&project-id=cfce75c2-8676-8005-8008-c92d325fa785&file-id=6dcac7ed-b707-8045-8009-1833612d329c&page-id=aa4089db-8bf9-803a-8009-1e08c9d68f36&board-id=aa4089db-8bf9-803a-8009-1e0af7f7ff5b",
+      "source": "screens/board-1360-other.svg",
+      "sourceSha256": "7d1b531abed5dbf1f14c1ee8ddbeb491f782ced2c9748f038f7afe357b76ec11",
+      "native": 105,
+      "instances": 15
+    }
+  ]
+}

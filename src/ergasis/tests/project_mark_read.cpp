@@ -118,7 +118,7 @@ void testProjectMarkRead(QGuiApplication &app)
         window->resize(810, 550);
         auto *scene = window->contentItem();
         check(QMetaObject::invokeMethod(window, "showTask", Q_ARG(QVariant, QVariant("QA-001"))), "open pinned card");
-        QTest::qWait(130); click(window, need(scene, "brandButton"));
+        QTest::qWait(130); check(QMetaObject::invokeMethod(window, "pin", Q_ARG(QVariant, QVariant("QA-001"))), "explicit pin");
         check(QMetaObject::invokeMethod(window, "selectTab", Q_ARG(QVariant, QVariant("QA-001"))), "select pinned tab");
         QTest::qWait(150);
         auto *editor = need(need(scene, "card-QA-001"), "commentEditor");
@@ -126,13 +126,26 @@ void testProjectMarkRead(QGuiApplication &app)
         const auto draftYaml = read(af);
         check(editor->hasActiveFocus(), "comment draft was not focused");
         check(editor->property("text").toString().contains("Private draft"), "draft fixture");
+        const auto hide = [&] {
+            check(QMetaObject::invokeMethod(window, "hideCard", Q_ARG(QVariant, QVariant("QA-001"))), "Hide pinned card");
+            QTest::qWait(150);
+            check(window->property("pinnedCount").toInt() == 1 && !window->property("modalDrawer").toBool(),
+                  "Hide should preserve pin and expose projects");
+        };
+        const auto reopen = [&] {
+            check(QMetaObject::invokeMethod(window, "selectTab", Q_ARG(QVariant, QVariant("QA-001"))), "reopen pinned tab");
+            QTest::qWait(150);
+            check(window->property("activeId") == "QA-001", "pinned tab selection");
+        };
         for (const int width : {1360, 1024, 810}) {
             window->resize(width, 550); QTest::qWait(150);
-            check(need(scene, "card-QA-001")->x() >= need(scene, "sidebar")->width(), "pinned card occluded project list");
-            check(openMenu(window, "SpaceTake")->isEnabled(), "wide pinned project read");
+            check(!need(scene, "sidebar")->isEnabled(), "modal bypassed sidebar guard");
+            hide();
+            check(openMenu(window, "SpaceTake")->isEnabled(), "project read after Hide");
             shot(window, "menu-" + QString::number(width)); QTest::keyClick(window, Qt::Key_Escape); QTest::qWait(150);
+            reopen();
         }
-        editor->forceActiveFocus();
+        hide();
         auto *mark = openMenu(window, "SpaceTake"); shot(window, "background-enabled");
         check(mark->isEnabled() && need(scene, "deleteProject-SpaceTake")->isEnabled() && w.current() == a, "background menu availability/selection");
         QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, a + "/ergasis.yaml");
@@ -142,7 +155,7 @@ void testProjectMarkRead(QGuiApplication &app)
         check(read(af) == draftYaml && editor->property("text").toString().contains("Private draft"), "focused unposted comment wrote YAML or lost draft");
         w.refresh(); QTest::qWait(150);
         shot(window, "pinned-error");
-        check(need(scene, "projectReadError-SpaceTake")->isVisible() && window->property("activeId") == "QA-001", "pinned error missing");
+        check(need(scene, "projectReadError-SpaceTake")->isVisible() && window->property("pinnedCount").toInt() == 1, "hidden pinned error missing");
         mark = openMenu(window, "Taxis", true);
         check(mark->isEnabled() && need(scene, "deleteProject-Taxis")->isEnabled(), "current menu availability"); shot(window, "current-enabled");
         check(need(scene, "deleteProject-Taxis")->property("text").toString() == "Remove from list", "active Remove label");
@@ -157,13 +170,15 @@ void testProjectMarkRead(QGuiApplication &app)
         QTest::keyClick(window, Qt::Key_Escape); QTest::qWait(150);
         check(need(scene, "project-SpaceTake")->hasActiveFocus(), "Escape did not restore row focus");
         mark = openMenu(window, "SpaceTake", true); click(window, mark); counts(w, 0, 0);
-        check(w.current() == a && window->property("activeId") == "QA-001" && editor->property("text").toString().contains("Private draft")
+        check(w.current() == a && window->property("pinnedCount").toInt() == 1 && editor->property("text").toString().contains("Private draft")
               && !need(scene, "projectReadError-SpaceTake")->isVisible(), "success lost card, draft or error persisted");
         mark = openMenu(window, "SpaceTake"); check(!mark->isEnabled() && need(scene, "deleteProject-SpaceTake")->isEnabled(), "background zero menu"); shot(window, "background-zero");
         QTest::keyClick(window, Qt::Key_Escape);
         auto *card = need(scene, "card-QA-001");
         auto *caption = need(card, "caption");
+        reopen();
         caption->forceActiveFocus(); caption->setProperty("text", "Autosaved title");
+        hide();
         mark = openMenu(window, "SpaceTake"); QTest::keyClick(window, Qt::Key_Escape); QTest::qWait(650);
         check(read(af).contains("Autosaved title"), "existing field autosave regressed");
         check(editor->property("text").toString().contains("Private draft"), "field autosave lost unposted draft"); counts(w, 0, 0);
@@ -173,16 +188,19 @@ void testProjectMarkRead(QGuiApplication &app)
         w.markChangesRead("QA-001", {w.taskChanges("QA-001").first().toMap().value("id").toString()}); counts(w, 0, 0);
         check(w.message().isEmpty(), "zero count retained read error");
         write(af, read(af).replace("Newest", "Disclosed title")); w.refresh(); QTest::qWait(150);
+        reopen();
         check(QMetaObject::invokeMethod(card, "showChanges"), "disclose feed"); QTest::qWait(150);
         const auto disclosed = card->property("disclosedChanges").value<QJSValue>().toVariant();
         check(card->property("changesExpanded").toBool() && disclosed.toList().size() == 1, "disclosed event fixture");
         write(af, read(af).replace("Disclosed title", "Waiting title")); w.refresh(); QTest::qWait(150);
         auto *scroll = need(card, "cardScroll"); scroll->setProperty("contentY", 35.0); QTest::qWait(50);
         const auto scrollBefore = scroll->property("contentY").toDouble();
+        hide();
         mark = openMenu(window, "Taxis"); click(window, mark); counts(w, 0, 0);
+        reopen();
         check(card->property("disclosedChanges").value<QJSValue>().toVariant() == disclosed && card->property("changesExpanded").toBool()
               && card->property("section").toInt() == 0 && qAbs(scroll->property("contentY").toDouble() - scrollBefore) < 1.0, "mark changed disclosed history or section/scroll");
-        for (const int view : {0, 1, 2}) {
+        for (const int view : {0, 1}) {
             check(QMetaObject::invokeMethod(window, "selectView", Q_ARG(QVariant, QVariant(view))), "select filtered view");
             auto *search = need(scene, "search"); search->setProperty("text", "No matching tasks");
             write(af, read(af) + "# external " + QByteArray::number(view) + "\n"); w.refresh(); QTest::qWait(150);

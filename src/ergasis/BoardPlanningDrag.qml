@@ -35,7 +35,7 @@ Item {
     }
     function hit(p, geometry) {
         const lane = plannedLane
-        if (!lane || !lane.visible || !viewport)
+        if (hostWindow.modalDrawer || !lane || !lane.visible || !viewport)
             return false
         const at = lane.mapFromItem(drag, p.x, p.y)
         if (at.x < -6 || at.x >= lane.width + 6 || at.y < lane.targetTop || at.y >= lane.targetBottom)
@@ -46,7 +46,7 @@ Item {
         return !bar || !bar.visible || !inside(bar, p)
     }
     function begin(tile, lane, position) {
-        if (dragging || tile.modelData.status !== "backlog")
+        if (dragging || hostWindow.modalDrawer || tile.modelData.status !== "backlog")
             return
         sourceTile = tile
         sourceLane = lane
@@ -88,7 +88,7 @@ Item {
         })
     }
     function canRestoreFocus(path) {
-        return hostWindow.active && hostWindow.viewIndex === 0 && !hostWindow.searching &&
+        return hostWindow.active && !hostWindow.modalDrawer && hostWindow.viewIndex === 0 && !hostWindow.searching &&
                 workspaceModel.current === path
     }
     function restoreFocus(source, id, path) {

@@ -353,6 +353,15 @@ if __name__ == "__main__":
                 run_board_scroll(binary, captures / "board-planning-scroll", "--board-planning-scroll")
                 from test_board_planning import run as run_board_planning
                 run_board_planning(binary, captures / "board-planning")
+
+                from test_workspace_shell import run as run_workspace_shell
+                run_workspace_shell(binary, captures)
+                from test_workspace_headers import run as run_workspace_headers
+                run_workspace_headers(binary, captures)
+                from test_workspace_changes_table import run as run_workspace_changes_table
+                run_workspace_changes_table(binary, captures)
+                from test_workspace_table_read import run as run_workspace_table_read
+                run_workspace_table_read(binary, captures)
                 from test_gallery import run as run_gallery
                 cli = binary.with_name("ergasis-cli" + binary.suffix)
                 run_gallery(cli, binary, captures, captures)

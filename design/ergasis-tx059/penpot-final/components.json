@@ -1,0 +1,145 @@
+{
+  "file": "6dcac7ed-b707-8045-8009-1833612d329c",
+  "page": "5aaf6a70-6328-807c-8009-1ddcd49004b1",
+  "tabs": {
+    "name": "Workspace tab",
+    "container": "aa7e9159-ccb3-80f1-8009-1df8f151f416",
+    "meta": [
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f066b253",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f01f729b",
+        "w": 108,
+        "h": 32,
+        "key": "tabBoardActive"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f081ea14",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f069d772",
+        "w": 108,
+        "h": 32,
+        "key": "tabBoardRest"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f09afcee",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f08439d7",
+        "w": 108,
+        "h": 32,
+        "key": "tabBoardHover"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f0be172a",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f09db299",
+        "w": 108,
+        "h": 32,
+        "key": "tabBoardFocus"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f0e482bd",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f0c0afa0",
+        "w": 108,
+        "h": 32,
+        "key": "tabTableActive"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f0ff540c",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f0e734fe",
+        "w": 108,
+        "h": 32,
+        "key": "tabTableRest"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f11c249e",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f1028978",
+        "w": 108,
+        "h": 32,
+        "key": "tabTableHover"
+      },
+      {
+        "id": "aa7e9159-ccb3-80f1-8009-1df8f14f3ee5",
+        "name": "Workspace tab",
+        "path": "Ergasis / TX-059 / Working",
+        "board": "aa7e9159-ccb3-80f1-8009-1df8f11f1242",
+        "w": 108,
+        "h": 32,
+        "key": "tabTableFocus"
+      }
+    ]
+  },
+  "pages": {
+    "primary": "aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc",
+    "states": "aa7e9159-ccb3-80f1-8009-1df8f5dcf2d0",
+    "active": "aa7e9159-ccb3-80f1-8009-1df8f5dc2ccc"
+  },
+  "masterByKey": {
+    "home": "5aaf6a70-6328-807c-8009-1ddd430a0f29",
+    "search204Focus": "5aaf6a70-6328-807c-8009-1ddd4b3ad11c",
+    "search204Idle": "5aaf6a70-6328-807c-8009-1ddd4b270526",
+    "search248Focus": "5aaf6a70-6328-807c-8009-1ddd4b14ffa5",
+    "search248Idle": "5aaf6a70-6328-807c-8009-1ddd4afb6ab9",
+    "row204Stress": "5aaf6a70-6328-807c-8009-1ddd4efd02ca",
+    "row204Read": "5aaf6a70-6328-807c-8009-1ddd4ed2bd2a",
+    "row204Background": "5aaf6a70-6328-807c-8009-1ddd4eaa7093",
+    "row204Selected": "5aaf6a70-6328-807c-8009-1ddd4e7f6608",
+    "row248Stress": "5aaf6a70-6328-807c-8009-1ddd4e57ac72",
+    "row248Read": "5aaf6a70-6328-807c-8009-1ddd4e342986",
+    "row248Background": "5aaf6a70-6328-807c-8009-1ddd4e102be7",
+    "row248Selected": "5aaf6a70-6328-807c-8009-1ddd4deaaac7",
+    "dueNo due": "5aaf6a70-6328-807c-8009-1ddd52468817",
+    "dueWith due": "5aaf6a70-6328-807c-8009-1ddd52368cd9",
+    "dueAll": "5aaf6a70-6328-807c-8009-1ddd522266a1",
+    "optionsNo due": "5aaf6a70-6328-807c-8009-1ddd54e602d6",
+    "optionsWith due": "5aaf6a70-6328-807c-8009-1ddd54cb975f",
+    "optionsAll": "5aaf6a70-6328-807c-8009-1ddd54ad9616",
+    "openEmpty": "5aaf6a70-6328-807c-8009-1ddd5753c216",
+    "openPinned": "5aaf6a70-6328-807c-8009-1ddd5742c47d",
+    "markEmpty": "5aaf6a70-6328-807c-8009-1ddd5a40cdad",
+    "markPinned": "5aaf6a70-6328-807c-8009-1ddd5a2f622f",
+    "pins": "5aaf6a70-6328-807c-8009-1ddd5e90fff8",
+    "cardActions": "5aaf6a70-6328-807c-8009-1ddd612552db",
+    "sortDescending": "5aaf6a70-6328-807c-8009-1ddd663bc496",
+    "sortAscending": "5aaf6a70-6328-807c-8009-1ddd6630c2b0",
+    "toolbar700Ordinary": "5aaf6a70-6328-807c-8009-1ddd6abd90d0",
+    "toolbar620Close focus": "5aaf6a70-6328-807c-8009-1ddd6a78c1a4",
+    "toolbar592Pinned": "5aaf6a70-6328-807c-8009-1ddd6a392c8a",
+    "toolbar700Pinned": "5aaf6a70-6328-807c-8009-1ddd69f85a11",
+    "Table228": "5aaf6a70-6328-807c-8009-1ddd6eae1e53",
+    "Table412": "5aaf6a70-6328-807c-8009-1ddd6e8b5b29",
+    "Board228": "5aaf6a70-6328-807c-8009-1ddd6e48a498",
+    "Board412": "5aaf6a70-6328-807c-8009-1ddd6e097279",
+    "drawer620": "5aaf6a70-6328-807c-8009-1ddd789248b3",
+    "drawer592": "5aaf6a70-6328-807c-8009-1ddd76357588",
+    "drawer700": "5aaf6a70-6328-807c-8009-1ddd744ad7f2",
+    "tabBoardActive": "aa7e9159-ccb3-80f1-8009-1df8f01f729b",
+    "tabBoardRest": "aa7e9159-ccb3-80f1-8009-1df8f069d772",
+    "tabBoardHover": "aa7e9159-ccb3-80f1-8009-1df8f08439d7",
+    "tabBoardFocus": "aa7e9159-ccb3-80f1-8009-1df8f09db299",
+    "tabTableActive": "aa7e9159-ccb3-80f1-8009-1df8f0c0afa0",
+    "tabTableRest": "aa7e9159-ccb3-80f1-8009-1df8f0e734fe",
+    "tabTableHover": "aa7e9159-ccb3-80f1-8009-1df8f1028978",
+    "tabTableFocus": "aa7e9159-ccb3-80f1-8009-1df8f11f1242"
+  },
+  "oldPage": "1b306f7e-85a7-8023-8009-1dd7a2bad575",
+  "tx045046": {
+    "badge0": "1b306f7e-85a7-8023-8009-1dd7cc25fe62",
+    "badge1": "1b306f7e-85a7-8023-8009-1dd7cc43d2e5",
+    "badge4": "1b306f7e-85a7-8023-8009-1dd7cc4dd064",
+    "projectMenu": "1b306f7e-85a7-8023-8009-1dd7edc5d7f7",
+    "projectSecondaryMenu": "1b306f7e-85a7-8023-8009-1dd7ede3bee6",
+    "projectReadError": "1b306f7e-85a7-8023-8009-1dd7ee3b6dcf",
+    "projectNoUnread": "1b306f7e-85a7-8023-8009-1dd7ee0e770c"
+  }
+}

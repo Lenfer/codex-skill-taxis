@@ -112,36 +112,32 @@ void testBoardPlanning(QQuickWindow *window, Workspace &workspace, const QDir &r
     QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, target());
     QTest::qWait(450);
     verify("PD-001");
+    // D050 leaves the board intact and disables it while a card is shown.
     act(window, "showTask", QString("PD-002"));
-    QTest::qWait(350);
-    window->resize(1360, 850);
-    QTest::qWait(350);
-    auto *source = tile("PD-002");
-    const QPoint startWide = centerOf(source);
-    beginPlanning(window, source, startWide + QPoint(180, 0));
-    const QPoint destWide = target();
-    QTest::mouseMove(window, destWide, 100);
-    check(preview(), "split drag preview missing");
-    check(window->grabWindow().save(shots.filePath("planning-wide-split.png")), "planning split capture");
-    QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, destWide);
-    QTest::qWait(500);
-    verify("PD-002");
-
-    act(window, "showTask", QString("PD-003"));
-    window->resize(1024, 850);
-    QTest::qWait(350);
-    source = tile("PD-003");
-    const QPoint startNarrow = centerOf(source);
-    beginPlanning(window, source, startNarrow + QPoint(60, 0));
-    check(preview(), "narrow drag preview missing");
-    const QPoint destNarrow = target();
-    QTest::mouseMove(window, destNarrow, 100);
-    check(needItem(scene, "boardLane-planned")->isVisible(), "narrow target not visible");
-    check(window->grabWindow().save(shots.filePath("planning-narrow-split.png")), "narrow capture");
-    QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, destNarrow);
-    QTest::qWait(450);
-    verify("PD-003");
-    check(window->property("drawerId").toString() == "PD-003", "drawer selection lost");
+    QTest::qWait(250);
+    check(!tile("PD-002")->isEnabled() && window->property("modalDrawer").toBool(),
+          "modal must disable drag source");
+    const auto beforeModal = snapshot();
+    const auto outside = QPoint(50, 200);
+    QTest::mousePress(window, Qt::LeftButton, Qt::NoModifier, outside);
+    QTest::mouseMove(window, outside + QPoint(0, 30), 100);
+    QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, outside + QPoint(0, 30));
+    check(window->property("shownId") == "PD-002" && !preview() &&
+          snapshot() == beforeModal, "overlay gesture changed data or dismissed card");
+    act(window, "closeCard", QString("PD-002"));
+    for (const auto [width, id] : {std::pair{1360, QString("PD-002")},
+                                  std::pair{1024, QString("PD-003")}}) {
+        window->resize(width, 850);
+        QTest::qWait(350);
+        auto *source = tile(id);
+        const QPoint destination = target();
+        beginPlanning(window, source, destination);
+        check(preview(), "closed shell drag preview missing");
+        check(window->grabWindow().save(shots.filePath(QString("planning-closed-%1.png").arg(width))), "closed shell capture");
+        QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, destination);
+        QTest::qWait(500);
+        verify(id);
+    }
     // External changes accumulated earlier must survive a local planning commit.
     const auto pendingSource = root.filePath("ergasis/PD-008.yaml");
     const auto pendingSibling = root.filePath("ergasis/PD-004.yaml");

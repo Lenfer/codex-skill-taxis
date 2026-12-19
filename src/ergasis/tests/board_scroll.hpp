@@ -83,29 +83,29 @@ void testBoardScroll(QQuickWindow *window, Workspace &workspace, const QDir &roo
     auto savedPlanned = firstVisible(planned);
     auto savedProgress = firstVisible(progress);
     check(window->grabWindow().save(shots.filePath("scroll-full.png")), "full scroll capture");
-    // Select a real visible task via the board's normal handler.
+    // D050 modal does not resize, hide, or reposition the underlay; wheel
+    // input is swallowed until the panel is closed.
+    const auto boardWidth = backlog->width();
+    const auto boardHeight = backlog->height();
     act(window, "showTask", savedBacklog.id);
     QTest::qWait(250);
     assertAnchor(backlog, savedBacklog);
     assertAnchor(planned, savedPlanned);
-    check(!progress->isVisible(), "third lane should be hidden");
-    check(window->grabWindow().save(shots.filePath("scroll-split.png")), "split scroll capture");
+    assertAnchor(progress, savedProgress);
+    check(progress->isVisible() && !progress->isEnabled()
+          && backlog->width() == boardWidth && backlog->height() == boardHeight,
+          "modal changed underlay geometry");
+    check(window->grabWindow().save(shots.filePath("scroll-modal.png")), "modal scroll capture");
+    wheelLane(window, backlog);
+    assertAnchor(backlog, savedBacklog);
+    act(window, "closeCard", savedBacklog.id);
+    assertAnchor(backlog, savedBacklog);
     const auto beforeWheel = firstVisible(backlog);
     wheelLane(window, backlog);
     savedBacklog = firstVisible(backlog);
     check(savedBacklog.id != beforeWheel.id || qAbs(savedBacklog.offset - beforeWheel.offset) > 2, "wheel did not scroll");
-    const auto next = needItem(scene, "nextBoardLane");
-    const auto nextPosition = next->mapToScene(QPointF(next->width()/2, next->height()/2));
-    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, nextPosition.toPoint());
-    QTest::qWait(250);
-    check(!backlog->isVisible(), "previous lane still visible");
-    assertAnchor(progress, savedProgress);
-    const auto previous = needItem(scene, "previousBoardLane");
-    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
-        previous->mapToScene(QPointF(previous->width()/2, previous->height()/2)).toPoint());
-    QTest::qWait(250);
-    assertAnchor(backlog, savedBacklog);
     assertAnchor(planned, savedPlanned);
+    assertAnchor(progress, savedProgress);
     const auto beforeDrag = firstVisible(planned);
     dragScrollbar(window, planned);
     savedPlanned = firstVisible(planned);

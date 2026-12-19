@@ -99,6 +99,11 @@ void testProjectRemove(QGuiApplication &app)
         auto *editor = need(need(scene, "card-QA-001"), "commentEditor");
         editor->setProperty("text", "Private draft");
         const auto open = [&] {
+            if (window->property("modalDrawer").toBool()) {
+                check(QMetaObject::invokeMethod(window, "hideCard", Q_ARG(QVariant, QVariant("QA-001"))), "Hide removal pin");
+                QTest::qWait(150);
+                check(!window->property("modalDrawer").toBool(), "modal must be dismissed before project action");
+            }
             openMenu(window, "A", true);
             click(window, need(scene, "deleteProject-A"));
             QTest::qWait(150);

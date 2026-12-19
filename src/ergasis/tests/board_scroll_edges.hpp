@@ -27,7 +27,7 @@ void testImmediateScrollAndEmptyLanes(QQuickWindow *window, Workspace &workspace
     check(QMetaObject::invokeMethod(window, "showTask", Q_ARG(QVariant, QString("SC-001"))), "open before deferred snapshot");
     QTest::qWait(300);
     assertAnchor(backlog, {"SC-001", 0});
-    check(!progress->isVisible(), "progress must be hidden while emptied");
+    check(progress->isVisible() && !progress->isEnabled(), "modal must keep progress geometry while disabled");
     moveFixtureRange(root, 81, 120, "in_progress", "planned");
     workspace.refresh();
     QTest::qWait(250);

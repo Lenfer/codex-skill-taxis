@@ -55,12 +55,16 @@ void testBoardPlanningEmpty(QQuickWindow *window, Workspace &workspace, const QD
     auto *draft = needItem(needItem(scene, "card-EP-001"), "commentEditor");
     check(draft->setProperty("text", "Keep this unsent comment"), "populate unsent comment");
     const auto originalDraft = draft->property("text").toString();
+    act(window, "pin", QString("EP-001"));
+    check(window->property("pinnedCount").toInt() == 1, "pin draft");
+    act(window, "hideCard", QString("EP-001"));
+    check(!window->property("modalDrawer").toBool(), "Hide did not expose unchanged board");
     check(originalDraft.contains("Keep this unsent comment"), "unsent draft fixture not populated");
     auto *backlog = needItem(scene, "boardLane-backlog");
     const auto anchor = firstVisible(backlog);
     const auto tile = [&] { return needItem(scene, "boardTask-EP-001"); };
     auto *planned = needItem(scene, "boardLane-planned");
-    check(!planned->isVisible(), "empty Planned unexpectedly displayed in narrow board");
+    check(planned->isVisible(), "empty real Planned missing from closed board");
     const auto begin = [&] {
         beginPlanning(window, tile(), centerOf(tile()) + QPoint(35, 0));
         check(planned->isVisible(), "empty real Planned not visible");
@@ -104,13 +108,17 @@ void testBoardPlanningEmpty(QQuickWindow *window, Workspace &workspace, const QD
     const auto *saved = fresh.find("EP-001");
     check(saved && saved->status == "planned" && saved->data["meta"]["history"].size() == 1,
           "last Backlog planning was not atomic");
-    check(window->property("drawerId").toString() == "EP-001" &&
-              draft->property("text").toString() == originalDraft, "last Backlog lost draft");
-    check(planned->isVisible() && !backlog->isVisible(), "normal split slice not restored");
+    check(window->property("pinnedCount").toInt() == 1 &&
+              draft->property("text").toString() == originalDraft, "last Backlog lost hidden pinned draft");
+    check(planned->isVisible() && backlog->isVisible() && backlog->property("count").toInt() == 0,
+          "closed Board lane geometry changed after drop");
     qInfo() << "final focus" << (window->activeFocusItem() ? window->activeFocusItem()->objectName() : QString()) << "window active" << window->isActive();
     check(window->isActive(), "planning focus fixture deactivated");
     check(window->activeFocusItem() == needItem(scene, "boardHeading"), "missing heading focus fallback");
-    qInfo("PASS minimum empty Planned, last Backlog, preserved draft and focus");
+    act(window, "selectTab", QString("EP-001"));
+    check(window->property("activeId") == "EP-001" && draft->property("text").toString() == originalDraft,
+          "returning pinned draft after planning");
+    qInfo("PASS minimum empty Planned, last Backlog, preserved hidden pinned draft and focus");
 }
 
 void testBoardPlanningScroll(QQuickWindow *window, Workspace &, const QDir &root, const QDir &shots)
