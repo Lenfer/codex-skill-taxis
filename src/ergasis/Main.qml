@@ -393,6 +393,60 @@ ApplicationWindow {
         font.family: window.monoFontFamily
         font.weight: Font.DemiBold
     }
+    component WorkspaceSummary: Row {
+        required property string viewName
+        required property int resultCount
+        height: 28; spacing: 9
+        Heading {
+            objectName: parent.viewName.toLowerCase() + "Heading"
+            text: window.searching ? "Search" : parent.viewName
+            font.pixelSize: 20
+            anchors.verticalCenter: parent.verticalCenter
+        }
+        Label {
+            objectName: parent.viewName.toLowerCase() + "SummaryCount"
+            text: window.searching ? "Results: " + parent.resultCount : window.activeCount + " active"
+            color: window.muted; font.pixelSize: 12
+            anchors.verticalCenter: parent.verticalCenter
+        }
+    }
+    component MarkAllRead: ToolButton {
+        id: readAll
+        property Item focusTarget: null
+        property string scopeHint: ""
+        width: 116; height: 28
+        visible: !window.searching && workspace.current !== ""
+        enabled: workspace.tasks.some(task => task.status !== "completed" && task.unread)
+        text: "Mark all as read"
+        Accessible.name: text
+        Accessible.description: scopeHint || "Mark changes in all columns of this project as read"
+        focusPolicy: Qt.StrongFocus
+        activeFocusOnTab: true
+        hoverEnabled: true
+        padding: 0
+        contentItem: Label {
+            text: readAll.text
+            font.pixelSize: 12
+            horizontalAlignment: Text.AlignHCenter
+            color: !readAll.enabled ? "#858585" : readAll.hovered && !readAll.down ? "#a9e9df" : window.mint
+        }
+        background: Rectangle {
+            radius: 5
+            color: !readAll.enabled ? window.panel : readAll.down ? "#16302e" : readAll.hovered ? "#29413e" : "#203230"
+            border.width: readAll.visualFocus ? 2 : 1
+            border.color: readAll.visualFocus ? window.mint : readAll.enabled ? "#41625e" : window.edge
+        }
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
+        onClicked: {
+            const restoreFocus = activeFocus && !!focusTarget
+            const project = String(workspace.current)
+            workspace.markBoardChangesRead()
+            if (restoreFocus && !enabled && window.viewIndex === 1 && !window.modalDrawer
+                    && String(workspace.current) === project && focusTarget.visible && focusTarget.enabled)
+                focusTarget.forceActiveFocus(Qt.TabFocusReason)
+        }
+    }
     component Action: Button {
         id: control
         property bool selected: false
@@ -446,25 +500,19 @@ ApplicationWindow {
             anchors.verticalCenter: parent.verticalCenter
         }
     }
-    component Unread: Rectangle {
-        id: unreadDot
-        property bool unread: false
-        width: 8; height: 8; radius: 4
-        visible: unread
-        color: "#83e6a9"
-        SequentialAnimation on opacity {
-            loops: Animation.Infinite
-            running: unread && visible && !workspace.reducedMotion
-            NumberAnimation { from: 1; to: 0.55; duration: 950; easing.type: Easing.InOutSine }
-            NumberAnimation { from: 0.55; to: 1; duration: 950; easing.type: Easing.InOutSine }
-            onStopped: unreadDot.opacity = 1
-        }
-    }
     function tableMetrics(width) {
-        const id = width >= 640 ? 88 : 65
-        const status = width >= 640 ? Math.round(width * 0.20) : 79
-        const due = width >= 640 ? Math.round(width * 0.18) : 80
-        return {id: id, task: width - id - status - due, status: status, due: due}
+        const anchors = [
+            [476, 65, 84, 112, 84],
+            [574, 82, 80, 115, 98],
+            [788, 100, 96, 158, 134],
+            [1080, 100, 112, 216, 184]
+        ]
+        const upper = width <= 574 ? 1 : width <= 788 ? 2 : 3
+        const low = anchors[upper - 1], high = anchors[upper]
+        const fraction = Math.max(0, Math.min(1, (width - low[0]) / (high[0] - low[0])))
+        const [id, changes, status, due] = high.slice(1).map((value, index) =>
+            Math.round(low[index + 1] + (value - low[index + 1]) * fraction))
+        return {id: id, task: width - id - changes - status - due, changes: changes, status: status, due: due}
     }
     component TaskRow: ItemDelegate {
         id: row
@@ -476,6 +524,7 @@ ApplicationWindow {
         Keys.onReturnPressed: window.showTask(task.id)
         Keys.onEnterPressed: window.showTask(task.id)
         Accessible.name: task.id + " " + task.caption
+        Accessible.description: task.changeCount + " unread changes"
         background: Rectangle {
             color: row.hovered || row.activeFocus || window.shownId === row.task.id ? "#283344" : window.panel
             Rectangle { color: window.edge; anchors.bottom: parent.bottom; width: parent.width; height: 1 }
@@ -484,12 +533,34 @@ ApplicationWindow {
             spacing: 0
             Label { text: row.task.id; color: window.muted; width: row.columns.id; height: parent.height
                 leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
-            Item {
+            Label {
+                objectName: "tableCaption-" + row.task.id
                 width: row.columns.task; height: parent.height
-                Label { anchors { left: parent.left; right: unreadMark.left; verticalCenter: parent.verticalCenter }
-                    leftPadding: row.inset; rightPadding: 6; text: row.task.caption; elide: Text.ElideRight }
-                Unread { id: unreadMark; anchors.right: parent.right; anchors.rightMargin: 8
-                    anchors.verticalCenter: parent.verticalCenter; unread: row.task.unread }
+                leftPadding: row.inset; rightPadding: 6; text: row.task.caption
+                font.weight: Font.Medium; wrapMode: Text.Wrap; maximumLineCount: 2
+                elide: Text.ElideRight
+            }
+            Item {
+                width: row.columns.changes; height: parent.height
+                Rectangle {
+                    id: changesBadge
+                    objectName: "tableChanges-" + row.task.id
+                    property int count: row.task.changeCount
+                    anchors.centerIn: parent
+                    visible: count > 0; height: 18; radius: height / 2
+                    width: Math.max(height, Math.ceil(changesNumber.implicitWidth) + 10)
+                    color: window.accent
+                    Accessible.ignored: true
+                    Label {
+                        id: changesNumber
+                        objectName: "tableChangesNumber-" + row.task.id
+                        anchors.centerIn: parent
+                        text: changesBadge.count > 0 ? String(changesBadge.count).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : ""
+                        color: "#101010"; font.family: window.monoFontFamily
+                        font.pixelSize: 11; font.weight: Font.DemiBold
+                        Accessible.ignored: true
+                    }
+                }
             }
             Label { text: row.task.statusLabel; color: window.tones[row.task.status] || window.muted
                 width: row.columns.status; height: parent.height; leftPadding: row.inset; rightPadding: 4; elide: Text.ElideRight }
@@ -733,52 +804,23 @@ ApplicationWindow {
             objectName: "board"
             readonly property bool wideSplit: window.boardSplit && window.splitLaneCount === 2
             readonly property bool narrowSplit: window.boardSplit && !wideSplit
-            spacing: 10
+            spacing: 12
             Flow {
                 id: boardToolbar
                 Layout.fillWidth: true
                 Layout.preferredHeight: implicitHeight
+                Layout.bottomMargin: 2
                 spacing: 8
-                Row {
+                WorkspaceSummary {
                     id: boardTitleGroup
-                    height: 28; spacing: 9
-                    Heading { objectName: "boardHeading"; text: window.searching ? "Search" : "Board"; font.pixelSize: 20; anchors.verticalCenter: parent.verticalCenter }
-                    Label { text: window.searching ? "Results: " + window.visibleTasks.length : window.activeCount + " active"
-                        anchors.verticalCenter: parent.verticalCenter; color: window.muted; font.pixelSize: 12 }
+                    viewName: "Board"
+                    resultCount: window.visibleTasks.length
                 }
                 Item {
                     readonly property real availableSpace: boardToolbar.width - boardTitleGroup.width - 120 - (readAll.visible ? 116 : 0) - (readAll.visible ? 24 : 16)
                     visible: availableSpace >= 0; width: Math.max(0, availableSpace); height: 28
                 }
-                ToolButton {
-                    id: readAll
-                    objectName: "markAllAsRead"
-                    width: 116; height: 28
-                    visible: !window.searching && workspace.current !== ""
-                    enabled: workspace.tasks.some(task => task.status !== "completed" && task.unread)
-                    text: "Mark all as read"
-                    Accessible.name: text
-                    Accessible.description: "Mark changes in all columns of this project as read"
-                    focusPolicy: Qt.StrongFocus
-                    activeFocusOnTab: true
-                    hoverEnabled: true
-                    padding: 0
-                    contentItem: Label {
-                        text: readAll.text
-                        font.pixelSize: 12
-                        horizontalAlignment: Text.AlignHCenter
-                        color: !readAll.enabled ? "#858585" : readAll.hovered && !readAll.down ? "#a9e9df" : window.mint
-                    }
-                    background: Rectangle {
-                        radius: 5
-                        color: !readAll.enabled ? window.panel : readAll.down ? "#16302e" : readAll.hovered ? "#29413e" : "#203230"
-                        border.width: readAll.visualFocus ? 2 : 1
-                        border.color: readAll.visualFocus ? window.mint : readAll.enabled ? "#41625e" : window.edge
-                    }
-                    Keys.onReturnPressed: click()
-                    Keys.onEnterPressed: click()
-                    onClicked: workspace.markBoardChangesRead()
-                }
+                MarkAllRead { id: readAll; objectName: "markAllAsRead" }
                 OpenTasks { objectName: "boardOpenTasks"; width: 120; height: 28 }
             }
             Flow {
@@ -828,7 +870,7 @@ ApplicationWindow {
                     }
                 }
             }
-            Rectangle { Layout.fillWidth: true; height: 1; color: window.edge }
+            Rectangle { objectName: "boardHeaderDivider"; Layout.fillWidth: true; height: 1; color: window.edge }
             ListView {
                 id: matches
                 visible: window.searching
@@ -1122,10 +1164,27 @@ ApplicationWindow {
         ColumnLayout {
             id: table
             objectName: "table"
-            spacing: 8
-            readonly property bool compact: width < 380
+            spacing: 12
+            readonly property bool compact: width < 476
             Flow {
-                Layout.fillWidth: true; spacing: 8
+                id: tableToolbar
+                Layout.fillWidth: true
+                // Flow width is assigned by its parent; its spacer must not set the layout size hint.
+                Layout.preferredWidth: 0
+                Layout.preferredHeight: implicitHeight
+                Layout.bottomMargin: 2
+                spacing: 8
+                WorkspaceSummary {
+                    id: tableTitleGroup
+                    viewName: "Table"
+                    resultCount: window.tableRows.length
+                }
+                Item {
+                    readonly property real availableSpace: tableToolbar.width - tableTitleGroup.width
+                        - dueControl.width - tableOpenTasks.width - (table.compact ? 34 + 32 : 24)
+                        - (tableReadAll.visible ? tableReadAll.width + tableToolbar.spacing : 0)
+                    visible: availableSpace >= 0; width: Math.max(0, availableSpace); height: 28
+                }
                 ComboBox {
                     id: dueControl
                     objectName: "dueFilter"; width: 116; height: 28
@@ -1145,13 +1204,31 @@ ApplicationWindow {
                     background: Rectangle { radius: 5; color: window.surface; border.color: parent.visualFocus ? window.mint : window.edge }
                     onClicked: window.toggleDueSort()
                 }
-                OpenTasks { objectName: "tableOpenTasks"; width: 120; height: 28 }
+                MarkAllRead {
+                    id: tableReadAll
+                    objectName: "tableMarkAllAsRead"
+                    focusTarget: dueControl
+                    scopeHint: "Applies to all active tasks in this project, including tasks hidden by the Due filter."
+                    ToolTip {
+                        id: readScopeTooltip
+                        parent: tableReadAll
+                        text: tableReadAll.scopeHint
+                        visible: tableReadAll.visible && tableReadAll.enabled && (tableReadAll.hovered || tableReadAll.visualFocus)
+                        delay: 450
+                        margins: 8; padding: 12; height: 32
+                        x: tableReadAll.width + 128 - width; y: -height - 6
+                        contentItem: Label { text: readScopeTooltip.text; font.pixelSize: 12 }
+                        background: Rectangle { radius: 6; color: "#272727"; border.color: "#484848" }
+                    }
+                }
+                OpenTasks { id: tableOpenTasks; objectName: "tableOpenTasks"; width: 120; height: 28 }
             }
+            Rectangle { objectName: "tableHeaderDivider"; Layout.fillWidth: true; height: 1; color: window.edge }
             Flickable {
                 id: tableScroll
                 objectName: "tableScroll"
                 Layout.fillWidth: true; Layout.fillHeight: true
-                contentWidth: Math.max(width, 380); contentHeight: height
+                contentWidth: Math.max(width, 476); contentHeight: height
                 clip: true; flickableDirection: Flickable.HorizontalFlick
                 ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
                 ColumnLayout {
@@ -1163,6 +1240,11 @@ ApplicationWindow {
                         Layout.fillWidth: true; Layout.preferredHeight: 34
                         Label { text: "ID"; width: tableHeader.columns.id; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
                         Label { text: "Task"; width: tableHeader.columns.task; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
+                        Label {
+                            objectName: "tableChangesHeader"
+                            text: "Changes"; width: tableHeader.columns.changes; height: parent.height
+                            horizontalAlignment: Text.AlignHCenter; color: window.muted
+                        }
                         Label { text: "Status"; width: tableHeader.columns.status; height: parent.height; leftPadding: tableHeader.inset; color: window.muted }
                         Action {
                             id: dueHeading
@@ -1177,7 +1259,28 @@ ApplicationWindow {
                         id: rowsView
                         objectName: "tableRows"
                         Layout.fillWidth: true; Layout.fillHeight: true
-                        clip: true; model: window.tableRows
+                        clip: true; model: []
+                        property string modelContext: ""
+                        function refreshRows() {
+                            const next = window.tableRows
+                            const context = JSON.stringify([String(workspace.current), search.text.trim().toLocaleLowerCase(),
+                                window.dueFilter, window.dueAscending])
+                            const preserve = modelContext === context && model.length === next.length
+                                && model.every((task, index) => task.id === next[index].id)
+                            const previousIndex = currentIndex, previousY = contentY
+                            modelContext = context
+                            model = next
+                            if (preserve) {
+                                currentIndex = previousIndex
+                                forceLayout()
+                                contentY = Math.max(originY, Math.min(previousY, originY + Math.max(0, contentHeight - height)))
+                            }
+                        }
+                        Component.onCompleted: refreshRows()
+                        Connections {
+                            target: window
+                            function onTableRowsChanged() { rowsView.refreshRows() }
+                        }
                         ScrollBar.vertical: ScrollBar {}
                         delegate: TaskRow {
                             required property var modelData
