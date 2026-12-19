@@ -39,12 +39,15 @@ void testWorkspaceHeaders(QQuickWindow *window, Workspace &workspace, const QDir
               && open->mapToScene(QPointF()) == QPointF(width - 136, 46)
               && count->mapToScene(QPointF()).x() + count->width() < open->mapToScene(QPointF()).x(),
               "header bounds, shared margin or alignment drifted");
-        auto *lastAction = needItem(scene, view == "board" ? "markAllAsRead" : "dueFilter");
+        auto *lastAction = needItem(scene, view == "board" ? "markAllAsRead" : "tableMarkAllAsRead");
         if (lastAction->isVisible())
             check(lastAction->mapToScene(QPointF()) == QPointF(width - 260, 46), "last action misaligned");
-        if (view == "table")
+        if (view == "table") {
+            check(needItem(scene, "dueFilter")->mapToScene(QPointF()) == QPointF(width - (lastAction->isVisible() ? 384 : 260), 46),
+                  "Due filter alignment drifted");
             check(needItem(scene, "tableScroll")->mapToScene(QPointF()).y() == 101,
                   "table column headings not 12 px after the shared divider");
+        }
     };
     const int initialCount = window->property("activeCount").toInt();
     const bool stress = initialCount == 9999;

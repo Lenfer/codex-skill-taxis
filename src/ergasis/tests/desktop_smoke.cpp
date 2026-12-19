@@ -1305,6 +1305,7 @@ static void testSession(Workspace &workspace, const QDir &root, bool restarted)
 #include "workspace_shell.hpp"
 #include "workspace_headers.hpp"
 #include "workspace_changes_table.hpp"
+#include "workspace_table_read.hpp"
 
 int main(int argc, char **argv)
 {
@@ -1312,23 +1313,24 @@ int main(int argc, char **argv)
     try {
         const auto args = app.arguments();
         const bool boardRead = args.value(3) == "--board-read" || args.value(3) == "--board-restart";
+        const bool tableRead = args.value(3) == "--table-read" || args.value(3) == "--table-restart";
         const bool gallery = args.value(3).startsWith("--gallery");
         const bool changesTable = args.value(3) == "--workspace-changes-table";
         // Exercise keyboard navigation independently of the Mac user's text-fields-only setting.
-        if (changesTable || boardRead || gallery || args.value(3) == "--links-preview" || args.value(3) == "--workspace-shell" || args.value(3) == "--workspace-headers")
+        if (changesTable || boardRead || tableRead || gallery || args.value(3) == "--links-preview" || args.value(3) == "--workspace-shell" || args.value(3) == "--workspace-headers")
             app.styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
         check(args.size() == 3 || (args.size() == 4
-            && (changesTable || boardRead || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
+            && (changesTable || boardRead || tableRead || gallery || args[3] == "--model-only" || args[3] == "--model-restart" || args[3] == "--diff-preview" || args[3] == "--properties-preview"
                 || args[3] == "--links-preview" || args[3] == "--review-preview" || args[3] == "--workspace-shell" || args[3] == "--workspace-headers")), "test usage");
         const QDir root(args[1]);
         const QDir shots(args[2]);
-        if (boardRead) {
+        if (boardRead || tableRead) {
             QCoreApplication::setOrganizationName("TaxisTest");
-            QCoreApplication::setApplicationName("BoardRead");
+            QCoreApplication::setApplicationName(tableRead ? "TableRead" : "BoardRead");
             QSettings::setDefaultFormat(QSettings::IniFormat);
             QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, root.filePath("../settings"));
         }
-        Workspace workspace(boardRead);
+        Workspace workspace(boardRead || tableRead);
         check(workspace.openProject(QUrl::fromLocalFile(root.absolutePath())), "opening legacy index");
         if (args.value(3).startsWith("--model-")) {
             testSession(workspace, root, args[3] == "--model-restart");
@@ -1350,6 +1352,10 @@ int main(int argc, char **argv)
         }
         if (args.value(3) == "--workspace-shell") {
             testWorkspaceShell(window, shots);
+            return 0;
+        }
+        if (tableRead) {
+            testWorkspaceTableRead(window, workspace, root, shots, args[3] == "--table-restart");
             return 0;
         }
         if (boardRead) {
